@@ -573,7 +573,8 @@ def sequence_diagnostics(n: int, j: int) -> dict:
     s_time, x_s = min(ends, key=lambda e: e[1])
     Q, start = chain_bound(X + 1, k)
     return {"n": n, "j": j, "q": q, "runs": k, "zero_runs": len(ends),
-            "s": s_time, "x_s": x_s, "X": X, "Q": Q, "start_bound": start,
+            "s": s_time, "x_s": x_s, "X": X, "Q": Q,
+            "start_bound_bits": start.bit_length(),  # Reach(Z*,k) can exceed 10^4300
             "x_s_le_X": x_s <= X, "q_le_Q": q <= Q, "n_plus_1_le_start_bound": n + 1 <= start,
             "int_lambda_lt_k_plus_1": 3 ** (q + k + 1) > (1 << j)}
 
@@ -742,7 +743,7 @@ def run(max_runs: int, out_dir: Path, census: Path, min_runs_js: list[int],
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--max-runs", type=int, default=8)
+    parser.add_argument("--max-runs", type=int, default=7)
     parser.add_argument("--out-dir", type=Path, default=Path("results/phase3"))
     parser.add_argument("--census", type=Path,
                         default=Path("results/phase2/parity_word_pruned_J80.csv"))
