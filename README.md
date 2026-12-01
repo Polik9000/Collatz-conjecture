@@ -126,6 +126,8 @@ All arithmetic uses Python arbitrary-precision integers. Result files can be reg
 - `src/collatz_research/core.py` — exact Collatz/Syracuse arithmetic and finite-pattern residue classes.
 - `src/collatz_research/experiment.py` — exponent-pattern and coefficient-contraction experiments.
 - `src/collatz_research/terras.py` — coefficient stopping time versus first descent.
+- `src/collatz_research/paradoxical.py` — exact enumeration of paradoxical prefixes.
+- `src/collatz_research/paradoxical_bounds.py` — exact parity-word remainder and coefficient calculations.
 - `tests/` — arithmetic, residue-class, and stopping-time tests.
 - `docs/mathematics.md` — derivations and proof boundaries.
 - `docs/methodology.md` — original experiment design and interpretation.
