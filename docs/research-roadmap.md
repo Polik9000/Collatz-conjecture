@@ -1,79 +1,78 @@
 # Research roadmap
 
-## Current honest status
+## Goal
 
-The project's original binary/exponent observations are already present in classical symbolic-dynamics and 2-adic treatments of the Collatz problem. The next work is reproducibility and computational exploration of a known open question, not a claim of a new discovery.
+The goal is to prove or disprove the Collatz conjecture. We must not confuse progress on a related conjecture, finite computation, or a statistical model with a solution of Collatz.
 
-## Track A — Terras's coefficient stopping time conjecture
+The most promising direct route identified so far is the finiteness of **paradoxical prefixes** introduced by Olivier Rozier and Claude Terracol.
 
-Use the shortcut Collatz map:
+## Track A — paradoxical prefixes (direct Collatz route)
+
+Use the shortcut map:
 
     T(n) = (3n + 1)/2, if n is odd;
            n/2,       if n is even.
 
-After k steps, let d_k(n) be the number of odd inputs among the k states used to make those steps. The iterate has the affine form
+For a prefix of j steps starting at n>2, let q be the number of odd inputs. Write
 
-    T^k(n) = (3^d_k(n) * n + C_k(n)) / 2^k,    C_k(n) >= 0.
+    T^j(n) = (3^q / 2^j) * n + E_j(n),    E_j(n) >= 0.
 
-Define:
+A prefix is paradoxical when
 
-    tau(n) = min { k >= 1 : 3^d_k(n) < 2^k }   coefficient stopping time
-    chi(n) = min { k >= 1 : T^k(n) < n }      first-descent time
+    3^q < 2^j   and   T^j(n) >= n.
 
-The affine formula implies tau(n) <= chi(n). Terras's coefficient stopping time conjecture asks whether they are always equal for n >= 2. This is a known problem, not an original conjecture of this repository.
+Rozier and Terracol prove:
 
-### Baseline experiment
+    finitely many paradoxical prefixes with starts > 2
+        => the Collatz conjecture.
 
-The scan tests every integer from 2 through 1,000,000, inclusive, recording:
-- coefficient stopping time;
-- first-descent time;
-- value at the first coefficient crossing;
-- number of odd inputs and maximal odd runs in the first-crossing word.
+Equivalently, if Collatz is false, there must be infinitely many paradoxical prefixes. This is a proved bridge to the actual Collatz conjecture.
 
-Million-start results:
-- 999,999 starting values tested;
-- no case where the first coefficient crossing failed to descend;
-- no case where coefficient stopping time differed from first-descent time;
-- mean coefficient stopping time 3.484859484859; median 1;
-- maximum coefficient stopping time 176, attained at n = 626,331;
-- maximum number of maximal odd runs at the first crossing: 41, at n = 626,331 and n = 667,375;
-- maximum number of odd inputs at the first crossing: 111.
+### What is already known
 
-The earlier 100,000-start baseline is preserved in results. These are finite computations only. The 41-run maximum is below the 82-run obstruction reported in the November 2026 De Jesús preprint; this comparison does not verify or extend that paper's proof.
+Their peer-reviewed 2026 paper proves that there are exactly 593 paradoxical prefixes starting at n <= 4,614, initiated by 550 distinct values. It reports no additional prefixes for 4,615 <= n <= 2.8 x 10^19 using the computations described in the paper. Their conjecture that no prefix starts above 4,614 is not proved.
 
-The reproducible command is:
+Our independent implementation in `src/collatz_research/paradoxical.py` reproduces the 593 records for 3 <= n <= 5,000 and the same seven (j,q) groups. A direct scan to 1,000,000 finds no additional records. This is an independent reproducibility check only; it does not extend the published verified range.
 
-    python -m collatz_research.terras --max-n 1000000 --out-dir results/generated/terras
+### Next tasks
 
-It writes a CSV with one row per starting value plus JSON and text summaries.
+1. **Audit the paper's exact computational definition.** Confirm the indexing convention, exclusion of trivial-cycle repetitions, and whether the enumeration counts prefixes or distinct starts. Preserve a small hand-checkable test set.
+2. **Reproduce the 593 census independently.** Compare every exact tuple (n,j,q,T^j(n)) with the paper's appendix/table, not only the total count.
+3. **Reimplement the paper's necessary conditions.** In particular, audit the bounds on the remainder E_j(n), the parity-vector partial order, and the restrictions in Sections 4–5. Use exact integer/rational arithmetic.
+4. **Reproduce the paper's large-range verification architecture.** Identify precisely which external stopping-time and maximum-excursion records are used, which range is computationally covered, and which inequalities are proved. Do not describe the paper's 2.8e19 verification as our own.
+5. **Study the remaining infinite tail.** The paper's heuristic is that no paradoxical prefix starts above 4,614. A proof of this finiteness/absence would prove Collatz. The research question is whether the remainder bounds and Diophantine approximation estimates can be strengthened into a uniform theorem for all larger starts.
+6. **Independent proof review.** Every proposed inequality must be reduced to a standalone lemma with explicit hypotheses, then checked symbolically and by exact computation. Finite tests support a proof; they do not replace it.
 
-### Relation to the accelerated Syracuse exponents
+## Track B — Terras's coefficient stopping time (related, not equivalent)
 
-If a shortcut orbit is grouped into odd-to-odd Syracuse strides with exponents a_1, a_2, ..., then after r complete strides:
-- the shortcut time is A_r = a_1 + ... + a_r;
-- the number of odd inputs is r;
-- the linear coefficient is 3^r / 2^A_r.
+Define
 
-The coefficient can cross below one during a halving run, so a correct first-crossing scan must operate on the shortcut map rather than checking only at complete odd-to-odd boundaries.
+    tau(n) = min { k >= 1 : 3^d_k(n) < 2^k }
+    chi(n) = min { k >= 1 : T^k(n) < n }.
 
-## Track B — audit known first-crossing restrictions
+Terras conjectured tau(n)=chi(n) for every n>=2. Rozier and Terracol explain that this is equivalent to other formulations about the length and first term of paradoxical prefixes, but it is not the same as proving that the entire set of paradoxical prefixes is finite.
 
-A November 2026 preprint by De Jesús reports that every eligible first-crossing word with at most 81 maximal odd runs descends. It therefore claims that any counterexample to Terras's conjecture would need at least 82 such runs. A useful next computational task is to implement independent exact-integer checks of the finite lemmas and examples from that paper, clearly separating:
-- exact consequences of a parity word;
-- finite-range verification;
-- assumptions and prior results used by the preprint;
-- any remaining unproved inequality.
+Elias De Jesús's November 2026 preprint reports that any counterexample to Terras's coefficient stopping time conjecture would need at least 82 maximal odd runs in its first-crossing word, at least 10,439,860,591 steps, and at least 6,586,818,670 odd inputs. The work is a preprint, not a peer-reviewed journal article or a formal Lean verification. It reports independent review of parts of the argument. It does not settle Collatz.
 
-The cited manuscript is a preprint, not a peer-reviewed journal publication or a formal Lean verification. Do not claim to improve its bound without a complete proof and independent review.
+Our million-start scan found no failure of Terras's equality in that finite range. It is a baseline only.
 
-## Track C — improve reproducibility
+## Track C — exact arithmetic and reproducibility
 
-1. Make scans resumable and cache shortcut trajectories without silently trusting unverified values.
-2. Save exact first-crossing words for records and boundary cases, not only aggregate correlations.
-3. Test the implementation against independent published tables and hand-derived examples.
-4. Add property-based tests for the affine identity and residue-class coding.
-5. Publish all parameters, code versions, and exact run commands.
+1. Use integer comparisons such as `3**q < 2**j`; never floating-point thresholds.
+2. Store the exact parity word and exact remainder numerator/denominator for every record.
+3. Make long scans resumable and checkpointed.
+4. Compare independent implementations and published tables.
+5. Add property-based tests for the affine identity:
+   
+       2^j * T^j(n) = 3^q * n + R
+   
+   with the integer remainder R determined by the parity word.
+6. Record software version, range, run command, hashes, and machine/runtime details for every large computation.
 
-## Stop conditions
+## Stop conditions and honesty rules
 
-A larger search, a better correlation, a negative model drift, or the absence of a counterexample in a finite interval is not a proof of either the coefficient stopping time conjecture or the Collatz conjecture. Any proposed theorem must be stated independently of the program and proved from exact mathematics.
+- A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
+- A negative mean drift in a 2-adic model is not a deterministic proof for every positive integer.
+- A proof of Terras's coefficient stopping time conjecture is not automatically a proof that all paradoxical prefixes are finite.
+- A proof that paradoxical prefixes are finite would, by Rozier–Terracol, prove Collatz.
+- Any purported Collatz proof must be a complete argument for all positive integers, with every lemma and dependency stated. If a counterexample is found, verify it by exact arithmetic and provide the full trajectory or cycle certificate.
