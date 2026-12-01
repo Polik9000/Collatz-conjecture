@@ -76,8 +76,9 @@ See `docs/phase4-report.md` (proofs in `docs/run-realizer-arithmetic.md`, audit 
 - **Done (PROVEN; CONDITIONAL on Matveev):** per-run linear form in four logarithms and its Baker consequence. The consequence is vacuous for `j ≤ 4·10^{11}`.
 - **Done (PROVEN implication; CONDITIONAL on conjecture S2 and Rhin):** 2-adic "storage" (`β_{i+1} ≤ log2 y_i + C log j`) implies `k ≥ 2 log_θ j − 2 log_θ log2 j − O(1)`. That is a factor 2 over P3.4, still logarithmic.
 - **Done (PROVEN barriers):**
-  - per-run Baker bounds cannot change the leading coefficient of the run bound;
-  - storage (2- and 3-adic) can at most double it.
+  - combined with size, per-run Baker bounds give no visible gain for `k ≤ 10^{12}`, and at most a `6.6·10^{−13}` relative gain in the coefficient;
+  - from size plus storage (2- and 3-adic) alone, the coefficient can at most double.
+  - These are barriers for inference from those inequalities only.
 - **Data (COMPUTATIONALLY VERIFIED):**
   - storage defects are at most 6.0 / 10.0 bits on 77M transitions;
   - the run counts of the 593 known paradoxical words are typical for random words with the same `(j, q)` (no word below the 11.6th percentile).

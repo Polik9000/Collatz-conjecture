@@ -234,9 +234,9 @@ def linear_form_holds(alpha: int, beta: int, beta2: int, y: int, y2: int) -> boo
     """
     L = y2 << (alpha + beta2)
     R = 3**beta * y
-    upper1 = L < R + (1 << alpha)
+    identity = L - R == (1 << alpha) - 1  # Lemma 3.1(a), exact
     lower2 = ((L - R) << beta2) * y2 < L  # (L - R)/L < 2^{-b'}/y'
-    return L > R and upper1 and lower2
+    return identity and L > R and lower2
 
 
 def transition_rows(rd: RunData) -> list[dict]:

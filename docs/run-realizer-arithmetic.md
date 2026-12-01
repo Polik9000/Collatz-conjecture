@@ -96,6 +96,8 @@ Moreover, under these conditions:
 - Left maximality of each run holds because each run is preceded by a zero
   or by the window start.
 
+Condition 2(a) is redundant given 2(b): `α_i ≥ 1` makes
+`3^{β_i}y_i = 2^{α_i}(…) + 1 − 2^{α_i}` odd. It is kept for readability.
 (e) follows from (c). (f): after the final gap,
 `x_j = (3^{β_k}y_k − 1)/2^{α_k}`, so `z_j = x_j + 1` as stated. (g) is
 Def. 1.1 rewritten with `z_j ≥ z_0 = n + 1`, multiplied by `2^{α_k}`. ∎
@@ -112,7 +114,8 @@ tested here because Phase 4 depends on it.**
 
 ## 2. Congruences carry no information beyond the parity-vector bijection (Theorem L2)
 
-**Theorem 2.1 (L2; PROVEN, elementary; KNOWN in substance).** Let `v` be a
+**Theorem 2.1 (L2; (a)–(c) PROVEN, elementary; (d) PROVEN given the Phase 2
+start bound, which rests on R–T Thm 2.4 and Lemma B.1; KNOWN in substance).** Let `v` be a
 word of length `j` with `q` ones. Put `c_v = R(v)·2^{−j} mod 3^q`.
 
 - (a) Every `n ≥ 1` with word `v` has `x_j ≡ c_v (mod 3^q)`.
@@ -152,7 +155,12 @@ word of length `j` with `q` ones. Put `c_v = R(v)·2^{−j} mod 3^q`.
   to `3^{a+e} 2^{b−1} t`. With `s = s_i` and division by `2^{β_i}`:
   `y_i(n') = y_i(n) + 3^{Q_i} 2^{j − s_i − β_i} t`.
 - (d) Every paradoxical start satisfies `n < 2^j` (Phase 2 start bound,
-  PROVEN). So `n = n_0` and `t = 0`. ∎
+  PROVEN given R–T Thm 2.4 and Lemma B.1). So `n = n_0` and `t = 0`.
+- Addendum (from review): `y_i(0) ≤ 3^{Q_i}2^{J_i}`, so `y_i(0)` is the
+  least positive member of its class. At `t = −1` the start is
+  `n_0 − 2^j ≤ 0`. The affine identity holds for all integers, and `T` maps
+  nonpositive integers to nonpositive integers, so `z_{s_i} ≤ 1` and
+  `y_i(−1) ≤ 0`. ∎
 
 **Corollary 2.2 (the run congruences, iterated).**
 - From (b) of Theorem 1.1: `y_{i+1} ≡ (2^{α_i} − 1)·2^{−(α_i+β_{i+1})}` (mod
@@ -165,8 +173,10 @@ word of length `j` with `q` ones. Put `c_v = R(v)·2^{−j} mod 3^q`.
 
 **Corollary 2.3 (Question A answered in the negative; PROVEN).** Every
 parity word is realized by infinitely many positive integers. Hence **no set
-of congruence conditions on run realizers, however combined, excludes any
-parity word.** A restriction on paradoxical words must also use size. The
+of valid (necessary) congruence conditions on run realizers, however
+combined, excludes any parity word.** The question answered is Question A:
+whether combining the run congruences modulo `3^{β_i}` restricts realizable
+or paradoxical words beyond size bounds. A restriction on paradoxical words must also use size. The
 exact size-plus-congruence criterion is already Phase 2's
 `2^j d(v) ≤ R(v) − 3D`.
 
@@ -336,8 +346,8 @@ Bounds: `⌈(m−1)/2⌉ ≤ m/2` and
 
 **Theorem 5.3 (PROVEN implication: S2 ⇒ bound; S2 itself CONJECTURED).** Let
 `(n, j)` be paradoxical with `k` runs, `D = 2^j − 3^q` and
-`Z* = ⌈(k+1)2^j/D⌉`. Suppose every internal transition of the window
-satisfies `β_{i+1} ≤ log2 y_i + ε`. Then
+`Z* = ⌈(k+1)2^j/D⌉`. Suppose that, for some `ε ≥ 0`, every internal
+transition of the window satisfies `β_{i+1} ≤ log2 y_i + ε`. Then
 
     q  <  W · θ^{k/2} · (log2 Z* + ε),     W = (2θ² + 2θ)/(θ − 1) < 14.01.
 
@@ -357,7 +367,11 @@ and their transitions are internal transitions of the window.
   ≤ (2θ/(θ−1))(θ + 1)·θ^{k/2}·A`. ∎
 
 **Corollary 5.4 (CONDITIONAL on S2 with `ε = C log2 j`, and on Rhin).**
-- Rhin gives `2^j/D < 1/Λ < j^{13.3}`, so `log2 Z* ≤ 14.3 log2 j + 2`.
+- `2^j/D = 1/(1 − e^{−Λ}) < 1/Λ + 1`, and Rhin gives `Λ ≥ j^{−13.3}`. So
+  `2^j/D < j^{13.3} + 1`, hence `Z* ≤ (k+1)(j^{13.3}+1) + 1 ≤ 4j^{14.3}` for
+  `j ≥ 3` (using `k + 1 ≤ j`), and `log2 Z* ≤ 14.3 log2 j + 2`. (An earlier
+  draft wrote `2^j/D < 1/Λ`. That is false, since `Λ > D/2^j`; corrected
+  after review.)
 - Also `q > (j ln 2 − (k+1))/ln 3` (Phase 3 Prop. 3.1(a)).
 - Hence
 
@@ -390,7 +404,7 @@ size, S2 (`ε = 0`) and S3 (`ε = 1`) in exact integer arithmetic. From
 the size-only chain from `β_1 = 20` has `q = 2,071,751`
 (`results/phase4/e4_relaxed_chains.csv`).
 
-**Proposition 5.6 (Baker barrier; PROVEN).** Let `K > θ`. The chain
+**Proposition 5.6 (Baker barrier; PROVEN for the stated range).** Let `K > 0`. The chain
 `β_i = bρ^i`, `ℓ_i = γβ_i` with `γ = θ/K` and `ρ = (θ+γ)/(1+γ)` satisfies:
 - Lemma 5.1(ii), with equality;
 - the 2-adic Baker-shape constraint `β_{i+1} ≤ K·ℓ_i`;
@@ -406,9 +420,18 @@ with `α_i = 1`. For this `K`, `ρ/θ = 1 − (θ−1)/(K+θ) > 1 − 4·10^{−
 any `k ≤ 10^{12}` runs, the chain's ones therefore match the size-only
 growth up to a factor `e^{−0.4}`.
 
-So the best run bound obtainable from per-run linear forms in logarithms
-together with size is `k ≥ log_θ q + O(1)`. **The leading coefficient of
-P3.4 cannot be improved by per-run Baker bounds.**
+**What this proves.**
+- For `k ≤ 10^{12}` runs, per-run Matveev/Yu bounds together with size give
+  no visible improvement over the size-only chain.
+- Asymptotically, the fixed-`K` chain leaves room for a leading coefficient
+  of at most `1/ln ρ = (1 + 6.6·10^{−13})/ln θ`. That is a negligible
+  improvement, but not provably none.
+
+**Remark (not proved here).** Letting `K_i = K(1 + ln B_i)` grow along the
+chain, as Matveev's `(1 + ln B)` factor allows, should give `ρ_i → θ` and
+`k = log_θ q + O(log log q)`, i.e. coefficient exactly 1. Checking the 3-adic
+constraint for a varying `K_i` needs care. This is a proof sketch only,
+suggested by the reviewer.
 
 *Proof.*
 - Size: `(1+γ)β_{i+1} = (θ+γ)β_i` is the equality case.
@@ -420,8 +443,16 @@ P3.4 cannot be improved by per-run Baker bounds.**
 the stated inequalities. They do not assert that integer orbits realizing
 these chains exist. Whether actual orbits can follow near-geometric run
 growth from a small value is exactly the open, Collatz-type question.
-Corollary 2.3 shows it cannot be settled by congruences, and Propositions
-5.5–5.6 show it cannot be settled by local arithmetic.
+- Corollary 2.3 shows it cannot be settled by valid congruence conditions.
+- Propositions 5.5–5.6 show it cannot be settled by the inequalities of
+  Lemma 5.1 together with S2/S3 and per-run linear-form bounds alone.
+- The barriers do **not** cover the exact recurrence of Theorem 1.1(b). That
+  is an exact characterization, and with size it reproduces Phase 2's exact
+  criterion. Nor do they cover the realizer floors of Lemma 3.1(e): the
+  barrier chains are not checked against them.
+- The integer witness of Proposition 5.5 uses integer exponents, i.e.
+  `y_i = 2^{l_i}`. These are not odd realizers. It witnesses consistency of
+  the inequalities, not an orbit.
 
 ## 6. Status summary
 
@@ -436,5 +467,5 @@ Corollary 2.3 shows it cannot be settled by congruences, and Propositions
 | 4.1 | S3 ⇒ S2 | PROVEN |
 | S2, S3 | storage with `ε = C log j` | CONJECTURED (77M transitions: defects ≤ 6.0 / 10.0 bits) |
 | 5.3/5.4 | S2 ⇒ `k ≥ 2 log_θ j − 2 log_θ log2 j − O(1)` | PROVEN implication; CONDITIONAL on S2 (+ Rhin) |
-| 5.5 | storage barrier: factor 2 is the most local storage can give | PROVEN |
-| 5.6 | Baker barrier: no change of leading coefficient | PROVEN |
+| 5.5 | storage barrier: from size + S2 + S3 alone, nothing beyond factor 2 | PROVEN (for those inputs) |
+| 5.6 | Baker barrier: no visible gain for `k ≤ 10^{12}`; asymptotic coefficient gain `≤ 6.6·10^{−13}` | PROVEN (for those inputs); coefficient exactly 1 only sketched |

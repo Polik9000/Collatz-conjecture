@@ -22,12 +22,13 @@ it:
    Corollary 2.3).
 2. **Local arithmetic hits a barrier.** Each run transition is a linear form
    in four logarithms, which yields genuine arithmetic restrictions
-   (Lemma 3.1, Proposition 3.2). But per-run Baker bounds cannot change the
-   leading coefficient of Phase 3's `log_θ j` run bound (Proposition 5.6).
-   Even the strongest plausible local statement, the "storage" conjecture
-   S2, gives only a factor 2: `k ≳ 2 log_θ j` (Theorem 5.3, a proven
-   implication). Exact barrier chains show that factor 2 is the most local
-   storage can give (Proposition 5.5).
+   (Lemma 3.1, Proposition 3.2). But combined with size, per-run Baker bounds
+   give no visible gain over Phase 3's `log_θ j` run bound for
+   `k ≤ 10^{12}`, and at most a `6.6·10^{−13}` relative gain in the
+   coefficient asymptotically (Proposition 5.6). Even the strongest
+   plausible local statement, the "storage" conjecture S2, gives only a
+   factor 2: `k ≳ 2 log_θ j` (Theorem 5.3, a proven implication). From size
+   plus storage alone, nothing more follows (Proposition 5.5).
 3. **Run counts look typical.** The run counts of all 593 known paradoxical
    words are typical for random words with the same `(j, q)`. None lies in
    the lower 12% tail. So run counts are not what distinguishes paradoxical
@@ -62,8 +63,8 @@ give more than `log`. The Phase 4 question (plan §3, Q\*):
 | 7 | S3 ⇒ S2 | PROVEN | — | §4 |
 | 8 | Storage S2/S3 with `ε = C log j` | CONJECTURED | data: 77M transitions | §4 |
 | 9 | S2 ⇒ `q < 14.01·θ^{k/2}(log2 Z* + ε)`; with Rhin, `k ≥ 2 log_θ j − 2 log_θ log2 j − O(1)` | PROVEN implication; CONDITIONAL on S2 + Rhin | new as a statement; factor 2 over P3.4 | §5.2 |
-| 10 | Storage barrier: S2 + S3 + size admit chains with `q ≍ θ^{k/2}` | PROVEN | — | §5.3 |
-| 11 | Baker barrier: per-run linear forms + size admit chains with growth `θ(1 − O(1/K))` | PROVEN | — | §5.3 |
+| 10 | Storage barrier: S2 + S3 + size admit chains with `q ≍ θ^{k/2}` (inference barrier for those inputs only) | PROVEN | — | §5.3 |
+| 11 | Baker barrier: per-run linear forms + size admit chains with growth `θ(1 − 3·10^{−13})`; coefficient exactly 1 only sketched | PROVEN for those inputs | — | §5.3 |
 | 12 | Run counts of the 593 known words are typical for `(j,q)` | COMPUTATIONALLY VERIFIED (exact percentiles) | — | §4 below |
 | 13 | Linear run bound via realizer arithmetic | **FAILED** | — | §5 below |
 
@@ -164,9 +165,10 @@ exactly what random words with `q ≈ j/θ` have: `E[K] ≈ q(j−q)/j ≈ 0.23j
    the congruences are equivalent to one residue class modulo `3^q`, or
    modulo `2^j` forward, and every class is realized (Corollary 2.3).
 2. **Lower bounds on realizers from Baker theory (Question B).** The bound
-   exists (Proposition 3.2) but is vacuous for `j ≤ 4·10^{11}`, and
-   asymptotically it cannot change the `log_θ` coefficient
-   (Proposition 5.6). FAILED as a route to anything beyond `log`.
+   exists (Proposition 3.2) but is vacuous for `j ≤ 4·10^{11}`. Combined
+   with size it changes the `log_θ` coefficient by at most a relative
+   `6.6·10^{−13}` (Proposition 5.6). FAILED as a route to anything beyond
+   `log`.
 3. **Linear run lower bound (Question C).** FAILED. Every local mechanism we
    could formulate, including the conjectural optimum S2/S3, permits
    geometric run growth at rate at least `√θ` (Proposition 5.5). A linear
@@ -216,7 +218,14 @@ and E4 found no local obstruction to `√θ` growth.
 - E2 covers windows of length 200 from `n < 10^6`; E3 covers `β ≤ 40`.
 - The manifest records an uncommitted working tree (§4).
 
-## 8. Recommended next step
+## 8. Review log
+
+| Reviewer | Scope | Outcome |
+|---|---|---|
+| Literature subagent | S1–S5 (model, 3-adic class, per-run linear forms, barriers, Matveev/Yu constants); 265 rStation preprints searched | Model and congruence results KNOWN (Terras 1976; Simons–de Weger §2.1; Hercher Lemma 8). One-sided 3-adic per-run bound PARTLY KNOWN (rStation 206 Lemma 4.2, unrefereed). No barrier theorem found. Matveev constant confirmed via Bugeaud–Mignotte–Siksek Thm 9.4. Labels corrected |
+| Adversarial proof reviewer (blind re-derivation plus exact tests: about 4.9M model cases, 20,397 backward constructions, 483,782 aligned intervals, all 7,702 known transitions) | all statements of the proofs file | **No critical errors.** MAJOR: Cor. 5.4 had a reversed inequality (`2^j/D < 1/Λ`), corrected, conclusion unchanged; Prop. 5.6 overclaimed "coefficient cannot improve", now restricted to what is proved; Remark 5.7 overclaimed "local arithmetic", now restricted to the stated inequalities. MINOR: `ε ≥ 0` added to Thm 5.3; dependency of Thm 2.1(d) on the start bound stated; redundancy of condition 2(a) noted; "valid" added to Cor. 2.3; unused `K > θ` removed; barrier witness wording; `linear_form_holds` now checks the exact identity. Theorem 5.3 holds on all 593 sequences and is loose by a factor of about 28 |
+
+## 9. Recommended next step
 
 1. **Stop** the parity-word/run-count line: Phase 2 Conj. 16, run-bounded
    classifications, `K = 8`, sharper irrationality measures. Its remaining
