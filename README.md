@@ -62,44 +62,45 @@ So the mean logarithmic change of the linear coefficient per accelerated step is
 
 This is a standard 2-adic model calculation. It describes typical 2-adic inputs, not every positive integer. Positive integers are a countable measure-zero subset of the 2-adic integers, so the model does not eliminate exceptional integer trajectories.
 
-## 4. Current research track: Terras's coefficient stopping time
+## 4. Direct Collatz research track: paradoxical prefixes
 
-The next experiment uses the shortcut map
+For the shortcut map
 
     T(n) = (3n + 1) / 2, if n is odd;
-           n / 2,         if n is even.
+           n / 2,         if n is even,
 
-After k steps, let d_k(n) be the number of odd inputs used during those k steps. The iterate has the affine form
+a prefix of j steps from n>2 has the exact form
 
-    T^k(n) = (3^d_k(n) * n + C_k(n)) / 2^k,  with C_k(n) >= 0.
+    T^j(n) = (3^q / 2^j) * n + E_j(n),  E_j(n) >= 0,
 
-Define:
+where q is the number of odd inputs among the first j steps.
 
-    tau(n) = first k >= 1 for which 3^d_k(n) < 2^k
-    chi(n) = first k >= 1 for which T^k(n) < n
+Following Rozier and Terracol, call the prefix paradoxical when
 
-The affine formula gives tau(n) <= chi(n). Terras's coefficient stopping time conjecture asks whether they are always equal for n >= 2. This is a known problem, not an original conjecture of this repository.
+    3^q / 2^j < 1
+    T^j(n) >= n.
 
-### Finite scan: 2 <= n <= 1,000,000
+The coefficient predicts contraction, yet the actual value has not descended below its start. The positive affine remainder explains the discrepancy.
 
-The corrected shortcut-map scan reports:
+**This is directly connected to the full Collatz conjecture.** Rozier and Terracol prove that if there are only finitely many paradoxical prefixes with starting value greater than 2, then the Collatz conjecture follows. Thus a proof that the paradoxical set is finite would prove Collatz; a counterexample to Collatz would force infinitely many paradoxical prefixes.
 
-- 999,999 starting values tested;
-- no case where the first coefficient crossing failed to descend;
-- no case where coefficient stopping time differed from first-descent time;
-- mean coefficient stopping time: 3.484859484859; median: 1;
-- maximum coefficient stopping time: 176, at n = 626,331;
-- maximum number of maximal odd runs at the first crossing: 41, at n = 626,331 and n = 667,375;
-- maximum number of odd inputs at the first crossing: 111.
+### Published census and our independent reproduction
 
-The previous 100,000-start baseline is also retained in `results/terras_summary_2_to_100000.json`. These are finite computational observations only. They do not prove Terras's conjecture or the Collatz conjecture. The 41-run maximum in this interval is below the 82-run obstruction reported in a November 2026 preprint by De Jesús; this comparison does not verify or extend that paper's proof. The preprint is not a peer-reviewed journal publication; see the [prior-work review](docs/prior-work.md).
+The peer-reviewed 2026 paper by Rozier and Terracol reports exactly 593 paradoxical prefixes starting at n <= 4,614, initiated by 550 distinct values. It reports no additional prefixes for 4,615 <= n <= 2.8 x 10^19 using the computations described in the paper. The conjecture that no prefix exists above 4,614 is not proved.
 
-Reproduce the million-start scan:
+Our independent Python implementation reproduces all 593 prefixes for 3 <= n <= 5,000, including the seven reported (j,q) groups. A direct scan through 1,000,000 starting values finds no additional prefixes. This is a reproducibility check only; it does not extend the published verified range.
 
-    python -m pip install -e .
-    python -m collatz_research.terras --max-n 1000000 --out-dir results/generated/terras
+Run the independent census:
 
-This writes a row-per-integer CSV plus JSON and text summaries. The full million-row CSV is generated locally rather than committed to the repository.
+    python -m collatz_research.paradoxical --max-n 5000 --out-dir results/generated/paradoxical
+
+The program uses exact integer comparisons, records the affine remainder as an exact rational, and stops each tested orbit at 1. It raises an explicit timeout or repeated-state error rather than silently treating an unfinished orbit as convergent.
+
+### Related but distinct: Terras's coefficient stopping time
+
+Terras's conjecture asks whether the first time the coefficient 3^d/2^k drops below 1 is exactly the first time the orbit falls below its start. This is related to, but not identical with, finiteness of all paradoxical prefixes: a later paradoxical prefix can occur after an earlier descent.
+
+A November 2026 preprint by Elias De Jesús reports that a counterexample to Terras's coefficient stopping time conjecture would require at least 82 maximal odd runs in its first-crossing word. This is a preprint, not a peer-reviewed journal article or a formal Lean verification. It does not settle the full Collatz conjecture.
 
 ## 5. Reproduce the original experiments
 
