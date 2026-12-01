@@ -36,6 +36,9 @@ def compare_one(n: int, max_steps: int = 10_000_000) -> dict:
     coefficient_denominator = 1
 
     for k in range(1, max_steps + 1):
+        # The denominator is 2**k after every shortcut step, regardless
+        # of whether this step's input is odd or even.
+        coefficient_denominator <<= 1
         odd_input = bool(x & 1)
         if odd_input:
             odd_count += 1
@@ -45,7 +48,6 @@ def compare_one(n: int, max_steps: int = 10_000_000) -> dict:
             in_odd_run = True
             x = (3 * x + 1) // 2
         else:
-            coefficient_denominator <<= 1
             in_odd_run = False
             x //= 2
 
