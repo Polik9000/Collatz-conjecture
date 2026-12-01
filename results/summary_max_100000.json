@@ -1,0 +1,15 @@
+{
+  "max_starting_value_inclusive": 100000,
+  "positive_integer_starts_tested": 100000,
+  "odd_starting_values_tested": 50000,
+  "maximum_total_stopping_time": {"starting_value": 77031, "steps_to_first_1": 350},
+  "mean_total_stopping_time": 107.5384,
+  "median_total_stopping_time": 99,
+  "accelerated_block_lengths_tested": 15,
+  "exponent_prefix_length": 3,
+  "interpretation": [
+    "Finite computation over the stated range only.",
+    "2-adic probabilities are Haar-model values, not a proof about every positive integer orbit.",
+    "Coefficient contraction is not identical to actual descent because the affine additive term matters."
+  ]
+}

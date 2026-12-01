@@ -1,0 +1,22 @@
+{
+  "source": "src/collatz_research/terras.py",
+  "range_inclusive": [
+    2,
+    100000
+  ],
+  "tested_starting_values": 99999,
+  "first_crossing_failed_to_descend_count": 0,
+  "coefficient_time_differed_from_first_descent_count": 0,
+  "mean_coefficient_time": 3.4744547445474456,
+  "median_coefficient_time": 1,
+  "maximum_coefficient_time": 135,
+  "starting_values_with_maximum_time": [
+    35655
+  ],
+  "maximum_odd_runs_at_first_crossing": 32,
+  "starting_values_with_maximum_odd_runs": [
+    35655
+  ],
+  "maximum_odd_inputs_at_first_crossing": 85,
+  "interpretation": "Finite verification only. This does not prove Terras's coefficient stopping time conjecture or the Collatz conjecture."
+}

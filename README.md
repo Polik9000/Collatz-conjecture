@@ -1,185 +1,151 @@
-# Collatz: binary structure and the accelerated odd map
+# Collatz: binary structure and coefficient stopping time
 
-**Status:** exploratory computational mathematics · **Release:** 0.1.0 · **Date:** 2026-12-01
+**Status:** exploratory computational mathematics  
+**Current focus:** Syracuse valuations and Terras's coefficient stopping time conjecture  
+**Language:** Python 3.10+  
+**Research audit:** 1 December 2026
 
-This repository studies the Collatz iteration through the binary representation of odd integers and the accelerated odd-to-odd (Syracuse) map. It contains exact arithmetic routines, small exhaustive checks, and reproducible finite-range experiments.
+This repository is a small, reproducible computational project about the Collatz map. It began with questions about binary endings, powers of two, and the number of steps needed to reach 1. A literature review showed that the core exponent/valuation structure is already classical. The current project therefore focuses on transparent implementation, exact identities, reproducible tests, and finite exploration of a more specific known question.
 
-> **Important:** This project does not prove the Collatz conjecture, does not claim a counterexample, and does not present the elementary residue-class identities below as new theorems. Its purpose is to make the calculations explicit, testable, and easy to extend.
+> **No claim of a new proof or counterexample.** Finite verification, negative average drift in a 2-adic model, and exact residue-class identities do not by themselves prove the Collatz conjecture.
 
-## Research questions
-
-1. How does the binary suffix of an odd integer determine the first number of divisions by two after applying `3n + 1`?
-2. What exact congruence class corresponds to a prescribed finite sequence of accelerated exponents?
-3. How closely do finite samples of positive integers match the corresponding residue-class frequencies?
-4. What does the negative average coefficient drift in the 2-adic model say — and, crucially, what does it **not** say — about positive-integer trajectories?
-
-## Definitions
+## 1. The maps
 
 The ordinary Collatz map is
 
-\[
-C(n)=\begin{cases}3n+1,&n\text{ odd},\\n/2,&n\text{ even}.\end{cases}
-\]
+    C(n) = 3n + 1, if n is odd;
+           n / 2,   if n is even.
 
-For an odd positive integer \(x\), define
+For odd positive x, define the accelerated odd-to-odd Syracuse map
 
-\[
-a=v_2(3x+1),\qquad S(x)=\frac{3x+1}{2^a},
-\]
+    a = v2(3x + 1)
+    S(x) = (3x + 1) / 2^a,
 
-where \(v_2(m)\) is the exponent of the largest power of two dividing \(m\). The map \(S\) skips all consecutive even terms and sends odd positive integers to odd positive integers.
+where v2(m) is the exponent of the largest power of 2 dividing m.
 
-For an accelerated orbit, write
+The integer a records how many consecutive divisions by two follow the 3x+1 step before the next odd value appears.
 
-\[
-x_{j+1}=S(x_j),\qquad a_{j+1}=v_2(3x_j+1).
-\]
+## 2. Finite exponent patterns
 
-The exponent sequence \((a_1,a_2,\ldots)\) records how many divisions by two are compressed into each odd-to-odd transition.
+For a fixed finite pattern (a_1, ..., a_r), let
 
-## Exact finite-pattern identity
+    A_j = a_1 + ... + a_j
+    A   = A_r
+    A_0 = 0
 
-Fix a non-empty pattern of positive integers \((a_1,\ldots,a_r)\). Let
+Repeated substitution gives the exact affine identity
 
-\[
-A_j=\sum_{i=1}^{j}a_i,\qquad A=A_r,\qquad A_0=0.
-\]
+    S^r(n) = (3^r * n + K) / 2^A
 
-Repeated substitution gives
+with
 
-\[
-x_r=\frac{3^r n + K}{2^A},\qquad
-K=\sum_{j=1}^{r}3^{r-j}2^{A_{j-1}}.
-\]
+    K = sum from j=1 to r of 3^(r-j) * 2^A_(j-1).
 
-The last iterate \(x_r\) is odd exactly when
+The condition that the r-th accelerated value is odd gives
 
-\[
-3^r n+K\equiv 2^A\pmod{2^{A+1}}.
-\]
+    3^r * n + K = 2^A  (mod 2^(A+1)).
 
-Since \(3^r\) is invertible modulo \(2^{A+1}\), this congruence determines one residue class:
+Because 3^r is invertible modulo 2^(A+1), this picks out one odd residue class modulo 2^(A+1). Its density among odd residue classes is 2^(-A).
 
-\[
-\boxed{n\equiv (2^A-K)(3^r)^{-1}\pmod{2^{A+1}}.}
-\]
+This is an exact and useful coding of finite Syracuse-valuation patterns. It is **not a new theorem**: it is a reformulation of classical parity-vector/residue-class results and the established affine Syracuse iterate formula. See [Prior work and novelty audit](docs/prior-work.md).
 
-That class is exactly the set of odd integers whose first \(r\) accelerated exponents equal the prescribed pattern. There are \(2^A\) odd residue classes modulo \(2^{A+1}\), so the pattern has natural density
+## 3. The 2-adic model
 
-\[
-\boxed{2^{-A}}\quad\text{among odd positive integers.}
-\]
+In the Haar-measure model on odd 2-adic integers, the Syracuse valuation variables are independent Geometric(1/2) random variables:
 
-The implementation computes the class and tests the intermediate exponents directly. The unit tests exhaustively check all odd residue classes for many short patterns.
+    P(a_j = k) = 2^(-k), for k >= 1
+    E[a_j] = 2
 
-## Binary interpretation of the first exponent
+So the mean logarithmic change of the linear coefficient per accelerated step is
 
-For odd \(n\),
+    log2(3) - 2 < 0.
 
-\[
-a_1=v_2(3n+1)
-\]
+This is a standard 2-adic model calculation. It describes typical 2-adic inputs, not every positive integer. Positive integers are a countable measure-zero subset of the 2-adic integers, so the model does not eliminate exceptional integer trajectories.
 
-is the length of the maximal alternating binary suffix of \(n\), counting one implicit leading zero if the entire written binary representation alternates. For example:
+## 4. Direct Collatz research track: paradoxical prefixes
 
-| \(n\) | Binary | \(3n+1\) | \(v_2(3n+1)\) |
-|---:|:---:|---:|---:|
-| 7 | `111` | 22 | 1 |
-| 13 | `1101` | 40 | 3 |
-| 5 | `101` | 16 | 4 |
-| 21 | `10101` | 64 | 6 |
+For the shortcut map
 
-This gives an exact way to read the **first** accelerated exponent from the low-order bits. It does not by itself predict the full orbit or its stopping time.
+    T(n) = (3n + 1) / 2, if n is odd;
+           n / 2,         if n is even,
 
-## The contraction heuristic — and its limitation
+a prefix of j steps from n>2 has the exact form
 
-After \(r\) accelerated steps, with \(A=a_1+\cdots+a_r\),
+    T^j(n) = (3^q / 2^j) * n + E_j(n),  E_j(n) >= 0,
 
-\[
-x_r=\frac{3^r}{2^A}n+\frac{K}{2^A}.
-\]
+where q is the number of odd inputs among the first j steps.
 
-If \(2^A>3^r\), the coefficient of the starting value is less than one. This is a coefficient-contraction condition. The additive term remains positive, so actual descent \(x_r<n\) additionally requires
+Following Rozier and Terracol, call the prefix paradoxical when
 
-\[
-n>\frac{K}{2^A-3^r}.
-\]
+    3^q / 2^j < 1
+    T^j(n) >= n.
 
-In the 2-adic Haar model on odd inputs, each finite exponent pattern has probability \(2^{-A}\). Consequently the exponents have the geometric distribution
+The coefficient predicts contraction, yet the actual value has not descended below its start. The positive affine remainder explains the discrepancy.
 
-\[
-\mathbb P(a_j=k)=2^{-k},\quad k\geq1,
-\]
+**This is directly connected to the full Collatz conjecture.** Rozier and Terracol prove that if there are only finitely many paradoxical prefixes with starting value greater than 2, then the Collatz conjecture follows. Thus a proof that the paradoxical set is finite would prove Collatz; a counterexample to Collatz would force infinitely many paradoxical prefixes.
 
-and are independent in the finite-cylinder sense. Thus \(\mathbb E[a_j]=2\), giving the mean logarithmic drift of the **linear coefficient**
+### Published census and our independent reproduction
 
-\[
-\log_2 3-2\approx-0.4150375.
-\]
+The peer-reviewed 2026 paper by Rozier and Terracol reports exactly 593 paradoxical prefixes starting at n <= 4,614, initiated by 550 distinct values. It reports no additional prefixes for 4,615 <= n <= 2.8 x 10^19 using the computations described in the paper. The conjecture that no prefix exists above 4,614 is not proved.
 
-This is a useful heuristic for typical 2-adic inputs. It is **not** a proof for every positive integer. Positive integers form a countable, measure-zero subset of the 2-adic integers; a typical-input statement does not eliminate exceptional integer trajectories.
+Our independent Python implementation reproduces all 593 prefixes for 3 <= n <= 5,000, including the seven reported (j,q) groups. A direct scan through 1,000,000 starting values finds no additional prefixes. This is a reproducibility check only; it does not extend the published verified range.
 
-## Reproducing the experiment
+Run the independent census:
 
-Python 3.10+; the core package uses only the standard library.
+    python -m collatz_research.paradoxical --max-n 5000 --out-dir results/generated/paradoxical
 
-```bash
-python -m pip install -e .
-python -m unittest discover -s tests -v
-python -m collatz_research.experiment \\
-  --max-n 100000 \\
-  --max-r 15 \\
-  --pattern-length 3 \\
-  --out-dir results/generated
-```
+The program uses exact integer comparisons, records the affine remainder as an exact rational, and stops each tested orbit at 1. It raises an explicit timeout or repeated-state error rather than silently treating an unfinished orbit as convergent.
+
+### Related but distinct: Terras's coefficient stopping time
+
+Terras's conjecture asks whether the first time the coefficient 3^d/2^k drops below 1 is exactly the first time the orbit falls below its start. This is related to, but not identical with, finiteness of all paradoxical prefixes: a later paradoxical prefix can occur after an earlier descent.
+
+A November 2026 preprint by Elias De Jesús reports that a counterexample to Terras's coefficient stopping time conjecture would require at least 82 maximal odd runs in its first-crossing word. This is a preprint, not a peer-reviewed journal article or a formal Lean verification. It does not settle the full Collatz conjecture.
+
+## 5. Reproduce the original experiments
+
+Install and run tests:
+
+    python -m pip install -e .
+    python -m unittest discover -s tests -v
+
+Run the Syracuse exponent and contraction experiment:
+
+    python -m collatz_research.experiment --max-n 100000 --max-r 15 --pattern-length 3 --out-dir results/generated
 
 The experiment writes:
-
 - a JSON summary of total stopping times and block statistics;
-- a CSV of observed finite exponent prefixes and their exact 2-adic model probabilities;
-- a CSV comparing coefficient contraction, the model probability, and actual descent in the tested interval;
+- a CSV of observed finite exponent prefixes and their 2-adic model probabilities;
+- a CSV comparing coefficient contraction, the model probability, and actual descent;
 - a plain-text report.
 
-All computations use arbitrary-precision Python integers. The included sample data are finite and can be regenerated with the command above.
+All arithmetic uses Python arbitrary-precision integers. Result files can be regenerated with the commands above.
 
-## Current baseline (2026-12-01)
+## 6. Repository structure
 
-The checked-in baseline was generated for starting values \(1\leq n\leq100,000\):
+- `src/collatz_research/core.py` — exact Collatz/Syracuse arithmetic and finite-pattern residue classes.
+- `src/collatz_research/experiment.py` — exponent-pattern and coefficient-contraction experiments.
+- `src/collatz_research/terras.py` — coefficient stopping time versus first descent.
+- `src/collatz_research/paradoxical.py` — exact enumeration of paradoxical prefixes.
+- `src/collatz_research/paradoxical_bounds.py` — exact parity-word remainder and coefficient calculations.
+- `tests/` — arithmetic, residue-class, and stopping-time tests.
+- `docs/mathematics.md` — derivations and proof boundaries.
+- `docs/methodology.md` — original experiment design and interpretation.
+- `docs/prior-work.md` — literature review and novelty audit.
+- `docs/research-roadmap.md` — next questions and reproducibility plan.
+- `docs/notes-cs.md` — Czech project summary.
+- `results/` — finite baseline outputs.
 
-- 100,000 positive starting values were evaluated;
-- the largest total stopping time in this interval was \(T(77,031)=350\);
-- the mean stopping time was 107.5384 and the median was 99;
-- for the first three accelerated exponents, the pattern `(1, 1, 1)` occurred for 6,250 of the 50,000 odd starting values, exactly 1/8 in this interval;
-- the observed fraction of odd starts with a contracting coefficient after 15 accelerated steps was 0.89666, compared with 0.894980... in the 2-adic model.
+## 7. Background reading
 
-These are reproducible observations about a finite interval, not evidence that every integer converges. See [`results/`](results/) for the machine-readable output and [`docs/methodology.md`](docs/methodology.md) for precise definitions.
+- Riho Terras, [A stopping time problem on the positive integers](https://doi.org/10.4064/aa-30-3-241-252), *Acta Arithmetica* 30 (1976), 241–252.
+- Jeffrey C. Lagarias, [The 3x+1 problem and its generalizations](https://doi.org/10.1080/00029890.1985.11971528), *American Mathematical Monthly* 92 (1985), 3–23.
+- Daniel J. Bernstein and Jeffrey C. Lagarias, [The 3x+1 conjugacy map](https://doi.org/10.4153/CJM-1996-060-x), *Canadian Journal of Mathematics* 48 (1996), 1154–1169.
+- Terence Tao, [Almost all orbits of the Collatz map attain almost bounded values](https://arxiv.org/abs/1909.03562), *Forum of Mathematics, Pi* 10 (2022), e12.
+- Elias De Jesús, [Realizer Bounds and Repetition Constraints at the First Coefficient Crossing in the 3x+1 Problem](https://hexagonmath.org/2611.00459v4), v4 preprint (November 2026).
 
-### Visual summary
+See [docs/prior-work.md](docs/prior-work.md) for what each reference establishes and the status of the 2026 preprint.
 
-![Coefficient contraction: finite sample compared with the exact 2-adic model](results/figures/coefficient_contraction.png)
+## Citation and licensing
 
-![Collatz total stopping time for the first 5,000 starting values](results/figures/stopping_time_scatter_first_5000.png)
-
-## Repository map
-
-- [`src/collatz_research/core.py`](src/collatz_research/core.py) — exact Collatz/Syracuse arithmetic and residue-class calculations.
-- [`src/collatz_research/experiment.py`](src/collatz_research/experiment.py) — reproducible finite-range experiment.
-- [`tests/`](tests/) — unit tests, including exhaustive checks of small residue spaces.
-- [`docs/mathematics.md`](docs/mathematics.md) — derivations and proof boundaries.
-- [`docs/methodology.md`](docs/methodology.md) — experiment design and interpretation.
-- [`docs/notes-cs.md`](docs/notes-cs.md) — Czech-language project summary.
-- [`results/`](results/) — baseline output.
-
-## What would count as real progress?
-
-A stronger next step would be a rigorous deterministic argument that controls all possible exponent sequences arising from positive integers, or a proof that a hypothetical exceptional trajectory cannot exist. More finite computation, a negative average drift, or a pattern that works for many residue classes is not enough on its own.
-
-## Background reading
-
-- Jeffrey C. Lagarias, [*The 3x+1 Problem: An Overview*](https://arxiv.org/abs/2111.02635), survey.
-- Terence Tao, [*Almost all orbits of the Collatz map attain almost bounded values*](https://arxiv.org/abs/1909.03562), *Forum of Mathematics, Pi* 10 (2022), e12. The result is an almost-all statement, not the full conjecture.
-- David Barina, [*Improved verification limit for the convergence of the Collatz conjecture*](https://doi.org/10.1007/s11227-025-07337-0), *The Journal of Supercomputing* 81 (2025), article 810. It reports computational verification below \(2^{71}\), not a proof for all positive integers.
-
-## Citation
-
-See [`CITATION.cff`](CITATION.cff). No software license has been selected yet; until a license is added, reuse is subject to the default copyright rules.
+See [CITATION.cff](CITATION.cff). No software license has been selected yet; until a license is added, reuse is subject to the default copyright rules.
