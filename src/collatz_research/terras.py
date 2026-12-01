@@ -4,8 +4,8 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+from collections import Counter
 from pathlib import Path
-from statistics import mean, median
 
 
 def shortcut_step(n: int) -> int:
@@ -31,7 +31,6 @@ def compare_one(n: int, max_steps: int = 10_000_000) -> dict:
     value_at_crossing = None
     odd_count_at_crossing = None
     runs_at_crossing = None
-
     coefficient_numerator = 1
     coefficient_denominator = 1
 
@@ -80,40 +79,85 @@ def compare_one(n: int, max_steps: int = 10_000_000) -> dict:
     }
 
 
+def _median_from_counts(frequencies: Counter[int], count: int) -> float:
+    """Compute the median without retaining all individual stopping times."""
+    if count < 1:
+        raise ValueError("cannot compute a median of an empty sample")
+    positions = ((count - 1) // 2, count // 2)
+    selected = []
+    offset = 0
+    for value, frequency in sorted(frequencies.items()):
+        for position in positions:
+            if offset <= position < offset + frequency:
+                selected.append(value)
+        offset += frequency
+    return sum(selected) / 2
+
+
 def run(max_n: int, max_steps: int, out_dir: Path) -> dict:
+    """Run an inclusive scan and stream its per-integer rows to CSV."""
     if max_n < 2:
         raise ValueError("max_n must be at least 2")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    results = [compare_one(n, max_steps) for n in range(2, max_n + 1)]
-    times = [r["coefficient_time"] for r in results]
-    max_time = max(times)
-    longest = [r["n"] for r in results if r["coefficient_time"] == max_time]
-    max_runs = max(r["odd_runs_at_coefficient_time"] for r in results)
-    most_runs = [r["n"] for r in results if r["odd_runs_at_coefficient_time"] == max_runs]
-    failures = [r for r in results if not r["descent_at_first_crossing"]]
-    unequal = [r for r in results if not r["times_equal"]]
+    if max_steps < 1:
+        raise ValueError("max_steps must be positive")
 
+    out_dir.mkdir(parents=True, exist_ok=True)
     csv_path = out_dir / f"terras_first_crossing_2_to_{max_n}.csv"
+    fields = [
+        "n", "coefficient_time", "first_descent_time",
+        "value_at_coefficient_time", "odd_inputs_at_coefficient_time",
+        "odd_runs_at_coefficient_time", "descent_at_first_crossing", "times_equal",
+    ]
+    frequencies: Counter[int] = Counter()
+    count = 0
+    total_time = 0
+    failures = 0
+    unequal = 0
+    max_time = -1
+    max_time_starts = []
+    max_runs = -1
+    max_run_starts = []
+    max_odd_inputs = 0
+
     with csv_path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(results[0]))
+        writer = csv.DictWriter(f, fieldnames=fields)
         writer.writeheader()
-        writer.writerows(results)
+        for n in range(2, max_n + 1):
+            row = compare_one(n, max_steps)
+            writer.writerow(row)
+            count += 1
+            tau = row["coefficient_time"]
+            frequencies[tau] += 1
+            total_time += tau
+            failures += not row["descent_at_first_crossing"]
+            unequal += not row["times_equal"]
+            if tau > max_time:
+                max_time = tau
+                max_time_starts = [n]
+            elif tau == max_time:
+                max_time_starts.append(n)
+            runs = row["odd_runs_at_coefficient_time"]
+            if runs > max_runs:
+                max_runs = runs
+                max_run_starts = [n]
+            elif runs == max_runs:
+                max_run_starts.append(n)
+            max_odd_inputs = max(max_odd_inputs, row["odd_inputs_at_coefficient_time"])
 
     summary = {
         "range_inclusive": [2, max_n],
-        "tested_starting_values": len(results),
+        "tested_starting_values": count,
         "max_steps_per_orbit": max_steps,
-        "first_crossing_failed_to_descend_count": len(failures),
-        "coefficient_time_differed_from_first_descent_count": len(unequal),
-        "mean_coefficient_time": mean(times),
-        "median_coefficient_time": median(times),
+        "first_crossing_failed_to_descend_count": failures,
+        "coefficient_time_differed_from_first_descent_count": unequal,
+        "mean_coefficient_time": total_time / count,
+        "median_coefficient_time": _median_from_counts(frequencies, count),
         "maximum_coefficient_time": max_time,
-        "starting_values_with_maximum_time": longest,
+        "starting_values_with_maximum_time": max_time_starts,
         "maximum_odd_runs_at_first_crossing": max_runs,
-        "starting_values_with_maximum_odd_runs": most_runs,
-        "maximum_odd_inputs_at_first_crossing": max(
-            r["odd_inputs_at_coefficient_time"] for r in results
-        ),
+        "starting_values_with_maximum_odd_runs": max_run_starts,
+        "maximum_odd_inputs_at_first_crossing": max_odd_inputs,
+        "coefficient_definition": "3^d_k / 2^k, with d_k the number of odd inputs in the first k shortcut steps",
         "interpretation": (
             "Finite verification only. The results do not prove Terras's coefficient "
             "stopping time conjecture or the Collatz conjecture."
@@ -125,14 +169,14 @@ def run(max_n: int, max_steps: int, out_dir: Path) -> dict:
     )
     report = [
         f"TERRAS COEFFICIENT STOPPING-TIME CHECK: 2 <= n <= {max_n:,}",
-        f"Tested starts: {len(results):,}",
-        f"First coefficient crossing failed to descend: {len(failures)}",
-        f"Coefficient time differed from first descent: {len(unequal)}",
-        f"Mean coefficient time: {mean(times):.6f}",
-        f"Median coefficient time: {median(times):.6f}",
-        f"Maximum coefficient time: {max_time} (starts: {longest})",
-        f"Maximum odd runs at crossing: {max_runs} (starts: {most_runs})",
-        f"Maximum odd inputs at crossing: {summary['maximum_odd_inputs_at_first_crossing']}",
+        f"Tested starts: {count:,}",
+        f"First coefficient crossing failed to descend: {failures}",
+        f"Coefficient time differed from first descent: {unequal}",
+        f"Mean coefficient stopping time: {summary['mean_coefficient_time']:.12f}",
+        f"Median coefficient stopping time: {summary['median_coefficient_time']}",
+        f"Maximum coefficient stopping time: {max_time} (starts: {max_time_starts})",
+        f"Maximum odd runs at first crossing: {max_runs} (starts: {max_run_starts})",
+        f"Maximum odd inputs at first crossing: {max_odd_inputs}",
         "",
         summary["interpretation"],
     ]
