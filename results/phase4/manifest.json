@@ -1,0 +1,27 @@
+{
+  "command": "/home/user/Collatz-conjecture/src/collatz_research/run_realizers.py --out-dir results/phase4",
+  "git_commit": "b8044437f469353098c992b451a3e481c1371623 (working tree dirty: uncommitted Phase 4 files)",
+  "python": "3.13.18",
+  "parameters": {
+    "known": "results/phase3/known_sequences_diagnostics.csv",
+    "e1_jmax": 16,
+    "e2_nmax": 1000000,
+    "e2_j": 200,
+    "e3_bmax": 40,
+    "e3_amax": 20,
+    "e4_L1": 20,
+    "e4_kmax": 24
+  },
+  "runtime_seconds": {
+    "E1": 4.056974172592163,
+    "E2": 51.73647212982178,
+    "E3": 0.023110151290893555
+  },
+  "sha256": {
+    "e1_identities.json": "0a0ccdfd6decbdea594e154c57174baf389463ee999dfeca77d04b584bbee8ba",
+    "e2_storage_maxima.json": "36121ba7da924f97be0802c3d30f908ce54da73aa936e2fd07e123eea32ac993",
+    "e3_min_floor3.csv": "4fbf9c4b8d1268cd49e870abc70340651ac850ae3d93627139c3b3967a23e06b",
+    "e4_relaxed_chains.csv": "ad710c4d395781c10327ca2c521baa72a685dc8c52f0933b4d0e6867a1772241",
+    "e5_run_percentiles.csv": "9449082d4cb948342a1bab49ebc894175b57fb2cd1b06a4bcc5597d538c1e92d"
+  }
+}

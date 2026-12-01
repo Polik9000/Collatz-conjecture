@@ -67,19 +67,44 @@ See `docs/phase3-report.md` (proofs in `docs/run-growth-bounds.md`, audit in `do
 - **Closed (FAILED as a restriction):** near-cycle residue arithmetic (Direction A). The Phase 2 criterion is already exact. Residues carry no size information.
 - **Not achieved:** finiteness. Observed run counts grow roughly linearly in `j`, while size-only methods are capped at `log_θ j`.
 
-### Phase 4 options (honest assessment)
+### Phase 4 outcomes (December 2026): arithmetic of run realizers
+
+See `docs/phase4-report.md` (proofs in `docs/run-realizer-arithmetic.md`, audit in `docs/phase4-literature-audit.md`).
+
+- **Done (PROVEN; KNOWN in substance):** exact run-realizer model (necessary and sufficient conditions, boundary cases). Realizer vectors of a word form one progression `y_i(0) + t·3^{Q_i}2^{J_i}`, and paradoxes have `t = 0`.
+- **Closed (FAILED, by theorem): congruence restrictions.** Iterated run congruences are equivalent to the classical class of `T^j(n)` mod `3^q`, and every word is realized. Congruences alone exclude nothing.
+- **Done (PROVEN; CONDITIONAL on Matveev):** per-run linear form in four logarithms and its Baker consequence. The consequence is vacuous for `j ≤ 4·10^{11}`.
+- **Done (PROVEN implication; CONDITIONAL on conjecture S2 and Rhin):** 2-adic "storage" (`β_{i+1} ≤ log2 y_i + C log j`) implies `k ≥ 2 log_θ j − 2 log_θ log2 j − O(1)`. That is a factor 2 over P3.4, still logarithmic.
+- **Done (PROVEN barriers):**
+  - per-run Baker bounds cannot change the leading coefficient of the run bound;
+  - storage (2- and 3-adic) can at most double it.
+- **Data (COMPUTATIONALLY VERIFIED):**
+  - storage defects are at most 6.0 / 10.0 bits on 77M transitions;
+  - the run counts of the 593 known paradoxical words are typical for random words with the same `(j, q)` (no word below the 11.6th percentile).
+- **Closed (FAILED): linear run lower bound** (Phase 2 Conj. 16) via realizer arithmetic. Even if proved, a linear bound would not give finiteness: run counts enter every paradox criterion only as an upper bound on gain.
+
+### Open conjectures (status after Phase 4)
+
+- Phase 2 Conj. 16 (linear run count): CONJECTURED, now explained heuristically as typical behaviour of random words; not a promising route.
+- S2/S3 storage conjectures: CONJECTURED (Phase 4 §4).
+- R–T conjecture (no paradoxical start above 4,614): open; equivalent in strength to the main goal.
+
+### Abandoned directions
+
+- Statistical and order-based pruning (Phase 2).
+- Near-cycle residue arithmetic (Phase 3, Direction A).
+- Run-count lower bounds by size (Phase 3), by congruences or by local arithmetic (Phase 4).
+- Extending run-bounded classifications (`K = 8`) or sharper irrationality measures. These produce finite results only.
+
+### Remaining options (honest assessment)
 
 None of these is expected to prove finiteness with current tools.
 
-1. **Linear lower bound on runs** (Phase 2 Conj. 16). This needs arithmetic of run realizations (the odd parts `y` in `z = 2^β y`) beyond anything in the cycle literature. A result would be new even for cycles. Attempt it only with a concrete arithmetic idea.
-2. **Excursion from small values.** Every paradoxical window passes through `x_s < (k+1)/Λ` and climbs back to at least `n`. Bounds on climbs from small values would close the problem, but they are as hard as strong forms of Collatz (Phase 2 §6, R–T §6).
-3. **Computation only.**
-   - A compiled scanner could extend the classification beyond 7 runs; `K = 8` needs about 6.9·10^9 steps.
-   - A verified irrationality measure for `log2 3` (primary source required) would shrink `J(k)`.
-   - These extend finite results only.
-4. **Extend the R–T verified range** with the extended Roosendaal delay records, after independent confirmation (unchanged from Phase 2).
+1. **Simultaneous 2-adic/3-adic smallness.** A paradoxical word has both `n_0(v) < 2^{0.37j+O(log j)}` (mod `2^j`) and `x_j` the least residue mod `3^q`. This is the precise arithmetic content. It contains the cycle problem. No tractable entry point is known.
+2. **Excursion from small values** (Phase 2 §6, R–T §6). As hard as strong forms of Collatz.
+3. **Independent verification items:** the R–T journal version, Rhin's original statement, and the extended Roosendaal delay records (unchanged from Phase 2).
 
-Recommendation: unless a genuinely new arithmetic invariant of run realizations is found, stop the parity-word line and reassess other routes.
+Recommendation: stop the parity-word/run line. Do not start a new phase without a concrete idea for item 1.
 
 ## Track B — Terras's coefficient stopping time (related, not equivalent)
 
