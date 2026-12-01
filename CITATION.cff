@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the repository URL and version."
+title: "Collatz: Binary Structure and the Accelerated Odd Map"
+version: 0.1.0
+date-released: 2026-12-01
+type: software
+url: "https://github.com/Polik9000/Collatz-conjecture"
+authors:
+  - name: "Polik9000"
