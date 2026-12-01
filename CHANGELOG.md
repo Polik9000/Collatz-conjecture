@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased — Phase 3: run-growth bounds for paradoxical sequences
+
+- Added `run_bounds.py`:
+  - shifted dynamics `z = x + 1` and the zero-run gain bound;
+  - the two-sided run-growth bound `q <= G_k log2(1 + (k+1)/Λ)` with an exact integer `φ`-chain;
+  - a relaxed DP and an exact maximal-run evaluation, used as cross-checks;
+  - certified rational enclosures of `ln 2`, `ln 3` and `log2 3`;
+  - certified Rhin thresholds `J(k)` and a certified logarithmic run lower bound;
+  - cell exclusion, and an exhaustive scan of surviving cells under a hard budget with per-cell completion flags.
+- Added `tests/test_run_bounds.py`, covering each lemma on orbits, the census and brute force, the DP hierarchy, certificates with an independent 80-digit bracket, and budget enforcement.
+- New docs:
+  - `phase3-report.md`;
+  - `run-growth-bounds.md` (complete proofs);
+  - `literature-audit-phase3.md` (Brox and Simons–de Weger read in full; the Phase 3 theorems are classified as a transfer of their cycle theory to non-periodic windows).
+- New results in `results/phase3/` (added once the budgeted run has finished): a record-free classification of paradoxical sequences with at most `K_final` runs, valid only if the scan status is COMPLETE, and an exhaustive scan of the cell (92,58).
+- Existing functions, CLIs and results are unchanged.
+
 ## Unreleased — Phase 2: parity words and conditional remainders
 
 - Added `parity_words.py`, an exact parity-word enumerator with three methods: a streaming exhaustive tree, a pruned tree with a proven-safe rule and node counts, and a direct scan. It also provides the start bound `n < 2^j` and the near-cycle residue criterion.
