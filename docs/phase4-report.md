@@ -56,8 +56,8 @@ give more than `log`. The Phase 4 question (plan §3, Q\*):
 | 1 | Exact run-realizer model: necessary and sufficient conditions, boundary cases, integer paradox test | PROVEN | KNOWN in substance | proofs §1 |
 | 2 | Congruence completeness: 3-adic endpoint class, backward construction, realizer progression `y_i(t) = y_i(0) + t·3^{Q_i}2^{J_i}`, `t = 0` on paradoxes | PROVEN | KNOWN in substance (parity-vector bijection; 3-adic backward class) | §2 |
 | 3 | Question A: congruences alone exclude no word | PROVEN | consequence of 2 | §2 |
-| 4 | Per-run linear form `0 < Γ_i < min((2^α−1)/(3^βy), 2^{1−β'}/y')`; exact valuations; 2- and 3-adic floors | PROVEN | see audit | §3 |
-| 5 | `β_{i+1} < 1 + 1.73·10^{13}(1+ln B)A_iA_{i+1}` | CONDITIONAL (Matveev) | standard application; vacuous for `j ≤ 4·10^{11}` | §3 |
+| 4 | Per-run linear form `0 < Γ_i < min((2^α−1)/(3^βy), 2^{1−β'}/y')`; exact valuations; 2- and 3-adic floors | PROVEN | the 3-adic one-sided use is PARTLY KNOWN (rStation 206 Lemma 4.2, unrefereed); the archimedean four-log form was not found | §3 |
+| 5 | `β_{i+1} < 1 + 1.73·10^{13}(1+ln B)A_iA_{i+1}` | CONDITIONAL (Matveev, in the form of Bugeaud–Mignotte–Siksek Thm 9.4) | routine application; vacuous for `j ≤ 4·10^{11}` | §3 |
 | 6 | Naive storage `β_{i+1} ≤ log2 y_i + C` is false; a `log β` term is needed (explicit 2- and 3-adic families) | PROVEN | — | §3 |
 | 7 | S3 ⇒ S2 | PROVEN | — | §4 |
 | 8 | Storage S2/S3 with `ε = C log j` | CONJECTURED | data: 77M transitions | §4 |

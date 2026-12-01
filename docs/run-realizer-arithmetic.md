@@ -229,8 +229,12 @@ If `y = 1` or `y' = 1`, the form has fewer terms. Matveev with `n = 3` or
 `n = 2` gives a smaller constant, which the stated bound dominates
 (`30^6·3^{4.5} < 0.16·30^7·4^{4.5}`). ∎
 
-*Constants.* The exact form of Matveev's constant should be checked against
-the primary source; see the audit for its access level. The 3-adic analogue
+*Constants.* The bound used is Matveev's theorem in the form of
+Bugeaud–Mignotte–Siksek, Thm 9.4: real case,
+`log|Λ| > −1.4·30^{n+3} n^{4.5} D^2(1+log D)(1+log B)A_1⋯A_n`. That form was
+read at source; Matveev's own Thm 2.1 was also read (see the audit). A
+one-sided 3-adic per-run bound via Bugeaud–Laurent already appears in
+rStation paper 206, Lemma 4.2 (unrefereed). The 3-adic analogue
 uses Yu's `p`-adic bound with Lemma 3.1(d). It gives
 `β_i ≤ v3(2^{α_i} − 1) + C_Yu·α_i·(1 + ln B)·A_{i+1}`, with a constant of
 similar size. This is CONDITIONAL on Yu and is recorded only qualitatively.
