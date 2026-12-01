@@ -4,78 +4,89 @@
 
 ## Main conclusion
 
-The mathematical relationships that motivated the first experiments are already part of established Collatz theory. The project must not present them as discoveries. They remain useful as an independently implemented, tested, and documented route into the subject.
+The binary/exponent observations that motivated the project are established Collatz mathematics. A much more important direct connection has now been identified: the 2026 paper by Olivier Rozier and Claude Terracol proves that finiteness of the set of paradoxical Collatz prefixes (as they define them) would imply the full Collatz conjecture.
 
-## Relationship-by-relationship
+This gives the repository a research direction that genuinely targets Collatz, rather than only a related stopping-time question.
+
+## Established mathematics behind the original ideas
 
 ### 1. Binary suffix and the first exponent
 
-For odd n, the first accelerated exponent is a_1 = v2(3n + 1). Reading this valuation from the alternating low-order binary suffix of n is an elementary equivalent description. The broader binary symbolic coding of Collatz dynamics is classical; it is not a new finding of this project.
+For odd n, the first accelerated exponent is a_1 = v2(3n + 1). Reading this valuation from the low-order binary suffix of n is an elementary equivalent description. The broader binary symbolic coding of Collatz dynamics is classical; it is not a new finding of this project.
 
-### 2. The sequence of exponents
+### 2. Syracuse exponents and affine iterates
 
-The sequence (a_1, ..., a_r), obtained by repeatedly recording v2(3x + 1) along the odd-to-odd Syracuse map, is not a new construction. Terence Tao calls this the n-Syracuse valuation (or n-path) in his 2022 paper, equation (1.8).
-
-### 3. The affine iterate formula
-
-For a fixed exponent vector (a_1, ..., a_r), repeated substitution gives
+The sequence (a_1, ..., a_r), obtained by recording v2(3x + 1) along the odd-to-odd Syracuse map, is established. Tao calls it the n-Syracuse valuation (or n-path). Repeated substitution gives
 
     S^r(n) = (3^r n + K(a_1, ..., a_r)) / 2^A,
     A = a_1 + ... + a_r.
 
-This is the Syracuse version of the established affine-iterate formula. Tao states it in equation (1.7), with the offset map determined by the Syracuse valuation vector. The finite-pattern formula in this repository is an explicit expansion of that known identity.
+This is the established affine-iterate formula, not a new theorem of this repository.
 
-### 4. Residue classes for finite patterns
+### 3. Residue classes for finite patterns
 
 A finite parity word determines a residue class modulo a power of two. This goes back to the classical parity-vector work of Terras and Everett and is treated in Lagarias's survey. The 2-adic conjugacy between the Collatz map and the binary shift was studied by Bernstein and Lagarias.
 
-The repository's formula giving one odd class modulo 2^(A+1) for a prescribed accelerated exponent pattern is a convenient reformulation of that established coding. Its implementation and tests are useful, but the identity is not claimed as new.
+### 4. Geometric exponents and negative mean coefficient drift
 
-### 5. Geometric exponents and negative mean coefficient drift
-
-In the 2-adic Haar model on odd inputs, the Syracuse map preserves Haar measure and the valuation variables are independent Geometric(1/2) variables:
+In the 2-adic Haar model on odd inputs, the Syracuse valuation variables are independent Geometric(1/2) variables:
 
     P(a_j = k) = 2^(-k), k >= 1;    E[a_j] = 2.
 
-Tao explicitly records this 2-adic model in Remark 1.10 and proves a related finite-distribution approximation in Proposition 1.9. Consequently the expected logarithmic change of the linear coefficient is
+Thus the expected logarithmic change of the linear coefficient is log2(3) - 2 < 0. This is a standard model calculation, not a deterministic statement about every positive integer and not a proof of Collatz.
 
-    E[log_2(3) - a_j] = log_2(3) - 2 < 0.
+## Direct Collatz target: paradoxical sequences
 
-This is a standard model calculation, not a new result and not a deterministic statement about every positive integer.
-
-## The next question: Terras's coefficient stopping time conjecture
-
-Use the shortcut Collatz map:
+Use the shortcut map:
 
     T(n) = (3n + 1)/2, if n is odd;
            n/2,       if n is even.
 
-Let d_k(n) count odd inputs among n, T(n), ..., T^(k-1)(n). Define:
+For a starting value n>2 and a prefix of j steps, let q be the number of odd inputs among n, T(n), ..., T^(j-1)(n). The exact affine formula is
+
+    T^j(n) = (3^q / 2^j) * n + E_j(n),    E_j(n) >= 0.
+
+Rozier and Terracol call the prefix paradoxical when both conditions hold:
+
+    3^q / 2^j < 1
+    T^j(n) >= n.
+
+The coefficient predicts contraction, but the positive remainder is large enough that the actual value has not fallen below its start.
+
+### Why this is directly relevant to Collatz
+
+Rozier and Terracol prove the implication:
+
+    finitely many paradoxical prefixes with starting value > 2
+        => the Collatz conjecture.
+
+This is a proved implication in their paper, not a heuristic. Therefore, proving that there are only finitely many paradoxical prefixes would prove Collatz. Conversely, if Collatz is false, there must be infinitely many paradoxical prefixes.
+
+The paper proves that there are exactly 593 paradoxical prefixes whose starting value is at most 4,614. They are initiated by 550 distinct starting values. It reports no additional paradoxical prefixes for starting values from 4,615 through 2.8 x 10^19, based on the computational verification described in the paper. Its further conjecture is that no paradoxical prefix starts above 4,614. That last statement is not proved.
+
+Our independent Python enumeration reproduces the 593-prefix census for starting values 3 through 5,000 and finds the same seven (j,q) groups. Extending our straightforward orbit scan to 1,000,000 starting values finds no additional prefixes. This is a small independent reproducibility check, not an extension of the paper's verified range and not a proof for larger starts.
+
+## Related but distinct target: Terras's coefficient stopping time
+
+Let
 
     tau(n) = min { k >= 1 : 3^d_k(n) < 2^k }
     chi(n) = min { k >= 1 : T^k(n) < n }.
 
-The affine formula has a nonnegative additive term, so tau(n) <= chi(n). Terras's coefficient stopping time conjecture asks whether equality always holds for n >= 2.
+Terras's coefficient stopping time conjecture asks whether tau(n)=chi(n) for every n>=2. This is a known open problem. It is related to paradoxical behavior, but it is not identical to the finiteness problem above: a later paradoxical prefix may occur even after the first coefficient crossing has already produced a descent.
 
-This is a much more precise research target than trying to guess a direct formula for total stopping time. It is also a known problem, not an original conjecture of this repository.
-
-### Recent progress known at the time of this audit
-
-Elias De Jesús's current November 2026 preprint, *Realizer Bounds and Repetition Constraints at the First Coefficient Crossing in the 3x+1 Problem*, reports that every eligible first-crossing word with at most 81 maximal runs of odd inputs descends. A counterexample to Terras's conjecture would therefore need at least 82 such runs, 10,439,860,591 shortcut steps, and 6,586,818,670 odd inputs.
-
-This is a preprint, not a peer-reviewed journal publication or a formal Lean verification. Its hosting page discloses AI-assisted preparation and says that the author takes responsibility for the mathematical claims. The page also describes an independent review of parts of the argument. Treat its result as a recent preprint claim, not as a universally accepted theorem.
+Elias De Jesús's November 2026 preprint reports that any counterexample to Terras's coefficient stopping time conjecture would need at least 82 maximal runs of odd inputs in its first-crossing word, at least 10,439,860,591 shortcut steps, and at least 6,586,818,670 odd inputs. The current version is a preprint, not a peer-reviewed journal article or a formal Lean verification. Its hosting page discloses AI-assisted mathematical exploration and checking, and reports independent review of parts of the argument. This is useful recent work to audit, but it does not prove the full Collatz conjecture or the finiteness of all paradoxical prefixes.
 
 ## What about popcount and gcd?
 
-The earlier experiments with popcount(n), popcount(T(n)), or gcd(n, stopping time) were exploratory descriptive statistics. This search did not identify a comparable established theorem linking those quantities to total stopping time. That does not make a weak finite-sample correlation mathematically significant. The repository should retain such measurements only when the exact statistic, range, and baseline are specified.
+The earlier ideas involving popcount(n), popcount(T(n)), or gcd(n, stopping time) remain exploratory descriptive statistics. No useful proof-level connection has been established in this project. They should be retained only if a precise statistic, null model, and reproducible range are specified.
 
 ## References
 
-1. Riho Terras, [A stopping time problem on the positive integers](https://doi.org/10.4064/aa-30-3-241-252), Acta Arithmetica 30 (1976), 241–252.
-2. C. J. Everett, [Iteration of the number-theoretic function f(2n)=n, f(2n+1)=3n+2](https://doi.org/10.1016/0001-8708(77)90087-1), Advances in Mathematics 25 (1977), 42–45.
-3. Jeffrey C. Lagarias, [The 3x+1 problem and its generalizations](https://doi.org/10.1080/00029890.1985.11971528), American Mathematical Monthly 92 (1985), 3–23.
-4. Daniel J. Bernstein and Jeffrey C. Lagarias, [The 3x+1 conjugacy map](https://doi.org/10.4153/CJM-1996-060-x), Canadian Journal of Mathematics 48 (1996), 1154–1169.
-5. T. M. M. Laarhoven and B. M. M. de Weger, [The Collatz conjecture and De Bruijn graphs](https://doi.org/10.1016/j.indag.2013.03.003), Indagationes Mathematicae 24 (2013), 971–983.
+1. Olivier Rozier and Claude Terracol, [Paradoxical behavior in Collatz sequences](https://doi.org/10.1016/j.disc.2026.115167), Discrete Mathematics 349(10) (October 2026), article 115167. Also [arXiv:2502.00948](https://arxiv.org/abs/2502.00948). This is a peer-reviewed journal article.
+2. Riho Terras, [A stopping time problem on the positive integers](https://doi.org/10.4064/aa-30-3-241-252), Acta Arithmetica 30 (1976), 241–252.
+3. C. J. Everett, [Iteration of the number-theoretic function f(2n)=n, f(2n+1)=3n+2](https://doi.org/10.1016/0001-8708(77)90087-1), Advances in Mathematics 25 (1977), 42–45.
+4. Jeffrey C. Lagarias, [The 3x+1 problem and its generalizations](https://doi.org/10.1080/00029890.1985.11971528), American Mathematical Monthly 92 (1985), 3–23.
+5. Daniel J. Bernstein and Jeffrey C. Lagarias, [The 3x+1 conjugacy map](https://doi.org/10.4153/CJM-1996-060-x), Canadian Journal of Mathematics 48 (1996), 1154–1169.
 6. Terence Tao, [Almost all orbits of the Collatz map attain almost bounded values](https://arxiv.org/abs/1909.03562), Forum of Mathematics, Pi 10 (2022), e12.
 7. Elias De Jesús, [Realizer Bounds and Repetition Constraints at the First Coefficient Crossing in the 3x+1 Problem](https://hexagonmath.org/2611.00459v4), v4 preprint, November 2026.
-8. Nick Polson and Vadim Sokolov, [On the Collatz Conjecture: Martingales, Momentum and Continued Fractions](https://doi.org/10.5281/zenodo.24113412), independently published 2026. This is a book/preprint resource, not a substitute for checking each theorem and its status.
