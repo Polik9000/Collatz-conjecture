@@ -1,0 +1,193 @@
+{
+  "statement": "every paradoxical (n,j), n>2, satisfies n <= Bmax(j,q) < 2^j",
+  "exact_check_j_min_q_1_to": 3000,
+  "small_q_table": [
+    {
+      "q": 1,
+      "j_min": 2,
+      "two_pow_j_minus_three_pow_q": 1,
+      "E_max_numerator": 1,
+      "E_max_denominator": 2,
+      "Bmax": 2,
+      "two_pow_j": 4
+    },
+    {
+      "q": 2,
+      "j_min": 4,
+      "two_pow_j_minus_three_pow_q": 7,
+      "E_max_numerator": 5,
+      "E_max_denominator": 4,
+      "Bmax": 2,
+      "two_pow_j": 16
+    },
+    {
+      "q": 3,
+      "j_min": 5,
+      "two_pow_j_minus_three_pow_q": 5,
+      "E_max_numerator": 19,
+      "E_max_denominator": 8,
+      "Bmax": 15,
+      "two_pow_j": 32
+    },
+    {
+      "q": 4,
+      "j_min": 7,
+      "two_pow_j_minus_three_pow_q": 47,
+      "E_max_numerator": 65,
+      "E_max_denominator": 16,
+      "Bmax": 11,
+      "two_pow_j": 128
+    },
+    {
+      "q": 5,
+      "j_min": 8,
+      "two_pow_j_minus_three_pow_q": 13,
+      "E_max_numerator": 211,
+      "E_max_denominator": 32,
+      "Bmax": 129,
+      "two_pow_j": 256
+    },
+    {
+      "q": 6,
+      "j_min": 10,
+      "two_pow_j_minus_three_pow_q": 295,
+      "E_max_numerator": 665,
+      "E_max_denominator": 64,
+      "Bmax": 36,
+      "two_pow_j": 1024
+    },
+    {
+      "q": 7,
+      "j_min": 12,
+      "two_pow_j_minus_three_pow_q": 1909,
+      "E_max_numerator": 2059,
+      "E_max_denominator": 128,
+      "Bmax": 34,
+      "two_pow_j": 4096
+    },
+    {
+      "q": 8,
+      "j_min": 13,
+      "two_pow_j_minus_three_pow_q": 1631,
+      "E_max_numerator": 6305,
+      "E_max_denominator": 256,
+      "Bmax": 123,
+      "two_pow_j": 8192
+    },
+    {
+      "q": 9,
+      "j_min": 15,
+      "two_pow_j_minus_three_pow_q": 13085,
+      "E_max_numerator": 19171,
+      "E_max_denominator": 512,
+      "Bmax": 93,
+      "two_pow_j": 32768
+    },
+    {
+      "q": 10,
+      "j_min": 16,
+      "two_pow_j_minus_three_pow_q": 6487,
+      "E_max_numerator": 58025,
+      "E_max_denominator": 1024,
+      "Bmax": 572,
+      "two_pow_j": 65536
+    },
+    {
+      "q": 11,
+      "j_min": 18,
+      "two_pow_j_minus_three_pow_q": 84997,
+      "E_max_numerator": 175099,
+      "E_max_denominator": 2048,
+      "Bmax": 263,
+      "two_pow_j": 262144
+    },
+    {
+      "q": 12,
+      "j_min": 20,
+      "two_pow_j_minus_three_pow_q": 517135,
+      "E_max_numerator": 527345,
+      "E_max_denominator": 4096,
+      "Bmax": 261,
+      "two_pow_j": 1048576
+    }
+  ],
+  "lemma_b1_exact_check": {
+    "q_range": [
+      13,
+      3000
+    ],
+    "checked": 2988,
+    "scope": "finite exact check; the infinite tail is the published lemma"
+  },
+  "start_bound_table_j_max": 400,
+  "case_ii_small_q_rows_handled_by_enumeration": [
+    [
+      2,
+      1,
+      2
+    ],
+    [
+      4,
+      2,
+      2
+    ],
+    [
+      5,
+      3,
+      15
+    ],
+    [
+      7,
+      4,
+      11
+    ],
+    [
+      8,
+      5,
+      129
+    ],
+    [
+      10,
+      6,
+      36
+    ],
+    [
+      12,
+      7,
+      34
+    ],
+    [
+      13,
+      8,
+      123
+    ],
+    [
+      15,
+      9,
+      93
+    ],
+    [
+      16,
+      10,
+      572
+    ],
+    [
+      18,
+      11,
+      263
+    ],
+    [
+      20,
+      12,
+      261
+    ]
+  ],
+  "constants": {
+    "kappa_exact_60_digits": "0.486561233564347725302608985042045187481234747591063616988808",
+    "lambda_exact_60_digits": "0.369070246428542562900472885657239145700414359868119572129346",
+    "case_i_slope_upper": "0.369071",
+    "case_ii_slope_upper": "0.513439",
+    "case_ii_offset_upper": "1.486562",
+    "log2_3_60_digits": "1.58496250072115618145373894394781650875981440769248106045575"
+  }
+}

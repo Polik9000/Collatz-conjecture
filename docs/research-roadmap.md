@@ -38,10 +38,27 @@ Our independent implementation in `src/collatz_research/paradoxical.py` reproduc
 
 1. **Audit the paper's exact computational definition.** Confirm the indexing convention, exclusion of trivial-cycle repetitions, and whether the enumeration counts prefixes or distinct starts. Preserve a small hand-checkable test set.
 2. **Reproduce the 593 census independently.** Compare every exact tuple (n,j,q,T^j(n)) with the paper's appendix/table, not only the total count.
-3. **Reimplement the paper's necessary conditions.** Initial step completed: added exact rational remainder calculation, Theorem 2.4 lower/upper bounds, and tests for the adjacent 01-to-10 remainder inequality. Exhaustive checks cover every binary word through length 12 (8,191 words). Next, implement the full parity-vector partial order and the restrictions in Sections 4–5.
+3. **Reimplement the paper's necessary conditions.** Phase 2 completed the parity-vector partial order analysis and the Section 4 harmonic-mean pruning test (see Phase 2 outcomes). Initial step completed: added exact rational remainder calculation, Theorem 2.4 lower/upper bounds, and tests for the adjacent 01-to-10 remainder inequality. Exhaustive checks cover every binary word through length 12 (8,191 words). Next, implement the full parity-vector partial order and the restrictions in Sections 4–5.
 4. **Reproduce the paper's large-range verification architecture.** Identify precisely which external stopping-time and maximum-excursion records are used, which range is computationally covered, and which inequalities are proved. Do not describe the paper's 2.8e19 verification as our own.
 5. **Study the remaining infinite tail.** The paper's heuristic is that no paradoxical prefix starts above 4,614. A proof of this finiteness/absence would prove Collatz. The research question is whether the remainder bounds and Diophantine approximation estimates can be strengthened into a uniform theorem for all larger starts.
 6. **Independent proof review.** Every proposed inequality must be reduced to a standalone lemma with explicit hypotheses, then checked symbolically and by exact computation. Finite tests support a proof; they do not replace it.
+
+### Phase 2 outcomes (December 2026)
+
+See `docs/phase2-report.md` for full statements, labels and the review log.
+
+- **Done: start bound.** Every paradoxical sequence has `n < 2^j`, so a word has at most one start. This is PROVEN from R–T Theorem 2.4 and Lemma B.1, and is implicit in Lagarias 1985, Thm E.
+- **Done: exact near-cycle criterion.** `v` is paradoxical iff `2^j d(v) <= R(v) - 3D`, with `D = 2^j - 3^q`. Its `d = 0` slice is the cycle equation. This is a barrier: a finiteness proof must also exclude nontrivial cycles.
+- **Done: complete enumeration for `j <= 80`.** The word enumerator finds all paradoxical sequences with `j <= 80`, for every `n`: 588 sequences. It uses only Theorem 2.4 and makes no convergence assumption. The pruning is proven safe, and node counts are reported.
+- **Closed (FAILED APPROACH): statistical and order-based pruning.** Conditional moments, partial-order ideals and harmonic-mean pruning cannot separate the near-critical words where paradoxes live. The conditional generating function is already known (Riche 2025 preprint).
+- **Conditional result.** Collatz plus `d_T(n) <= D(n)` and `M_T(m) <= X(m)` with `X(D(n)^{14.3}/3) < n` implies finiteness. This allows polynomial delays `n^δ` with `14.3 δ β <= 1`. It is weaker than the R–T §6 hypotheses but still assumes Collatz.
+
+### Phase 3 priorities (proposed)
+
+1. **Run-bounded finiteness, the analogue of m-cycle theorems.** One run of ones is PROVEN impossible (Prop. 4.1, re-proving R–T Remark 5.5). Next: two runs, then a Simons–de Weger-type argument bounding paradoxical sequences with at most `m` runs. Data: the minimum run count is 3, 6, 9, 12 at `j = 8, 27, 46, 54`.
+2. **Excursion from small minima.** A paradoxical start `n` passes through an odd `m < j^{14.3}/3` and climbs from `m` to at least `n`. Study whether the size of the near-cycle residue `d(v)` constrains this climb.
+3. **Extend the R–T verified range.** Use the extended Roosendaal delay records, after independently confirming the record list (N ≈ 4.66e19, delay 2480 < 2510).
+4. **Faster enumerator.** A C/C++ implementation of the residue sieve could reach `j = 92` (`N_92 ≈ 3.3e11`) and close the remaining group `(92,58)` independently.
 
 ## Track B — Terras's coefficient stopping time (related, not equivalent)
 

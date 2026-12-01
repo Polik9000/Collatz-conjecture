@@ -35,6 +35,14 @@ class GeneratingFunctionTests(unittest.TestCase):
             total = sum(rs.conditional_sum_E(j, q) for q in range(j + 1))
             self.assertEqual(total, Fraction(j * 2**j, 4))
 
+    def test_unconditional_second_moment_cross_check(self):
+        # Literature reviewer's independent formula for the mean of E_j^2 over
+        # all 2^j words: [14*5^j - 4^j(3j+14)] / 4^(j+1).
+        for j in range(0, 20):
+            total = sum(rs.second_moment_gf_coefficients(j))
+            self.assertEqual(total / 2**j,
+                             Fraction(14 * 5**j - 4**j * (3 * j + 14), 4 ** (j + 1)))
+
     def test_top_coefficient(self):
         for j in range(0, 30):
             self.assertEqual(rs.conditional_sum_E(j, j), Fraction(3**j - 2**j, 2**j))
