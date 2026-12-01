@@ -24,27 +24,28 @@ The affine formula implies tau(n) <= chi(n). Terras's coefficient stopping time 
 
 ### Baseline experiment
 
-The scan tests every integer from 2 through 100,000, inclusive, recording:
+The scan tests every integer from 2 through 1,000,000, inclusive, recording:
 - coefficient stopping time;
 - first-descent time;
 - value at the first coefficient crossing;
 - number of odd inputs and maximal odd runs in the first-crossing word.
 
-Results:
-- 99,999 starting values tested;
+Million-start results:
+- 999,999 starting values tested;
 - no case where the first coefficient crossing failed to descend;
 - no case where coefficient stopping time differed from first-descent time;
-- mean coefficient stopping time 3.474455; median 1;
-- maximum coefficient stopping time 135, attained at n = 35,655;
-- at that crossing, the word had 85 odd inputs in 32 maximal odd runs.
+- mean coefficient stopping time 3.484859484859; median 1;
+- maximum coefficient stopping time 176, attained at n = 626,331;
+- maximum number of maximal odd runs at the first crossing: 41, at n = 626,331 and n = 667,375;
+- maximum number of odd inputs at the first crossing: 111.
 
-This is a finite computation only. The 32-run record is far below the 82-run obstruction reported in the November 2026 De Jesús preprint; this comparison does not verify or extend that paper's proof.
+The earlier 100,000-start baseline is preserved in results. These are finite computations only. The 41-run maximum is below the 82-run obstruction reported in the November 2026 De Jesús preprint; this comparison does not verify or extend that paper's proof.
 
-Run it again with:
+The reproducible command is:
 
     python -m collatz_research.terras --max-n 1000000 --out-dir results/generated/terras
 
-The command writes a CSV with one row per starting value plus JSON and text summaries.
+It writes a CSV with one row per starting value plus JSON and text summaries.
 
 ### Relation to the accelerated Syracuse exponents
 
