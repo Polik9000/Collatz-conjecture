@@ -1,10 +1,17 @@
 # Changelog
 
+## Unreleased — research follow-up
+
+- Added a literature and novelty audit covering parity vectors, Syracuse valuations, the 2-adic model, and Terras's coefficient stopping time conjecture.
+- Added a finite-range scan comparing coefficient stopping time with first descent.
+- Added baseline results for 2 <= n <= 100,000.
+- Updated the README and Czech summary to distinguish established mathematics from project-specific computation.
+
 ## 0.1.0 — 2026-12-01
 
 - Initial research scaffold.
 - Exact Collatz and accelerated Syracuse arithmetic.
 - Affine formula and residue classes for finite exponent prefixes.
-- Tests for binary suffix identity and residue classes.
+- Unit tests for binary suffix identities and residue classes.
 - Reproducible baseline experiment up to 100,000.
 - Documentation distinguishing 2-adic typicality, coefficient contraction, and deterministic convergence.
