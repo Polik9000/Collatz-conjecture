@@ -1,128 +1,115 @@
 # Literature and novelty audit: Phase 3
 
-**Audit date:** 1 December 2026.
+**Audit date:** 1 December 2026. Revised after independent novelty review
+(reviewer C) and proof review (reviewer A); see the review log in
+`docs/phase3-report.md`.
 
-Each source is marked by how it was accessed:
-- **read**: the full text was read; statements are quoted from it;
-- **partial**: part of the full text was read;
+Access levels:
+- **read**: full text read, statements quoted;
+- **partial**: part of the full text read;
 - **secondary**: known only through another source;
-- **not accessed**: the reason is given.
+- **not accessed**: with the reason.
 
 No result is called new merely because its wording was not found.
+
+## 0. Bottom line
+
+The Phase 3 theorems are a **transfer of the Simons–de Weger / Brox cycle
+theory to non-periodic paradoxical windows**. Rozier and Terracol propose
+exactly this programme in their Remark 5.5, and their Appendix A does the
+one-maximum case.
+
+The one mathematical step not found in those papers is the **two-sided split
+at an interior small time `s` together with `z_0 ≤ z_j`**. It replaces the
+cyclic closure used by Simons–de Weger (cyclic chaining and the choice
+`x_0 = x_min`) and by Brox (periodic sequences, all-or-none divisibility).
+
+The following are **not** claimed as new:
+- explicit constants via Rhin;
+- the constant `G_k = (θ^k−1)/(θ−1)`;
+- the leading coefficient `1/ln θ` of the logarithmic run bound.
+
+The main new contribution is computational: a record-free classification of
+all paradoxical sequences with at most `K_final` runs, and an exhaustive scan
+of the cell (92,58) (report §3).
 
 ## 1. Sources
 
 | Source | Access | Relevant content |
 |---|---|---|
-| T. Brox, *Collatz cycles with few descents*, Acta Arith. 92 (2000) 181–188 | **read** (CC-BY copy from bibliotekanauki.pl, article 1207183; IMPAN's own mirror `matwbn.icm.edu.pl` returned HTTP 403) | Thm 1.1: finitely many Collatz cycles with `δ(Γ) < 2 log|Γ|`. See §2 |
-| O. Rozier, C. Terracol, *Paradoxical behavior in Collatz sequences*, Discrete Math. 349 (2026) 115167 | **not accessed**: publisher (`linkinghub.elsevier.com`, ScienceDirect) returned HTTP 403, HAL is behind a bot challenge. **arXiv:2502.00948v5 (17 May 2026) read** | All R–T citations use **arXiv v5 numbering; journal numbering unverified**. Used: Def. 1.1, Thm 2.4, Cor. 3.3, Thm 4.2, Thm 5.3, Remark 5.5, Prop. 6.3 (Rhin), Appendix A (Lemma A.1), Appendix C |
-| C. Hercher, *There are no Collatz-m-cycles with m ≤ 91*, J. Integer Seq. 26 (2023) 23.3.5, and its corrigendum | **read** (JIS PDFs) | Lemma 8: if `n, C(n), …, C^{k−1}(n)` are odd then `n ≡ −1 (mod 2^k)`. Lemma 20: successive local minima of an m-cycle satisfy `n_{i+1} < n_i^δ`, `δ = log2 3`. Corrigendum: `x_i = log2(n_i+1)`, `1 ≤ k_i ≤ x_i`, `x_{i+1} < δ x_i`, and the geometric sum `(δ^{m_2}−1)/(δ−1)` |
-| E. De Jesús, *Realizer bounds and repetition constraints at the first coefficient crossing*, hexagonmath 2611.00459v4 (Nov 2026; preprint, not refereed) | **partial** (LaTeX source read through §3 and the Status/Remarks sections) | Lemma 5: `2^ℓ \| x+1` across a run; run growth `D_{i+1} ≤ L + αD_i`, `α = log2 3`. Lemma 6: a seed bound for first-crossing words. Thm: first-crossing words with ≤ 81 odd runs descend. Explicitly proves nothing for general paradoxical `j` |
-| J. Simons, B. de Weger, Acta Arith. 117 (2005) 51–70 | **secondary** (Hercher; De Jesús; Simons arXiv:2205.10582) | Run-growth / local-minima method for m-cycles (`m ≤ 68`, later 75) |
-| F. Luca, SUT J. Math. 41 (2005) 31–41 | **secondary** (Lagarias bibliography II, entry 68) | Every nontrivial cycle has at least `C_1 log n` ascents |
-| L. Garner, Proc. AMS 82 (1981) 19–22 | **secondary** (De Jesús, Remark 11) | Descent under a bound on the number of odd terms, plus a verified range |
-| R. Steiner (1977/78) | **secondary** | No 1-cycles (circuits) apart from the trivial cycle |
-| Halbeisen–Hungerbühler 1997; Lagarias 1985, 1990 | read in Phase 2 (partial) | Rational cycles, cycle equation (used by Brox §2) |
-| G. Rhin 1987 | **secondary** (R–T Prop. 6.3; Simons arXiv:2205.10582) | `\|u_0 + u_1 ln 2 + u_2 ln 3\| ≥ H^{−13.3}` for `H ≥ 2` |
-| J. Alick, Lean formalisation (2026) | **secondary** (De Jesús, Remark 11) | `ℓ_1 + ℓ_2 ≤ 76` for the first two runs of odd `n < 2^70` |
-| Lagarias, annotated bibliography II (arXiv math/0608208) | **read** (entries 18, 68) | Brox and Luca summaries |
+| J. Simons, B. de Weger, *Theoretical and computational bounds for m-cycles of the 3n+1 problem*, Acta Arith. 117 (2005) 51–70 | **read**: v1.44 (31 Aug 2010) from deweger.net. Journal version v1.3 **not accessed**; lemma numbers refer to v1.44 | Lemma 4: `0 < Λ < Σ 1/x_i` over local minima. Cor. 5: `Λ < m/x_min`. Lemma 6: `x_{i+1} < b^δ x_i^δ`. Lemma 7: `0 < Λ < m c_m 2^{−(δ−1)K/(δ^m−1)}`. Lemma 12: Rhin gives `Λ > e^{−13.3(0.46057 + log K)}`. Lemma 14: `K < K_1(m)` with `K_1(m)/(mδ^m) → 15.107`. Thm 3(a), credited to Brox: finitely many m-cycles. Thm 3(b): none for `m ≤ 75` |
+| T. Brox, *Collatz cycles with few descents*, Acta Arith. 92 (2000) 181–188 | **read**: CC-BY copy from bibliotekanauki.pl (article 1207183). The IMPAN mirror `matwbn.icm.edu.pl/ksiazki/aa/aa92/aa9229.pdf` returned HTTP 403 to this environment, and a direct download was blocked by the session's permission rules | Thm 1.1: finitely many Collatz cycles with `δ(Γ) < 2 log|Γ|`, natural log (`γ = 1 − 2 log θ = 0.0788`). Cor. 1.2: for each `ν`, finitely many with `δ(Γ) ≤ ν`. Lemma 2.2: `k ≤ 2n`. Lemma 5.1: `A_ν = (θ−1)/(θ^ν − 1)`. Baker–Feldman constant `C_0` effective but not explicit. Lagarias's bibliography II lists **no erratum** for Brox; the erratum often confused with it belongs to Bruckman 2008 (entry 19) |
+| O. Rozier, C. Terracol, *Paradoxical behavior in Collatz sequences*, Discrete Math. 349 (2026) 115167 | Journal version **not accessed**: publisher returned HTTP 403, HAL is behind a bot challenge. **arXiv:2502.00948v5 (17 May 2026) read** | All citations use **arXiv v5 numbering; journal numbering unverified**. Def. 1.1; Thm 2.4; Cor. 3.3; Thm 4.2; Cor. 4.3/4.4; Thm 5.3; **Remark 5.5** (proposes fixing the number of local maxima, "already applied in [Simons–de Weger]", suggested by Simons); Prop. 6.3 (Rhin); **Appendix A** (unique local maximum); Appendix C (the census, including (92,58): 3567, 4491, 4513, 4521, 4551) |
+| C. Hercher, *There are no Collatz-m-cycles with m ≤ 91*, J. Integer Seq. 26 (2023) 23.3.5, with corrigendum | **read** | Lemma 8 (`n ≡ −1 (mod 2^k)` across `k` odd steps). Lemma 20 (`n_{i+1} < n_i^δ`). Corrigendum (`x_i = log2(n_i+1)`, `1 ≤ k_i ≤ x_i`, `x_{i+1} < δx_i`). Thm 16, Remark 7 |
+| E. De Jesús, hexagonmath 2611.00459v4 (Nov 2026; preprint, not refereed) | **partial** (LaTeX source through §3 and Status/Remarks) | Lemma 5 (run growth from the seed). Lemma 6 (seed bound, first crossings). First-crossing words with ≤ 81 odd runs descend. Proves nothing for general paradoxical `j` |
+| O. Rozier, *Majorations élémentaires des cycles* (1991) | **secondary** (Lagarias bibliography I, entry 152, via reviewer C) | For every `k`, finitely many cycles with ≤ `k` parity blocks |
+| O. Rozier (1990) | **secondary** (Lagarias I, entry 151) | No circuits |
+| F. Luca, SUT J. Math. 41 (2005) | **secondary** (Lagarias II, entry 68) | At least `C_1 log n` ascents per cycle |
+| Mimuro (2001) | **secondary** (Lagarias II, entry 74) | Cycles of shape `1^i(10^j)^k` |
+| K. Knight, *Collatz high cycles do not exist*, Discrete Math. 349 (2026) 114812 | **secondary** | Cited by R–T under "local minima" |
+| Niu, arXiv:2605.13886 v1 (v2 withdrawn) | **read** (by reviewer C) | Density of paradoxical sequences; no run counts |
+| L. Garner, Proc. AMS 82 (1981) | **secondary** (Lagarias I, entry 71; De Jesús) | Coefficient stopping-time results, including validity of the CST conjecture for `κ(n) < 105 000` (Lagarias I). This corrects revision 1 of this audit, which summarized it as a bound on odd terms |
+| G. Rhin (1987) | **secondary** (R–T Prop. 6.3; Simons–de Weger Lemma 12 cite "Proposition on p. 160") | `\|u_0 + u_1 ln 2 + u_2 ln 3\| ≥ H^{−13.3}`, `H = max(\|u_1\|,\|u_2\|) ≥ 2` |
+| Lagarias, annotated bibliographies I and II | **read** (relevant entries) | — |
+| Hikawa 2026 survey | **not found** | — |
 
-**Correction to the plan.** A web-search summary attributed an erratum and a
-withdrawn Collatz proof to Brox. That erratum belongs to **Bruckman 2008**,
-entry 19 of Lagarias's bibliography II. Entry 18 (Brox) lists no erratum.
+## 2. Quantitative comparison with Brox and Simons–de Weger
 
-## 2. Brox 2000 compared with the run-count theorem
+Full derivation: `docs/run-growth-bounds.md` §11. Summary:
 
-**Brox's objects.**
-- `T_1(x) = (3x+1)/2^{k(x)}` on odd `x`.
-- `x` is *descending* if `k(x) ≥ 2`.
-- `|Γ|` is the number of (odd) elements of the cycle, and `δ(Γ)` its number
-  of descending elements.
-- In the shortcut map `T`, an odd `x` has `k(x) ≥ 2` exactly when
-  `T(x) = (3x+1)/2` is even, i.e. when `x` is the **last element of a run of
-  ones** of the `T`-parity word.
-- So for a cycle, `δ(Γ)` equals the number of runs of ones of its periodic
-  word, and `|Γ| = q`.
-- The logarithm in "2 log" is **natural**: Brox sets
-  `γ = 1 − 2 log θ = 0.0788…`, which requires `log = ln`.
+- **Translation.** For a cycle `Γ` with minimum `n` and period `L`, the
+  window `(n, L)` is paradoxical, starts with 1, ends with 0, and has
+  `k = δ(Γ)` runs. `|Γ| = q` and `θq < L ≤ 2q`.
+- **Brox's own proof.** Using his (4.3) before specializing `ν`, and (4.4),
+  every cycle satisfies
+  `θ^ν > 1 + (θ−1) n / (log2(2ν) + C_0 log2(θn+1))`, i.e.
+  `ν > log_θ n − log_θ log n − O_{C_0}(1)`. The leading coefficient is
+  `1/ln θ = 2.171266…`. The stated "2" is a convenient value with
+  `1 − 2 ln θ > 0`.
+- **Simons–de Weger.**
+  - Lemma 7 is `K < G_m log2(m c_m/Λ)`. This is our Theorem 5.2 for cycles,
+    with the same `G_m` and slightly better constants inside the logarithm.
+  - Lemma 14 gives `m > log_δ K − log_δ m − O(1)` explicitly.
+- **Conclusion.** Corollary 7.1 (P3.4) applied to cycles gives nothing that
+  is not implicit in Brox's proof or explicit in Simons–de Weger.
+  **No improvement of the coefficient is claimed.**
+- **Pending.** The blind review R4 of this comparison is reported in the
+  Phase 3 report's review log.
 
-**Brox's proof** (read):
-1. **§2, cycle equation.** `M x_i = F_i` with `M = 2^k − 3^n`, the
-   Böhm–Sontacchi / Halbeisen–Hungerbühler form.
-2. **§3, reformulation at descending positions.** `F̃_{τ(j)} = 2^{n_{j+1}} H_{j+1}`.
-   Lemma 3.1 says that either `M | H_j` for all `j`, or for none; the
-   former corresponds to a cycle.
-3. **§4, the key inequality.** A cycle needs `H_j ≥ |M|` (since `H_j > 0` and
-   `M | H_j`). The paper shows `min_j H_j < |M|` when `n` is large and
-   `ν < 2 log n`, as follows:
-   - `3^{−n} min_j H_j < ν 2^E`.
-   - Lemma 5.1, a linear optimization over periodic sequences, gives
-     `E ≤ max(0, Δ) − A_ν n` with `A_ν = (θ−1)/(θ^ν − 1)`.
-   - Baker–Feldman gives `|Δ| > (θn+1)^{−C_0}` with `C_0` effective but not
-     explicit.
-   - `ν < 2 ln n` makes `θ^ν < n^{2 ln θ} = n^{0.921…}`, so `A_ν n > n^{γ}`.
-4. **Cyclicity is essential**:
-   - periodic sequences `{h_j}`, `{n_j}`;
-   - the all-or-none divisibility of Lemma 3.1;
-   - the minimum over cyclic shifts;
-   - the reduction to `r = s` in Lemma 5.1 uses closed periodic partial sums.
-
-**Comparison with Phase 3.**
-- **Same constant.** Brox's `A_ν = (θ−1)/(θ^ν−1)` equals `1/G_ν`. P3.2,
-  `q ≤ G_k log2 z_s`, is governed by the same geometric constant. In both,
-  the threshold is `ν ≈ (1−ε) ln n / ln θ`, about `2.17(1−ε) ln n`. Brox
-  takes `ν < 2 ln n` for convenience. Our P3.4 gives
-  `k > log_θ j − log_θ log2 j − C` with `C < 9.4454`, i.e. `2.17 ln j − O(ln ln j)`.
-- **Different object.** Brox treats cycles (`T^j(n) = n`). P3.4 treats
-  paradoxical windows (`T^j(n) ≥ n`, `3^q < 2^j`, non-periodic).
-- **Different proof.** Ours has no cycle equation and no divisibility. It
-  uses:
-  - a small orbit value at a zero-run end, from the gain inequality P3.1;
-  - two-sided run growth, P3.2 with the identity `θ^{k_2}G_{k_1} + G_{k_2} = G_k`;
-  - Rhin instead of Baker–Feldman, which makes every constant explicit and
-    certified.
-- **Can Brox's proof be transferred directly?** Probably, with one
-  modification. This route is CONJECTURED, not verified.
-  - By the defect decomposition (`docs/run-growth-bounds.md` Lemma 10.2),
-    a paradoxical word satisfies `T^i(n) ≤ ξ_i = R(σ^i v)/D` for
-    `0 ≤ i ≤ j`, since `d ≥ 0` and `D > 0`. The actual orbit lies below the
-    rational cycle of the same word.
-  - Brox's contradiction needs `H_j ≥ M`, i.e.
-    `(x_{τ(j)} + 1) ≥ 2^{n_{j+1}}` at each descending position.
-  - For an actual integer orbit this follows from run divisibility, for
-    every descent whose next run lies inside the window, and transfers to
-    `ξ` by the comparison.
-  - The one descent whose successor wraps around the window is not covered.
-    A transfer must handle that boundary term separately, for example
-    through `z_j ≥ z_0 ≥ 2^{β_1}`.
-  - **Consequence for novelty:** the *statement type* of P3.4 is Brox's, and
-    a Brox-style proof is plausible. We claim only a proof for paradoxical
-    sequences with explicit certified constants, not a new kind of result.
+**Direct transfer of Brox's proof** (CONJECTURED for one word class). By
+Corollary 10.3 (`T^i(n) ≤ ξ_i` for paradoxical windows), Brox's needed
+inequality holds for every word that does not both start and end with 1.
+Correction to revision 1: the inequality is
+`x_{τ(j)} + 1 ≥ 2^{n_{j+1}}` at the **first element of a run**, not "at each
+descending position". For words `1…1`, the merged cyclic run needs
+`ξ_{σ_k} + 1 ≥ 2^{β_k+β_1}`. This fails on data, e.g.
+`(n, j) = (2415, 46)`: `392.79 < 512`; 4 of 247 such words with
+`n < 10^5` fail. Revision 1's suggested fix via `z_j ≥ z_0 ≥ 2^{β_1}` is
+insufficient.
 
 ## 3. Classification of every Phase 3 result
 
 | Result | Closest known | Classification | Difference |
 |---|---|---|---|
-| P3.0 (`2^β \| z_t`, `z_{t+β} ≤ z_t^θ`) | Hercher Lemma 8 and corrigendum; De Jesús Lemma 5 | **known** | none |
-| P3.1 (gain identity in `z`; per-zero-run bound `< 1/x_ε`) | R–T Thm 4.2 (odd-term product); De Jesús Prop. 1; Hercher Thm 16 / Remark 7 (`T(n_i) < 3/n_i`) | **reformulation** | per-zero-run form; bound by the run's end value |
-| PO-2(a) `Λ < k+1` | Brox Lemma 2.2 (`k ≤ 2n` for cycles) | **elementary analogue** | run count instead of odd count; finite windows |
-| PO-2(b,c) small value `x_s < (k+1)/Λ` at a zero-run end | R–T Cor. 4.3/4.4 and Phase 2 Lemma 6.1 (small odd term, bound `≈ q/(3Λ)`); De Jesús Lemma 6 (seed bound, first crossings only) | **sharpened variant** | `k+1` instead of `q`; located at a zero-run end; any paradoxical `j` |
-| P3.2 two-sided bound `q ≤ G_k log2(1+(k+1)/Λ)` | De Jesús Lemma 5 (one-sided, from the seed, first crossings); Hercher Thm 21 (cycles); Brox (4.2) (same constant, cycles) | **potentially new as a statement for paradoxical sequences**; method assembled from known parts | interior small time plus backward use of `z_0 ≤ z_j`; the exact identity gives `G_k` with no loss; no first-crossing or periodicity hypothesis |
-| P3.2 integer form (chain `φ`, `Q`) | none found | **implementation device** | exact, floor-based, dominates the max-DP |
-| P3.3 finiteness for ≤ `k` runs, certified `J(k)` | Brox Cor. 1.2 (cycles with `≤ ν` descents finite); Simons–de Weger; De Jesús (first crossings, ≤ 81 runs) | **transfer to paradoxical sequences; explicit** | finite windows; certified thresholds |
-| P3.4 `k ≥ log_θ j − log_θ log2 j − C` | Brox Thm 1.1 (`δ(Γ) < 2 ln\|Γ\|`, cycles); Luca 2005 (ascents, cycles) | **transfer of Brox's statement type**; a Brox-style proof is plausible (§2) | object (paradoxical windows), proof (dynamical) and explicit `C` |
-| P3.5 classification for ≤ 8 runs | R–T census (`n ≤ 4614`) and Thm 5.3 (uses external record tables) | **COMPUTATIONALLY VERIFIED, record-free** | uses only Rhin plus exact computation; covers all `j` |
-| (92,58) exhaustive scan | R–T Appendix C | **independent confirmation** | elementary bound `n ≤ N`, no census and no Thm 2.4 |
-| Rotation covariance of `d(v)`; defect decomposition | Böhm–Sontacchi; Lagarias 1990 (rational cycles); Brox §2 (shift structure) | **reformulation** | stated for the twisted residue `d` and for paradoxical windows |
+| P3.0 (`2^β \| z_t`, `z_{t+β} ≤ z_t^θ`) | Hercher Lemma 8 and corrigendum; Simons–de Weger Lemma 6; De Jesús Lemma 5 | **known** | none |
+| P3.1 (gain identity; per-zero-run bound `< 1/x_ε`; `Λ < Σ 1/x_{ε_r}`) | Simons–de Weger Lemma 4 (local minima are exactly zero-run ends); R–T Thm 4.2; Hercher Thm 16 / Remark 7 | **transfer to windows / reformulation** | non-periodic window: zero-runs at the boundary end at a run start or at `j` |
+| PO-2(a) `Λ < k+1` | Brox Lemma 2.2 (`k ≤ 2n`) | **elementary analogue** | runs instead of odd terms |
+| PO-2(b,c) `x_s < (k+1)/Λ`, integer `X(j,q,k)` | Simons–de Weger Cor. 5; R–T Cor. 4.3/4.4; Phase 2 Lemma 6.1; De Jesús Lemma 6 (first crossings) | **transfer to windows** | the small value sits at an interior zero-run end, not at a global minimum |
+| P3.2 `q ≤ G_k log2(1+(k+1)/Λ)` | Simons–de Weger Lemma 7 (cycles, same `G_m`); Brox (4.2)–(4.4) (cycles); De Jesús Lemma 5 (one-sided, first crossings) | **transfer; one new step** | the two-sided split at `s` with `z_0 ≤ z_j` and the identity `θ^{k_2}G_{k_1} + G_{k_2} = G_k` replace cyclic closure |
+| P3.2 integer form (`φ`-chain, `Q`) and relaxed DP | none found | **implementation device** | exact, floor-based; proved to dominate every configuration |
+| P3.3 finiteness for ≤ `k` runs, certified `J(k)` | Simons–de Weger Thm 3(a) / Lemma 14; Brox Cor. 1.2; Rozier 1991; De Jesús (first crossings) | **transfer** | non-periodic windows; certified rational thresholds (a computational detail) |
+| P3.4 `k > log_θ j − log_θ log2 j − C` | Brox's proof (§2); Simons–de Weger Lemma 14; Luca 2005 | **transfer; same leading coefficient** | object only (paradoxical windows) |
+| P3.5 classification for ≤ `K_final` runs | R–T census and Thm 5.3 (uses external record tables) | **COMPUTATIONALLY VERIFIED, record-free; new as a computation** | uses only Rhin and exact integer computation, under a hard budget with per-cell completion flags |
+| (92,58) exhaustive scan | R–T Appendix C | **independent confirmation** | elementary bound `n ≤ N`; no census and no R–T Thm 2.4 |
+| One-run impossibility | R–T Remark 5.5 / App. A; Steiner (cycles); Phase 2 Prop. 4.1 | **known** | P3.2 alone does not re-prove it (`(8,5,1)`: `Z* = 40`, `Q = 5`). The `K = 1` classification is an independent computer-assisted confirmation, conditional on Rhin |
+| Rotation covariance; defect decomposition; `T^i(n) ≤ ξ_i` | Böhm–Sontacchi; Lagarias 1990; Brox §2 | **reformulation** | stated for the residue `d(v)` and paradoxical windows |
 
 ## 4. What remains unaccessed
 
-- The journal version of R–T (paywalled from this environment). If its
-  numbering differs from arXiv v5, the citations need updating; the content
-  used is unlikely to differ.
-- Simons–de Weger 2005, Luca 2005 and Garner 1981 full texts (secondary
-  only).
-- No source found treats paradoxical sequences, or general non-periodic
-  windows with `T^j(n) ≥ n`, by run counts. Searched: R–T v5, De Jesús v4,
-  Hercher, Brox, Lagarias bibliography II, and web search for citers of
-  R–T. This absence is a search result, not proof of novelty.
+- The R–T journal version. Citations use arXiv v5 numbering, marked
+  unverified for the journal.
+- The Simons–de Weger journal version (v1.3), Rozier 1990 and 1991, Luca,
+  Mimuro, Knight and Garner (secondary only).
+- No source found treats paradoxical sequences, or non-periodic windows with
+  `T^j(n) ≥ n`, by run counts beyond R–T Remark 5.5 and Appendix A. This
+  absence is a search result, not proof of novelty.

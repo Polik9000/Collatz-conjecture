@@ -236,14 +236,56 @@ The values before `τ_1` are `≤ Z = Z_0 ≤ Reach(Z,r)`. ∎
 - It therefore holds for every admissible run length and every zero-gap
   length, and for every arithmetic realization. The bound is a pointwise
   majorant, not a search, so no configuration can be missed.
-- It is also at least as strong as the full maximization DP
-  `Ones*(Z, r) = max(0, max_{1≤b≤B(Z)} [b + Ones*(3^b ⌊Z/2^b⌋, r−1)])`.
-  - Each choice `b ≤ B(Z)` gives `3^b⌊Z/2^b⌋ ≤ ⌊(3/2)^{B(Z)} Z⌋ = φ(Z)`,
-    because `(3/2)^b` is increasing in `b`.
-  - Then Lemma 4.2 applies.
-- The tests check `Ones ≥ Ones*` and `Reach ≥ Reach*` for every
-  `Z < 2^11`, `r ≤ 4`. They also check the chain against every actual run
-  segment of the orbits of `n < 4000`.
+**Lemma 4.4 (relaxed DP; coverage).** Define
+
+    Ones^rel(Z, r)  = max(0, max_{1≤b≤B(Z)} [ b + Ones^rel(3^b ⌊Z/2^b⌋, r−1) ]),
+    Reach^rel(Z, r) = max(Z, max_{1≤b≤B(Z)} Reach^rel(3^b ⌊Z/2^b⌋, r−1)),
+
+with `Ones^rel(Z, 0) = 0` and `Reach^rel(Z, 0) = Z`.
+
+This is a **relaxation** of the dynamics, not an exact maximization. It allows
+the quotient `⌊Z/2^b⌋` to be even, which in reality would extend the run, and
+it omits the mandatory zero step between two maximal runs. It nevertheless
+dominates every actual configuration:
+
+- (i) **Monotone in `Z`.** By induction on `r`: as `Z` grows, the index set
+  `{1, …, B(Z)}` grows, and each argument `3^b ⌊Z/2^b⌋` is nondecreasing in
+  `Z`.
+- (ii) **Coverage.** Take an aligned interval with `r` runs and `z_t ≤ Z`.
+  - Zero steps do not increase `z`, so `z_{τ_1} ≤ Z`.
+  - By Lemma 1.1(b),(c), `z_{τ_1} = 2^{β_1} y` with integer `y ≥ 1` and
+    `β_1 ≤ B(z_{τ_1}) ≤ B(Z)`. Hence `y ≤ ⌊Z/2^{β_1}⌋`.
+  - The run ends at `3^{β_1} y ≤ 3^{β_1} ⌊Z/2^{β_1}⌋`, and every value inside
+    the run is at most that.
+  - The following zero gap, however long, does not increase `z`.
+  - By (i) and induction, the remaining `r − 1` runs contribute at most
+    `Ones^rel(3^{β_1}⌊Z/2^{β_1}⌋, r−1)`, and their values are at most
+    `Reach^rel` of the same argument.
+  - The actual `β_1` is one of the indices `b` in the maximum. So the actual
+    ones are at most `Ones^rel(Z, r)` and the actual values at most
+    `Reach^rel(Z, r)`. ∎
+- (iii) **`φ`-chain ≥ relaxed DP.** Every `b ≤ B(Z)` gives
+  `3^b⌊Z/2^b⌋ ≤ ⌊(3/2)^{B(Z)} Z⌋ = φ(Z)`, because `(3/2)^b` is increasing.
+  Lemma 4.2 then gives `Ones(Z,r) ≥ Ones^rel(Z,r)` and
+  `Reach(Z,r) ≥ Reach^rel(Z,r)`.
+
+**Exact maximal-run evaluation (measurement only).** `exact_runs(Z, r)` follows
+the true dynamics in `z`-coordinates:
+- a maximal run starting at even `z` has length exactly `v2(z)`;
+- it ends at the odd value `3^{v2(z)} z/2^{v2(z)}`;
+- at least one zero step `z ↦ (z+1)/2` follows, repeated while `z` is odd.
+
+It returns the maximum, over all start values `2 ≤ z ≤ Z`, of the ones in the
+next `r` maximal runs and of the values reached. A window that truncates the
+last run has fewer ones and smaller values, so `exact_runs` also bounds
+windows. Since every actual configuration is covered by Lemma 4.4:
+
+    Ones(Z,r) ≥ Ones^rel(Z,r) ≥ exact ones,   Reach(Z,r) ≥ Reach^rel(Z,r) ≥ exact reach.
+
+The tests check this hierarchy for every `Z < 2^14` and `r ≤ 5`. They also
+check the chain against every aligned interval of the orbits of `n < 2500`,
+`j = 70`, including intervals starting inside zero-runs and last runs
+truncated at `j`.
 
 ## 5. PO-4: the two-sided decomposition, Theorem P3.2 (PROVEN, elementary)
 
@@ -290,8 +332,16 @@ where `s` is the time from Proposition 3.1. Moreover
 - `k_1 = 0`: `s` is not after the first one-run start. This includes
   `s = σ_1` when `v` starts with `0`. Step 3 contributes `G_0 = 0`.
 - `k_2 = 0`: `s = j`. Step 1 contributes nothing and `z_j = z_s`.
-- `k = 1`: `q ≤ log2 z_s`. This re-proves the one-run case, Phase 2 Prop. 4.1
-  / R–T Remark 5.5, for large `j` (via Section 6), by a different route.
+- `k = 1`: `q ≤ log2 z_s`. This does **not** by itself re-prove the one-run
+  impossibility.
+  - For `(j,q,k) = (8,5,1)`, the integer form gives `Z* = ⌈2·256/13⌉ = 40`
+    and `Q = 5 = q`, so the cell is not excluded.
+  - The real form gives `q ≤ log2(1 + 2/Λ) ≈ 5.29`, with `Λ ≈ 0.0523`, which
+    does not exclude it either.
+  - One-run impossibility is the known result of R–T Remark 5.5 / Appendix A
+    (and Steiner 1977 for the cyclic case). Phase 2 Prop. 4.1 is a re-proof.
+  - The `K = 1` case of the classification in Section 8 is an *independent,
+    computer-assisted* confirmation, conditional on Rhin.
 
 **Theorem 5.3 (integer form; used in all computations).** With
 `Z* = Z*(j,q,k)`:
@@ -311,9 +361,22 @@ Lemma 4.1.
 `X(j,q,k) ≤ X(j,q,K)`.
 
 *Proof.*
-- `Z*` is nondecreasing in `k`.
-- For a split `(k_1, k_2)` of `k`, the split `(k_1 + K − k, k_2)` of `K`
-  dominates it term by term, by Lemma 4.2 (monotone in `Z` and in `r`). ∎
+1. `Z*(j,q,k) = ⌈(k+1)·2^j/D⌉`. Since `D > 0`, the argument `(k+1)2^j/D`
+   is strictly increasing in `k`, and `⌈·⌉` is nondecreasing. Hence
+   `Z*(j,q,k) ≤ Z*(j,q,K)` and `X(j,q,k) = Z*(j,q,k) − 1 ≤ X(j,q,K)`.
+2. Fix a split `k = k_1 + k_2`. Then `(k_1', k_2') = (k_1 + K − k, k_2)` is
+   a split of `K`.
+3. By Lemma 4.2 (`Reach` and `Ones` nondecreasing in `Z` and in `r`) and
+   step 1:
+   - `Reach(Z*_k, k_2) ≤ Reach(Z*_K, k_2)`;
+   - hence `Ones(Reach(Z*_k, k_2), k_1) ≤ Ones(Reach(Z*_K, k_2), k_1')`;
+   - and `Ones(Z*_k, k_2) ≤ Ones(Z*_K, k_2)`.
+4. So the term of `Q(j,q,k)` for `(k_1, k_2)` is at most the term of
+   `Q(j,q,K)` for `(k_1', k_2')`. Taking maxima gives
+   `Q(j,q,k) ≤ Q(j,q,K)`. ∎
+
+The tests check this monotonicity, with `Z*` varying in `k`, for every
+contracting cell with `j < 200` and `k ≤ 8`.
 
 So a cell `(j, q)` with `q > Q(j,q,K)` contains no paradoxical sequence with
 at most `K` runs.
@@ -354,13 +417,29 @@ with at most `k` runs.
   Alternatively, `n + 1 ≤ Reach(Z*, k)` from Theorem 5.3 without any
   published input. ∎
 
-**Certification.** `certified_rhin_threshold(k)` computes:
-- a rational upper bound for `j_mono(k)`;
-- a rational lower bound `F_lower(J, k) ≤ F_k(J)`, from the enclosures of
-  Section 9;
-- the smallest `J ≥ ⌈j_mono⌉` with `F_lower(J, k) > 0`, found by binary
-  search. Minimality relative to `F_lower` is only a convenience; the proof
-  needs just `F_lower(J, k) > 0` and `J ≥ j_mono`.
+**Certification of each integer `J(k)`.**
+1. Compute a rational upper bound `jm⁺ ≥ j_mono(k)`, using `θ⁺`, `G_k⁺` and
+   `ln2⁻`.
+2. Define
+
+       F⁻(j,k) = (j·ln2⁻ − (k+1))/L − G_k⁺·(log2⁺(k+2) + 13.3·log2⁺ j),
+
+   where `L = ln3⁺` if the numerator is `≥ 0` and `L = ln3⁻` otherwise. Every
+   enclosure is used in the safe direction, so `F⁻(j,k) ≤ F_k(j)` for every
+   `j ≥ 1`.
+3. `J(k)` is the smallest integer `J ≥ max(2, ⌈jm⁺⌉)` with `F⁻(J,k) > 0`,
+   found by doubling then bisection on `F⁻`.
+4. The exact certificate `(J, jm⁺, F⁻(J,k))` is stored as rationals.
+5. **The proof uses only `F⁻(J,k) > 0` and `J ≥ j_mono(k)`.** Minimality is
+   not claimed.
+6. As a diagnostic, an independent 80-digit `decimal` evaluation checks
+   `F_k(J−1) < 0 < F_k(J)`. This holds for every `k ≤ 12`, so the certified
+   `J` is the true root above `j_mono`. The test suite checks the certificate
+   and the bracket for `k ≤ 8`.
+
+The earlier plan's list `158, 499, …` came from a looser float scan and lay
+below the roots (`F_1(158) ≈ −0.859`, `F_10(57365) ≈ −21.62`). It was never
+used as a certificate.
 
 Results (`results/phase3/rhin_thresholds.csv`):
 
@@ -375,7 +454,8 @@ sequence `(n, j)` with `j ≥ 32` and `k` runs satisfies
 
     k  >  log_θ j − log_θ log2 j − C,   C = log_θ( 28.6 ln 3 / ((θ−1) ln 2) ) < 9.4454.
 
-Equivalently, `k ≥ (1/ln θ)·ln j − O(ln ln j)`, with `1/ln θ = 2.1709…`.
+Equivalently, `k ≥ (1/ln θ)·ln j − O(ln ln j)`, with
+`1/ln θ = 1/ln(log2 3) = 2.171266231…`.
 
 *Proof.*
 - **Case `k ≥ log_θ j`.** Since `j ≥ 32`, `log2 j ≥ 5`, so
@@ -422,11 +502,38 @@ Equivalently, `k ≥ (1/ln θ)·ln j − O(ln ln j)`, with `1/ln θ = 2.1709…`
 ## 8. PO-7: classification of paradoxical sequences with at most `K` runs
 
 **Theorem 8.1 (P3.5; PROVEN given Rhin, with COMPUTATIONALLY VERIFIED exact
-steps).** For `K = 8`, the paradoxical sequences with at most `K` runs of ones
-are exactly those listed in `results/phase3/paradoxical_at_most_8_runs.csv`.
-The final count and group structure are stated in the report. The same
-procedure gives the lists for every `K' < 8`
-(`classification_summary.csv`).
+steps).** Let `K_final = 7`. The paradoxical sequences with at most `K_final`
+runs of ones are exactly those in
+`results/phase3/paradoxical_at_most_7_runs.csv`. For `K' < K_final`, they are
+the rows with at most `K'` runs. The statement is made **only because** the
+run reports `classification_status = COMPLETE`, i.e. every surviving cell was
+scanned in full (see "Budget" below). The count and group structure are in the
+report.
+
+**Budget and completeness rule.**
+- Before scanning, `plan_scan` computes `N(j,q,K)` for every surviving cell
+  and the predicted work `W = Σ_j (max_q N − 2)·j` shortcut steps.
+- Hard limits: `W ≤ 5·10^9` and a scan wall-clock of at most 90 minutes.
+- If the prediction exceeds the budget, nothing is scanned
+  (`OVER_BUDGET`) and `K` is lowered.
+- A timeout leaves cells with `completed = false` (`INCOMPLETE`).
+- A list is a theorem only under `COMPLETE`.
+- Measured predictions:
+
+| K | predicted W | decision |
+|---|---|---|
+| 6 | 3.77·10^8 | within budget |
+| 7 | 2.44·10^9 | within budget |
+| 8 | 6.87·10^9 | over budget, not scanned |
+
+  Hence `K_final = 7`. No classification is claimed for `K = 8`.
+
+**Lists for `K' < K_final`.** These follow from the single `K_final` scan:
+- `F_k(j)` is decreasing in `k` for fixed `j`, and `j_mono(k)` is increasing.
+  Hence the Rhin exclusion of `j ≥ J(K_final)` holds for every `K' ≤ K_final`.
+- Lemma 5.4 shows that every cell surviving for `K'` survives for `K_final`,
+  with `X(·,K') ≤ X(·,K_final)` and so `N(·,K') ≤ N(·,K_final)`.
+- So the `K_final` scan covers every sequence with at most `K'` runs.
 
 *Proof.* Let `(n, j)` be paradoxical with `k ≤ K` runs.
 - (i) **Large `j`.** By Corollary 6.1, `j < J(K)`.
@@ -447,9 +554,12 @@ procedure gives the lists for every `K' < 8`
   start among the scanned integers, and its word is computed, not
   enumerated. The scan does not use the published census or R–T Thm 2.4.
 - (iv) **Consistency check.** The scan also records every paradoxical
-  sequence with at most `K` runs found at length `j` in any `q`. The code
-  asserts that each lies in a surviving cell; a violation would refute
-  step (ii). ∎
+  sequence with at most `K` runs found at length `j` in any `q`. When every
+  cell at that `j` was tested by step (ii) at the same `K` (i.e.
+  `j < J(K)`), the code asserts that each lies in a surviving cell with
+  `n ≤ N`; a violation would refute step (ii). The forced full scan of
+  (92,58) at `k = 35` makes no such assertion, because the other `q` at
+  `j = 92` were not tested at `k = 35`. ∎
 
 **The cell (92, 58).** This is the only paradoxical group with `j > 80` known
 from R–T, and it is outside the Phase 2 enumeration.
@@ -465,10 +575,10 @@ from R–T, and it is outside the Phase 2 enumeration.
   one cell.
 
 **Cycles.** A nontrivial positive cycle with `m` runs of ones per period
-gives a paradoxical sequence `(min, L)` with exactly `m` runs: it starts at
-the cycle's minimum, which is odd and begins a run. So Theorem 8.1 implies
-there is no nontrivial cycle with at most 8 runs. This is far weaker than
-Hercher (`m ≤ 91`), and consistent with it.
+gives a paradoxical sequence `(min, L)` with exactly `m` runs: the cycle's
+minimum is odd and is preceded by an even term, so no runs merge. So
+Theorem 8.1 implies there is no nontrivial cycle with at most 7 runs. This is
+far weaker than Hercher (`m ≤ 91`), and consistent with it.
 
 ## 9. Certified arithmetic
 
@@ -516,11 +626,12 @@ Hercher (`m ≤ 91`), and consistent with it.
   `d = R·3^{−q}`. ∎
 
 **Lemma 10.2 (defect decomposition; PROVEN, elementary).** Let `n ≥ 1` have
-word `v` of length `j` with `3^q ≠ 2^j`. Let `d = T^j(n) − n`, let
-`ξ_i = R(σ^i v)/D`, and let `q_i` be the number of ones among
-`e_0, …, e_{i−1}`. Then for `0 ≤ i ≤ j`,
+word `v` of length `j` with `3^q ≠ 2^j`. Let `Δ_n = T^j(n) − n` (the integer
+excess; not the residue `d(v)` of Lemma 10.1, although `Δ_n = d(v)` when
+`(n,j)` is paradoxical, by Phase 2 Thm 3.1). Let `ξ_i = R(σ^i v)/D`, and let
+`q_i` be the number of ones among `e_0, …, e_{i−1}`. Then for `0 ≤ i ≤ j`,
 
-    T^i(n) = ξ_i − (d/D)·3^{q_i}·2^{j−i}.
+    T^i(n) = ξ_i − (Δ_n/D)·3^{q_i}·2^{j−i}.
 
 *Proof.*
 - Write `v = PS` with `|P| = i`, and let `A_P(x) = (3^{q_i}x + R(P))/2^i`.
@@ -529,9 +640,84 @@ word `v` of length `j` with `3^q ≠ 2^j`. Let `d = T^j(n) − n`, let
   `3^q/2^j ≠ 1`.
 - `A_P(ξ_0)` is a fixed point of `A_{SP} = A_P ∘ A_S`, so
   `A_P(ξ_0) = R(SP)/D = ξ_i`.
-- From `2^j T^j(n) = 3^q n + R` we get `n = ξ_0 − 2^j d/D`.
+- From `2^j T^j(n) = 3^q n + R` we get `n = ξ_0 − 2^j Δ_n/D`.
 - `A_P` is affine with slope `3^{q_i}/2^i`. ∎
 
 Both identities are elementary consequences of the Böhm–Sontacchi / Lagarias
-1990 description of rational cycles. Their status as a restriction is given
-in the report (§5).
+1990 description of rational cycles.
+
+**Corollary 10.3 (comparison with the rational cycle).** If `(n, j)` is
+paradoxical, then `T^i(n) ≤ ξ_i` for `0 ≤ i ≤ j`.
+
+*Proof.* `Δ_n ≥ 0` and `D > 0` in Lemma 10.2. ∎
+
+Their status as a restriction is given in the report (§5).
+
+## 11. Comparison with Brox (2000) and Simons–de Weger (2005/2010)
+
+Both papers were read in full. Brox: CC-BY copy from bibliotekanauki.pl. The
+IMPAN mirror `matwbn.icm.edu.pl` returned HTTP 403 to this environment.
+Simons–de Weger: v1.44 (2010) from deweger.net; lemma numbers refer to it.
+
+**Translation.**
+- For a cycle `Γ`, the window starting at its minimum, of length one period
+  `L`, is paradoxical. The minimum is odd and preceded by an even term, so
+  the window's word starts with 1, ends with 0, and has exactly as many runs
+  of ones as the cyclic word.
+- Brox's descending elements (`k(x) ≥ 2`) are exactly the last elements of
+  runs of ones, so `δ(Γ) = k`.
+- `|Γ| = q`. By Brox's Lemma 2.2, `θq < L ≤ 2q`.
+
+**(a) What Brox's proof gives, with constants made explicit.**
+- Brox's (4.3), before specializing `ν`, reads
+  `3^{−n} min_j H_j < ν·2^{max(0,Δ) − A_ν n}` with
+  `A_ν = (θ−1)/(θ^ν − 1) = 1/G_ν`.
+- His (4.4) reads `3^{−n}|M| > (θn+1)^{−C_0}·2^{max(0,Δ)−1}`.
+- A cycle needs `min_j H_j ≥ |M|`, so every cycle satisfies
+  `A_ν n < log2(2ν) + C_0 log2(θn + 1)`. That is,
+
+      θ^ν > 1 + (θ − 1)·n / (log2(2ν) + C_0·log2(θn + 1)),
+
+  i.e. `ν > log_θ n − log_θ log n − O_{C_0}(1)`.
+- With Rhin in place of Baker–Feldman: `|k ln2 − n ln3| ≥ k^{−13.3}`, and
+  `k ≤ 2n`, so one may take `C_0 ≈ 13.3`.
+- **So Brox's method gives leading coefficient `1/ln θ = 2.171266…`.** His
+  stated `2 log|Γ|` is a convenient choice satisfying
+  `γ = 1 − 2 ln θ > 0`, not the limit of the method.
+
+**(b) Simons–de Weger.**
+- Lemma 7: `0 < Λ < m·c_m·2^{−(δ−1)K/(δ^m − 1)}`, with `δ = θ`, `K = q`,
+  `m = k` and `c_m < 0.77`. Equivalently,
+
+      K < G_m · log2(m·c_m / Λ).
+
+  This is the cycle form of Theorem 5.2 (P3.2), with the same `G_m` and no
+  loss.
+  - Its proof chains `x_{i+1} < b^δ x_i^δ` cyclically (Lemma 6) and chooses
+    `x_0 = x_min` "because of the cyclicity".
+  - Our Theorem 5.2 replaces both uses of cyclicity by the interior small
+    time `s` and the inequality `z_0 ≤ z_j`. The price is `k+1` (and a `+1`)
+    inside the logarithm instead of `m·c_m`.
+- Lemma 14: `K < K_1(m)` with `K_1(m)/(m δ^m) → 15.107…`. Hence
+  `m > log_δ K − log_δ m − O(1)`, the cycle form of Corollary 7.1 (P3.4).
+- Theorem 3(a), attributed there to Brox: finitely many `m`-cycles. This is
+  the cycle form of Corollary 6.1 (P3.3).
+
+**(c) Conclusion.**
+- Corollary 7.1 applied to cycles excludes cycles with
+  `δ(Γ) < c·ln|Γ|` for every `c < 1/ln θ`, for large `|Γ|`. Formally this
+  exceeds Brox's stated constant 2, but **the same coefficient is already
+  implicit in Brox's proof (part (a)) and explicit in Simons–de Weger
+  Lemma 14**. **No coefficient improvement is claimed.**
+- Theorems 5.2 and 5.3 and Corollaries 6.1 and 7.1 are a **transfer of the
+  Simons–de Weger / Brox cycle theory to non-periodic paradoxical windows**,
+  as proposed in R–T Remark 5.5. The one step not taken from those papers is
+  the two-sided split at the small time `s` together with `z_0 ≤ z_j`
+  (Theorem 5.2, steps 1–4), which replaces cyclic closure.
+- A direct transfer of Brox's own proof through Corollary 10.3 works for
+  words that do not both start and end with `1`. For words `1…1` the merged
+  cyclic run needs `ξ_{σ_k} + 1 ≥ 2^{β_k + β_1}`, which fails on data.
+  - Example: `(n,j) = (2415, 46)`, where `ξ_{41} + 1 ≈ 392.79 < 512`. Four of
+    247 such words with `n < 10^5` fail.
+  - That route is therefore CONJECTURED (not available) for words of the
+    form `1…1`.
