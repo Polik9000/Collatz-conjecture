@@ -1,0 +1,316 @@
+{
+  "command": "python -m collatz_research.run_bounds --max-runs 7 --out-dir results/phase3",
+  "git_commit_at_run": "33138486d4eae07d553930a624c6255ed2360073",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "parameters": {
+    "max_runs": 7,
+    "census": "results/phase2/parity_word_pruned_J80.csv",
+    "min_runs_js": [
+      100,
+      1000,
+      10000,
+      100000,
+      1000000,
+      10000000,
+      100000000,
+      1000000000,
+      10000000000,
+      100000000000,
+      1000000000000
+    ],
+    "enclosure_bits": 160,
+    "budget_steps": 5000000000,
+    "max_scan_seconds": 5400
+  },
+  "files": {
+    "certified_constants.json": "7a336daffccb548f4179a18aa63c10c7afc42d85f49c010a8cde25a925edaccb",
+    "classification_summary.csv": "eaf840bb72de929022aec7d4643869cc03b45cafa437505b2e1ff2e624e1d0e4",
+    "known_sequences_diagnostics.csv": "017b413c62ac24b4db419732f11a5372b0fd1c4741b2deb94b74316a30574099",
+    "paradoxical_at_most_7_runs.csv": "08b713a0f76eb4ca43cf38db19010ab6a4c71cdedb771ea3827111045ce20a99",
+    "rhin_thresholds.csv": "7416028cd6a229fafa48488e4e53c0d8c105e691ef542fefa2b44b71a326f141",
+    "run_lower_bounds.csv": "a23311a1387b9cdc93543f99755bc71ce59a2146bd41297e64ea0c46e84bf420",
+    "scan_92_58.json": "4f83a063a0f329fbad7bef6ef4d58bdf9c5d1a8cb61efdbfdb2baef575a2e6e0",
+    "surviving_cells.csv": "11214a76a900f963d66c5038a2a0c5180c605b067909fcb091e16c19fca67cd3"
+  },
+  "classification_seconds": 158.45,
+  "scan_92_58_seconds": 0.75,
+  "summary": {
+    "K_final": 7,
+    "classification_status": "COMPLETE",
+    "scan": {
+      "K": 7,
+      "budget_steps": 5000000000,
+      "max_seconds": 5400,
+      "prep_steps": 8742038,
+      "predicted_steps": 2442294660,
+      "actual_steps": 2442294660,
+      "status": "COMPLETE",
+      "seconds": 156.84
+    },
+    "classification": [
+      {
+        "K": 1,
+        "J": 160,
+        "cells_checked": 314,
+        "surviving_cells": 6,
+        "max_surviving_j": 8,
+        "sequences_with_at_most_K_runs": 0,
+        "status": "COMPLETE"
+      },
+      {
+        "K": 2,
+        "J": 502,
+        "cells_checked": 1495,
+        "surviving_cells": 27,
+        "max_surviving_j": 16,
+        "sequences_with_at_most_K_runs": 0,
+        "status": "COMPLETE"
+      },
+      {
+        "K": 3,
+        "J": 1112,
+        "cells_checked": 4430,
+        "surviving_cells": 75,
+        "max_surviving_j": 65,
+        "sequences_with_at_most_K_runs": 5,
+        "status": "COMPLETE"
+      },
+      {
+        "K": 4,
+        "J": 2165,
+        "cells_checked": 10799,
+        "surviving_cells": 165,
+        "max_surviving_j": 73,
+        "sequences_with_at_most_K_runs": 5,
+        "status": "COMPLETE"
+      },
+      {
+        "K": 5,
+        "J": 3954,
+        "cells_checked": 23688,
+        "surviving_cells": 353,
+        "max_surviving_j": 149,
+        "sequences_with_at_most_K_runs": 5,
+        "status": "COMPLETE"
+      },
+      {
+        "K": 6,
+        "J": 6964,
+        "cells_checked": 48700,
+        "surviving_cells": 823,
+        "max_surviving_j": 401,
+        "sequences_with_at_most_K_runs": 9,
+        "status": "COMPLETE"
+      },
+      {
+        "K": 7,
+        "J": 12001,
+        "cells_checked": 95947,
+        "surviving_cells": 1539,
+        "max_surviving_j": 550,
+        "sequences_with_at_most_K_runs": 38,
+        "status": "COMPLETE"
+      }
+    ],
+    "sequences_with_at_most_K_final_runs": [
+      [
+        7,
+        8,
+        3
+      ],
+      [
+        9,
+        8,
+        3
+      ],
+      [
+        18,
+        8,
+        3
+      ],
+      [
+        19,
+        8,
+        3
+      ],
+      [
+        25,
+        8,
+        3
+      ],
+      [
+        164,
+        27,
+        7
+      ],
+      [
+        165,
+        27,
+        7
+      ],
+      [
+        166,
+        27,
+        7
+      ],
+      [
+        231,
+        27,
+        7
+      ],
+      [
+        248,
+        27,
+        7
+      ],
+      [
+        328,
+        27,
+        7
+      ],
+      [
+        330,
+        27,
+        7
+      ],
+      [
+        332,
+        27,
+        7
+      ],
+      [
+        347,
+        27,
+        7
+      ],
+      [
+        376,
+        27,
+        7
+      ],
+      [
+        390,
+        27,
+        7
+      ],
+      [
+        391,
+        27,
+        7
+      ],
+      [
+        432,
+        27,
+        6
+      ],
+      [
+        436,
+        27,
+        7
+      ],
+      [
+        437,
+        27,
+        7
+      ],
+      [
+        440,
+        27,
+        6
+      ],
+      [
+        442,
+        27,
+        7
+      ],
+      [
+        582,
+        27,
+        7
+      ],
+      [
+        584,
+        27,
+        7
+      ],
+      [
+        586,
+        27,
+        7
+      ],
+      [
+        587,
+        27,
+        7
+      ],
+      [
+        588,
+        27,
+        7
+      ],
+      [
+        656,
+        27,
+        7
+      ],
+      [
+        660,
+        27,
+        7
+      ],
+      [
+        661,
+        27,
+        7
+      ],
+      [
+        664,
+        27,
+        7
+      ],
+      [
+        864,
+        27,
+        6
+      ],
+      [
+        872,
+        27,
+        7
+      ],
+      [
+        874,
+        27,
+        7
+      ],
+      [
+        880,
+        27,
+        6
+      ],
+      [
+        881,
+        27,
+        7
+      ],
+      [
+        884,
+        27,
+        7
+      ],
+      [
+        885,
+        27,
+        7
+      ]
+    ],
+    "census_agreement_j_le_80": true,
+    "known_sequences_checked": 593,
+    "all_diagnostics_pass": true,
+    "scan_92_58_status": "COMPLETE",
+    "scan_92_58_count": 5,
+    "scan_92_58_min_runs": 22
+  },
+  "seconds_total": 188.17
+}
