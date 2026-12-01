@@ -1,0 +1,14 @@
+COLLATZ EXPERIMENT: starting values 1..100,000
+Finite computations only; this report is not a proof of the conjecture.
+Positive starting values checked: 100,000
+Odd starting values used for residue-prefix experiment: 50,000
+Largest total stopping time: T(77031) = 350
+Mean stopping time: 107.538400
+Median stopping time: 99
+
+At block length 15:
+Observed coefficient-contraction fraction = 0.89666
+2-adic model probability = 0.894980192...
+Observed actual descent fraction = 0.89664
+
+Interpretation: these are finite observations. A negative mean coefficient drift in a 2-adic Haar model does not prove convergence for every positive integer.
