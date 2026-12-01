@@ -4,7 +4,8 @@
 
 - Added a literature and novelty audit covering parity vectors, Syracuse valuations, the 2-adic model, and Terras's coefficient stopping time conjecture.
 - Added a finite-range scan comparing coefficient stopping time with first descent.
-- Added baseline results for 2 <= n <= 100,000.
+- Extended the Terras scan baseline from 100,000 to 1,000,000 starting values.
+- Fixed the incremental coefficient calculation so its denominator doubles on every shortcut step, including odd steps.
 - Updated the README and Czech summary to distinguish established mathematics from project-specific computation.
 
 ## 0.1.0 — 2026-12-01
