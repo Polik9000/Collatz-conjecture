@@ -80,25 +80,26 @@ Define:
 
 The affine formula gives tau(n) <= chi(n). Terras's coefficient stopping time conjecture asks whether they are always equal for n >= 2. This is a known problem, not an original conjecture of this repository.
 
-### Finite scan: 2 <= n <= 100,000
+### Finite scan: 2 <= n <= 1,000,000
 
-The included scan reports:
+The corrected shortcut-map scan reports:
 
-- 99,999 starting values tested;
+- 999,999 starting values tested;
 - no case where the first coefficient crossing failed to descend;
 - no case where coefficient stopping time differed from first-descent time;
-- mean coefficient stopping time: 3.474455; median: 1;
-- maximum coefficient stopping time: 135, at n = 35,655;
-- at that crossing, the parity word had 85 odd inputs in 32 maximal odd runs.
+- mean coefficient stopping time: 3.484859484859; median: 1;
+- maximum coefficient stopping time: 176, at n = 626,331;
+- maximum number of maximal odd runs at the first crossing: 41, at n = 626,331 and n = 667,375;
+- maximum number of odd inputs at the first crossing: 111.
 
-These are finite computational observations only. They do not prove Terras's conjecture or the Collatz conjecture. The current scan is small compared with the extreme bounds in a November 2026 preprint by De Jesús, which reports that a failure of Terras's conjecture would need at least 82 maximal odd runs. The preprint is not a peer-reviewed journal publication; see the [prior-work review](docs/prior-work.md).
+The previous 100,000-start baseline is also retained in `results/terras_summary_2_to_100000.json`. These are finite computational observations only. They do not prove Terras's conjecture or the Collatz conjecture. The 41-run maximum in this interval is below the 82-run obstruction reported in a November 2026 preprint by De Jesús; this comparison does not verify or extend that paper's proof. The preprint is not a peer-reviewed journal publication; see the [prior-work review](docs/prior-work.md).
 
-Reproduce the scan:
+Reproduce the million-start scan:
 
     python -m pip install -e .
-    python -m collatz_research.terras --max-n 100000 --out-dir results/generated/terras
+    python -m collatz_research.terras --max-n 1000000 --out-dir results/generated/terras
 
-This writes a row-per-integer CSV plus JSON and text summaries.
+This writes a row-per-integer CSV plus JSON and text summaries. The full million-row CSV is generated locally rather than committed to the repository.
 
 ## 5. Reproduce the original experiments
 
