@@ -50,7 +50,7 @@ It must also control how far an orbit can climb back from a small minimum
 | 12 | Harmonic-mean pruning in the enumerator | FAILED APPROACH (removes 1–4 nodes) | §5.3 |
 | 13 | Independence heuristic (`n0` uniform and independent of `R`) | HEURISTIC, shown false by data | GF doc §4 |
 | 14 | Conditional finiteness under polynomial delay and excursion hypotheses (assumes Collatz) | PROVEN conditional implication; minor extension of R–T §6 | §6 below |
-| 15 | Minimum number of runs of ones in a paradoxical word is 3, 6, 9, 12 at `j = 8, 27, 46, 54` | COMPUTATIONALLY VERIFIED (`j <= 64`) | §7 |
+| 15 | Minimum number of runs of ones in a paradoxical word is 3, 6, 9, 12, 13, 17 at `j = 8, 27, 46, 54, 65, 73`; every group's `n`-range and `d`-range equals R–T Table 1 | COMPUTATIONALLY VERIFIED (`j <= 80`) | §7 |
 | 16 | "Paradoxical words have at least `c·j` runs of ones for some `c > 0`" | CONJECTURE (data only) | §7 |
 
 Section numbers in the "Where" column refer to `docs/parity-word-enumerator.md`
@@ -258,8 +258,10 @@ The analogous program for paradoxical sequences:
   - A rigorous case analysis is **not done**.
   - COMPUTATIONALLY VERIFIED: no two-run paradoxical word with `j <= 80`
     (the minimum observed run count is 3).
-- **Data.** In the `j <= 64` enumeration, the minimum run counts per group are
-  3, 6, 9, 12 for `j = 8, 27, 46, 54`. This suggests
+- **Data.** In the `j <= 80` enumeration, the minimum run counts per group are
+  3, 6, 9, 12, 13, 17 for `j = 8, 27, 46, 54, 65, 73`. The ratio of runs to `j`
+  stays between 0.19 and 0.38. The smallest odd term in a paradoxical sequence
+  is at least 23 for every `j >= 27`. This suggests
   CONJECTURE 16 (run count grows linearly with `j`).
 - **Limit of this route.** Even a theorem "at most `m` runs implies finitely
   many" for every fixed `m` would not give finiteness unless combined with a

@@ -1,0 +1,10 @@
+Recomputed Col-map delays (Col(n) = 3n+1 if n odd, n/2 if even), exact integer simulation,
+Python 3.13, 2026-12-01. Record holders taken from E. Roosendaal's delay-record list
+(ericr.nl/wondrous, accessed 2026-12-01 by the literature reviewer).
+
+n = 28019077177231758495  d_Col(n) = 2456   (record cited by Rozier-Terracol, Thm 5.3)
+n = 46645791847966786687  d_Col(n) = 2480   (latest listed record)
+
+Only the two delay values are verified here. The claim that the list contains every delay
+record below 46645791847966786687 is the external site's and has NOT been verified.
+Rozier-Terracol's lower bound for the Col-delay of a paradoxical start above 10^9 is 2510.
