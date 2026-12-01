@@ -116,6 +116,18 @@ Phase 2 works with parity words rather than starting integers. Summary (details 
     python -m collatz_research.investigation_c --max-length 64 --out-dir results/phase2
     python -m collatz_research.parity_words --max-length 80 --method pruned --out-dir results/phase2
 
+### Phase 3: runs of ones in paradoxical sequences
+
+Summary (details, labels and the review log in [`docs/phase3-report.md`](docs/phase3-report.md)):
+
+- **PROVEN (elementary):** a paradoxical sequence with `k` runs of ones satisfies `q <= G_k log2(1 + (k+1)/Λ)`, where `Λ = j ln2 − q ln3` and `G_k = (θ^k − 1)/(θ − 1)`, `θ = log2 3`.
+- **PROVEN given Rhin's bound:** finitely many paradoxical sequences have at most `k` runs (certified thresholds), and every one of length `j >= 32` has more than `log_θ j − log_θ log2 j − 9.4454` runs.
+- **Known method:** these results transfer the Simons–de Weger / Brox cycle theory to paradoxical windows, as Rozier–Terracol Remark 5.5 proposes. Only the step replacing cyclicity is new. No improvement of the cycle results is claimed.
+- **COMPUTATIONALLY VERIFIED (record-free, budgeted, complete):** exactly 38 paradoxical sequences have at most 7 runs of ones. The cell `(j,q) = (92,58)` contains exactly the five published starts.
+- **No proof of finiteness or of Collatz is claimed.** Observed run counts grow roughly linearly; the method gives only a logarithmic bound.
+
+    python -m collatz_research.run_bounds --max-runs 7 --out-dir results/phase3
+
 ## 5. Reproduce the original experiments
 
 Install and run tests:
@@ -145,6 +157,7 @@ All arithmetic uses Python arbitrary-precision integers. Result files can be reg
 - `src/collatz_research/parity_words.py` — Phase 2 parity-word enumerator, start bound and near-cycle criterion.
 - `src/collatz_research/remainder_stats.py` — conditional remainder sums, generating functions and moments.
 - `src/collatz_research/investigation_c.py` — reproducible Phase 2 experiment driver.
+- `src/collatz_research/run_bounds.py` — Phase 3 run-growth bounds, certified thresholds and budgeted classification.
 - `tests/` — arithmetic, residue-class, and stopping-time tests.
 - `docs/mathematics.md` — derivations and proof boundaries.
 - `docs/methodology.md` — original experiment design and interpretation.
@@ -153,6 +166,7 @@ All arithmetic uses Python arbitrary-precision integers. Result files can be reg
 - `docs/phase2-report.md` — Phase 2 research report (results, failures, open problems, review log).
 - `docs/parity-word-enumerator.md`, `docs/remainder-generating-function.md` — Phase 2 derivations.
 - `docs/literature-audit-phase2.md` — Phase 2 literature and novelty audit.
+- `docs/phase3-report.md`, `docs/run-growth-bounds.md`, `docs/literature-audit-phase3.md` — Phase 3 report, proofs and audit.
 - `docs/notes-cs.md` — Czech project summary.
 - `results/` — finite baseline outputs.
 

@@ -73,8 +73,10 @@ Full derivation: `docs/run-growth-bounds.md` §11. Summary:
 - **Conclusion.** Corollary 7.1 (P3.4) applied to cycles gives nothing that
   is not implicit in Brox's proof or explicit in Simons–de Weger.
   **No improvement of the coefficient is claimed.**
-- **Pending.** The blind review R4 of this comparison is reported in the
-  Phase 3 report's review log.
+- **Blind review R4 agrees.** The coefficient `1/ln θ` is the limit of
+  Brox's Lemma 5.1. For cycles, P3.4 is weaker than Simons–de Weger Lemma 14
+  by about 1.66 in the constant. The only new idea is the wrap-around step
+  (`z_0 ≤ z_j` in place of cyclicity). See the Phase 3 report, §9.
 
 **Direct transfer of Brox's proof** (CONJECTURED for one word class). By
 Corollary 10.3 (`T^i(n) ≤ ξ_i` for paradoxical windows), Brox's needed

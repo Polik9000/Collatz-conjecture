@@ -96,6 +96,11 @@ Hence, when `3^q < 2^j`:
 `(1/2)(1 + 1/z_t)` when `e_t = 0`. Multiply over `t = 0..j−1` and take
 logarithms. ∎
 
+*Attribution.* For cycles this is Simons–de Weger (Acta Arith. 2005; v1.44)
+Lemma 4: `0 < Λ < Σ 1/x_i` over the local minima. The local minima of a
+cycle are exactly the ends of its zero-runs. Corollary 2.3 below is its
+transfer to non-periodic windows.
+
 This is an exact rearrangement of R–T Thm 4.2. R–T express the same ratio as
 a product over odd terms, `Π (1 + 1/(3m))`; here it is a product over even
 terms in the shifted variable `z`.
@@ -170,6 +175,8 @@ with end `ε = u + c ≤ j`, and let `w = z_ε`. Then:
   or `j`. ∎
 
 **Remarks.**
+- (b) is the window form of Simons–de Weger Corollary 5 (`Λ < m/x_min` for
+  cycles).
 - (a) is the run-count analogue of Brox's Lemma 2.2 (`k ≤ 2n` for a cycle,
   from `2^k = Π(3 + 1/x) ≤ 4^n`).
 - (c) is exact integer arithmetic: no logarithm is evaluated.
@@ -193,6 +200,11 @@ Let `[t, t')` be aligned and contain exactly `r ≥ 0` one-runs, with starts
   - every value inside the run is `≤ z_{τ_i + β_i} ≤ z_{τ_i}^θ ≤ z_t^{θ^i}`.
 - Up to `τ_{i+1}` (or `t'`) there are only zeros, which do not increase `z`.
 - Summing gives `Σ β_i ≤ Σ_{i<r} θ^i log2 z_t = G_r log2 z_t`. ∎
+
+*Attribution.* For cycles, Lemma 4.1 is Simons–de Weger Lemma 6
+(`x_{i+1} < b^δ x_i^δ`) and the chaining in the proof of their Lemma 7. See
+also Hercher Lemma 20 and the corrigendum to his Theorem 21. Working with
+`z = x + 1` removes their factors `b` and `X_0`; this is cosmetic.
 
 **Integer chain.** For integers `Z ≥ 1` define:
 - `B(Z) = bitlength(Z) − 1`;
@@ -327,6 +339,12 @@ where `s` is the time from Proposition 3.1. Moreover
    `G_k > 0` for `k ≥ 1`.
 6. **Start bound.** `n + 1 = z_0 ≤ z_j ≤ z_s^{θ^{k_2}} ≤ z_s^{θ^k}`,
    using `z_s ≥ 2`. ∎
+
+*Attribution.* For cycles, the real form is Simons–de Weger Lemma 7:
+`0 < Λ < m c_m 2^{−(δ−1)K/(δ^m−1)}`, i.e. `K < G_m log2(m c_m/Λ)`, with the
+same `G_m`. The step not in that paper is the treatment of a non-periodic
+window: the split at the interior small time `s`, with `z_0 ≤ z_j` closing
+the loop in place of cyclicity (steps 1–4 above). See Section 11.
 
 *Boundary cases.*
 - `k_1 = 0`: `s` is not after the first one-run start. This includes
@@ -482,6 +500,17 @@ Equivalently, `k ≥ (1/ln θ)·ln j − O(ln ln j)`, with
   - Take `log_θ`. ∎
 
 **Remarks.**
+- *Attribution.* For cycles, the same form with a better constant is
+  Simons–de Weger Lemma 14 (`K < K_1(m) ~ 15.107·m·θ^m`). It is also
+  implicit in Brox's proof (Section 11).
+- The constant is not optimal. Side condition (a) gives away a factor 2,
+  and `14.3` could be `13.3`. The same inequalities give, asymptotically,
+  `C = log_θ(13.3 θ/(θ−1)) ≈ 7.783` (found by review R4). The certified
+  value `C < 9.4454` is kept because it is the one proved here for all
+  `j ≥ 32`.
+- The bound is vacuous for small `j`: its right-hand side is `≤ 0` for
+  `j < 739` and `≤ 1` for `j < 1266`. For small `j`, use the per-`j` table
+  below or the classification of Section 8.
 - The constant `C` is certified with rational enclosures: `C_upper` in
   `certified_constants.json`.
 - A sharper, non-asymptotic, per-`j` statement is `certified_min_runs(j)`.
@@ -507,8 +536,18 @@ runs of ones are exactly those in
 `results/phase3/paradoxical_at_most_7_runs.csv`. For `K' < K_final`, they are
 the rows with at most `K'` runs. The statement is made **only because** the
 run reports `classification_status = COMPLETE`, i.e. every surviving cell was
-scanned in full (see "Budget" below). The count and group structure are in the
-report.
+scanned in full (see "Budget" below).
+
+There are exactly **38** such sequences:
+- the 5 with `(j,q) = (8,5)`, starts 7, 9, 18, 19, 25, each with 3 runs;
+- 33 with `(j,q) = (27,17)`: 4 with 6 runs and 29 with 7 runs.
+
+In particular:
+- no paradoxical sequence has 1 or 2 runs;
+- the only ones with 3, 4 or 5 runs are the five with `j = 8`.
+
+The 1539 surviving cells reach `j = 550`. The scan used exactly the predicted
+2.44·10^9 steps.
 
 **Budget and completeness rule.**
 - Before scanning, `plan_scan` computes `N(j,q,K)` for every surviving cell
