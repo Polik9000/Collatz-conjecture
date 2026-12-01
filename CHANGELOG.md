@@ -1,12 +1,13 @@
 # Changelog
 
-## Unreleased — research follow-up
+## Unreleased — direct Collatz research track
 
-- Added a literature and novelty audit covering parity vectors, Syracuse valuations, the 2-adic model, and Terras's coefficient stopping time conjecture.
-- Added a finite-range scan comparing coefficient stopping time with first descent.
-- Extended the Terras scan baseline from 100,000 to 1,000,000 starting values.
-- Fixed the incremental coefficient calculation so its denominator doubles on every shortcut step, including odd steps.
-- Updated the README and Czech summary to distinguish established mathematics from project-specific computation.
+- Added an exact-integer enumerator for paradoxical prefixes in the shortcut Collatz map.
+- Independently reproduced the 593-prefix census and seven (j,q) groups reported by Rozier and Terracol for starts through 5,000.
+- Directly scanned starts through 1,000,000 with no additional paradoxical prefixes; this is a finite reproducibility check only.
+- Reframed the project roadmap around the proved implication: finiteness of paradoxical prefixes implies the Collatz conjecture.
+- Corrected the literature review to identify Rozier and Terracol's paper as peer-reviewed Discrete Mathematics (2026), and to distinguish their paradoxical-prefix finiteness route from Terras's coefficient stopping time conjecture.
+- Added exact remainder numerators and denominators to paradoxical-prefix records.
 
 ## 0.1.0 — 2026-12-01
 
