@@ -23,7 +23,7 @@ whole census for `j <= 80` without any excursion or delay records.
 
 The method fails at a precisely identifiable point. The criterion's slice
 `d = 0` is the Collatz cycle equation, and the word-to-start map is the 2-adic
-conjugacy. The per-length bound is therefore exponential (`n < 2^{0.5135 j + 1.49}`),
+conjugacy. The per-length bound is therefore exponential (`n < 2 j^{13.3} 2^{0.3691 j}`),
 and no statistical or order-theoretic property of `R` separates paradoxical
 words from the exponentially many near-critical words that are not
 paradoxical. Statistical bounds are moreover not deterministic proofs.
@@ -39,6 +39,7 @@ It must also control how far an orbit can climb back from a small minimum
 | 1 | `n < 2^j` for every paradoxical `(n,j)`; `n <= Bmax(j,q) < 2^j` | PROVEN, assuming published R–T Thm 2.4 and Lemma B.1. Implicit in Lagarias 1985, Thm E (non-explicit `k_0`) | enumerator doc §2 |
 | 2 | At most one paradoxical start per parity word, namely `n0(v)` | PROVEN (corollary of 1) | §2 |
 | 3 | `n < 2(3/2)^q` when `3^q < 2^{j-1}`; `n < 2^{j+1}(3/5.12)^q` when near-critical and `q > 12`; overall `n < 2^{0.513439 j + 1.486562}` | PROVEN (case ii uses Lemma B.1; `q <= 12` uses the `j <= 20` enumeration) | §2.1 |
+| 3b | Asymptotically sharper: `n < 2 j^{13.3} (3/2)^q < 2 j^{13.3} 2^{λ j}`, `λ = 0.36907…`; the growth rate `λ` of `Bmax` is attained | PROVEN given Rhin (R–T Prop. 6.3); found by reviewer D | §2.1(iv) |
 | 4 | Near-cycle criterion: `v` is paradoxical iff `2^j d(v) <= R(v) − 3D`, with `d(v) = R·3^{-q} mod D` | PROVEN, elementary | §3 |
 | 5 | Barrier: finiteness requires the absence of nontrivial cycles (`d = 0` slice) | PROVEN, elementary (already implied by R–T Cor. 3.3) | §3 |
 | 6 | No paradoxical word has exactly one run of ones | PROVEN (uses Lemma B.1 and the `j <= 20` enumeration). Re-proves R–T Remark 5.5 | §4 |
@@ -49,7 +50,7 @@ It must also control how far an orbit can climb back from a small minimum
 | 11 | Moment and partial-order pruning of near-critical words | FAILED APPROACH (93% of words at `j=20, q=12` pass; bounds exceed word counts) | GF doc §4 |
 | 12 | Harmonic-mean pruning in the enumerator | FAILED APPROACH (removes 1–4 nodes) | §5.3 |
 | 13 | Independence heuristic (`n0` uniform and independent of `R`) | HEURISTIC, shown false by data | GF doc §4 |
-| 14 | Conditional finiteness under polynomial delay and excursion hypotheses (assumes Collatz) | PROVEN conditional implication; minor extension of R–T §6 | §6 below |
+| 14 | Conditional finiteness from Collatz plus rate bounds on delay and excursion | PROVEN conditional implication; a routine generalization of R–T §6, not progress toward Collatz | §6 below |
 | 15 | Minimum number of runs of ones in a paradoxical word is 3, 6, 9, 12, 13, 17 at `j = 8, 27, 46, 54, 65, 73`; every group's `n`-range and `d`-range equals R–T Table 1 | COMPUTATIONALLY VERIFIED (`j <= 80`) | §7 |
 | 16 | "Paradoxical words have at least `c·j` runs of ones for some `c > 0`" | CONJECTURE (data only) | §7 |
 
@@ -70,8 +71,8 @@ unless they say "GF doc" (`docs/remainder-generating-function.md`) or "below"
   the same frame as the Böhm–Sontacchi cycle equation. Its main value is
   diagnostic: it locates the barrier (result 5).
 - Result 6 independently re-proves a published remark.
-- Result 14 slightly weakens the hypotheses of R–T §6, but still assumes
-  Collatz-strength statements.
+- Result 14 is R–T's own §6 argument with general functions. It assumes
+  Collatz, so it runs in the converse direction to R–T Cor. 3.3.
 
 **None of these is a significant advance toward Collatz.**
 
@@ -185,9 +186,30 @@ cycle problem. That is the precise point of failure.
 
 ### 5.1 Adversarial review (reviewer D)
 
-_Pending; filled in below once received._
+Reviewer D tried to break the work and failed on the core results:
 
-## 6. Conditional finiteness (assumes Collatz-strength hypotheses)
+- Theorem 2.1, Corollary 2.2 and Theorem 3.1 (including the edge case
+  `D = 1`).
+- Pruning safety: monotonicity checked on 6,448,500 parameter cases with
+  `J <= 120`; an independent numpy scan agrees at `J = 30, 44, 56, 64`.
+- The harmonic rule and the exponent rounding.
+- Prop. 4.1 and the barrier remark.
+- Every inequality of Lemma 6.1 on all 288 sequences with `j <= 64`.
+
+Issues found, and their resolution (all accepted):
+
+| # | Severity | Issue | Resolution |
+|---|---|---|---|
+| D1 | major | §2.1 called the exponent 0.5134 "sharp for this method" and §5.4 said `N_J ~ 2^{0.51 J}`. False: Rhin gives `n < 2 j^{13.3} 2^{λ j}`, and `log2 N_J / J` tends to about 0.369 | Added §2.1(iv) with exact checks (`j < 1500`) and data (`j <= 3000`). Sharpness claim withdrawn. Complexity statement corrected |
+| D2 | major | Corollary 2.3 omitted `3^q < 2^j` (counterexample `(7,5)`) | Condition added; computations were unaffected |
+| D3 | minor | Dependencies missing from PROVEN labels (Thm 2.4 in Thm 2.1; Lemma B.1 in Thm 3.1 ⇒; enumeration in Prop. 4.1) | Labels now name every dependency |
+| D4 | minor | "Explored nodes stay below `N_J`" is false for small `J` | Restricted to `J >= 44`; docstring aligned |
+| D5 | minor | "418 of 666" mixed entries with no admissible extension | Corrected to 327 of 575 (91 have no extension) |
+| D6 | minor | Prop. 4.1 needs attribution (Steiner 1977 one-cycle method; R–T Remark 5.5) | Attribution added; no novelty claimed |
+| D7 | major (framing) | §6 is R–T §6 with general functions; H2 is redundant in the polylog example; H1 contains Collatz | §6 rewritten accordingly |
+| D8 | minor | "What is new" overstated: a direct scan of `n <= N_J` is already complete using only Thm 2.4 | Reworded: an independent record-free reproduction with a constant-factor saving, not an extension |
+
+## 6. Conditional finiteness (assumes Collatz plus rate bounds)
 
 **Lemma 6.1 (PROVEN; uses R–T Cor. 4.3 and Rhin via R–T Prop. 6.3).** Let
 `(n,j)` be paradoxical and let `m` be the smallest odd term among
@@ -206,37 +228,55 @@ _Pending; filled in below once received._
 2. The harmonic mean `h` of the odd terms is at least `m`, so
    `(3 + 1/m)^q >= (3 + 1/h)^q >= 2^j` (R–T Cor. 4.3).
 3. From step 2, `j ln 2 − q ln 3 <= q ln(1 + 1/(3m)) < q/(3m)`.
-   - Rhin gives `|j ln 2 − q ln 3| >= j^{−13.3}`, with `u0 = 0` and
-     `H = max(j,q) = j >= 2`.
+   - Rhin gives `j ln 2 − q ln 3 >= j^{−13.3}`, with `u0 = 0` and
+     `H = j >= 2`.
    - Then use `q < j`.
 4. `m = T^i(n)` for some `i < j`, so `T^j(n)` lies on the forward orbit of
    `m`.
-5. By Lemma 1.3. ∎
+5. If `d_T(n) <= j`, then `T^j(n)` is 1 or 2, which is less than `n`. ∎
 
-**Theorem 6.2 (PROVEN, conditional).** Assume:
+**Proposition 6.2 (PROVEN conditional implication; a routine generalization
+of R–T §6).** Assume:
 
-- **(H1)** every orbit reaches 1, and `d_T(n) <= D(n)` for all `n > N1`;
-- **(H2)** `M_T(m) <= X(m)` for all odd `m >= 3`, with `X` nondecreasing.
+- **(H1)** every orbit reaches 1 (the Collatz conjecture), and
+  `d_T(n) <= Δ(n)` for all `n > N1`;
+- **(H2)** `M_T(m) <= X(m)` for all integers `m >= 3`, with `X`
+  nondecreasing.
 
 Then every paradoxical start `n > N1` satisfies
-`n <= X(floor(D(n)^{14.3}/3))`. Hence, if `X(floor(D(n)^{14.3}/3)) < n` for
+`n <= X(floor(Δ(n)^{14.3}/3))`. So if `X(floor(Δ(n)^{14.3}/3)) < n` for
 all `n > N0 >= N1`, there are only finitely many paradoxical sequences.
 
-*Proof.* By Lemma 6.1, `m < j^{14.3}/3 < D(n)^{14.3}/3` and
-`n <= X(m) <= X(floor(D(n)^{14.3}/3))`. Starts `n <= N0` have finitely many
-paradoxical lengths, because their orbits reach 1 (by (H1) and Lemma 6.1(5)).
-∎
+*Proof.* By Lemma 6.1, `m < j^{14.3}/3 < Δ(n)^{14.3}/3`, so
+`n <= X(m) <= X(floor(Δ(n)^{14.3}/3))`. Each start `n <= N0` has only
+finitely many paradoxical lengths, by (H1) and Lemma 6.1(5). ∎
 
-**Examples.**
-- `D(n) = C (log n)^A` with `X(m) = m^β`, for any `A`, `β`.
-- `D(n) = n^δ` with `X(m) = m^β` and `14.3 δ β <= 1`.
+**How to read this.**
 
-R–T §6 uses `d_T(n) <= α log n` and `M_T(n) <= n^β`. Our version allows
-polynomially long delays. **This is a modest generalization of a conditional
-argument. It assumes Collatz, so it gives no progress toward proving
-Collatz.** Its value is to show what finiteness needs beyond Collatz: an orbit
-must not climb back above `n` from an odd value smaller than
-`d_T(n)^{14.3}/3`.
+- **It is R–T's own §6 argument** (`m <= n <= M_T(m) <= m^β`,
+  `j < α log n`, Cor. 4.3 with Rhin), with general functions in place of
+  `α log n` and `m^β`.
+- **(H1) contains the Collatz conjecture.** The statement is therefore
+  "Collatz plus a rate bound implies finitely many paradoxical sequences".
+  That is the converse direction of R–T Cor. 3.3. **It gives no progress
+  toward proving Collatz.**
+- **Examples.**
+  - With `Δ(n) = C (log n)^A`, (H2) is redundant. For `m > N1`,
+    `M_T(m) <= m 2^{d_T(m)} <= m 2^{C (log m)^A}`, because
+    `(3x+1)/2 <= 2x`; for `m <= N1`, `M_T(m)` is bounded by a constant. Since `m <= (C log n)^{14.3 A}/3`, this gives
+    `n <= 2^{O((log log n)^A)}`, which is eventually less than `n`.
+  - With `Δ(n) = n^δ`, (H2) is needed. `X(m) = m^β` with `14.3 δ β <= 1`
+    suffices.
+- **"Weaker than R–T" holds only as an implication.** R–T's Conjecture 6.2
+  assumes the delay bound and derives the excursion bound from it. Our
+  examples instead assume excursion bounds separately.
+- **A cruder route.** Without `m`, §2.1(iv) gives
+  `j > (log2 n − 13.3 log2 j − 1)/λ`. So delays `d_T(n) <= α log2 n` with
+  `α < 1/λ ≈ 2.71` would already imply finiteness. Observed delays are much
+  larger, so this has no practical use.
+
+**What finiteness needs beyond Collatz.** For large `n`, no odd value
+`m <= d_T(n)^{14.3}/3` on the orbit of `n` may climb back to at least `n`.
 
 ## 7. Alternative route: run-bounded finiteness (open)
 

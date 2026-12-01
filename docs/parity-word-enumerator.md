@@ -45,7 +45,8 @@ definition already excludes.
 
 ## 2. Milestone 1: every paradoxical start satisfies `n < 2^j`
 
-**Theorem 2.1 (PROVEN, conditional only on the published R–T Lemma B.1).**
+**Theorem 2.1 (PROVEN, assuming the published R–T Theorem 2.4 and Lemma B.1;
+the latter rests on Ellison 1971).**
 Let `(n, j)` be paradoxical with parity word `v`, `q` ones and `D = 2^j - 3^q`.
 Then:
 
@@ -109,7 +110,8 @@ Hence `n < 2^j`.
 - `results/phase2/start_bound_by_jq_j400.csv` checks `Bmax(j,q) < 2^j` for
   every contracting `(j,q)` with `j <= 400`.
 
-**Corollary 2.2 (PROVEN). At most one paradoxical start per word.** For a
+**Corollary 2.2 (PROVEN, same assumptions as Theorem 2.1). At most one
+paradoxical start per word.** For a
 parity word `v` of length `j`, the only possible paradoxical start is
 `n0(v)`. `v` is paradoxical if and only if `3^q < 2^j`, `n0(v) >= 3` and
 `D n0(v) <= R(v)`, equivalently `m0 := T^j(n0) >= n0`. In particular
@@ -117,8 +119,12 @@ parity word `v` of length `j`, the only possible paradoxical start is
 *Proof.* Admissible starts satisfy `n ≡ n0 (mod 2^j)` and `n < 2^j`, so
 `n = n0`. ∎
 
-**Corollary 2.3 (PROVEN).** The paradoxical words of length `j` are exactly
-the words `V_j(n)` with `3 <= n <= max_q Bmax(j,q)` and `T^j(n) >= n`. Each
+**Corollary 2.3 (PROVEN, same assumptions as Theorem 2.1).** The paradoxical
+words of length `j` are exactly the words `V_j(n)` with
+`3 <= n <= max_q Bmax(j,q)`, `3^{q(V_j(n))} < 2^j` and `T^j(n) >= n`. The
+contraction condition is necessary. Reviewer D found that without it,
+`(n, j) = (7, 5)` would be a counterexample: `T^5(7) = 20 >= 7`, but
+`V_5(7) = 11101` has `3^4 > 2^5`. The code always checked it. Each
 is determined by its first `bitlength(max_q Bmax(j,q))` letters.
 
 ### 2.1 Dependence on `q/j` (corrects the plan's exponent claim)
@@ -158,15 +164,43 @@ Every further estimate is a lower bound on `D = 2^j - 3^q`:
 paradoxical sequence satisfies `n < 2^{0.513439 j + 1.486562}`, i.e.
 `j > 1.947 log2 n - 2.9`.
 
-What this does **not** give: an upper bound on `j` in terms of `n`, or any
-finiteness statement. The bound gets weaker as `j` grows. The exponent
-about 0.5134 is attained only when `q/j` is near `log_3 2`, and it is
-sharp for this method because `D` really can be as small as about
-`2.56^q`.
+- **(iv) Sharper asymptotic exponent via Rhin (PROVEN given Rhin 1987 as
+  quoted in R–T Prop. 6.3; found by reviewer D).** For `j >= 2`, Rhin gives
+  `Λ = j ln 2 - q ln 3 >= j^{-13.3}`. Since `Λ <= 1` in the near-critical
+  case and `1 - e^{-x} >= x/2` for `0 <= x <= 1`, we get
+  `D = 2^j (1 - e^{-Λ}) >= 2^{j-1} j^{-13.3}`. (In the subcritical case
+  (i), `D > 2^{j-1}` directly.) Hence
+
+      n <= Bmax(j,q) < 2^{j-q} 3^q / D <= 2 j^{13.3} (3/2)^q < 2 j^{13.3} 2^{λ j},
+
+  with `λ = log2(3/2)/log2 3 = 0.3690702464...`. This beats the case (ii)
+  bound for every `j >= 901`. It is checked exactly
+  (`Bmax^10 2^{10q} < 2^10 j^133 3^{10q}`) for all contracting `(j,q)` with
+  `j < 1500`.
+
+**Sharpness.** Up to the polynomial factor, the exponent `λ` is the true
+growth rate of `Bmax`: near the critical ratio `D <= 2^j`, so
+`Bmax >= ((3/2)^q - 1)` roughly. Exact data:
+
+- `log2 Bmax(j,q) - λ j <= 10.07` for all contracting `(j,q)` with `j <= 3000`;
+- `log2(N_J)/J = 0.543, 0.485, 0.416, 0.373, 0.371` at `J = 27, 46, 92, 1000, 3000`.
+
+The earlier statement that the exponent 0.5134 is "sharp for this method"
+was **wrong**. 0.5134 is an artefact of the constant in Ellison's bound, and
+in practice `D` is never close to `2.56^q`.
+
+**Consequences.**
+- Every paradoxical sequence has `j > (log2 n - 13.3 log2 j - 1)/λ`, which is
+  roughly `2.71 log2 n`.
+- So if all delays satisfied `d_T(n) <= α log2 n` with `α < 1/λ ≈ 2.7095`,
+  finiteness would follow at once from `j < d_T(n)`. This is of no practical
+  use: typical delays are far longer.
+- Nothing here bounds `j` from above in terms of `n`.
 
 ## 3. Exact near-cycle criterion (joint structure of `n0` and `R`)
 
-**Theorem 3.1 (PROVEN).** Let `v` be contracting with `D = 2^j - 3^q > 0`.
+**Theorem 3.1 (PROVEN; the (⇒) direction uses inequality (*) of Theorem 2.1,
+hence R–T Thm 2.4 and Lemma B.1).** Let `v` be contracting with `D = 2^j - 3^q > 0`.
 Let `d(v)` be the least nonnegative residue of `R(v) * 3^{-q}` modulo `D`.
 This is well defined because `gcd(3, D) = 1`. Then `v` is paradoxical if
 and only if
@@ -206,12 +240,19 @@ nontrivial cycle exists. That is a well-known open problem. Simons–de Weger
 and Hercher exclude only cycles with a bounded number of odd runs; see the
 literature audit.
 
-## 4. One run of ones (PROVEN given Lemma B.1)
+## 4. One run of ones (PROVEN given Lemma B.1 and the `j <= 20` enumeration)
 
 **Proposition 4.1.** No paradoxical sequence has a parity word of the form
 `0^a 1^q 0^c` (one maximal run of ones), for any `a, c >= 0`, `q >= 1`.
-This independently re-proves R–T Remark 5.5: no acyclic paradoxical
-sequence has a single local maximum.
+
+**Attribution.** This is not new:
+- The statement is R–T Remark 5.5 / Appendix A: no acyclic paradoxical
+  sequence with a single local maximum.
+- The method is the classical one-cycle argument of Steiner (1977), later
+  developed by Simons, combined with Ellison's bound. With `a = 0` and `n`
+  the minimum of a cycle, it reduces to the non-existence of 1-cycles.
+- We include it as a self-contained check and as the base case of §7 of the
+  report.
 
 *Proof.*
 - A start realizing `v` has `n = 2^a x`. Its next `q` parities are 1
@@ -296,8 +337,9 @@ it becomes the following rule:
   remainder information.
 - For the *future* part, the factor bound `(10/9)^p` is weaker than the
   suffix bound from Theorem 2.4 almost everywhere. In particular, its
-  denominator is nonpositive for 418 of the 666 `(t, q_u)` entries at
-  `J = 36`.
+  denominator is nonpositive for 327 of the 575 `(t, q_u)` entries that
+  have an admissible extension at `J = 36` (91 further entries have no
+  admissible extension at all).
 
 ### 5.4 Complexity and measured performance (COMPUTATIONALLY VERIFIED)
 
@@ -319,16 +361,24 @@ The J = 80 row is in `docs/phase2-report.md`.
 - **Cross-checks.** The three methods (exhaustive tree, pruned tree, and a
   direct orbit scan of all `3 <= n <= N_J`) agree for every even
   `J <= 20`. The independent oracle (reviewer C) agrees for `J <= 16`.
-- **Empirical cost.** Explored nodes stay below `N_J`: the ratio
-  explored/`N_J` is 0.53, 0.44, 0.32 and 0.16 at `J = 50, 56, 64, 72`. Below depth
+- **Empirical cost.** For small `J`, explored nodes exceed `N_J` (ratio 3.2
+  at `J = 20` and 1.53 at `J = 30`). For `J >= 44` they stay below it: the
+  ratio explored/`N_J` is 0.88, 0.53, 0.44, 0.32 and 0.16 at
+  `J = 44, 50, 56, 64, 72`. Below depth
   `log2(N_J)`, surviving classes are single integers, so the pruned tree
   is a residue-class sieve: following the orbits of all integers below
   the bound, with shared prefixes. It is **not** a sub-exponential
-  algorithm. `N_J` grows like `2^{0.51 J}` near convergents of `log2 3`.
+  algorithm. By §2.1(iv), `N_J = 2^{λ J + O(log J)}` with `λ ≈ 0.369`;
+  measured `log2(N_J)/J` falls from 0.54 at `J = 27` to 0.37 at `J = 3000`.
 - **Reach.** Reaching `j = 92` would need `N_92 ≈ 3.3e11`, beyond CPython
   in this session.
 
-*What is new here:* an enumeration of all paradoxical sequences with
-`j <= J`, for all `n`, that uses only R–T Theorem 2.4. It uses no excursion
-or delay record tables and no convergence assumption. Its finite outcome is
-not new: R–T Theorem 5.3 already covers all `j <= 301,993`.
+**What this does and does not add.**
+- Completeness for all `n` with `j <= J` already follows from Theorem 2.4 by
+  a plain direct scan of `n <= N_J`. This module implements that scan too, as
+  an independent check.
+- The pruned sieve adds only a constant-factor saving. It reaches `J = 80`
+  here, short of R–T's `j = 92`.
+- Its finite outcome is not new: R–T Theorem 5.3 already covers all
+  `j <= 301,993`, using record tables for `n > 10^9`.
+- It is an independent, record-free reproduction, not an extension.

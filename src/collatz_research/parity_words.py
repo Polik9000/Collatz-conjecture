@@ -25,8 +25,8 @@ Complexity.  The exhaustive enumerator visits every word of every length up
 to ``J``: ``2^(J+1) - 1`` nodes, i.e. exponential in ``J``.  The pruned
 enumerator uses only the proven-safe rule documented in
 ``docs/parity-word-enumerator.md`` and reports explored and eliminated nodes.
-It remains exponential in ``J`` (roughly proportional to ``J`` times the
-largest admissible start bound, see the report).
+It remains exponential in ``J``: for ``J >= 44`` the measured node count is
+below ``N_J = max Bmax(j, q)``, and ``N_J = 2^(0.369 J + O(log J))``.
 """
 from __future__ import annotations
 

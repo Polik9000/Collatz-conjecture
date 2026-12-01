@@ -51,7 +51,8 @@ See `docs/phase2-report.md` for full statements, labels and the review log.
 - **Done: exact near-cycle criterion.** `v` is paradoxical iff `2^j d(v) <= R(v) - 3D`, with `D = 2^j - 3^q`. Its `d = 0` slice is the cycle equation. This is a barrier: a finiteness proof must also exclude nontrivial cycles.
 - **Done: complete enumeration for `j <= 80`.** The word enumerator finds all paradoxical sequences with `j <= 80`, for every `n`: 588 sequences. It uses only Theorem 2.4 and makes no convergence assumption. The pruning is proven safe, and node counts are reported.
 - **Closed (FAILED APPROACH): statistical and order-based pruning.** Conditional moments, partial-order ideals and harmonic-mean pruning cannot separate the near-critical words where paradoxes live. The conditional generating function is already known (Riche 2025 preprint).
-- **Conditional result.** Collatz plus `d_T(n) <= D(n)` and `M_T(m) <= X(m)` with `X(D(n)^{14.3}/3) < n` implies finiteness. This allows polynomial delays `n^δ` with `14.3 δ β <= 1`. It is weaker than the R–T §6 hypotheses but still assumes Collatz.
+- **Conditional result (routine generalization of R–T §6).** Collatz plus rate bounds on delay and excursion implies finiteness. This is the converse direction to R–T Cor. 3.3 and gives no progress toward Collatz.
+- **Sharper start bound.** Rhin gives `n < 2 j^{13.3} 2^{0.369 j}`, so `N_J = 2^{0.369 J + O(log J)}`. Every paradoxical sequence has `j` at least about `2.71 log2 n`.
 
 ### Phase 3 priorities (proposed)
 
