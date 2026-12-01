@@ -54,12 +54,32 @@ See `docs/phase2-report.md` for full statements, labels and the review log.
 - **Conditional result (routine generalization of R–T §6).** Collatz plus rate bounds on delay and excursion implies finiteness. This is the converse direction to R–T Cor. 3.3 and gives no progress toward Collatz.
 - **Sharper start bound.** Rhin gives `n < 2 j^{13.3} 2^{0.369 j}`, so `N_J = 2^{0.369 J + O(log J)}`. Every paradoxical sequence has `j` at least about `2.71 log2 n`.
 
-### Phase 3 priorities (proposed)
+### Phase 3 outcomes (December 2026)
 
-1. **Run-bounded finiteness, the analogue of m-cycle theorems.** One run of ones is PROVEN impossible (Prop. 4.1, re-proving R–T Remark 5.5). Next: two runs, then a Simons–de Weger-type argument bounding paradoxical sequences with at most `m` runs. Data: the minimum run count is 3, 6, 9, 12 at `j = 8, 27, 46, 54`.
-2. **Excursion from small minima.** A paradoxical start `n` passes through an odd `m < j^{14.3}/3` and climbs from `m` to at least `n`. Study whether the size of the near-cycle residue `d(v)` constrains this climb.
-3. **Extend the R–T verified range.** Use the extended Roosendaal delay records, after independently confirming the record list (N ≈ 4.66e19, delay 2480 < 2510).
-4. **Faster enumerator.** A C/C++ implementation of the residue sieve could reach `j = 92` (`N_92 ≈ 3.3e11`) and close the remaining group `(92,58)` independently.
+See `docs/phase3-report.md` (proofs in `docs/run-growth-bounds.md`, audit in `docs/literature-audit-phase3.md`).
+
+- **Done: run-bounded finiteness** (former priority 1), as a transfer of the Simons–de Weger / Brox cycle theory to non-periodic paradoxical windows, which is the programme proposed in R–T Remark 5.5.
+  - **P3.2 (PROVEN, elementary):** `q <= G_k log2(1 + (k+1)/Λ)`. The only new step is a two-sided split at a small interior value, with `z_0 <= z_j` in place of cyclicity.
+  - **P3.3 (PROVEN given Rhin):** finitely many paradoxical sequences with at most `k` runs, with certified `J(k)`.
+  - **P3.4 (PROVEN given Rhin):** at least about `log_θ j` runs. The coefficient is the same as in the cycle literature; no improvement is claimed.
+- **Done (COMPUTATIONALLY VERIFIED, record-free, budgeted):** exactly 38 paradoxical sequences have at most 7 runs (5 at `j = 8`, 33 at `j = 27`).
+- **Done:** the cell `(92,58)`, former priority 4, is scanned exhaustively. It contains exactly the 5 published starts.
+- **Closed (FAILED as a restriction):** near-cycle residue arithmetic (Direction A). The Phase 2 criterion is already exact. Residues carry no size information.
+- **Not achieved:** finiteness. Observed run counts grow roughly linearly in `j`, while size-only methods are capped at `log_θ j`.
+
+### Phase 4 options (honest assessment)
+
+None of these is expected to prove finiteness with current tools.
+
+1. **Linear lower bound on runs** (Phase 2 Conj. 16). This needs arithmetic of run realizations (the odd parts `y` in `z = 2^β y`) beyond anything in the cycle literature. A result would be new even for cycles. Attempt it only with a concrete arithmetic idea.
+2. **Excursion from small values.** Every paradoxical window passes through `x_s < (k+1)/Λ` and climbs back to at least `n`. Bounds on climbs from small values would close the problem, but they are as hard as strong forms of Collatz (Phase 2 §6, R–T §6).
+3. **Computation only.**
+   - A compiled scanner could extend the classification beyond 7 runs; `K = 8` needs about 6.9·10^9 steps.
+   - A verified irrationality measure for `log2 3` (primary source required) would shrink `J(k)`.
+   - These extend finite results only.
+4. **Extend the R–T verified range** with the extended Roosendaal delay records, after independent confirmation (unchanged from Phase 2).
+
+Recommendation: unless a genuinely new arithmetic invariant of run realizations is found, stop the parity-word line and reassess other routes.
 
 ## Track B — Terras's coefficient stopping time (related, not equivalent)
 
