@@ -110,14 +110,24 @@ class ChainTests(unittest.TestCase):
             self.assertGreaterEqual(cur, Z)
             prev = cur
 
-    def test_chain_dominates_max_dp(self):
-        memo = {}
-        for Z in range(1, 1 << 11):
-            ones, reach = rb.chain(Z, 4)
-            for r in range(5):
-                o, rc = rb.max_dp(Z, r, memo)
+    def test_chain_ge_relaxed_ge_exact(self):
+        """chain >= relaxed_dp >= exact_runs on Z < 2^14, r <= 5 (plan rev. 3, sec. 2)."""
+        Zmax = 1 << 14
+        for r in range(6):
+            memo = {}
+            ex_ones, ex_reach = rb.exact_runs_table(Zmax - 1, r)
+            for Z in range(1, Zmax):
+                ones, reach = rb.chain(Z, r)
+                o, rc = rb.relaxed_dp(Z, r, memo)
                 self.assertGreaterEqual(ones[r], o)
                 self.assertGreaterEqual(reach[r], rc)
+                self.assertGreaterEqual(o, ex_ones[Z], (Z, r))
+                self.assertGreaterEqual(rc, ex_reach[Z], (Z, r))
+
+    def test_exact_runs_small_cases(self):
+        # z = 2 (x = 1): run of length 1 (1 -> 2), so one 1 and reach z = 3
+        self.assertEqual(rb.exact_runs(2, 1), (1, 3))
+        self.assertEqual(rb.exact_runs(5, 0), (0, 5))
 
     def test_chain_dominates_actual_segments(self):
         # every aligned segment starting at a run start with z <= Z
@@ -137,10 +147,43 @@ class ChainTests(unittest.TestCase):
                     end = seg[-1][0] + seg[-1][1]
                     self.assertLessEqual(max(xs[t:end + 1]) + 1, reach[r])
 
-    def test_chain_bound_monotone_in_k(self):
-        for Zs in range(2, 300):
-            vals = [rb.chain_bound(Zs, k)[0] for k in range(1, 7)]
-            self.assertEqual(vals, sorted(vals))
+    def test_chain_dominates_arbitrary_aligned_intervals(self):
+        """Intervals may start inside zero-runs; the last run may be cut at j."""
+        for n in range(1, 2500):
+            j = 70
+            xs = rb.orbit(n, j)
+            w = "".join("1" if x & 1 else "0" for x in xs[:j])
+            for t in range(j):
+                if t > 0 and w[t - 1] == "1" and w[t] == "1":
+                    continue  # t inside a run: not an aligned start
+                ones_seen, runs_seen, zmax = 0, 0, xs[t] + 1
+                ones, reach = rb.chain(xs[t] + 1, 6)
+                for u in range(t, j):  # [t, u+1) aligned iff it does not cut a run, or u+1 == j
+                    if w[u] == "1":
+                        ones_seen += 1
+                        if u == t or w[u - 1] == "0":
+                            runs_seen += 1
+                    zmax = max(zmax, xs[u + 1] + 1)
+                    if runs_seen > 6:
+                        break
+                    aligned_end = (u + 1 == j) or not (w[u] == "1" and w[u + 1] == "1")
+                    if aligned_end:
+                        self.assertLessEqual(ones_seen, ones[runs_seen])
+                        self.assertLessEqual(zmax, reach[runs_seen])
+
+    def test_Q_monotone_in_k_with_Zstar_varying(self):
+        """Lemma 5.4 with Z*(j,q,k) varying in k."""
+        for j in range(2, 200):
+            for q in range(1, j):
+                if 3**q >= 2**j:
+                    break
+                vals, xs_ = [], []
+                for k in range(1, 9):
+                    Zs = rb.small_time_bound(j, q, k) + 1
+                    vals.append(rb.chain_bound(Zs, k)[0])
+                    xs_.append(Zs)
+                self.assertEqual(vals, sorted(vals), (j, q))
+                self.assertEqual(xs_, sorted(xs_), (j, q))
 
 
 class CertifiedArithmeticTests(unittest.TestCase):
@@ -158,13 +201,37 @@ class CertifiedArithmeticTests(unittest.TestCase):
         self.assertLess(rb.THETA[0], rb.THETA[1])
         self.assertLess(rb.THETA[1] - rb.THETA[0], Fraction(1, 1 << 100))
 
-    def test_rhin_thresholds(self):
-        expected_order = [160, 502, 1112, 2165]
-        for k, J in enumerate(expected_order, start=1):
+    def test_rhin_thresholds_certified_and_bracketed(self):
+        """J(k) certificate plus an independent 80-digit bracket F(J-1) < 0 < F(J)."""
+        from decimal import Decimal, getcontext
+        getcontext().prec = 80
+        ln2, ln3 = Decimal(2).ln(), Decimal(3).ln()
+        th = ln3 / ln2
+
+        def F(j, k):
+            G = sum(th**i for i in range(k))
+            return ((j * ln2 - (k + 1)) / ln3
+                    - G * (Decimal(k + 2).ln() / ln2 + Decimal(133) / 10 * Decimal(j).ln() / ln2))
+
+        expected = [160, 502, 1112, 2165, 3954, 6964, 12001, 20392]
+        for k, J in enumerate(expected, start=1):
             r = rb.certified_rhin_threshold(k)
             self.assertEqual(r["J"], J)
+            self.assertGreater(Fraction(r["certificate_F_lower_at_J"]), 0)
             self.assertGreater(rb.F_lower(J, k), 0)
-            self.assertGreaterEqual(J, r["j_mono_upper"])
+            self.assertGreaterEqual(J, Fraction(r["certificate_j_mono_upper"]))
+            self.assertLess(F(J - 1, k), 0)
+            self.assertGreater(F(J, k), 0)
+            self.assertLessEqual(rb.F_lower(J, k), F(J, k) + Decimal("1e-60"))
+
+    def test_F_lower_is_a_lower_bound_everywhere(self):
+        for k in (1, 3, 8):
+            for j in (1, 2, 5, 10, 30, 100, 1000):
+                lo = rb.F_lower(j, k)
+                true = ((j * math.log(2) - (k + 1)) / math.log(3)
+                        - sum(math.log2(3) ** i for i in range(k))
+                        * (math.log2(k + 2) + 13.3 * math.log2(j)))
+                self.assertLessEqual(float(lo), true + 1e-9, (j, k))
 
     def test_asymptotic_constant(self):
         a = rb.asymptotic_constant()
@@ -177,6 +244,8 @@ class ClassificationTests(unittest.TestCase):
         cen = census()
         for K in (1, 2, 3, 4):
             res = rb.classify_up_to_runs(K)
+            self.assertEqual(res["status"], "COMPLETE")
+            self.assertTrue(all(c["completed"] for c in res["cells"]))
             got = {(r["n"], r["j"]) for r in res["sequences"]}
             want = {(n, j) for n, j in cen if odd_runs(parity_word_of(n, j)) <= K}
             self.assertEqual(got, want, K)
@@ -185,10 +254,22 @@ class ClassificationTests(unittest.TestCase):
     def test_cell_92_58_exhaustive(self):
         k_all = min(58, 92 - 58 + 1)
         cell = [{"j": 92, "q": 58, "X": rb.small_time_bound(92, 58, k_all), "Q": 0, "forced": True}]
-        found, rec = rb.scan_cells(cell, k_all)
+        scan = rb.scan_cells(cell, k_all)
+        self.assertEqual(scan["status"], "COMPLETE")
+        found = [r for r in scan["found"] if r["q"] == 58]
         # R-T (arXiv v5) Appendix C lists exactly these starts for (92, 58)
         self.assertEqual(sorted(r["n"] for r in found), [3567, 4491, 4513, 4521, 4551])
         self.assertEqual(min(r["runs"] for r in found), 22)
+
+
+    def test_budget_is_enforced(self):
+        res = rb.classify_up_to_runs(3, budget_steps=10)
+        self.assertEqual(res["status"], "OVER_BUDGET")
+        self.assertFalse(any(c["completed"] for c in res["cells"]))
+        res = rb.classify_up_to_runs(3, max_seconds=0.0)
+        self.assertIn(res["status"], ("INCOMPLETE", "COMPLETE"))
+        if res["status"] == "INCOMPLETE":
+            self.assertFalse(all(c["completed"] for c in res["cells"]))
 
 
 class DirectionATests(unittest.TestCase):
