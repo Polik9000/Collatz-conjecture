@@ -1,0 +1,23 @@
+{
+  "range_inclusive": [
+    2,
+    1000000
+  ],
+  "tested_starting_values": 999999,
+  "first_crossing_failed_to_descend_count": 0,
+  "coefficient_time_differed_from_first_descent_count": 0,
+  "mean_coefficient_time": 3.4848594848594847,
+  "median_coefficient_time": 1,
+  "maximum_coefficient_time": 176,
+  "starting_values_with_maximum_time": [
+    626331
+  ],
+  "maximum_odd_runs_at_first_crossing": 41,
+  "starting_values_with_maximum_odd_runs": [
+    626331,
+    667375
+  ],
+  "maximum_odd_inputs_at_first_crossing": 111,
+  "coefficient_definition": "3^d_k / 2^k, with d_k the number of odd inputs in the first k shortcut steps",
+  "interpretation": "Finite verification only. This does not prove Terras's coefficient stopping time conjecture or the Collatz conjecture."
+}
