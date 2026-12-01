@@ -1,0 +1,38 @@
+{
+  "command": "/home/user/Collatz-conjecture/src/collatz_research/investigation_c.py --max-length 64 --out-dir results/phase2",
+  "git_commit_at_run": "37fdc65e888decf86a00633221ce4cd6ab5058df",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+  "parameters": {
+    "max_length": 64,
+    "exhaustive_max": 20,
+    "joint_max": 20,
+    "bound_j_max": 400,
+    "q_check_max": 3000
+  },
+  "files": {
+    "milestone1_start_bound.json": "PROVEN statement + exact finite checks",
+    "start_bound_by_jq_j400.csv": "exact Bmax table",
+    "enumeration_benchmark_exhaustive_J20.csv": "COMPUTATIONALLY VERIFIED agreement of three methods",
+    "enumeration_benchmark_pruned_J64.csv": "node counts and timings",
+    "paradoxical_sequences_complete_J64.csv": "COMPUTATIONALLY VERIFIED complete list for 1 <= j <= 64, all n",
+    "heuristic_vs_actual_J64.csv": "HEURISTIC (shown to fail)",
+    "joint_n0_R_j20.csv": "COMPUTATIONALLY VERIFIED exact counts",
+    "remainder_moments_j30.csv": "PROVEN closed forms, exact sums",
+    "tail_counts_paradox_threshold_j20.csv": "exact counts vs moment bounds"
+  },
+  "seconds_total": 63.48,
+  "summary": {
+    "paradoxical_sequences_with_j_le_max_length": 288,
+    "groups": {
+      "(8,5)": 5,
+      "(27,17)": 50,
+      "(46,29)": 231,
+      "(54,34)": 2
+    },
+    "max_start": 4611,
+    "all_starts_below_2_pow_j": true,
+    "pruned_explored_nodes": 19191955,
+    "pruned_eliminated_nodes": 9595978
+  }
+}

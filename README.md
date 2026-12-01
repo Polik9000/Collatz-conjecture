@@ -102,6 +102,20 @@ Terras's conjecture asks whether the first time the coefficient 3^d/2^k drops be
 
 A November 2026 preprint by Elias De Jesús reports that a counterexample to Terras's coefficient stopping time conjecture would require at least 82 maximal odd runs in its first-crossing word. This is a preprint, not a peer-reviewed journal article or a formal Lean verification. It does not settle the full Collatz conjecture.
 
+### Phase 2: parity words, remainders, and the infinite tail
+
+Phase 2 works with parity words rather than starting integers. Summary (details and status labels in [`docs/phase2-report.md`](docs/phase2-report.md)):
+
+- **PROVEN (using the published R–T Theorem 2.4 and Lemma B.1):** every paradoxical sequence satisfies n < 2^j. Hence each parity word has at most one paradoxical start, its canonical residue n0. No source we checked states this explicitly for all j; it is implicit in Lagarias (1985), Theorem E.
+- **PROVEN:** an exact near-cycle criterion. A word is paradoxical iff 2^j d(v) <= R(v) - 3(2^j - 3^q), where d(v) = R(v)·3^(-q) mod (2^j - 3^q). The case d = 0 is the classical cycle equation, so any finiteness proof must also exclude nontrivial cycles.
+- **COMPUTATIONALLY VERIFIED:** a word-based enumerator that is complete for all n finds exactly 588 paradoxical sequences with j <= 80. This matches the published census and uses no excursion or delay records.
+- **Known, not new:** the conditional remainder generating function (already in a 2025 preprint by S. Riche).
+- **FAILED APPROACHES:** conditional moments, partial-order ideals and harmonic-mean pruning cannot exclude the near-critical words where paradoxes occur.
+- **No proof of finiteness or of Collatz is claimed.**
+
+    python -m collatz_research.investigation_c --max-length 64 --out-dir results/phase2
+    python -m collatz_research.parity_words --max-length 80 --method pruned --out-dir results/phase2
+
 ## 5. Reproduce the original experiments
 
 Install and run tests:
@@ -128,11 +142,17 @@ All arithmetic uses Python arbitrary-precision integers. Result files can be reg
 - `src/collatz_research/terras.py` — coefficient stopping time versus first descent.
 - `src/collatz_research/paradoxical.py` — exact enumeration of paradoxical prefixes.
 - `src/collatz_research/paradoxical_bounds.py` — exact parity-word remainder and coefficient calculations.
+- `src/collatz_research/parity_words.py` — Phase 2 parity-word enumerator, start bound and near-cycle criterion.
+- `src/collatz_research/remainder_stats.py` — conditional remainder sums, generating functions and moments.
+- `src/collatz_research/investigation_c.py` — reproducible Phase 2 experiment driver.
 - `tests/` — arithmetic, residue-class, and stopping-time tests.
 - `docs/mathematics.md` — derivations and proof boundaries.
 - `docs/methodology.md` — original experiment design and interpretation.
 - `docs/prior-work.md` — literature review and novelty audit.
 - `docs/research-roadmap.md` — next questions and reproducibility plan.
+- `docs/phase2-report.md` — Phase 2 research report (results, failures, open problems, review log).
+- `docs/parity-word-enumerator.md`, `docs/remainder-generating-function.md` — Phase 2 derivations.
+- `docs/literature-audit-phase2.md` — Phase 2 literature and novelty audit.
 - `docs/notes-cs.md` — Czech project summary.
 - `results/` — finite baseline outputs.
 
