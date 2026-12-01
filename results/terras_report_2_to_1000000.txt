@@ -1,0 +1,17 @@
+TERRAS COEFFICIENT STOPPING-TIME CHECK: 2 <= n <= 1,000,000
+
+Tested starts: 999,999
+First coefficient crossing failed to descend: 0
+Coefficient time differed from first descent: 0
+Mean coefficient stopping time: 3.484859484859
+Median coefficient stopping time: 1
+Maximum coefficient stopping time: 176 (start: 626,331)
+Maximum odd runs at first crossing: 41 (starts: 626,331 and 667,375)
+Maximum odd inputs at first crossing: 111
+
+Coefficient at time k is 3^d_k / 2^k, where d_k counts the odd inputs among the first k shortcut steps. The denominator doubles after every shortcut step, whether the input is odd or even.
+
+Finite verification only. These results do not prove Terras's coefficient stopping time conjecture or the Collatz conjecture.
+
+Reproduce with:
+python -m collatz_research.terras --max-n 1000000 --out-dir results/generated/terras
