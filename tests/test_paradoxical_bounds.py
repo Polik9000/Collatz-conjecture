@@ -13,7 +13,7 @@ from collatz_research.paradoxical_bounds import (
 class ParadoxicalRemainderBoundsTests(unittest.TestCase):
     def test_published_example_7(self):
         word = parity_word_of_start(7, 8)
-        self.assertEqual(word, "11101000")
+        self.assertEqual(word, "11101001")
         self.assertEqual(coefficient_from_parity_word(word), Fraction(243, 256))
         self.assertEqual(remainder_from_parity_word(word), Fraction(347, 256))
         self.assertEqual(
