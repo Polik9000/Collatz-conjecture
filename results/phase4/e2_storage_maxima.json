@@ -1,0 +1,124 @@
+{
+  "known_transitions": 7702,
+  "orbit_windows": 999999,
+  "orbit_window_length": 200,
+  "orbit_transitions": 77139794,
+  "maxima": {
+    "known:S2_raw": {
+      "value_float": 2.192645077942396,
+      "witness": {
+        "n": 432,
+        "j": 27,
+        "i": 1,
+        "alpha": 1,
+        "beta": 2,
+        "beta2": 5,
+        "y": 7,
+        "y2": 1,
+        "floor3": 1,
+        "floor2": 7,
+        "next_may_be_even": false
+      }
+    },
+    "known:S2_minus_log2_beta": {
+      "value_float": 1.1926450779423958,
+      "witness": {
+        "n": 432,
+        "j": 27,
+        "i": 1,
+        "alpha": 1,
+        "beta": 2,
+        "beta2": 5,
+        "y": 7,
+        "y2": 1,
+        "floor3": 1,
+        "floor2": 7,
+        "next_may_be_even": false
+      }
+    },
+    "known:S3_raw": {
+      "value_float": 6.339850002884624,
+      "witness": {
+        "n": 1566,
+        "j": 46,
+        "i": 1,
+        "alpha": 7,
+        "beta": 4,
+        "beta2": 5,
+        "y": 49,
+        "y2": 1,
+        "floor3": 1,
+        "floor2": 49,
+        "next_may_be_even": false
+      }
+    },
+    "known:S3_minus_log2_gap": {
+      "value_float": 2.7548875021634682,
+      "witness": {
+        "n": 1566,
+        "j": 46,
+        "i": 1,
+        "alpha": 7,
+        "beta": 4,
+        "beta2": 5,
+        "y": 49,
+        "y2": 1,
+        "floor3": 1,
+        "floor2": 49,
+        "next_may_be_even": false
+      }
+    },
+    "orbits:S2_raw": {
+      "value_float": 6.0,
+      "witness": {
+        "n": 4095,
+        "j": 200,
+        "run_start": 16,
+        "beta": 12,
+        "alpha": 4,
+        "beta2": 6,
+        "y": 1,
+        "y2": 519
+      }
+    },
+    "orbits:S2_minus_log2_beta": {
+      "value_float": 2.415037499278844,
+      "witness": {
+        "n": 4095,
+        "j": 200,
+        "run_start": 16,
+        "beta": 12,
+        "alpha": 4,
+        "beta2": 6,
+        "y": 1,
+        "y2": 519
+      }
+    },
+    "orbits:S3_raw": {
+      "value_float": 9.999959280295991,
+      "witness": {
+        "n": 4095,
+        "j": 200,
+        "run_start": 16,
+        "beta": 12,
+        "alpha": 4,
+        "beta2": 6,
+        "y": 1,
+        "y2": 519
+      }
+    },
+    "orbits:S3_minus_log2_gap": {
+      "value_float": 6.67803118540863,
+      "witness": {
+        "n": 4095,
+        "j": 200,
+        "run_start": 16,
+        "beta": 12,
+        "alpha": 4,
+        "beta2": 6,
+        "y": 1,
+        "y2": 519
+      }
+    }
+  }
+}

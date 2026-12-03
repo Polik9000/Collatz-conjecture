@@ -1,0 +1,6 @@
+{
+  "known_checked": 593,
+  "windows_checked": 131054,
+  "jmax": 16,
+  "exhaustive": "every n in [1, 2^j) for every j <= 16"
+}
