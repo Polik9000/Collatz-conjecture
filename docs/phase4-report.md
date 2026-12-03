@@ -15,28 +15,20 @@ deriving a linear lower bound on the number of runs from the arithmetic of the
 run realizers, **FAILED**. The failure is now precise. Three results explain
 it:
 
-1. **Congruences carry no information.** Combining the congruences
-   `mod 3^{β_i}` over any number of runs gives exactly the classical
-   statement that a parity word fixes `T^j(n) mod 3^q`, and every word is
-   realized. So congruences alone cannot exclude any word (Theorem 2.1,
-   Corollary 2.3).
-2. **Local arithmetic hits a barrier.** Each run transition is a linear form
-   in four logarithms, which yields genuine arithmetic restrictions
-   (Lemma 3.1, Proposition 3.2). But combined with size, per-run Baker bounds
-   give no visible gain over Phase 3's `log_θ j` run bound for
-   `k ≤ 10^{12}`, and at most a `6.6·10^{−13}` relative gain in the
-   coefficient asymptotically (Proposition 5.6). Even the strongest
-   plausible local statement, the "storage" conjecture S2, gives only a
-   factor 2: `k ≳ 2 log_θ j` (Theorem 5.3, a proven implication). From size
-   plus storage alone, nothing more follows (Proposition 5.5).
-3. **Run counts look typical.** The run counts of all 593 known paradoxical
-   words are typical for random words with the same `(j, q)`. None lies in
-   the lower 12% tail. So run counts are not what distinguishes paradoxical
-   words.
+1. **Ordinary realization.** Every word has a positive realizer satisfying
+   all run congruences. A restriction specific to paradoxical words would
+   require an additional hypothesis (Theorem 2.1, Corollary 2.3).
+2. **Relaxed chains.** The storage assumptions S2/S3 and the size inequality
+   admit geometric growth at rate `√θ` (Proposition 5.5). The two fixed-
+   coefficient Baker-shaped inequalities of Proposition 5.6 admit growth
+   even closer to the size-only rate. Neither construction verifies the
+   exact run recurrence on an integer Collatz orbit.
+3. **Finite run-count data.** Among the 593 known paradoxical sequences,
+   the smallest inclusive lower-tail probability for run count among words
+   with the same `(j,q)` is about 11.56%.
 
-**Recommendation:** stop the parity-word/run-count line. Any finiteness proof
-must control the simultaneous smallness of the 2-adic and 3-adic residues of
-a word, not its run structure.
+**Recommendation:** close this run-count approach. Simultaneous smallness
+of two residues of the same word remains a question in the exact criterion.
 
 ## 1. Research question
 
@@ -55,16 +47,16 @@ give more than `log`. The Phase 4 question (plan §3, Q\*):
 | # | Result | Label | Novelty (see audit) | Where |
 |---|---|---|---|---|
 | 1 | Exact run-realizer model: necessary and sufficient conditions, boundary cases, integer paradox test | PROVEN | KNOWN in substance | proofs §1 |
-| 2 | Congruence completeness: 3-adic endpoint class, backward construction, realizer progression `y_i(t) = y_i(0) + t·3^{Q_i}2^{J_i}`, `t = 0` on paradoxes | PROVEN | KNOWN in substance (parity-vector bijection; 3-adic backward class) | §2 |
-| 3 | Question A: congruences alone exclude no word | PROVEN | consequence of 2 | §2 |
+| 2 | Congruence completeness (the paradoxical-start assertion uses the Phase 2 start bound): 3-adic endpoint class, backward construction, realizer progression `y_i(t) = y_i(0) + t·3^{Q_i}2^{J_i}`, `t = 0` on paradoxes | PROVEN | KNOWN in substance (parity-vector bijection; 3-adic backward class) | §2 |
+| 3 | Question A: ordinary realization congruences exclude no word | PROVEN | consequence of 2 | §2 |
 | 4 | Per-run linear form `0 < Γ_i < min((2^α−1)/(3^βy), 2^{1−β'}/y')`; exact valuations; 2- and 3-adic floors | PROVEN | the 3-adic one-sided use is PARTLY KNOWN (rStation 206 Lemma 4.2, unrefereed); the archimedean four-log form was not found | §3 |
 | 5 | `β_{i+1} < 1 + 1.73·10^{13}(1+ln B)A_iA_{i+1}` | CONDITIONAL (Matveev, in the form of Bugeaud–Mignotte–Siksek Thm 9.4) | routine application; vacuous for `j ≤ 4·10^{11}` | §3 |
 | 6 | Naive storage `β_{i+1} ≤ log2 y_i + C` is false; a `log β` term is needed (explicit 2- and 3-adic families) | PROVEN | — | §3 |
 | 7 | S3 ⇒ S2 | PROVEN | — | §4 |
 | 8 | Storage S2/S3 with `ε = C log j` | CONJECTURED | data: 77M transitions | §4 |
-| 9 | S2 ⇒ `q < 14.01·θ^{k/2}(log2 Z* + ε)`; with Rhin, `k ≥ 2 log_θ j − 2 log_θ log2 j − O(1)` | PROVEN implication; CONDITIONAL on S2 + Rhin | new as a statement; factor 2 over P3.4 | §5.2 |
+| 9 | S2 ⇒ `q < 14.01·θ^{k/2}(log2 Z* + ε)`; with Rhin, `k ≥ 2 log_θ j − 2 log_θ log2 j − O(1)` | PROVEN implication; CONDITIONAL on S2 + Rhin | factor 2 over P3.4 | §5.2 |
 | 10 | Storage barrier: S2 + S3 + size admit chains with `q ≍ θ^{k/2}` (inference barrier for those inputs only) | PROVEN | — | §5.3 |
-| 11 | Baker barrier: per-run linear forms + size admit chains with growth `θ(1 − 3·10^{−13})`; coefficient exactly 1 only sketched | PROVEN for those inputs | — | §5.3 |
+| 11 | Baker barrier: the stated fixed-coefficient inequalities and size admit relaxed chains with growth rate `ρ > θ(1 − 3.1·10^{−13})`; coefficient exactly 1 only sketched | PROVEN for those inputs | — | §5.3 |
 | 12 | Run counts of the 593 known words are typical for `(j,q)` | COMPUTATIONALLY VERIFIED (exact percentiles) | — | §4 below |
 | 13 | Linear run bound via realizer arithmetic | **FAILED** | — | §5 below |
 
@@ -99,7 +91,7 @@ with Phase 3's two-sided split this gives Theorem 5.3.
 
 ## 4. Experiments
 
-All arithmetic is exact. Floats appear only in descriptive columns. Command:
+Orbit and witness integers are exact. E2 ranks candidate defects using floating-point logarithms. Command:
 
     PYTHONPATH=src python -m collatz_research.run_realizers --out-dir results/phase4
 
@@ -112,18 +104,19 @@ experiments ran.
 | # | Scope | Exhaustive? | Outcome |
 |---|---|---|---|
 | E1 | all 593 known sequences; every window `(n, j)` with `1 ≤ n < 2^j`, `j ≤ 16` (131,054 windows with `q ≥ 1`) | yes, for that scope | Theorems 1.1 and 2.1 hold: decomposition, reconstruction, endpoint formula, 3-adic class, backward start and progression. No mismatch |
-| E2 | storage defects: 7,702 transitions of the known sequences; 77,139,794 transitions of all windows `n < 10^6`, `j = 200` | yes, for that scope | table below |
+| E2 | storage defects: 7,702 transitions of the known sequences; 77,139,794 transitions into complete runs in windows `n < 10^6`, `j = 200` | yes, for that scope | table below |
 | E3 | least 3-adic floor `f_3(α,β,β')` for `β ≤ 40`, `α ≤ 20`, `β' ≤ bitlength(3^β)+1` | yes | `f_3 ≥ 3^β·2^{−14.42}` throughout |
 | E4 | relaxed chains from `L_1 = 20`, 24 runs | exact check | the storage chain satisfies size, S2 (`ε=0`) and S3 (`ε=1`), with `q = 7,652`; the size-only chain has `q = 2,071,751` |
 | E5 | exact run-count percentiles of the 593 known words among all words with the same `(j, q)` | exact | table below |
 
-**E2: storage defects** (maxima, in bits; floats descriptive; witnesses in
-the JSON):
+**E2: storage defects.** The orbit scan omits transitions into a final run
+extending past the window end. Values below are floating-point maxima
+rounded to two decimals. The JSON gives exact witness integers.
 
 | sample | `β'−log2 y` | `β'−log2 y−log2 β` | `θβ−log2 y'` | `θβ−log2 y'−log2(α+β')` |
 |---|---|---|---|---|
 | known paradoxical | 2.19 (`n=432, j=27`) | 1.19 | 6.34 (`n=1566, j=46`) | 2.76 |
-| all windows `n<10^6`, `j=200` | 6.00 (`n=4095`) | 2.42 | 10.00 (`n=4095`) | 6.68 |
+| complete runs in windows `n<10^6`, `j=200` | 6.00 (`n=4095`) | 2.42 | 10.00 (`n=4095`) | 6.68 |
 
 The extreme orbit witness is `n = 2^{12} − 1`: a run of 12 ones with `y = 1`,
 then `α = 4` and `y' = 519 < 3^{12}`.
@@ -151,8 +144,8 @@ same `(j, q)`. Exact formula: `#{K = k} = C(q−1,k−1)·C(j−q+1,k)`.
 | (73,46) | 56 | 17–22 | 17.64 | 0.469 | 0.974 |
 | (92,58) | 5 | 22–25 | 22.07 | 0.575 | 0.861 |
 
-- No known paradoxical word lies below the 11.6th percentile of its run-count
-  distribution.
+- The smallest inclusive lower-tail probability is exactly
+  `15338536/132713007` (about 11.56%).
 - 286 of 593 lie above the median.
 - The mean of `k/E[K]` is 1.04 (range 0.79–1.44).
 
@@ -161,25 +154,17 @@ exactly what random words with `q ≈ j/θ` have: `E[K] ≈ q(j−q)/j ≈ 0.23j
 
 ## 5. Failed approaches and why
 
-1. **Combining congruences across runs (Question A).** FAILED, by theorem:
-   the congruences are equivalent to one residue class modulo `3^q`, or
-   modulo `2^j` forward, and every class is realized (Corollary 2.3).
-2. **Lower bounds on realizers from Baker theory (Question B).** The bound
-   exists (Proposition 3.2) but is vacuous for `j ≤ 4·10^{11}`. Combined
-   with size it changes the `log_θ` coefficient by at most a relative
-   `6.6·10^{−13}` (Proposition 5.6). FAILED as a route to anything beyond
-   `log`.
-3. **Linear run lower bound (Question C).** FAILED. Every local mechanism we
-   could formulate, including the conjectural optimum S2/S3, permits
-   geometric run growth at rate at least `√θ` (Proposition 5.5). A linear
-   bound would need a global statement about orbits that pass through a
-   small value `x_s ≤ Z*` and climb back. That is a statement about
-   pseudo-randomness of parities along a specific orbit, which is
-   Collatz-hard.
+1. **Combining congruences across runs (Question A).** FAILED for ordinary
+   realization: every word has a positive realizer (Corollary 2.3).
+2. **Baker constraints (Question B).** Proposition 3.2 is vacuous for
+   `j ≤ 4·10^{11}`. For the two fixed-coefficient inequalities and size,
+   the relaxed witness in Proposition 5.6 limits the possible relative
+   coefficient improvement to less than `6.7·10^{−13}` for the stated `K`.
+3. **Linear run lower bound (Question C).** FAILED using the size and
+   storage inequalities. A relaxed chain with geometric run growth at rate
+   `√θ` satisfies all three inequalities (Proposition 5.5).
 4. **Uniform-in-`k` obstruction (Question D).** The two-step lemma is
-   uniform in `k`, and so are the barriers. No uniform obstruction stronger
-   than `θ^{k/2}` growth was found, and the barriers show none exists among
-   local constraints.
+   uniform in `k`. Its leading exponent is attained in the relaxed model.
 
 **Prediction check.** The plan predicted, before any computation, that the
 main line would end as "a barrier theorem plus a modest conditional local
@@ -189,32 +174,25 @@ and E4 found no local obstruction to `√θ` growth.
 
 ## 6. What a linear run bound would need, and why even that is not enough
 
-- **Needed for `k ≥ cj − C`.** A theorem that orbit segments starting below
-  `Z* ≤ poly(j)` have parity words with a positive density of runs. Every
-  argument based on sizes, congruences or local linear forms is blocked
-  (§§2, 5 of the proofs).
-- **Why it would not give finiteness.** In every exact criterion for paradox
-  (the gain identity, Phase 3 P3.1 `Λ < Σ_r 1/x_{ε_r} ≤ (k+1)/x_min`, and
-  the Phase 2 near-cycle criterion), the run count enters only as an upper
-  bound on the available gain. More runs never contradicts paradox. A linear
-  lower bound becomes useful only together with an **upper** bound
-  `k ≤ c'j`, `c' < c`, on paradoxical windows. E5 shows that known
-  paradoxical words have typical run counts, so no such upper bound is
-  plausible.
-- **Conclusion.** The run count is not the invariant that separates
-  paradoxical words from the rest.
+- A bound on the density of runs in orbit segments that start at a small
+  term and return above the initial value would use information absent from
+  the relaxed chains. The exact transition recurrence is another potential
+  source of constraints.
+- In the Phase 3 gain estimate `Λ < Σ_r 1/x_{ε_r} ≤ (k+1)/x_min`, a lower
+  bound on `k` alone yields no contradiction. An incompatible upper bound
+  on `k` would be one way to make progress.
 
 ## 7. Limitations
 
 - The storage conjectures S2/S3 are supported by data on finite ranges only.
-  Theorem 5.3 is conditional on S2 and on Rhin's bound (used as quoted in
-  R–T Prop. 6.3; not read in the original).
+  Theorem 5.3 proves an implication from the stated transition inequalities.
+  Corollary 5.4 also uses Rhin’s estimate as quoted in R–T Prop. 6.3.
 - Proposition 3.2 depends on Matveev's theorem as stated in the secondary
   literature. Access is recorded in the audit. The Yu-based 3-adic analogue
   is stated only qualitatively.
 - The barriers (Propositions 5.5, 5.6) concern inference from stated
-  inequalities. They do not exclude a cleverer global argument; they show
-  that such an argument must be global.
+  inequalities. Their witnesses need not satisfy the exact run recurrence
+  or the realizer floors.
 - E2 covers windows of length 200 from `n < 10^6`; E3 covers `β ≤ 40`.
 - The manifest records an uncommitted working tree (§4).
 

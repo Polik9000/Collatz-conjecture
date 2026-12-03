@@ -166,29 +166,24 @@ word of length `j` with `q` ones. Put `c_v = R(v)·2^{−j} mod 3^q`.
 - From (b) of Theorem 1.1: `y_{i+1} ≡ (2^{α_i} − 1)·2^{−(α_i+β_{i+1})}` (mod
   `3^{β_i}`).
 - From Theorem 2.1(c): `y_{i+1}` is fixed modulo `3^{Q_{i+1}}` by the
-  runs before it, and `y_i` is fixed modulo `2^{J_i}` by the steps after it.
-- Iterating the per-run congruences gives nothing beyond this. Each one is a
-  consequence of the single class in (a)–(c), and conversely the classes in
-  (c) are obtained by composing them (proof of (b)).
+  prefix up to its start together with its length `β_{i+1}` (divide
+  the shifted start by `2^{β_{i+1}}`), and `y_i` is fixed modulo
+  `2^{J_i}` by the subsequent steps and its own length.
+- All these congruences hold along the common progression of Theorem 2.1(c).
+  The exact recursion gives a common parameter for all coordinates; imposing
+  only the individual congruences modulo `3^{β_i}` does not enforce it.
 
-**Corollary 2.3 (Question A answered in the negative; PROVEN).** Every
-parity word is realized by infinitely many positive integers. Hence **no set
-of valid (necessary) congruence conditions on run realizers, however
-combined, excludes any parity word.** The question answered is Question A:
-whether combining the run congruences modulo `3^{β_i}` restricts realizable
-or paradoxical words beyond size bounds. A restriction on paradoxical words must also use size. The
-exact size-plus-congruence criterion is already Phase 2's
-`2^j d(v) ≤ R(v) − 3D`.
+**Corollary 2.3 (PROVEN).** Every parity word is realized by infinitely many
+positive integers. Consequently any congruences necessary for **ordinary
+realization**, even imposed jointly, admit at least one realizer for every
+word. This leaves open restrictions specific to paradoxical realizers.
 
-**What remains of Question A.** For a paradoxical word both residues are
-tiny: `n = n_0 < 2^{0.37j+O(log j)}` (Rhin) in its class modulo `2^j`, and
-`x_j` is small compared with `3^q`. By the gain identity and Phase 3
-Lemma 2.2, `z_j/z_0 < e^{ζ} ≤ e^{k+1}`. In all 593 known cases
-`x_j < 0.107·3^q`, so `x_j` is the least positive element of its class
-modulo `3^q`.
-Restricting paradoxical words is therefore the problem of **simultaneous
-smallness of the 2-adic and 3-adic residues** of one word. It is not a
-problem of combining congruences.
+For paradoxical words the Phase 2 near-cycle criterion includes the size
+inequality `2^j d(v) ≤ R(v) − 3D` in the contracting regime. The Phase 2
+start bound gives `n = n_0 < 2^{0.37j+O(log j)}` using Rhin. In all 593
+known cases `x_j < 0.107·3^q`, so those endpoints are the least positive
+members of their classes. This finite observation motivates studying
+simultaneously small residues of the same word.
 
 ## 3. Per-run linear forms and realizer floors (L3)
 
@@ -228,26 +223,26 @@ For every internal transition,
     β_{i+1} < 1 + 1.73·10^{13} · (1 + ln B) · A_i · A_{i+1},
     B = max(α_i + β_{i+1}, β_i),   A_r = max(ln y_r, 0.16).
 
-*Proof.* `Γ_i ≠ 0` is a linear form in the logarithms of the four positive
-rationals `2, y', 3, y` with integer coefficients bounded by `B`. Matveev's
-bound, with `D = 1` and `n = 4`, is
-`ln|Γ| > −1.4·30^7·4^{4.5}·(1+ln B)·A(2)A(3)A(y)A(y')`, where `A(2) = ln 2`
-and `A(3) = ln 3`. By Lemma 3.1(b), `ln Γ_i < (1 − β')ln 2`. Divide by
-`ln 2` and use `1.4·30^7·4^{4.5}·ln 3 < 1.73·10^{13}`.
+*Proof.* Apply the real case of Bugeaud–Mignotte–Siksek, Theorem 9.4
+(their explicit form of Matveev), to the product minus one
+`Λ = 3^β y · 2^{−(α+β′)} (y′)^{−1} − 1`. The rational bases are positive,
+the field degree is `D = 1`, and the absolute exponents are at most `B`.
+For each positive integer base `u`, its logarithmic height is `ln u` and
+we may take `A(u) = max(ln u, 0.16)`. The recurrence gives
 
-If `y = 1` or `y' = 1`, the form has fewer terms. Matveev with `n = 3` or
-`n = 2` gives a smaller constant, which the stated bound dominates
-(`30^6·3^{4.5} < 0.16·30^7·4^{4.5}`). ∎
+    0 < |Λ| = (2^α − 1)/(2^{α+β′} y′) < 2^{−β′}.
 
-*Constants.* The bound used is Matveev's theorem in the form of
-Bugeaud–Mignotte–Siksek, Thm 9.4: real case,
-`log|Λ| > −1.4·30^{n+3} n^{4.5} D^2(1+log D)(1+log B)A_1⋯A_n`. That form was
-read at source; Matveev's own Thm 2.1 was also read (see the audit). A
-one-sided 3-adic per-run bound via Bugeaud–Laurent already appears in
-rStation paper 206, Lemma 4.2 (unrefereed). The 3-adic analogue
-uses Yu's `p`-adic bound with Lemma 3.1(d). It gives
-`β_i ≤ v3(2^{α_i} − 1) + C_Yu·α_i·(1 + ln B)·A_{i+1}`, with a constant of
-similar size. This is CONDITIONAL on Yu and is recorded only qualitatively.
+Thus `Λ ≠ 0` as required. The theorem gives
+`ln|Λ| > −1.4·30^7·4^{4.5}(1+ln B)(ln 2)(ln 3)A_i A_{i+1}`.
+After division by `ln 2` the constant
+`1.4·30^7·4^{4.5}·ln 3 < 1.73·10^{13}` gives the stated result, even
+without the additive 1. If a base `y` or `y′` equals 1, omit it. At each
+omission the constant decreases by more than the removed factor 0.16:
+`30^{r+2}(r−1)^{4.5} < 0.16·30^{r+3}r^{4.5}` for `r=3,4`. ∎
+
+Lemma 3.1(d) suggests an analogous application of a 3-adic logarithm
+estimate. No explicit specialization of Yu's theorem is used below.
+See the literature audit for related one-sided work.
 
 **Remark 3.3 (vacuity).** In Proposition 3.2 the right side exceeds
 `1.73·10^{13}·0.0256 > 4·10^{11}`. Since `β_{i+1} ≤ j`, the bound says
@@ -267,6 +262,9 @@ families).**
   `α = 1`: `y` is an odd integer because `ord_{3^β}(2) = 2·3^{β−1}`. Here
   `θβ − log2 y' = θβ` is unbounded, while `θβ ≤ θ(log3 β' + 1)`.
 
+In (a) the least exponent is at most the order of 3 modulo `2^{m+1}`, hence
+`β ≤ 2^m`. The gap `β′−log2 y ≥ m−log2 5 ≥ log2 β−log2 5` occurs
+for unbounded `β` (each fixed `5·3^β+1` has finite valuation).
 So any "storage" inequality of the form `β_{i+1} ≤ log2 y_i + C` or
 `θβ_i ≤ log2 y_{i+1} + C` is **false** in general. A logarithmic term in
 `β` is necessary.
@@ -292,18 +290,18 @@ valuation is about `log2(BY)` up to `O(log log)`. The same count applies
 `z`). So `β_{i+1} + log2 y_{i+1} ≤ θβ_i + log2 y_i`. Substituting
 `log2 y_{i+1} ≥ θβ_i − ε` gives the claim. ∎
 
-**Evidence (COMPUTATIONALLY VERIFIED, exact data; floats are descriptive).**
+**Evidence (COMPUTATIONALLY VERIFIED, finite sample).** Counts and witness integers are exact. E2 ranks candidate defects by floating-point logarithms. Its orbit scan omits a transition when the next run extends beyond the window end.
 `results/phase4/e2_storage_maxima.json`:
 
 | sample | transitions | max `β'−log2 y` | max `β'−log2 y−log2 β` | max `θβ−log2 y'` | max `θβ−log2 y'−log2(α+β')` |
 |---|---|---|---|---|---|
 | 593 known paradoxical | 7,702 | 2.19 | 1.19 | 6.34 | 2.76 |
-| all windows `n < 10^6`, `j = 200` | 77,139,794 | 6.00 | 2.42 | 10.00 | 6.68 |
+| complete runs in windows `n < 10^6`, `j = 200` | 77,139,794 | 6.00 | 2.42 | 10.00 | 6.68 |
 
 E3 (`e3_min_floor3.csv`): for every `β ≤ 40`, `α ≤ 20` and
 `β' ≤ bitlength(3^β)+1`, the 3-adic floor satisfies `f_3 ≥ 3^β·2^{−14.42}`.
 So in the size-extremal regime, a run of length `β ≤ 40` forces the next
-realizer to carry at least `θβ − 14.42` bits. This is a finite statement.
+realizer to carry at least `θβ − 14.42` bits. The 40 integer minima satisfy `2^721 f_3^50 ≥ 3^{50β}`, which certifies the rounded bound.
 
 ## 5. What storage would buy, and that it buys no more (L4)
 
@@ -367,13 +365,16 @@ and their transitions are internal transitions of the window.
   ≤ (2θ/(θ−1))(θ + 1)·θ^{k/2}·A`. ∎
 
 **Corollary 5.4 (CONDITIONAL on S2 with `ε = C log2 j`, and on Rhin).**
-- `2^j/D = 1/(1 − e^{−Λ}) < 1/Λ + 1`, and Rhin gives `Λ ≥ j^{−13.3}`. So
+- Write `Λ = j ln 2 − q ln 3 > 0`. For `j ≥ 2`, Rhin as quoted in
+  R–T Prop. 6.3 applies with height `max(j,q) = j`. Then `2^j/D = 1/(1 − e^{−Λ}) < 1/Λ + 1`, and Rhin gives `Λ ≥ j^{−13.3}`. So
   `2^j/D < j^{13.3} + 1`, hence `Z* ≤ (k+1)(j^{13.3}+1) + 1 ≤ 4j^{14.3}` for
   `j ≥ 3` (using `k + 1 ≤ j`), and `log2 Z* ≤ 14.3 log2 j + 2`. (An earlier
   draft wrote `2^j/D < 1/Λ`. That is false, since `Λ > D/2^j`; corrected
   after review.)
 - Also `q > (j ln 2 − (k+1))/ln 3` (Phase 3 Prop. 3.1(a)).
-- Hence
+- If `k+1 ≥ j ln 2/2`, the desired logarithmic lower bound holds for
+  all sufficiently large `j`. Otherwise `q > j ln 2/(2 ln 3)`, so
+  Theorem 5.3 gives `θ^{k/2} ≫_C j/log2 j`. Taking logarithms gives
 
       k  ≥  2 log_θ j − 2 log_θ log2 j − O_C(1).
 
@@ -384,7 +385,7 @@ still logarithmic.
 ### 5.3 Barriers
 
 Call a sequence `(β_i, ℓ_i)` with real `ℓ_i ≥ 0` a **relaxed chain** if it
-satisfies Lemma 5.1(ii), i.e. `β_{i+1} + ℓ_{i+1} ≤ θβ_i + ℓ_i`. These are the
+satisfies Lemma 5.1(ii), i.e. `β_{i+1} + ℓ_{i+1} ≤ θβ_i + ℓ_i`. Here the run lengths are allowed to be real. These are the
 only size facts that the forward chains of Phase 3 and of §5.1 use.
 
 **Proposition 5.5 (storage barrier; PROVEN).** Fix `b > 0`. The chain
@@ -404,7 +405,7 @@ size, S2 (`ε = 0`) and S3 (`ε = 1`) in exact integer arithmetic. From
 the size-only chain from `β_1 = 20` has `q = 2,071,751`
 (`results/phase4/e4_relaxed_chains.csv`).
 
-**Proposition 5.6 (Baker barrier; PROVEN for the stated range).** Let `K > 0`. The chain
+**Proposition 5.6 (fixed-coefficient barrier for relaxed chains; PROVEN).** Let `K > 0`. The chain
 `β_i = bρ^i`, `ℓ_i = γβ_i` with `γ = θ/K` and `ρ = (θ+γ)/(1+γ)` satisfies:
 - Lemma 5.1(ii), with equality;
 - the 2-adic Baker-shape constraint `β_{i+1} ≤ K·ℓ_i`;
@@ -414,18 +415,22 @@ Moreover `ρ = θ(K+1)/(K+θ) = θ(1 − (θ−1)/(K+θ))`.
 
 *Relation to Proposition 3.2.* `A_y ≥ ln 2·ℓ_i` and `A_{y'} ≥ 0.16`. So
 every chain with `β_{i+1} ≤ Kℓ_i` and
-`K = 0.16·ln 2·1.73·10^{13} ≈ 1.9·10^{12}` also satisfies the Matveev bound
-of Proposition 3.2. The 3-adic Yu-shape bound is handled in the same way,
-with `α_i = 1`. For this `K`, `ρ/θ = 1 − (θ−1)/(K+θ) > 1 − 4·10^{−13}`. Over
-any `k ≤ 10^{12}` runs, the chain's ones therefore match the size-only
-growth up to a factor `e^{−0.4}`.
+`K = 0.16·ln 2·1.73·10^{13} ≈ 1.9·10^{12}` satisfies the numerical
+inequality of Proposition 3.2 when its height expressions are evaluated at
+`y=2^{ℓ_i}, y′=2^{ℓ_{i+1}}` and `B ≥ 1`. The reverse constraint in the
+proposition is an explicitly assumed Baker-shaped inequality; the choice
+of this same `K` for it is independent of Yu's theorem.
 
-**What this proves.**
-- For `k ≤ 10^{12}` runs, per-run Matveev/Yu bounds together with size give
-  no visible improvement over the size-only chain.
-- Asymptotically, the fixed-`K` chain leaves room for a leading coefficient
-  of at most `1/ln ρ = (1 + 6.6·10^{−13})/ln θ`. That is a negligible
-  improvement, but not provably none.
+**What this proves.** Normalize both real chains to the same initial run
+length. Put `δ = (θ−1)/(K+θ)`, so `ρ/θ = 1−δ`. We have `0 < δ < 3.1·10^{−13}`
+(using `1.5849 < θ < 1.5850` and `0.6931 < ln 2 < 0.6932`).
+For `k ≤ 10^{12}`, every run length in the witness is at least
+`exp(−0.4)` times its counterpart growing at rate `θ`, since
+`ln(1−δ) ≥ −δ/(1−δ)`. The same bound holds for the sum of the run lengths.
+For fixed `K`, `q ≍ ρ^k`. Relative to `1/ln θ`, the coefficient
+`1/ln ρ` exceeds it by a fraction `−ln(1−δ)/ln ρ < 6.7·10^{−13}`
+(using `δ < 3.05·10^{−13}` from the same enclosures and `ln ρ > 0.46`).
+These limits concern the two displayed constraints and size.
 
 **Remark (not proved here).** Letting `K_i = K(1 + ln B_i)` grow along the
 chain, as Matveev's `(1 + ln B)` factor allows, should give `ρ_i → θ` and
@@ -443,9 +448,10 @@ suggested by the reviewer.
 the stated inequalities. They do not assert that integer orbits realizing
 these chains exist. Whether actual orbits can follow near-geometric run
 growth from a small value is exactly the open, Collatz-type question.
-- Corollary 2.3 shows it cannot be settled by valid congruence conditions.
+- Corollary 2.3 shows ordinary realization congruences admit every word.
 - Propositions 5.5–5.6 show it cannot be settled by the inequalities of
-  Lemma 5.1 together with S2/S3 and per-run linear-form bounds alone.
+  Lemma 5.1 paired with S2/S3 (5.5) or with the two fixed-coefficient
+  inequalities (5.6), respectively.
 - The barriers do **not** cover the exact recurrence of Theorem 1.1(b). That
   is an exact characterization, and with size it reproduces Phase 2's exact
   criterion. Nor do they cover the realizer floors of Lemma 3.1(e): the
@@ -465,7 +471,7 @@ growth from a small value is exactly the open, Collatz-type question.
 | 3.2 | `β_{i+1} < 1 + 1.73·10^{13}(1+ln B)A_iA_{i+1}` | CONDITIONAL on Matveev; vacuous for `j ≤ 4·10^{11}` |
 | 3.4 | naive storage fails; log term necessary | PROVEN (explicit families) |
 | 4.1 | S3 ⇒ S2 | PROVEN |
-| S2, S3 | storage with `ε = C log j` | CONJECTURED (77M transitions: defects ≤ 6.0 / 10.0 bits) |
+| S2, S3 | storage with `ε = C log j` | CONJECTURED (E2 gives finite numerical evidence) |
 | 5.3/5.4 | S2 ⇒ `k ≥ 2 log_θ j − 2 log_θ log2 j − O(1)` | PROVEN implication; CONDITIONAL on S2 (+ Rhin) |
 | 5.5 | storage barrier: from size + S2 + S3 alone, nothing beyond factor 2 | PROVEN (for those inputs) |
-| 5.6 | Baker barrier: no visible gain for `k ≤ 10^{12}`; asymptotic coefficient gain `≤ 6.6·10^{−13}` | PROVEN (for those inputs); coefficient exactly 1 only sketched |
+| 5.6 | Baker barrier: no visible gain for `k ≤ 10^{12}`; asymptotic coefficient gain `< 6.7·10^{−13}` | PROVEN (for those inputs); coefficient exactly 1 only sketched |

@@ -22,7 +22,7 @@ against that corpus before external use.
 |---|---|
 | Theorem 1.1: run recurrence and `z = 2^β y` model | **KNOWN** (Simons–de Weger §2.1 "chain equation" for cycles; Hercher Lemma 8 for orbit segments; De Jesús Lemma 5; rStation 192 Lemma 3.1 including paradoxical segments) |
 | Theorem 2.1: the word fixes `T^j(n) mod 3^q`; realizer progression | **KNOWN** (Terras 1976, proof of Thm 1.2: `T^i(n + r2^k) = T^i n + r2^{k−i}3^{S_i}`; Kontorovich–Sinai structure theorem; the backward form is credited to Wirsching, LNM 1681). The per-realizer progression `y_i(0) + t·3^{Q_i}2^{J_i}` is a direct reformulation |
-| Corollary 2.3: congruences exclude no word | consequence of known facts; **stated explicitly here as the answer to Question A** |
+| Corollary 2.3: ordinary realization congruences exclude no word | consequence of known facts; **stated explicitly here as the answer to Question A** |
 | Lemma 3.1(d) + `p`-adic bound: a long run cannot precede a small next realizer | **PARTLY KNOWN**: rStation 206 Lemma 4.2 (unrefereed, 22 Nov 2026) applies Bugeaud–Laurent 3-adically to the block identity `2^ℓ n' + 1 = 3^κ a`. One-sided; stated for cycles, but the proof uses only the block identity |
 | Lemma 3.1(b) and Proposition 3.2: archimedean four-log form `(α+β')ln2 + ln y' − β ln3 − ln y` with Matveev | **not found** in any source searched. A routine application of Matveev; not a significant novelty |
 | Proposition 3.4: naive storage fails; the log term is necessary | not found; elementary |
@@ -30,7 +30,7 @@ against that corpus before external use.
 | Propositions 5.5 and 5.6 (barriers) | **no published barrier theorem found**. Related remarks: Simons–de Weger ("we cannot improve on the dominating term `δ^m`"); Brox; Luca (`r ≫ log n`, secondary); rStation 206 Thm 8.1 (a computational ceiling for one method, not a log barrier) |
 | E5: typicality of run counts of known paradoxical words | not found |
 
-**Net novelty.** The genuinely new content of Phase 4 is modest:
+**Search outcome.** We did not locate prior statements of:
 - the conditional factor-2 theorem (S2 ⇒ `k ≳ 2 log_θ j`);
 - the two barrier propositions;
 - the explicit counterexamples to naive storage;
@@ -71,7 +71,8 @@ and the congruence results are classical.
 ## 2. Corrections made after this audit
 
 - Proofs §3, Proposition 3.2: the constant is attributed to Matveev in the
-  form of Bugeaud–Mignotte–Siksek Thm 9.4, which was read at source.
+  form of Bugeaud–Mignotte–Siksek Thm 9.4. Its real-case bound applies to
+  a product minus one, here `exp(−Γ_i)−1`.
 - The 3-adic per-run bound (Lemma 3.1(d) with a `p`-adic linear-form bound)
   is marked **PARTLY KNOWN (rStation 206 Lemma 4.2)** in the report.
 - Theorem 1.1 and Theorem 2.1 are marked KNOWN with exact sources.
