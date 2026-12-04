@@ -97,6 +97,13 @@ See `docs/phase4-report.md` (proofs in `docs/run-realizer-arithmetic.md`, audit 
 - Run-count lower bounds by size (Phase 3), by congruences or by local arithmetic (Phase 4).
 - Extending run-bounded classifications (`K = 8`) or sharper irrationality measures. These produce finite results only.
 
+### Phase 5.1 and 5.3 closure decisions
+
+- **[Phase 5.1 — closed](phase5.1-report.md).** The five reduced ratios describe the seven observed census pairs. A universal classification of paradoxical ratios remains unproved.
+- **[Phase 5.3 — closed](phase5.3-report.md).** For a common start bound, scanning every midpoint CRT cut gives exactly the canonical-start rejection criterion. Repeating the reduction cannot strengthen it.
+
+Reopen either approach only with a stronger mathematical idea. State the proposed theorem or inequality and explain what information it adds beyond the finite ratio pattern or canonical-start reduction.
+
 ### Remaining options (honest assessment)
 
 None of these is expected to prove finiteness with current tools.

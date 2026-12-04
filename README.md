@@ -128,6 +128,10 @@ Summary (details, labels and the review log in [`docs/phase3-report.md`](docs/ph
 
     python -m collatz_research.run_bounds --max-runs 7 --out-dir results/phase3
 
+### Closed Phase 5 investigations
+
+[Phase 5.1](docs/phase5.1-report.md) records the continued-fraction pattern in the finite census. [Phase 5.3](docs/phase5.3-report.md) proves that the midpoint CRT comparison has exactly the rejection power of the canonical-start test. Both investigations closed with NO-GO.
+
 ## 5. Reproduce the original experiments
 
 Install and run tests:
