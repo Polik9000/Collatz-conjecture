@@ -146,6 +146,12 @@ Our million-start scan found no failure of Terras's equality in that finite rang
 
 For a fixed source and a prefix of $N$ distinct inputs, the full lengths of waves with $\log b_S(\mu)\le\sqrt{\log\mu}$ sum to an effective $O_{S,n}(N\log\log(3N)/\log(3N))$. The open implication is whether divergence ever forces positive time in that restricted class for some fixed $S$. Nontrivial cycles and finiteness of paradoxical prefixes remain open.
 
+## Phase 5.5 — Limits of the weighted wave-start bridge
+
+[The Phase 5.5 report](phase5.5-report.md) gives an infinite model of the Phase 5.4 wave occupation and prime-return estimates. Its wave share tends to two thirds while every fixed finite prime pool captures only bounded full wave time. The model fails the exact even transition between waves. A separate construction realizes arbitrarily long exact positive prefixes avoiding any prescribed pool at every wave start; the source varies and the repeated block cannot persist forever from a positive integer.
+
+The weighted bridge remains open. Given Theorem D it is equivalent to excluding divergent positive orbits. A new fixed-source dynamical estimate would be needed to force capture. The report also derives zero full-length occupation at every fixed sublinear logarithmic threshold from the qualitative Phase 5.4 inequalities.
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
