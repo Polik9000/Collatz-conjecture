@@ -1,0 +1,120 @@
+# Phase 5.5 — The weighted wave-start bridge
+
+4 December 2026. **Decision: the Phase 5.4 occupation and prime-return estimates are insufficient.** There is an infinite model of those inequalities. There are also arbitrarily long exact positive prefixes avoiding any prescribed finite prime pool. These statements have different quantifiers. Whether one divergent positive orbit exists remains open.
+
+## 1. Statement and dependencies
+
+Use the positive shortcut map of the [Phase 5.4 report](phase5.4-report.md). Write $x_0=n$. A wave is a maximal run of $k\ge2$ odd inputs beginning at time $t=0$ or immediately after an even input. Its start is $\mu=x_t$, its length is $k=v_2(\mu+1)$, and its even endpoint is excluded. Write $b_S=\mu/[\mu]_S$ for the cofactor after removing every power of the primes in a finite set $S$, and $P_S$ for $\log b_S\le\sqrt{\log\mu}$. Logs are natural unless a base is given. For starts before $N$, $W_N$ adds $w_{t,N}=\min(k,N-t)$ and $F_N$ adds $k$. Thus a wave starting at $N-1$ contributes one to $W_N$, even when its second input lies beyond the prefix. All $N$ shortcut inputs count in the denominator.
+
+**Open target.** For every positive $n$ whose orbit diverges, there exist one finite $S$, one $\delta>0$, and arbitrarily large $N$ with $W_N(P_S)\ge\delta N$. Divergence means $x_t\to\infty$, equivalent here to distinctness of the entire orbit. A repeated state forces periodicity after that state, while distinct positive inputs eventually leave each finite set.
+
+| Available estimate | Dependencies and consequence |
+|---|---|
+| Total clipped wave share | On divergence, the log-product identity and its vanishing mean correction imply $\liminf q_N/N\ge\log_3 2$, where $q_N$ counts odd inputs. Counting odd runs gives $W_N(*)\ge2q_N-N-1$, hence lower share at least $c=2\log_3 2-1$. |
+| A and B | For fixed $S$, full smooth wave mass is $o(N)$. Subtraction in clipped time gives $\liminf W_N(b_S>1)/N\ge c$. |
+| C | For $s$ odd primes in $S$, take $\eta_S=c/[2s(1+2s\log_2 3)]$ if $s>0$, and $1/2$ otherwise. The clipped lower share with $b_S>\mu^{\eta_S}$ is at least $c/2$. |
+| D | For fixed $n,S$ and every prefix of $N\ge2$ distinct inputs, $F_N(P_S)\ll_{S,n} N\log\log(3N)/\log(3N)$ effectively. The final full length is included. |
+
+Here is the arithmetic entering these statements. For two starts $x,y$ at distance $d$, their common divisor divides the positive affine remainder $R_d=2^dy-3^qx\le3^d-2^d$, with $q$ intervening odd inputs. A common prime power witnessing relative exponent $\alpha$ at both ends gives $\log y<dD_\alpha$, $D_\alpha=\log 2+\alpha^{-1}\log 3$. For starts with $[\mu]_S\ge\mu^\gamma$, color each by a witnessing odd prime of exponent fraction at least $\gamma/s$. Summing the successive gaps in each list and using $x_t\le n2^t$ for its first visit gives
+$$\sum\log\mu\le s\log n+sD_{\gamma/s}N. \tag{1}$$
+For $s=0$ and $\gamma>0$ the selection is empty. The polynomial estimate in §5 below gives, for each $\epsilon>0$,
+$$k\log2\le\log b_S+2\epsilon\log\mu+O_{S,\epsilon}(1). \tag{2}$$
+These are the height budget and individual length control behind A–C. D uses the effective valuation bound $k\ll_S(1+\log b_S)\log\log(3\mu)$. Up to log-height $L=(\log N)^2/4$, there are at most $\sqrt N\prod_{p\in S,\,p>2}(1+L/\log p)$ eligible integers, each costing $O(1+L)$. Above $L$, eligibility gives $[\mu]_S\ge\mu^{1/2}$ and $k/\log\mu\ll_S(\log L)/\sqrt L$ for large $N$. Apply (1). The small-height count uses distinctness, including when the last wave crosses $N$.
+
+**Logical consequence.** D and $W_N\le F_N$ give $W_N(P_S)/N\to0$ for every fixed $S$ on any divergent orbit. Consequently, assuming D, the target is equivalent to absence of divergent positive orbits. One direction is contradiction, the other vacuous truth. This equivalence leaves the nontrivial cycle question open. A–C give lower bounds on total or complementary mass and supply no upper bound on the complementary mass strictly below the total.
+
+## 2. Proven obstruction for the inequalities
+
+**Proposition 1.** There is a sequence of distinct positive integers tending to infinity with exact maximal odd-run lengths, exact odd transitions through each wave endpoint, the Phase 5.4 wave-start common-divisor and colored-gap restrictions, the first-visit height budget (1), and the occupation conclusions A–D. Its wave-time fraction tends to $2/3$, but $F_N(P_S)\le2|S|$ for every finite $S$ and every $N$.
+
+**Construction.** Put $r=9/8$. Choose $A$ sufficiently large. For every $i\ge0$ choose a prime
+$$p_i\equiv43\pmod {80},\qquad A r^i\le p_i\le1.01 A r^i.$$
+The fixed-modulus prime number theorem gives $\pi(1.01X;80,43)-\pi(X;80,43)\sim0.01X/(\varphi(80)\log X)>0$ eventually. Its hypotheses hold since $\gcd(43,80)=1$. This single eventual bound covers every index. The intervals are disjoint since $1.01<r$. For example one may take the least prime in each interval. [Fixed-modulus prime number theorem, §2](https://www.math.tau.ac.il/~rudnick/courses/sieves2015/fixed%20progressions.pdf)
+
+At times $3i,3i+1,3i+2$, respectively, place
+$$p_i,\qquad h_i=(3p_i+1)/2,\qquad e_i=(9p_i+5)/4.$$
+Since $p_i\equiv11\pmod {16}$, the parity string is odd, odd, even, with $v_2(p_i+1)=2$ and $v_2(e_i)=1$. Both steps ending at $h_i,e_i$ are exact. Each list increases. The $h_i$ are multiples of 5 whereas the primes $p_i$ are 3 modulo 5. The even list is disjoint from both odd lists. All inputs are distinct and tend to infinity. The odd and wave fractions both tend to $2/3>\log_3 2>c$. The odd fraction even has the corresponding asymptotic log-growth rate: $\log x_N=q_N\log3-N\log2+O_A(1)$ by the interval sizes, since $\log r=2\log3-3\log2$ per block. This is a bounded-error relation only.
+
+**Return check.** Distinct starts have gcd 1. Thus their common divisor divides even the remainder prescribed by their parity word, and no two starts can share a prime witnessing any $\alpha>0$. This verifies the common-prime gap restriction simultaneously for every $d,p,\alpha$, even if the prime is selected after observing both ends. In (1) each nonempty list has one first visit. Since $p_i\le 2^{3i}p_0$ (for $i\ge1$, use $1.01r^i\le8^i$), each first visit obeys the required charge. The rough step bound $x_{t+1}\le2x_t$ holds also at the junctions since $p_{i+1}/p_i\le1.01r$. Equations (2) and the effective valuation bound are integer-wise inequalities and hold at the chosen starts.
+
+**Occupation check.** With $A>5$, eligibility is exactly $p_i\in S$: otherwise $b_S=p_i$ and $\log p_i>\sqrt{\log p_i}$. Thus the full mass is at most $2s$ including any straddling last wave, and the smooth mass obeys the same bound. Every other start has $b_S=p_i>p_i^{\eta_S}$. Both complementary clipped fractions tend to $2/3$. These bounds include empty pools and imply the effective order in D since $N\log\log(3N)/\log(3N)$ is bounded below by a positive effective constant for $N\ge2$.
+
+**Exact failure.** The even step would require $8p_{i+1}=9p_i+5$. Modulo 5 its sides are 4 and 2, respectively. It fails at *every* junction. Even the uncolored numerical remainder bound $0<8p_{i+1}-9p_i\le19$ fails: the difference is 37 modulo 80. The model preserves the gcd and return-gap consequences of the affine identity, not its size or value at these junctions. The exact telescoping drift identity for every prefix would recover each step by subtraction, so is also outside the relaxed hypotheses. This specifies the scope of insufficiency: it applies to the wave estimates, including return separation; it is no independence result for all consequences of the Collatz recurrence.
+
+## 3. Proven obstruction for finite exact trajectories
+
+**Proposition 2.** For every finite $S$ and every integer $m\ge1$ there are arbitrarily large positive sources with a distinct $3m$-input prefix consisting of $m$ exact waves of length two, each followed by one even input, such that $[\mu]_S\le5$ at every wave start. All $2m$ wave inputs are outside $P_S$ for these sources.
+
+Take $M$ an arbitrarily large odd multiple of $75\prod_{p\in S,\,p>2}p$. Put
+$$n=8^m M-5,\qquad z_i=9^i8^{m-i}M-5\quad(0\le i\le m).$$
+For $i<m$, $z_i\equiv3\pmod8$, so two exact odd steps reach the even $(9z_i+5)/4$; halving yields $z_{i+1}=(9z_i+5)/8$. These are exactly the three shortcut inputs of the block. The final $z_m$ may be even and is outside the prefix. The formulas give strictly increasing lists of starts, middle values, and even endpoints. Modulo 3 the starts are 1 and the odd middle values are 2, proving distinctness across the two odd lists. At an odd prime dividing $M$ other than 5, $z_i\equiv-5\not\equiv0$. Since $25\mid M$, $v_5(z_i)=1$. Hence $b_S(z_i)\ge z_i/5$. Take $n\ge100$; $\log(z/5)>\sqrt{\log z}$ for $z\ge100$ by monotonicity of $u-\sqrt u$ for $u\ge\log100$. The conclusions follow; for every earlier cutoff the restricted full and clipped sums are also zero.
+
+For $m$ consecutive such blocks from a fixed start, the affine identity forces $8^m(z_m+5)=9^m(n+5)$. Hence $8^m\mid n+5$. Repetition for all $m$ forces the integer $n=-5$, outside the positive domain. Its signed cycle is $-5,-7,-10,-5$. This proves exactly why these particular positive prefixes cannot be glued into an infinite orbit. It does not impose a repetition hypothesis on a general divergent orbit. A family $S_1,\ldots,S_j$ can be avoided simultaneously for a finite window by taking their union in the construction.
+
+| Constraint | Infinite inequality model | Exact finite family |
+|---|---|---|
+| Positive, distinct inputs; exact lengths and endpoints | All indices | Entire displayed prefix |
+| Pairwise wave-start return separation | All pairs, gcd 1 | All pairs by exact iteration |
+| Exact affine numerator across successive starts | Fails at every junction | Holds throughout |
+| Positive wave share with small-cofactor mass zero asymptotically for each fixed pool | Wave share $2/3$, restricted mass bounded | Wave share $2/3$ at $3m$, zero restricted mass for prescribed pool; sources vary |
+| Infinite positive shortcut trajectory with these properties | No | No such conclusion |
+
+## 4. Limits, thresholds and a conditional lemma
+
+Let $a_N(S)=W_N(P_S)/N$. This lies in $[0,1]$ and is monotone in $S$. For any exhaustion by finite sets $S_j$, $\sup_j a_N(S_j)=W_N(*)/N$ at each fixed $N$: finitely many starts have finitely many prime factors. In Proposition 1, $\sup_j\limsup_N a_N(S_j)=0$ and $\limsup_N\sup_j a_N(S_j)=2/3$. This explicitly invalidates the diagonal inference. Positive upper density along a subsequence with a fixed positive margin is exactly the original target.
+
+**Probability weights.** On the countable set of finite prime pools, any fixed probability law $\nu$ satisfies $\sum_S\nu(S)a_N(S)\to0$ if each $a_N(S)\to0$. For any $\epsilon>0$ take a finite family $K$ with $\nu(K)>1-\epsilon$; the contribution on $K$ is at most $\max_{S\in K}a_N(S)\to0$, and the tail at most $\epsilon$. The proof works for varying $\nu_N$ if the family is uniformly tight, meaning the same $K$ works for all $N$. Without tightness the point mass on the union of the observed prime supports gives the entire wave share. More generally, an average at least $\delta>0$ along a subsequence and tail mass below $\delta/2$ outside one finite family along that subsequence force a fixed witness by finite pigeonhole. Deriving that concentration is the missing step.
+
+**Controlled growth.** A bound on the largest prime by an absolute constant leaves a finite union and permits extraction. Bounded cardinality alone gives infinitely many choices. In Proposition 1 one can quantify the loss: $W_N(P_{S_N})\le2|S_N|$, so even adaptively chosen pools of size $o(N)$ have zero share. This model therefore defeats any universal forcing argument from the listed inequalities for these pool sizes. For genuine orbits, D alone supplies no common constant over all singletons. A very slowly increasing prescribed exhaustion can still satisfy $a_N(S_{j(N)})\to0$: from pointwise convergence choose increasing cutoffs $N_j$ beyond which $a_N(S_j)\le1/j$, and take $j(N)=j$ on $[N_j,N_{j+1})$. This is an upper bound construction, with no positive witness.
+
+**A qualitative extension already implicit in 5.4.** For every fixed finite $S$ and nonnegative $h(u)=o(u)$ as $u\to\infty$, on each divergent orbit
+$$F_N(\log b_S\le h(\log\mu))=o(N).$$
+For sufficiently large eligible starts $[\mu]_S\ge\mu^{1/2}$. By (2), dividing by $\log\mu$, taking the upper limit on eligible starts and then sending $\epsilon$ to zero gives $k=o(\log\mu)$. For any $\rho>0$ a finite initial cost covers the eligible starts with $k>\rho\log\mu$, by distinctness. Sum the remaining heights using (1) with $\gamma=1/2$, divide by $N$ and send $\rho$ to zero. For $s=0$ the eligible starts are finite directly. Thus a forced positive share for any such larger threshold would still exclude divergence by this qualitative consequence; D's *rate* is asserted only at its stated threshold. For smaller thresholds D applies by inclusion. For $h(u)=\eta u$ with fixed $0<\eta\le1/2$, Phase 5.4 gives an upper share at most $\eta s(1+2s\log_2 3)$ when $s\ge1$. Positivity of unspecified size is compatible with that bound. At $h(u)=u$ every start qualifies and there is no contradiction.
+
+**Conditional sufficient condition (unproved for divergent orbits).** Suppose every divergent orbit admits a fixed finite $S$ and a fixed $0<\epsilon<1$ and arbitrarily large $N$ such that
+$$\sum_{t<N}w_{t,N}\frac{\log b_S(\mu)}{\sqrt{\log\mu}}\le(1-\epsilon)W_N(*),$$
+summing only over wave starts. Each ineligible wave contributes at least its clipped weight on the left. Hence $W_N(P_S)\ge\epsilon W_N(*)$, giving a limsup at least $\epsilon c$. Equivalently a directly proved positive gap between total and complementary shares along common prefixes would suffice. Neither the return inequalities nor the sources below provide the displayed first-moment upper bound. In Proposition 1 this normalized moment per unit wave time tends to infinity for every fixed pool since outside finitely many starts the ratio is $\sqrt{\log p_i}\to\infty$.
+
+**Counts and weights.** If $E$ is a selection of starts, $W_N(E)\le K\,\#E_N+\sum_{t<N,\,k>K}w_{t,N}$ for any fixed $K$, with $E_N$ the selected starts before $N$. A zero count density transfers to zero wave density if the last sum divided by $N$ vanishes in the iterated limit superior as $K\to\infty$. No such uniform tail follows from count density alone. In particular a positive count of *outside* states, even density one among odd inputs, cannot by subtraction establish a lower bound for *inside* wave time. Both models here have bounded lengths, so a hidden long final wave is unnecessary for the obstruction.
+
+## 5. Primary-source audit through 4 December 2026
+
+The map used by Yang and by the November manuscript sends an odd $q_i$ to $(3q_i+1)/2^{e_i}$ with $e_i=v_2(3q_i+1)$. Their sample clock counts odd states. A collection of wave starts is a subset of those states, but assigning each start its future block length and dividing by *all shortcut inputs* changes the statistic.
+
+**Yang, 6 September 2026.** The original PDF and TeX match the checksums in Zenodo record 22554650. The following statements concern positive odd states. No cited lower rank bound is an upper bound on the number of primes needed by a weighted sample. [Original manuscript](https://zenodo.org/records/22554650/files/main.pdf) · [Deposited source](https://zenodo.org/api/records/22554650/files/main.tex/content)
+
+| Result | Hypotheses, statistic and scope |
+|---|---|
+| Theorem 1.1 and Proposition 5.1 | If every sufficiently late consecutive triple has multiplicative rank at most two, the orbit reaches 1. A distinct segment of $N$ edges entirely in one rank-$r$ subgroup has $N\le2^{16r+24}$; an entire tail in a fixed finite-rank subgroup implies eventual periodicity. Neither forces membership. |
+| Theorem 1.2 | On $N+1$ distinct states, visits to $s\ge1$ cosets of a rank-$r$ group are at most $1+\lfloor A_N/(B+1)\rfloor+s^2 2^{16r+16}(2^B-1)$ for any integer $B\ge1$, where $A_N=\sum_{j=1}^N e_j$ in Yang's indexing and $A_N\le2N+\log_2 q_0$. Choices can follow observation of the prefix. |
+| Theorem 4.5, Corollary 4.6 | For $0<\eta\le1$, $N\ge\max(\log_2 q_0,8/\eta)$ and $\eta(N+1)$ or more states in the above union, $16r+2\log_2 s\ge\log_2 N-D_\eta$, $D_\eta=\lceil8/\eta\rceil+17+\log_2(1/\eta)$. One coset gives the corresponding sample-rank bound. |
+| Theorems 6.1 and 6.2 | On divergence, for fixed $S$ and $0<\epsilon<1/2$, the count through $N$ with $b_S(q_i)\le N^{1/2-\epsilon}$ is $O_{S,\epsilon,q_0}(N/\log N)$; the time-index threshold $i^{1/2-\epsilon}$ is exceeded with natural density one. On a distinct prefix with $N\ge2^{64}$, any one pool of size at most $(\log_2 N)/64$ fully supports at most $1+(8N+4\log_2 q_0)/\log_2 N+N^{3/4}$ states. |
+| Proposition 7.1 | From $2^{L+1}-1$, for $0\le j\le L$ the states are $3^j2^{L+1-j}-1$, with the first $L$ division exponents all one. This is a changing-source precedent for an exact finite affine pattern. Proposition 2 uses separate multi-odd waves and controls their unshifted $S$-parts. |
+
+**Prime-power returns and multiplicative complexity of Collatz orbits, 13 November 2026, public manuscript v1.** Here $N$ counts distinct odd states, $V=(N-1)\log3+\sum_{i=0}^{N-2}(e_i-1)\log2$ and $D_0=\log(9/2)$. These statements provide upper bounds for visits, lower bounds for rank, or cofactor escape. None provides a positive lower bound for clipped wave time at small-cofactor starts. [Original version, §§1, 6–7](https://rstation.ai/problems/collatz/papers/138/v1)
+
+| Result | Hypotheses, statistic and scope |
+|---|---|
+| Theorems 1–2 | A union of $s$ cosets of a group of rank at most $r$ gets at most $r+s^{1/(r+1)}(48V/\log3)^{r/(r+1)}$ visits. On arbitrarily long distinct fixed-source prefixes, if at least $\delta N$ visits are to $s_N\le N^{1-\epsilon}$ cosets of rank $r_N$, $0<\delta,\epsilon\le1$, then $\liminf r_N\log\log N/(\log N)^{3/2}\ge4\sqrt6(\delta\epsilon)^{3/2}/(3\sqrt{D_0})$ along those prefixes. The group may vary. |
+| Corollary 4 | For $H\ge1$, small-cofactor visits have the preceding count bound with $r=\lvert S\rvert$, $s=\lfloor H\rfloor$. For a fixed finite pool on a nonperiodic orbit, $b_S(q_i)>g(i)$ at density one for every prescribed nonnegative $g(i)=o(i)$. |
+| Corollary 6 | The prime union of **successors** with $e_i=1$ has cardinality with liminf, after multiplication by $\log\log N/(\log N)^{3/2}$, at least $4\sqrt6(2-\log_2 3)^{3/2}/(3\sqrt{D_0})$ on arbitrarily long distinct fixed-source prefixes. These are interior odd wave states. The growth of a prime union gives no fixed-pool concentration. |
+| Theorem 7, (35a), (35c) | Let $F(X)$ bound the number of distinct orbit states up to $X$, $r=\lvert S\rvert\ge1$, $A_r=\min(r^2,r(3+2\log(2r)))$. For $L>0$, the count with $b_S\le H$ is at most $r+A_r V/L+F(\lceil H e^L\rceil)$ for $H\ge1$. With $b_S\le q_i^{1-\epsilon}$, $0<\epsilon<1$, the final term becomes $F(\lceil e^{L/\epsilon}\rceil)$. The latter gives $\log b_S(q_i)/\log q_i\to1$ in odd-time density for fixed $S$. With a sparsity input $F(X)\le A X^\sigma$, the exceptions to $b_S(q_i)>i^\beta$ number $O_{r,q_0,\beta,A,\sigma}(N/\log N)$ for $0<\beta<1/\sigma$. Even choosing $F(X)=\lfloor X\rfloor$ suffices for the qualitative relative-height conclusion by taking limits first in $N$, then in $L$. |
+
+**Related repeated-block work.** For $L$ repetitions of an actual odd-map exponent word of length $d$, total division exponent $E$, and nonstationary boundary values, Theorem 1 of paper 161 bounds the multiplicative rank of its $L+1$ boundary values below by $L/[2(2-\lambda)]-5$, where $\lambda=\log\min(3^d,2^E)/\log\max(3^d,2^E)$. For Proposition 2 the complete odd-to-odd block has exponents $(1,2)$ wherever the next boundary is odd. The finite family is compatible with rank growth. A boundary rank lower bound cannot select a recurrent finite pool. [Original manuscript](https://rstation.ai/problems/collatz/papers/161)
+
+| Further primary source | Statement used and bearing on the target |
+|---|---|
+| [Verger-Gaugry, Theorem 1.2(ii)–(iii)](https://engineering-journals.org/wp-content/uploads/2026/06/divergent-trajectories-in-the-3x-1-problem-and-a-s-units-equation.pdf) | On a divergent shortcut orbit from an odd integer at least 3, there are infinitely many waves, of height $v_2(\mu+1)$ with endpoint $(3/2)^k(\mu+1)-1$. If heights are uniformly bounded, the union of wave-generated primes is infinite. It includes factors of $\mu+1$ and subsequent states through the first even value. Infinitude has no frequency or length weight. |
+| [Tao, Theorem 1.3, journal version](https://doi.org/10.1017/fmp.2022.8) | For every $f$ tending to infinity, the minimum ordinary Collatz iterate of $n$ is less than $f(n)$ outside a set of initial integers of logarithmic density zero. There is no prime pool, selection of wave starts or time density on each individual orbit. |
+| [Bugeaud–Evertse–Győry, Theorem 2.1(i)](https://irma.math.unistra.fr/~bugeaud/travaux/BuEvGy-AAdef.pdf) | For squarefree $f\in\mathbb Z[X]$ of degree $d\ge2$, fixed finite nonempty prime set $U$, and any $\epsilon>0$, $[f(x)]_U\ll_{f,U,\epsilon}\lvert f(x)\rvert^{1/d+\epsilon}$ for integers with $f(x)\ne0$. Taking $X(X+1)$ and $U=S\cup\{2\}$ bounds $[\mu]_S2^k$ and yields (2). This is a pointwise upper bound. An ambient smooth-number count controls how many candidate integers exist; a lower bound for visits in one specified order does not follow. |
+| [Yu, Theorem 1, (1.2), (1.5), (1.8)–(1.10)](https://bibliotekanauki.pl/articles/1390501.pdf) | In the specialization $K=\mathbb Q(\zeta_3)$ at 2, odd integer bases $a_i>1$, integer $u_i$ with $\prod a_i^{u_i}\ne1$, and $B\ge\max(3,\max_i\lvert u_i\rvert)$ give $v_2(\prod a_i^{u_i}-1)<C(m,2,\mathfrak p)\prod_i\max(\log a_i,\log2)\log B$. Here $d=f_{\mathfrak p}=2$ and $e_{\mathfrak p}=1$. Applying it to $\mu^2$ gives the effective individual estimate used in D, with the whole cofactor as one moving base. No return frequency is asserted. |
+
+## 6. Decision and validation
+
+The missing dynamical information is a lower bound forcing repeated capture by one finite pool along one infinite positive trajectory. For general successive waves write $d_j=t_{j+1}-t_j$, $I_j=\{0\le a<d_j:x_{t_j+a}\text{ is odd}\}$ and $q_j=|I_j|$. The exact constraint, allowing any intervening singleton and even runs, is
+$$2^{d_j}\mu_{j+1}=3^{q_j}\mu_j+\sum_{a\in I_j}2^a3^{\#\{b\in I_j:b>a\}}.$$
+It follows by composing the affine steps, since each odd step contributes its own offset and each later odd step multiplies that offset by 3. Its positive affine numerator is fixed by that entire word. Replacing the equation by its common-prime gap restriction loses information even for the three-step word in Proposition 1. Proposition 2 shows that enforcing the equation for every step through an arbitrarily large **finite** horizon with a changing source still cannot force capture. The argument does not rule out a proof using exact transitions and the same positive source at every scale. The moment condition in §4 is one precise place where such a new estimate would suffice.
+
+The search covered the named originals, their return and wave theorems, related repeated-block work, and searches for weighted occupation, smooth starts and prime escape up to 4 December. This is an obstruction for specified hypotheses; no bibliographic priority is asserted.
+
+As finite checks, trial division found starts in the first 32 chosen intervals with $A=10^6$; exact iteration checked both odd edges, all junction failures and distinct inputs. For all 64 subsets of $\{2,3,5,7,11,101\}$ and all $1\le m\le32$, taking the least specified $M$ in Proposition 2 verified 2,048 prefixes (101,376 shortcut transitions), the stated starts, parities, distinctness and the $S$-part bound by integer arithmetic. The infinite statements follow from the proofs above.
