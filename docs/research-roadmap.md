@@ -152,6 +152,22 @@ For a fixed source and a prefix of $N$ distinct inputs, the full lengths of wave
 
 The weighted bridge remains open. Given Theorem D it is equivalent to excluding divergent positive orbits. A new fixed-source dynamical estimate would be needed to force capture. The report also derives zero full-length occupation at every fixed sublinear logarithmic threshold from the qualitative Phase 5.4 inequalities.
 
+## Phase 5.6 — Finite-pattern obstruction (completed)
+
+[Phase 5.6, Lemma E](phase5.6-report.md) gives arbitrarily large positive realizers of every finite parity word with simultaneously bounded $S$-parts at all marked wave starts. The bound depends only on the number of marks and the prescribed finite pool. Even exact finite wave patterns permit avoidance of that pool at every mark as the source varies. This leaves the fixed-source weighted bridge open.
+
+## Phase 5.7 — Fixed-source compatibility and canonical representatives (completed research)
+
+[Phase 5.7](phase5.7-report.md) proves that the nested words $(110)^m$ have canonical sources $8^m-5$ with wave share $2/3$, while every fixed finite prime pool eventually captures zero wave weight. Their compatible 2-adic source is $-5$. Along each fixed positive source, the number $E_J$ of aligned triples different from 110 among the first $J$ is at least $\log J/\log(\log_8 9)-O_n(1)$. The weighted bridge remains unresolved.
+
+## Phase 5.8 — Exact defect dynamics and superlogarithmic growth
+
+[Phase 5.8](phase5.8-report.md) proves that $E_J/\log(2+J)\to\infty$ for every fixed positive integer source. The proof combines the exact defect recurrence with the several-place Subspace Theorem. The threshold is ineffective in this argument, and the weighted prime-capture bridge remains open. See the [exact-arithmetic verifier](../results/phase5.8/verify.py).
+
+## Phase 5.9 — Fixed-prime separation across defects
+
+[Phase 5.9](phase5.9-report.md) proves that for a fixed finite prime pool and a bounded number of intervening defects, at least one of two sufficiently large wave starts has an outside cofactor exceeding a fixed positive power of its value. On a divergent orbit the eligible-start count is $o(E_J)$, and eligible clipped weight differs from three times the number of complete 111 triples inside eligible waves by $o(E_J)$. A lower bound on that occupation remains open. [Exact verifier](../results/phase5.9/verify.py).
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
