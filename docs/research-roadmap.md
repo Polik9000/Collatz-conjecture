@@ -152,6 +152,10 @@ For a fixed source and a prefix of $N$ distinct inputs, the full lengths of wave
 
 The weighted bridge remains open. Given Theorem D it is equivalent to excluding divergent positive orbits. A new fixed-source dynamical estimate would be needed to force capture. The report also derives zero full-length occupation at every fixed sublinear logarithmic threshold from the qualitative Phase 5.4 inequalities.
 
+## Phase 5.10 — Fixed-prime capture of aligned 111 blocks
+
+[The Phase 5.10 report](phase5.10-report.md) proves that in sufficiently many consecutive equal-length waves separated by one even input, at most one start per odd prime in a fixed pool can be eligible in aggregate. The threshold is uniform in wave length and source. Exact positive prefixes can have aligned 111 density tending to one while each fixed pool captures a vanishing fraction. A positive fixed-source occupation bound remains open. [Exact verifier](../results/phase5.10/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
