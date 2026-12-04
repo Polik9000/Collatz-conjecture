@@ -152,6 +152,14 @@ For a fixed source and a prefix of $N$ distinct inputs, the full lengths of wave
 
 The weighted bridge remains open. Given Theorem D it is equivalent to excluding divergent positive orbits. A new fixed-source dynamical estimate would be needed to force capture. The report also derives zero full-length occupation at every fixed sublinear logarithmic threshold from the qualitative Phase 5.4 inequalities.
 
+## Phase 5.6 — Finite-pattern obstruction (completed)
+
+[Phase 5.6, Lemma E](phase5.6-report.md) gives arbitrarily large positive realizers of every finite parity word with simultaneously bounded $S$-parts at all marked wave starts. The bound depends only on the number of marks and the prescribed finite pool. Even exact finite wave patterns permit avoidance of that pool at every mark as the source varies. This leaves the fixed-source weighted bridge open.
+
+## Phase 5.7 — Fixed-source compatibility and canonical representatives (proposed)
+
+Investigate what keeping the same positive source at every horizon imposes on the canonical representatives of its parity prefixes.
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
