@@ -164,6 +164,10 @@ The weighted bridge remains open. Given Theorem D it is equivalent to excluding 
 
 [Phase 5.8](phase5.8-report.md) proves that $E_J/\log(2+J)\to\infty$ for every fixed positive integer source. The proof combines the exact defect recurrence with the several-place Subspace Theorem. The threshold is ineffective in this argument, and the weighted prime-capture bridge remains open. See the [exact-arithmetic verifier](../results/phase5.8/verify.py).
 
+## Phase 5.9 — Fixed-prime separation across defects
+
+[Phase 5.9](phase5.9-report.md) proves that for a fixed finite prime pool and a bounded number of intervening defects, at least one of two sufficiently large wave starts has an outside cofactor exceeding a fixed positive power of its value. On a divergent orbit the eligible-start count is $o(E_J)$, and eligible clipped weight differs from three times the number of complete 111 triples inside eligible waves by $o(E_J)$. A lower bound on that occupation remains open. [Exact verifier](../results/phase5.9/verify.py).
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
