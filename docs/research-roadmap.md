@@ -140,6 +140,12 @@ Our million-start scan found no failure of Terras's equality in that finite rang
    with the integer remainder R determined by the parity word.
 6. Record software version, range, run command, hashes, and machine/runtime details for every large computation.
 
+## Phase 5.4 — Wave time on distinct trajectories
+
+[The Phase 5.4 report](phase5.4-report.md) proves that, for every fixed finite prime set $S$, waves beginning at $S$-smooth integers occupy zero asymptotic time on any divergent shortcut orbit. Waves with an outside prime factor occupy lower limiting proportion at least $2\log_3 2-1$. Waves with outside cofactor exceeding an explicit positive power of their start occupy at least half that proportion.
+
+For a fixed source and a prefix of $N$ distinct inputs, the full lengths of waves with $\log b_S(\mu)\le\sqrt{\log\mu}$ sum to an effective $O_{S,n}(N\log\log(3N)/\log(3N))$. The open implication is whether divergence ever forces positive time in that restricted class for some fixed $S$. Nontrivial cycles and finiteness of paradoxical prefixes remain open.
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
