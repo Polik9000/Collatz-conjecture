@@ -156,9 +156,11 @@ The weighted bridge remains open. Given Theorem D it is equivalent to excluding 
 
 [Phase 5.6, Lemma E](phase5.6-report.md) gives arbitrarily large positive realizers of every finite parity word with simultaneously bounded $S$-parts at all marked wave starts. The bound depends only on the number of marks and the prescribed finite pool. Even exact finite wave patterns permit avoidance of that pool at every mark as the source varies. This leaves the fixed-source weighted bridge open.
 
-## Phase 5.7 — Fixed-source compatibility and canonical representatives (proposed)
+## Phase 5.7 — Fixed-source compatibility and canonical representatives (completed research)
 
-Investigate what keeping the same positive source at every horizon imposes on the canonical representatives of its parity prefixes.
+[Phase 5.7](phase5.7-report.md) proves that the nested words $(110)^m$ have canonical sources $8^m-5$ with wave share $2/3$, while every fixed finite prime pool eventually captures zero wave weight. Their compatible 2-adic source is $-5$. Along each fixed positive source, the number $E_J$ of aligned triples different from 110 among the first $J$ is at least $\log J/\log(\log_8 9)-O_n(1)$. The weighted bridge remains unresolved.
+
+The next proposed investigation asks whether $\limsup_{J\to\infty}E_J/\log(2+J)=\infty$ for every positive source.
 
 ## Stop conditions and honesty rules
 
