@@ -168,6 +168,10 @@ The weighted bridge remains open. Given Theorem D it is equivalent to excluding 
 
 For a fixed source and pool, the full weight with normalized cofactor at most $t$ is effectively $O_{S,n}(t^2N/\log(3N))$ uniformly for $t\ge1$ on distinct prefixes. In any sample with $Q=M\log(3N)/N$ sufficiently large, at least half the weight has normalized cofactor of order $\sqrt Q$ or larger. On divergence the all-wave mean must grow. Finite parity and exact prime-depth constraints allow arbitrarily large outside cofactors. Pause lower-occupation work pending an independent source constraint. [Report](phase5.13-report.md) · [Exact verifier](../results/phase5.13/verify.py)
 
+## Phase 5.14 — Cofactors at both ends of a wave junction
+
+On distinct prefixes the full incoming wave weight whose next odd-run start has normalized outside cofactor at most $t$ is effectively $O_{S,n}(t^2N/\log(3N))$ for every $t\ge1$. The destination can be a singleton or fall beyond the horizon. Together with Phase 5.13 this forces simultaneous escape at both endpoints on the original weighted sample. A fixed-source contradiction still requires an independent upper bound or a cumulative dynamical cost of repeated escape. [Report](phase5.14-report.md) · [Exact verifier](../results/phase5.14/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
