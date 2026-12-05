@@ -184,6 +184,10 @@ For each fixed number of requested crossings, Phase 5.19’s good origins either
 
 At each run start the full odd length is bounded by the number of earlier good origins at the same horizon times $\log_2(3/2)$, up to $O_{n,S}(\sqrt N\log(3N))$. On a hypothetical divergent positive orbit this bounds the largest good share by 0.369071 and the sum of squared shares by 0.226295 in the limit superior. Linear mass on many logarithmically long waves remains compatible even with vanishing energy. The next target is an upper count of visits to $-1$ modulo the growing power of two specified in the report. [Report](phase5.21-report.md)
 
+## Phase 5.22 — Growing binary residue-class visits
+
+On one nonrepeating positive orbit, only $o(N)$ visits to the Phase 5.21 class have height at most $2^{d_N}N^{1/\alpha}/\log(3N)$. A concentration horizon therefore requires linear mass on marked inputs at high adjusted levels. Repeated marked successors with a common odd cofactor and gap also force exponential spacing of the possible predecessor lengths. The open test is to bound the upper time density of the remaining high marked inputs strictly below $c/16$ for fixed $n,S,r$. [Report](phase5.22-report.md)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
