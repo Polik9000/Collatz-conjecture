@@ -176,6 +176,10 @@ On distinct prefixes the full incoming wave weight whose next odd-run start has 
 
 Across consecutive runs, removing at most one position per pool prime of size at least five leaves total loss against the successor’s linear parity rise bounded by a constant times its length. This forces a quadratic interior excess term for long successors of high edges. For any positive source a finite count bounds the wave inputs whose adjusted level drops far below their incoming endpoint minimum anywhere in a forward window. On a hypothetical divergent orbit, Phase 5.18 then yields at least $cN/2$ wave inputs beginning logarithmically long windows wholly above the critical level by a fixed logarithmic margin, including even states. A pair of length-two waves can still exhibit unbounded loss over varying sources. The open question is how much of this persistence must cross distinct run boundaries on one fixed source. The strict upper budget remains open. [Report](phase5.19-report.md) · [Exact verifier](../results/phase5.19/verify.py)
 
+## Phase 5.20 — Boundary crossing or concentration inside long odd runs
+
+For each fixed number of requested crossings, Phase 5.19’s good origins either cross that many later wave starts with positive input density or have positive input density in waves of logarithmic odd length. Charging clipped start-to-start intervals accounts for even gaps and singleton trains. Concentration on few waves also forces a quadratic sum in the selected counts per wave for integrated interior rise. Which alternative holds on a fixed divergent orbit remains open. A next test is a fixed-source upper bound for the good mass above the explicit length cutoff in (3), or an independent upper bound conflicting with (4). [Report](phase5.20-report.md) · [Exact verifier](../results/phase5.20/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
