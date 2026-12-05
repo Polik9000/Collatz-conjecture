@@ -201,7 +201,7 @@ and the maximum is attained. Hence the fixed-depth target (B) is equivalent to t
 - Atoms of invariant measures lie on cycles.
 - A drift bound limits atoms at contracting cycles only, never at $-1$.
 
-**Why the target is not reached.** Invariance, closed or finite-prefix properties of the source, Haar-typical or generic behaviour, and drift cannot prove the atomic bound. Atom one is comeagre in $\mathbb Z_2$, and genuine non-integral 2-adic orbits with $\Omega=\{\delta_{-1}\}$ have every finite prefix realized by positive integers.
+**Why the target is not reached.** Invariance, closed or finite-prefix properties of the source, Haar-typical or generic behaviour, and drift cannot prove the atomic bound. Atom one is comeagre in $\mathbb Z_2$, and genuine non-integral 2-adic orbits with $\Omega=\{\delta_{-1}\}$ have every finite prefix realized by positive integers. The same barrier applies to the Phase 5.22 requirement $\limsup H_{d_N}(N)/N<c/16$ itself.
 
 **Next question.** The missing property is the stabilization of the source coupled to real heights. The next question is whether the time-weighted run lengths of one fixed positive orbit are uniformly integrable. [Report](phase5.23-report.md) · [Literature audit](phase5.23-literature-audit.md) · [Exact verifier](../results/phase5.23/verify.py)
 

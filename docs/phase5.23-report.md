@@ -1,15 +1,17 @@
 # Phase 5.23 — 2-adic empirical measures and atomic concentration at −1
 
-**Outcome C — NO-GO.** The empirical-measure reformulation (C) is correct. The supremum is a maximum. On one fixed positive orbit,
+**Outcome C — NO-GO.** The empirical-measure identity (C) is correct. The supremum is a maximum. On one fixed positive orbit,
 $$\lim_{D\to\infty}\limsup_{N\to\infty}\frac{H_D(N)}N=\max_{\mu\in\Omega(n)}\mu(\{-1\}),$$
-so the fixed-depth target (B) is equivalent to the atomic target (D), and (A) is equivalent to the vanishing of every atom at $-1$, which is strictly stronger. The atomic bound (D) itself remains **unproved**. We show that no argument using only
+so the fixed-depth target (B) is equivalent to the atomic target (D), and (A) is equivalent to the vanishing of every atom at $-1$, which is strictly stronger. The atomic bound (D) itself remains **unproved**. Theorem 6 shows that there are points of $\mathbb Z_2$ (not positive integers) satisfying every one of the following, yet violating (D) and the Phase 5.22 requirement:
 
-- the invariance of the limit measures,
+- the invariance of the limit measures (which is about the orbit's measures, not the source),
 - the 2-adic topology (closed or finite-prefix properties of the source),
-- Haar-typical or Baire-generic behaviour, or
-- the drift constraint of divergence
+- every property shared by a comeagre (Baire-generic) set of sources, and
+- the drift constraint of divergence in its measure form $\int\varphi\,d\mu\ge0$.
 
-can prove (D). Each of these ingredients is satisfied by genuine $T$-orbits in $\mathbb Z_2$ whose only empirical limit is $\delta_{-1}$. Proving (D) requires a property of positive integers that is invisible in all of these ingredients. §6 states the precise missing estimate. As a by-product we prove an exact flux and layer-cake identity, a structure theorem for atoms of invariant measures, and a drift bound for atoms at contracting cycles.
+(Haar-typical reasoning fails for the opposite reason: it proves atom zero for Haar-almost every source, which says nothing about the countable, Haar-null set $\mathbb N$.)
+
+These points have genuine $T$-orbits in $\mathbb Z_2$ whose only empirical limit is $\delta_{-1}$. So no argument resting only on these ingredients can prove (D) or the Phase 5.22 requirement. Proving (D) requires a property of positive integers that is invisible in all of these ingredients. §6 states the precise missing estimate. As a by-product we prove an exact flux and layer-cake identity, a structure theorem for atoms of invariant measures, and a drift bound for atoms at contracting cycles.
 
 ## 1. Baseline, hypotheses and notation
 
@@ -22,6 +24,7 @@ $T(x)=x/2$ for even $x$ and $(3x+1)/2$ for odd $x$, on $\mathbb Z_2$. Fix one in
 - **Measures.** $\nu_N=N^{-1}\sum_{t<N}\delta_{x_t}$ is the empirical measure, and $\Omega(n)$ is its set of weak-* accumulation points.
 - **Sets.** $U_D=-1+2^D\mathbb Z_2$ and $E_D=-2+2^{D+1}\mathbb Z_2$. $E_D$ is the set of even inputs whose half lies in $U_D$, i.e. the *entries* into odd runs of length at least $D$.
 - **Counts.** $H_D(N)=N\nu_N(U_D)$, $\delta_D(n)=\limsup_N H_D(N)/N$, and $e(x)=v_2(x+1)$ for $x\neq-1$.
+- **Targets** (labels from the task statement): (A) $\lim_D\delta_D(n)=0$; (B) $\delta_{D_0}(n)<c/16$ for some $D_0$; (C) the identity $\lim_D\delta_D(n)=\sup_{\mu\in\Omega(n)}\mu(\{-1\})$; (D) $\sup_{\mu\in\Omega(n)}\mu(\{-1\})<c/16$. **Example 1** is the source $2^{m}-1$; **Example 2** is the dispersed schedule $k_i=i+2$ of [5.21 §4](phase5.21-report.md). Here $Q_\infty$ denotes Lagarias's parity-vector bijection; plain $Q$ keeps its Phase 5.22 meaning.
 - **Run time.** $R_E(N)$ counts the times $t<N$ lying in a maximal odd run whose *full* length (completed beyond $N$ if necessary) is at least $E$.
 
 ## 2. Continuity and local structure of $T$ on $\mathbb Z_2$
@@ -106,7 +109,7 @@ $$\mu(U_D)=\mu(\{-1\})+\sum_{j\ge D}\mu(E_j). \tag{3.3}$$
 
 *Proof.* Count $t<N$ with $x_t\in T^{-1}U_D$ in two ways. By Lemma 1(5) the count equals $H_{D+1}(N)+\#E_D$. By shifting time it equals $H_D(N)-[x_0\in U_D]+[x_N\in U_D]$. This proves (3.1).
 
-Summing (3.1) over $D\le j\le e_{\max}$ telescopes to (3.2), because $H_j(N)=0$ once $j$ exceeds every $e(x_t)$ with $t<N$.
+Summing (3.1) over $D\le j\le J$ telescopes to (3.2), where $J\ge\max_{t\le N}e(x_t)$ (including $t=N$). Then $H_{J+1}(N)=0$ and $\#\{t<N:x_t\in E_j\}=0$ for $j>J$, and the boundary sums equal $(e(x_0)-D+1)_+$ and $(e(x_N)-D+1)_+$ exactly.
 
 For (3.3), invariance gives $\mu(U_D)=\mu(U_{D+1})+\mu(E_D)$. Sum this from $D$ to $J-1$ and let $J\to\infty$; then $\mu(U_J)\downarrow\mu(\{-1\})$. ∎
 
@@ -140,9 +143,9 @@ The expanding cycles $\{-1\}$, $\{-5,-7,-10\}$ and the 11-cycle through $-17$ ha
 
 *Proof.* $x_N=n\prod_{t<N}T(x_t)/x_t$, so
 $$\log x_N=\log n+\sum_{t<N}\varphi(x_t)+\sum_{t<N,\ x_t\text{ odd}}\log(1+1/(3x_t)).$$
-The states are distinct positive integers, so the last sum is at most $\tfrac13\sum_{m\le N}1/m$. Divergence gives $\log x_N\ge0$ eventually. Hence $N\int\varphi\,d\nu_N\ge-\log n-O(\log N)$. Now $\varphi$ is continuous, so the inequality passes to every $\mu\in\Omega$.
+Divergence is used only here: the states are distinct positive integers, so the last sum is at most $\tfrac13\sum_{m\le N}1/m$. (It is genuinely needed: on the cycle $\{1,2\}$ this correction exactly cancels the negative drift.) Since $\log x_N\ge0$ for every positive integer, Hence $N\int\varphi\,d\nu_N\ge-\log n-O(\log N)$. Now $\varphi$ is continuous, so the inequality passes to every $\mu\in\Omega$.
 
-By Theorem 4, $\mu$ is the sum of uniform measures of mass $M_C$ on its atom cycles plus a remainder, and $\varphi\le\log(3/2)$ everywhere. Rearranging $\int\varphi\,d\mu\ge0$ gives the cycle bound. ∎
+By Theorem 4, $\mu$ is the sum of uniform measures of mass $M_C$ on its atom cycles plus a remainder, and $\varphi\le\log(3/2)$ everywhere. Atoms on expanding cycles have $\int\varphi\le\log(3/2)$ like everything else, so they are absorbed into the remainder. Rearranging $\int\varphi\,d\mu\ge0$ with the sum over contracting cycles only gives the cycle bound. ∎
 
 The odd-density bound is Lagarias's (2.31) in [the audit](phase5.23-literature-audit.md). Its measure form and the cycle bound are elementary consequences. The key point for this phase is negative: $\varphi(-1)=\max\varphi$. Divergence *favours* mass near $-1$, and every real-size constraint of drift type is satisfied by $\delta_{-1}$.
 
@@ -164,23 +167,23 @@ The odd-density bound is Lagarias's (2.31) in [the audit](phase5.23-literature-a
 
 *The $G_\delta$ description.* By Theorem 2(c),
 $$x\in\mathcal A_1\iff\max_\mu\mu(\{-1\})=1\iff\forall D,m\ \exists N\ge m:\ \nu^x_N(U_D)>1-1/m.$$
-The condition $\nu^x_N(U_D)>1-1/m$ depends only on $x$ modulo $2^{N+D}$, so it defines an open set. This step uses the attained maximum, not merely the supremum.
+The condition $\nu^x_N(U_D)>1-1/m$ depends only on $x$ modulo $2^{N+D}$, so it defines an open set. (Alternatively, $\delta_{-1}\in\Omega(x)$ is directly a $G_\delta$ condition in $x$.)
 
-*Density.* Given a class $a$ modulo $2^j$, its parity word of length $j$ can be followed by the runs $1^k0$ with $k=1,2,3,\dots$. The bijection $Q$ (Lagarias's Theorem L) maps this sequence to a point of the class. Along its orbit, $\nu_N(U_D)\to1$ for every $D$, because the runs grow and each gap has length one.
+*Density.* Given a class $a$ modulo $2^j$, its parity word of length $j$ can be followed by the runs $1^k0$ with $k=1,2,3,\dots$. The bijection $Q_\infty$ (Lagarias's Theorem L) maps this sequence to a point of the class. Along its orbit, $\nu_N(U_D)\to1$ for every $D$, because the runs grow and each gap has length one.
 
-*Measure.* $Q$ carries Haar measure to the fair Bernoulli measure (Theorem L, or Terras's bijection on each level). By Borel's normal number theorem, almost every parity sequence has frequency $2^{-D}$ for the block $1^D$. Hence $\delta_D=2^{-D}\to0$ almost everywhere. This is Theorem K of Lagarias and Matthews–Watts.
+*Measure.* $Q_\infty$ carries Haar measure to the fair Bernoulli measure (Theorem L, or Terras's bijection on each level). By Borel's normal number theorem, almost every parity sequence has frequency $2^{-D}$ for the block $1^D$. Hence $\delta_D=2^{-D}\to0$ almost everywhere. This is Theorem K of Lagarias and Matthews–Watts.
 
 *Non-divergent integers.* Such an orbit ends in some cycle $C$ of positive integers (no assumption is made that $C=\{1,2\}$). Then $\Omega$ consists of the uniform measure on $C$, and $-1\notin C$, so the atom at $-1$ is $0$. ∎
 
 **(c) Consequences for any proof of (D).** $\mathbb N$ is dense in $\mathbb Z_2$, and $-1\in\mathcal A_1$. So no closed condition on the source that holds for all positive integers can imply (D).
 
-By (a), an estimate $H_D(N)\le\theta N$ for $N\ge N_0(n,D)$ with $\theta<1$ must have $N_0$ unbounded over $n<2^m$. Example 1 makes this explicit. For $n=2^m-1$, $H_D(N)=N$ exactly for $N\le m-D+1$, so $N_0(2^m-1,D)\ge m-D+2$. The verifier checks this for $m<40$.
+By (a), an estimate $H_D(N)\le\theta N$ for $N\ge N_0(n,D)$ with $\theta<1$ must satisfy $\sup_{n<2^m}N_0(n,D)\ge m-D+2\to\infty$. Example 1 makes this explicit. For $n=2^m-1$, $H_D(N)=N$ exactly for $N\le m-D+1$, so $N_0(2^m-1,D)\ge m-D+2$. The verifier checks this for $m<40$.
 
 Neither Haar-almost-everywhere reasoning nor Baire-generic reasoning distinguishes $\mathbb N$, which is countable and dense. Haar reasoning would give atom zero; Baire reasoning would give atom one.
 
 **(d) Example 2 as a genuine 2-adic orbit.** Take the dispersed schedule $k_i=i+2$. After each run, the bit following the first even input chooses gap one or gap two. The choice is made by diagonalising against an enumeration of the integers. Any countable set of 2-adic integers can be used instead, for example the rationals with odd denominator; then the limit point is irrational.
 
-The resulting parity sequence is $Q(x)$ for a **unique** $x\in\mathbb Z_2\setminus\mathbb Z$, and $(T^tx)$ is an honest $T$-orbit. Its properties:
+The resulting parity sequence is $Q_\infty(x)$ for a **unique** $x\in\mathbb Z_2\setminus\mathbb Z$, and $(T^tx)$ is an honest $T$-orbit. Its properties:
 - Run lengths tend to infinity and every gap has length at most two, so $\Omega(x)=\{\delta_{-1}\}$.
 - The formal drift is $\int\varphi\,d\delta_{-1}=\log(3/2)>0$.
 - The level, window, crossing and energy constraints of 5.18–5.22 hold for the formal levels, as shown in [5.21 §4](phase5.21-report.md) and [5.22 §4](phase5.22-report.md). The sparse height bound 5.22 (1) concerns actual integer images and is undefined for a non-integral point; it is not claimed here.
@@ -192,12 +195,14 @@ The resulting parity sequence is $Q(x)$ for a **unique** $x\in\mathbb Z_2\setmin
 
 The diagonal rule makes $r_j\neq s$ for all large $j$ and every enumerated $s$. Since $\{s\le B\}$ is finite for each bound $B$, it follows that $r_j\to\infty$. The verifier checks the disagreement and the growth of $r_j$ on the computed prefix.
 
-**(e) Slow runs: on 2-adic orbits, (D) is strictly stronger than the Phase 5.22 requirement.** Use the same diagonal construction with $k_i=2+\lfloor\sqrt{\beta(i+2)}\rfloor$, where $\beta$ is the binary bit length.
+**(e) Slow runs: on 2-adic orbits, (D) is strictly stronger than the Phase 5.22 requirement.** Use the same diagonal construction with $k_i=2+\lfloor\sqrt{\mathrm{bl}(i+2)}\rfloor$, where $\mathrm{bl}$ is the binary bit length.
 - The run lengths tend to infinity and every gap has length at most two, so $\Omega=\{\delta_{-1}\}$ and the atom is $1$.
 - At most $N$ runs start before $N$. Each therefore has length at most $2+\sqrt{\log_2(N+2)+1}$.
 - For fixed $S$ and $r$, $d_N=c\eta\log(3N)/(16r^2)+O(1)$, which eventually exceeds this bound. Hence $H_{d_N}(N)=0$ eventually.
 
-So on this 2-adic orbit the Phase 5.22 requirement holds with room to spare, while (D) fails maximally. The verifier checks the diagonal mechanics and the length bound for 150 stages.
+So on this 2-adic orbit the Phase 5.22 requirement holds, while (D) fails maximally. Since $\eta<1/32$, the crossover occurs only at astronomically large $N$; the verifier checks the diagonal mechanics and the per-run length bound for 150 stages, not $H_{d_N}(N)=0$ itself. For positive integer orbits the gap between (D) and the Phase 5.22 requirement is unknown.
+
+**(g) The same no-go for the Phase 5.22 requirement itself.** On the orbit of (d), the formal marked fraction at depth $d_N$ tends to one ([5.22 §4](phase5.22-report.md)): at most $d_N+1$ inputs per run are lost and there are $O(\sqrt N)$ runs. So the ingredients listed in (f) cannot prove $\limsup H_{d_N}(N)/N<c/16$ either. The no-go therefore applies to the estimate Phase 5.22 actually needs, not only to the stronger (D).
 
 **(f) Invariance alone.** $\delta_{-1}$ is invariant, has drift $\log(3/2)$, satisfies Theorems 3–5, and lies in the closure of every finite-prefix constraint.
 
@@ -213,14 +218,14 @@ None of them excludes mass at large heights, and each is consistent with the for
 - **Unproved:** (D) on positive divergent orbits, and the converse of Theorem 2(f) on positive orbits. Nothing here shows (D) is false for any positive integer.
 - **Required:** the stabilization of the source ($r_j=n$ for $2^j>n$) coupled to real heights, in a form that is not 2-adically continuous.
 
-## 6. Routes attempted and their exact status
+## 6. Routes attempted and their exact status (routes R1–R4 correspond to task routes A–D)
 
 | Route | Status | Obstruction |
 |---|---|---|
-| A. Return dynamics | Exact identities (3.1)–(3.3) proved | They identify the atom with escaping run lengths but do not bound it; δ₋₁ has return time one |
-| B. 5.22 spacing | No aggregate bound | In the verifier's positive lift of a dispersed prefix, all 23 marked successors have distinct cofactor–gap pairs $(w,g)$, so each class bound reads $b_*\le1$ while the marked fraction is near one; nothing forces cofactor repetition on a fixed orbit |
-| C. 5.18–5.22 | Consistent with atom 1 | All are numerical constraints on formal levels, and the dispersed schedule satisfies them (5.21 §4, 5.22 §4); 5.22 (1) is a height statement invisible to measures on $\mathbb Z_2$ |
-| D. Symbolic dynamics | No-go, Theorem 6 | Membership of the source in $\mathbb N$ is neither closed, nor generic, nor finite-horizon |
+| R1. Return dynamics | Exact identities (3.1)–(3.3) proved | They identify the atom with escaping run lengths but do not bound it; δ₋₁ has return time one |
+| R2. 5.22 spacing | No aggregate bound | In the verifier's positive lift of a dispersed prefix, all 23 marked successors have distinct cofactor–gap pairs $(w,g)$, so each class bound reads $b_*\le1$ while the marked fraction is near one; nothing forces cofactor repetition on a fixed orbit |
+| R3. 5.18–5.22 | Consistent with atom 1 | All are numerical constraints on formal levels, and the dispersed schedule satisfies them (5.21 §4, 5.22 §4); 5.22 (1) is a height statement invisible to measures on $\mathbb Z_2$ |
+| R4. Symbolic dynamics | No-go, Theorem 6 | Membership of the source in $\mathbb N$ is neither closed, nor generic, nor finite-horizon |
 | Measure invariance | Insufficient | $\delta_{-1}$ |
 
 The four levels in the task statement are:
@@ -229,9 +234,9 @@ The four levels in the task statement are:
 3. a 2-adic integer;
 4. a fixed positive source.
 
-Levels 1–3 are in bijection via $Q$ and the Chinese remainder construction. Theorem 6(d) produces level-3 objects with atom one. The passage from level 3 to level 4 is exactly the stabilization $r_j\to n$, which fails for those objects.
+Levels 1–3 are in bijection via $Q_\infty$ and the Chinese remainder construction. Theorem 6(d) produces level-3 objects with atom one. The passage from level 3 to level 4 is exactly the stabilization $r_j\to n$, which fails for those objects.
 
-**Next open question.** Is there a positive integer $n$, necessarily with a divergent orbit, such that the clipped time in odd runs of full length at least $E$ has upper density at least some $a>0$ for every $E$? By Theorem 2(d) this is exactly a positive atom at $-1$. Equivalently, by (3.2): does the time-weighted family of run lengths fail to be uniformly integrable along one fixed positive orbit?
+**Next open question.** First, the estimate Phase 5.22 actually needs: is $\limsup_N H_{d_N}(N)/N<c/16$ on every divergent positive orbit? Theorem 6(g) shows that the same barrier applies to it. Second, the stronger atomic version: is there a positive integer $n$, necessarily with a divergent orbit, such that the clipped time in odd runs of full length at least $E$ has upper density at least some $a>0$ for every $E$? By Theorem 2(d) this is exactly a positive atom at $-1$. Equivalently, by Theorem 2(d): does the family of *clipped* run lengths $\min(k_i,N-t_i)$, weighted by time, fail to be uniformly integrable along one fixed positive orbit? (The clipping matters: the final run can have length of order $N$.)
 
 A concrete route that keeps the needed information is to work with joint empirical measures on $\mathbb Z_2\times[0,\infty]$ of $(x_t,\log x_t/\log N)$. These retain the real height that every measure on $\mathbb Z_2$ forgets. Any such argument must still fail for the 2-adic orbits of Theorem 6(d), whose finite prefixes are realized by positive integers of size about $2^N$.
 
@@ -246,13 +251,7 @@ See [the audit](phase5.23-literature-audit.md).
 
 No source found bounds the time frequency of long odd runs on a single orbit. The rStation manuscript 286 bounds the lengths of strings of *consecutive* states with high binary run-count density. These are worst-case results over starting values $\le X$; they are not time frequencies. The manuscript states explicitly that it gives no frequency bound. A state with $D$ trailing ones has few binary runs in its low digits, so the density condition neither includes nor excludes it, and no transfer exists.
 
-**New in this phase, to our knowledge:**
-- Theorem 2(c),(d) and its use for the $G_\delta$ description;
-- identities (3.1)–(3.3);
-- the cycle bound of Theorem 5;
-- the no-go Theorem 6 for this repository's target.
-
-All of these are elementary. Their value is in locating the obstruction precisely.
+**New in this phase.** The individual tools are standard: upper semicontinuity of $\mu\mapsto\mu(\{-1\})$ on a compact set, Krylov–Bogolyubov invariance, telescoping, atoms of invariant measures on cycles, and Baire category arguments. What is new for this repository is their assembly: the exact identity for the Phase 5.22 marked density, the flux and layer-cake identities (3.1)–(3.3), the cycle bound of Theorem 5, and the no-go Theorem 6 applied to the actual Phase 5.22 requirement. We found no source stating these, but we claim no deep novelty.
 
 ## 8. Verification
 

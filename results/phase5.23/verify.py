@@ -196,10 +196,11 @@ def diagonal_schedule(lengths, stages):
                 word += '0'
         elif i % 2:
             word += '0'
-        killed.append(s)
+        # Disagreement is certified by the next input, the first bit of the next run.
+        killed.append((s, len(word) + 1))
     word += '1'*lengths(stages)
-    for s in killed:
-        assert parities(s, len(word)) != word
+    for s, j in killed:
+        assert parities(s, j) != word[:j]
     return word, killed
 
 
@@ -213,13 +214,25 @@ def check_diagonal(lengths, stages, Ds):
     cases = 0
     # The least positive representatives never return to a killed source.
     reps = [canonical_residue(word[:j]) for j in range(1, len(word) + 1)]
-    for s in killed:
+    for s, j in killed:
         if s > 0:
-            last = max(j for j, r in enumerate(reps, 1) if r == s) if s in reps else 0
-            assert all(r != s for r in reps[last:])
-            assert parities(s, len(word)) != word
-    bound = max(s for s in killed)
-    assert all(r > bound for r in reps[-len(word)//4:])
+            assert all(r != s for r in reps[j - 1:])
+    # Growth: once every source 1..B is killed, all later least representatives exceed B.
+    stage = {s: j for s, j in killed}
+    B = 1
+    while B in stage:
+        start = max(stage[s] for s in range(1, B + 1))
+        assert all(r > B for r in reps[start - 1:])
+        B += 1
+    assert B > stages // 3
+    # Per-run length bound: the run starting at time t has index i <= t.
+    t = 0
+    while t < len(word):
+        if word[t] == '1' and (t == 0 or word[t-1] == '0'):
+            k = len(word[t:]) - len(word[t:].lstrip('1'))
+            i = sum(1 for u in range(t) if word[u] == '1' and (u == 0 or word[u-1] == '0'))
+            assert k == lengths(i) and i <= t
+        t += 1
     for D in Ds:
         N = len(word) - D
         H = formal_H(word, N, D)
