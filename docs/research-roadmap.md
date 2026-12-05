@@ -194,7 +194,7 @@ On one nonrepeating positive orbit, only $o(N)$ visits to the Phase 5.21 class h
 
 **Proved.** On one fixed positive orbit, every empirical accumulation measure on $\mathbb Z_2$ is $T$-invariant. Moreover
 $$\lim_D\limsup_N H_D(N)/N=\max_{\mu\in\Omega(n)}\mu(\{-1\}),$$
-and the maximum is attained. The fixed-depth and atomic targets are therefore equivalent. Each suffices for the Phase 5.22 requirement but is strictly stronger than it.
+and the maximum is attained. Hence the fixed-depth target (B) is equivalent to the atomic target (D), and either suffices for the Phase 5.22 requirement. On 2-adic orbits (D) is strictly stronger than that requirement; on positive orbits the converse is unproved.
 
 **Also proved.**
 - Exact flux and layer-cake identities.

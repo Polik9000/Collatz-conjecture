@@ -2,7 +2,7 @@
 
 **Outcome C — NO-GO.** The empirical-measure reformulation (C) is correct. The supremum is a maximum. On one fixed positive orbit,
 $$\lim_{D\to\infty}\limsup_{N\to\infty}\frac{H_D(N)}N=\max_{\mu\in\Omega(n)}\mu(\{-1\}),$$
-so the fixed-depth targets (A), (B) and the atomic target (D) are equivalent restatements of one another. The atomic bound (D) itself remains **unproved**. We show that no argument using only
+so the fixed-depth target (B) is equivalent to the atomic target (D), and (A) is equivalent to the vanishing of every atom at $-1$, which is strictly stronger. The atomic bound (D) itself remains **unproved**. We show that no argument using only
 
 - the invariance of the limit measures,
 - the 2-adic topology (closed or finite-prefix properties of the source),
@@ -52,7 +52,7 @@ These two sets are disjoint by parity. The cases $D=0$ and $x=-1$ give the remai
 
 Consequently $\Omega(n)$ is nonempty and closed: it is the limit set of a sequence in a compact metric space.
 
-**Theorem 2 (every orbit).**
+**Theorem 2 (every orbit; parts (a)–(e) hold verbatim for any $x_0\in\mathbb Z_2$ in place of $n$, since positivity is never used).**
 
 (a) Every $\mu\in\Omega(n)$ is $T$-invariant.
 
@@ -94,11 +94,11 @@ Take $E=D^2$. Both limsup sequences are nonincreasing, and $(D^2-D+1)/D^2\to1$, 
 
 **(f)** Since $d_N\to\infty$, for each fixed $D_0$ we eventually have $U_{d_N}\subset U_{D_0}$, hence $H_{d_N}(N)\le H_{D_0}(N)$. Take the limsup and then let $D_0\to\infty$. The rest is [5.22 §3](phase5.22-report.md), quoted without proof. ∎
 
-**The converse of (f) fails at the level of 2-adic orbits.** §5(e) gives an orbit in $\mathbb Z_2$ whose atom at $-1$ has mass 1 while $H_{d_N}(N)=0$ eventually. The measure reformulation discards the growth rate of the run lengths relative to $d_N$. So (D) is sufficient for the Phase 5.22 requirement but strictly stronger than it. A failure of (D) would not by itself defeat the Phase 5.22 route.
+**The converse of (f) fails at the level of 2-adic orbits; on positive integer orbits it is merely unproved.** §5(e) gives an orbit in $\mathbb Z_2$ whose atom at $-1$ has mass 1 while $H_{d_N}(N)=0$ eventually. The measure reformulation discards the growth rate of the run lengths relative to $d_N$. So (D) is sufficient for the Phase 5.22 requirement but strictly stronger than it. A failure of (D) would not by itself defeat the Phase 5.22 route.
 
 ## 4. Exact structure: flux, layer cake and atoms
 
-**Theorem 3 (flux and layer cake; every orbit with $x_0,x_N\neq-1$).** For $D\ge1$:
+**Theorem 3 (flux and layer cake; every $x_0\in\mathbb Z_2$ with $x_0,x_N\neq-1$, in particular every positive orbit).** For $D\ge1$:
 $$H_D(N)-H_{D+1}(N)=\#\{t<N:x_t\in E_D\}+[x_0\in U_D]-[x_N\in U_D], \tag{3.1}$$
 $$H_D(N)=\sum_{j\ge D}\#\{t<N:x_t\in E_j\}+(e(x_0)-D+1)_+-(e(x_N)-D+1)_+. \tag{3.2}$$
 For every $T$-invariant Borel probability measure $\mu$ on $\mathbb Z_2$,
@@ -170,7 +170,7 @@ The condition $\nu^x_N(U_D)>1-1/m$ depends only on $x$ modulo $2^{N+D}$, so it d
 
 *Measure.* $Q$ carries Haar measure to the fair Bernoulli measure (Theorem L, or Terras's bijection on each level). By Borel's normal number theorem, almost every parity sequence has frequency $2^{-D}$ for the block $1^D$. Hence $\delta_D=2^{-D}\to0$ almost everywhere. This is Theorem K of Lagarias and Matthews–Watts.
 
-*Non-divergent integers.* Such an orbit ends in the cycle $\{1,2\}$, so $\Omega=\{(\delta_1+\delta_2)/2\}$. ∎
+*Non-divergent integers.* Such an orbit ends in some cycle $C$ of positive integers (no assumption is made that $C=\{1,2\}$). Then $\Omega$ consists of the uniform measure on $C$, and $-1\notin C$, so the atom at $-1$ is $0$. ∎
 
 **(c) Consequences for any proof of (D).** $\mathbb N$ is dense in $\mathbb Z_2$, and $-1\in\mathcal A_1$. So no closed condition on the source that holds for all positive integers can imply (D).
 
@@ -183,7 +183,7 @@ Neither Haar-almost-everywhere reasoning nor Baire-generic reasoning distinguish
 The resulting parity sequence is $Q(x)$ for a **unique** $x\in\mathbb Z_2\setminus\mathbb Z$, and $(T^tx)$ is an honest $T$-orbit. Its properties:
 - Run lengths tend to infinity and every gap has length at most two, so $\Omega(x)=\{\delta_{-1}\}$.
 - The formal drift is $\int\varphi\,d\delta_{-1}=\log(3/2)>0$.
-- All numerical constraints of 5.18–5.22 hold for the formal levels, as shown in [5.21 §4](phase5.21-report.md) and [5.22 §4](phase5.22-report.md).
+- The level, window, crossing and energy constraints of 5.18–5.22 hold for the formal levels, as shown in [5.21 §4](phase5.21-report.md) and [5.22 §4](phase5.22-report.md). The sparse height bound 5.22 (1) concerns actual integer images and is undefined for a non-integral point; it is not claimed here.
 - Every finite prefix is realized by a positive integer, by (a).
 
 **Exactly what fails is stabilization.** A point $x\in\mathbb Z_2$ lies in $\mathbb N$ iff its least positive representatives $r_j\in[1,2^j]$ modulo $2^j$ are eventually constant:
@@ -192,7 +192,7 @@ The resulting parity sequence is $Q(x)$ for a **unique** $x\in\mathbb Z_2\setmin
 
 The diagonal rule makes $r_j\neq s$ for all large $j$ and every enumerated $s$. Since $\{s\le B\}$ is finite for each bound $B$, it follows that $r_j\to\infty$. The verifier checks the disagreement and the growth of $r_j$ on the computed prefix.
 
-**(e) Slow runs: (D) is strictly stronger than the Phase 5.22 requirement.** Use the same diagonal construction with $k_i=2+\lfloor\sqrt{\beta(i+2)}\rfloor$, where $\beta$ is the binary bit length.
+**(e) Slow runs: on 2-adic orbits, (D) is strictly stronger than the Phase 5.22 requirement.** Use the same diagonal construction with $k_i=2+\lfloor\sqrt{\beta(i+2)}\rfloor$, where $\beta$ is the binary bit length.
 - The run lengths tend to infinity and every gap has length at most two, so $\Omega=\{\delta_{-1}\}$ and the atom is $1$.
 - At most $N$ runs start before $N$. Each therefore has length at most $2+\sqrt{\log_2(N+2)+1}$.
 - For fixed $S$ and $r$, $d_N=c\eta\log(3N)/(16r^2)+O(1)$, which eventually exceeds this bound. Hence $H_{d_N}(N)=0$ eventually.
@@ -207,6 +207,11 @@ So on this 2-adic orbit the Phase 5.22 requirement holds with room to spare, whi
 - [5.21 (1)](phase5.21-report.md).
 
 None of them excludes mass at large heights, and each is consistent with the formal schedules once heights are replaced by formal levels.
+
+**Outcome C checklist.**
+- **False:** that invariance, drift, closed conditions on the source, finite-prefix information, or Haar/Baire-generic reasoning imply (D) (Theorem 6); the converse of Theorem 2(f) for 2-adic orbits (§5(e)).
+- **Unproved:** (D) on positive divergent orbits, and the converse of Theorem 2(f) on positive orbits. Nothing here shows (D) is false for any positive integer.
+- **Required:** the stabilization of the source ($r_j=n$ for $2^j>n$) coupled to real heights, in a form that is not 2-adically continuous.
 
 ## 6. Routes attempted and their exact status
 
@@ -260,13 +265,13 @@ All of these are elementary. Their value is in locating the obstruction precisel
 - finite realizability of 2-adic statistics by positive integers;
 - both diagonal schedules, including disagreement with every enumerated source and growth of the least representatives;
 - distinct successor cofactors on a lift;
-- the integer cycles and their drift signs.
+- the cycles reached from $|x|\le300$ and their drift signs (not a completeness claim).
 
 Command results from the repository root with `PYTHONPATH=src`:
 
 | Command | Result |
 |---|---|
-| `python results/phase5.23/verify.py` | 28,644 continuity, 2,145 orbit-identity, 779 all-ones, 12 Terras, 72 realization and 7 diagonal cases; 23 distinct cofactors; 5 cycles — passed |
+| `python results/phase5.23/verify.py` | 28,644 continuity, 2,145 orbit-identity, 779 all-ones, 12 Terras, 72 realization and 7 diagonal cases; 23 distinct cofactors; 5 cycles reached from $|x|\le300$ — passed |
 | `python results/phase5.12/verify.py` … `phase5.22/verify.py` | all eleven passed |
 | `python -m unittest discover -s tests` | 109 tests passed |
 
