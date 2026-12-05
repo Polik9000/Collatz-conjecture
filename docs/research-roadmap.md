@@ -180,6 +180,10 @@ Across consecutive runs, removing at most one position per pool prime of size at
 
 For each fixed number of requested crossings, Phase 5.19’s good origins either cross that many later wave starts with positive input density or have positive input density in waves of logarithmic odd length. Charging clipped start-to-start intervals accounts for even gaps and singleton trains. Concentration on few waves also forces a quadratic sum in the selected counts per wave for integrated interior rise. Which alternative holds on a fixed divergent orbit remains open. A next test is a fixed-source upper bound for the good mass above the explicit length cutoff in (3), or an independent upper bound conflicting with (4). [Report](phase5.20-report.md) · [Exact verifier](../results/phase5.20/verify.py)
 
+## Phase 5.21 — Good inputs preceding a long wave
+
+At each run start the full odd length is bounded by the number of earlier good origins at the same horizon times $\log_2(3/2)$, up to $O_{n,S}(\sqrt N\log(3N))$. On a hypothetical divergent positive orbit this bounds the largest good share by 0.369071 and the sum of squared shares by 0.226295 in the limit superior. Linear mass on many logarithmically long waves remains compatible even with vanishing energy. The next target is an upper count of visits to $-1$ modulo the growing power of two specified in the report. [Report](phase5.21-report.md)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
