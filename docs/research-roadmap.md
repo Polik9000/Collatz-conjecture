@@ -156,6 +156,10 @@ The weighted bridge remains open. Given Theorem D it is equivalent to excluding 
 
 [The Phase 5.10 report](phase5.10-report.md) proves that in sufficiently many consecutive equal-length waves separated by one even input, at most one start per odd prime in a fixed pool can be eligible in aggregate. The threshold is uniform in wave length and source. Exact positive prefixes can have aligned 111 density tending to one while each fixed pool captures a vanishing fraction. A positive fixed-source occupation bound remains open. [Exact verifier](../results/phase5.10/verify.py)
 
+## Phase 5.11 — Varying run junctions
+
+[The report](phase5.11-report.md) bounds prime parts at later states by retaining one eligible anchor through arbitrary odd and even runs. Before another eligible start, the number of parity runs must grow at least on the scale of log(log μ) / log(log(log μ)), where μ is the first start. On one divergent orbit the forward intervals covered by the theorem occupy zero time density. Forcing positive occupation by any fixed pool remains open. [Exact verifier](../results/phase5.11/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
