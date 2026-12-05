@@ -164,6 +164,10 @@ The weighted bridge remains open. Given Theorem D it is equivalent to excluding 
 
 [The report](phase5.12-report.md) sharpens the effective distinct-prefix upper bounds to $O_{S,n}(N/\log^2(3N))$ eligible starts and $O_{S,n}(N/\log(3N))$ full wave weight. At intermediate heights, fixing the smooth part and length leaves at most one outside cofactor for an exceptionally long wave. A sparse schedule satisfies the numerical separation estimates with infinitely many eligible marks and logarithmic full weight. The open question is whether one positive source forces a fixed pool to capture unbounded multiples of the new weight scale. [Exact verifier](../results/phase5.12/verify.py)
 
+## Phase 5.13 — Weighted cofactor moments
+
+For a fixed source and pool, the full weight with normalized cofactor at most $t$ is effectively $O_{S,n}(t^2N/\log(3N))$ uniformly for $t\ge1$ on distinct prefixes. In any sample with $Q=M\log(3N)/N$ sufficiently large, at least half the weight has normalized cofactor of order $\sqrt Q$ or larger. On divergence the all-wave mean must grow. Finite parity and exact prime-depth constraints allow arbitrarily large outside cofactors. Pause lower-occupation work pending an independent source constraint. [Report](phase5.13-report.md) · [Exact verifier](../results/phase5.13/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
