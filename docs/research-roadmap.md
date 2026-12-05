@@ -172,6 +172,10 @@ For a fixed source and pool, the full weight with normalized cofactor at most $t
 
 On distinct prefixes the full incoming wave weight whose next odd-run start has normalized outside cofactor at most $t$ is effectively $O_{S,n}(t^2N/\log(3N))$ for every $t\ge1$. The destination can be a singleton or fall beyond the horizon. Together with Phase 5.13 this forces simultaneous escape at both endpoints on the original weighted sample. A fixed-source contradiction still requires an independent upper bound or a cumulative dynamical cost of repeated escape. [Report](phase5.14-report.md) · [Exact verifier](../results/phase5.14/verify.py)
 
+## Phase 5.19 — Forward persistence of endpoint excess
+
+Across consecutive runs, removing at most one position per pool prime of size at least five leaves total loss against the successor’s linear parity rise bounded by a constant times its length. This forces a quadratic interior excess term for long successors of high edges. For any positive source a finite count bounds the wave inputs whose adjusted level drops far below their incoming endpoint minimum anywhere in a forward window. On a hypothetical divergent orbit, Phase 5.18 then yields at least $cN/2$ wave inputs beginning logarithmically long windows wholly above the critical level by a fixed logarithmic margin, including even states. A pair of length-two waves can still exhibit unbounded loss over varying sources. The open question is how much of this persistence must cross distinct run boundaries on one fixed source. The strict upper budget remains open. [Report](phase5.19-report.md) · [Exact verifier](../results/phase5.19/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
