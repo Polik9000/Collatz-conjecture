@@ -302,7 +302,7 @@ def main():
     c9 = check_cycles()
     print(f"{c1} continuity cases, {c2} orbit identity cases, {c3} all-ones cases, "
           f"{c4} Terras levels, {c5} realizations, {c6 + c7} diagonal cases, "
-          f"{c8} distinct successor cofactors and {c9} integer cycles passed.")
+          f"{c8} distinct successor cofactors and {c9} cycles reached from |x| <= 300 passed.")
 
 
 if __name__ == "__main__":

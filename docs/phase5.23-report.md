@@ -117,7 +117,7 @@ For (3.3), invariance gives $\mu(U_D)=\mu(U_{D+1})+\mu(E_D)$. Sum this from $D$ 
 - Read through (3.3), the atom is exactly the part of $\mu(U_D)$ that the *frequencies of entries* cannot account for.
 - On the orbit, (3.2) writes $H_D(N)$ as a sum over entries, each weighted by $(k-D+1)_+$, minus a clipping term. The clipping term can be of order $N$: the final run can have length $\asymp N$.
 - For $\mu\in\Omega$ along $N_l$, each $\nu_{N_l}(E_j)\to\mu(E_j)$. An atom therefore arises exactly when time-weighted entries of unboundedly growing lengths escape every fixed $E_j$. The entry frequency of such runs is $o(1)$, but the time they occupy is not.
-- This is the precise version of route A (return dynamics near $-1$). The first-return structure of [5.22 §2](phase5.22-report.md) is (3.1) read cluster by cluster. Kac-type identities for invariant measures add nothing, because $\delta_{-1}$ has return time one.
+- This is the precise version of route R1 (return dynamics near $-1$). The first-return structure of [5.22 §2](phase5.22-report.md) is (3.1) read cluster by cluster. Kac-type identities for invariant measures add nothing, because $\delta_{-1}$ has return time one.
 
 **Theorem 4 (atoms of invariant measures; every invariant $\mu$).**
 
@@ -143,7 +143,7 @@ The expanding cycles $\{-1\}$, $\{-5,-7,-10\}$ and the 11-cycle through $-17$ ha
 
 *Proof.* $x_N=n\prod_{t<N}T(x_t)/x_t$, so
 $$\log x_N=\log n+\sum_{t<N}\varphi(x_t)+\sum_{t<N,\ x_t\text{ odd}}\log(1+1/(3x_t)).$$
-Divergence is used only here: the states are distinct positive integers, so the last sum is at most $\tfrac13\sum_{m\le N}1/m$. (It is genuinely needed: on the cycle $\{1,2\}$ this correction exactly cancels the negative drift.) Since $\log x_N\ge0$ for every positive integer, Hence $N\int\varphi\,d\nu_N\ge-\log n-O(\log N)$. Now $\varphi$ is continuous, so the inequality passes to every $\mu\in\Omega$.
+Divergence is used only here: the states are distinct positive integers, so the last sum is at most $\tfrac13\sum_{m\le N}1/m$. (It is genuinely needed: on the cycle $\{1,2\}$ this correction exactly cancels the negative drift.) Since $\log x_N\ge0$ for every positive integer, $N\int\varphi\,d\nu_N\ge-\log n-O(\log N)$. Now $\varphi$ is continuous, so the inequality passes to every $\mu\in\Omega$.
 
 By Theorem 4, $\mu$ is the sum of uniform measures of mass $M_C$ on its atom cycles plus a remainder, and $\varphi\le\log(3/2)$ everywhere. Atoms on expanding cycles have $\int\varphi\le\log(3/2)$ like everything else, so they are absorbed into the remainder. Rearranging $\int\varphi\,d\mu\ge0$ with the sum over contracting cycles only gives the cycle bound. ∎
 
@@ -202,9 +202,9 @@ The diagonal rule makes $r_j\neq s$ for all large $j$ and every enumerated $s$. 
 
 So on this 2-adic orbit the Phase 5.22 requirement holds, while (D) fails maximally. Since $\eta<1/32$, the crossover occurs only at astronomically large $N$; the verifier checks the diagonal mechanics and the per-run length bound for 150 stages, not $H_{d_N}(N)=0$ itself. For positive integer orbits the gap between (D) and the Phase 5.22 requirement is unknown.
 
-**(g) The same no-go for the Phase 5.22 requirement itself.** On the orbit of (d), the formal marked fraction at depth $d_N$ tends to one ([5.22 §4](phase5.22-report.md)): at most $d_N+1$ inputs per run are lost and there are $O(\sqrt N)$ runs. So the ingredients listed in (f) cannot prove $\limsup H_{d_N}(N)/N<c/16$ either. The no-go therefore applies to the estimate Phase 5.22 actually needs, not only to the stronger (D).
-
 **(f) Invariance alone.** $\delta_{-1}$ is invariant, has drift $\log(3/2)$, satisfies Theorems 3–5, and lies in the closure of every finite-prefix constraint.
+
+**(g) The same no-go for the Phase 5.22 requirement itself.** On the orbit of (d), the formal marked fraction at depth $d_N$ tends to one ([5.22 §4](phase5.22-report.md)): at most $d_N+1$ inputs per run are lost and there are $O(\sqrt N)$ runs. So the ingredients listed in (f) cannot prove $\limsup H_{d_N}(N)/N<c/16$ either. The no-go therefore applies to the estimate Phase 5.22 actually needs, not only to the stronger (D).
 
 **What property is needed.** A proof of (D) must use the fact that the source is a fixed positive integer. In the language above, this means the stabilization $r_j=n$ for $j>\log_2n$, coupled with real heights. A certificate of that coupling would be an inequality whose constants depend on $n$ through its size, which is not a 2-adically continuous quantity. The real-height results available in the repository are:
 - the sparse low-height bound of [5.22 (1)](phase5.22-report.md), which moves marks to heights above $2^DN^{1/a}/\log(3N)$;
