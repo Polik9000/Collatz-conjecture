@@ -2,6 +2,7 @@ name: tests
 on:
   push:
   pull_request:
+
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
@@ -15,3 +16,23 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m pip install -e .
       - run: python -m unittest discover -s tests -v
+
+  phase-verifiers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e .
+      - name: Run Phase 5.12–5.22 exact verifiers
+        env:
+          PYTHONPATH: src
+          PYTHONFAULTHANDLER: "1"
+        run: |
+          set -euo pipefail
+          for phase in 5.12 5.13 5.14 5.15 5.16 5.17 5.18 5.19 5.20 5.21 5.22; do
+            echo "::group::Phase ${phase} verifier"
+            python "results/phase${phase}/verify.py"
+            echo "::endgroup::"
+          done
