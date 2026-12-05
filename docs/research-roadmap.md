@@ -201,9 +201,19 @@ and the maximum is attained. Hence the fixed-depth target (B) is equivalent to t
 - Atoms of invariant measures lie on cycles.
 - A drift bound limits atoms at contracting cycles only, never at $-1$.
 
-**Why the target is not reached.** Invariance, closed or finite-prefix properties of the source, Haar-typical or generic behaviour, and drift cannot prove the atomic bound. Atom one is comeagre in $\mathbb Z_2$, and genuine non-integral 2-adic orbits with $\Omega=\{\delta_{-1}\}$ have every finite prefix realized by positive integers. The same barrier applies to the Phase 5.22 requirement $\limsup H_{d_N}(N)/N<c/16$ itself.
+**Why the target is not reached.** There are non-integral 2-adic sources whose empirical measures converge to $\delta_{-1}$. They satisfy invariance, every closed condition true on $\mathbb N$, the drift inequality and the formal-level constraints of 5.18–5.22. Their finite parity words, residues and marked counts are reproduced by positive integers, but not their real heights. So these listed ingredients cannot prove the atomic bound or the Phase 5.22 requirement $\limsup H_{d_N}(N)/N<c/16$.
 
-**Next question.** The missing property is the stabilization of the source coupled to real heights. The next question is whether the time-weighted run lengths of one fixed positive orbit are uniformly integrable. [Report](phase5.23-report.md) · [Literature audit](phase5.23-literature-audit.md) · [Exact verifier](../results/phase5.23/verify.py)
+**Category and measure are inconclusive.**
+- The sources with $\delta_{-1}\in\Omega$ are comeagre and Haar-null.
+- The sources with $\Omega=\{\delta_{-1}\}$, and all drift-compatible sources, are meagre.
+- Haar-almost every source has atom zero.
+
+**Next question.**
+- Atom zero is exactly asymptotic tightness of the time-weighted clipped run-length distribution.
+- Uniform integrability of its first moment is sufficient but strictly stronger, at least on 2-adic orbits.
+- Coupling the source's stabilization with real heights is a proposed direction, not a proved necessity.
+
+[Report](phase5.23-report.md) · [Literature audit](phase5.23-literature-audit.md) · [Exact verifier](../results/phase5.23/verify.py)
 
 ## Stop conditions and honesty rules
 

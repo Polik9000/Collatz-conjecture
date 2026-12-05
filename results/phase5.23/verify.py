@@ -72,8 +72,10 @@ def check_continuity():
 
 
 def run_lengths(xs, N):
-    """Full odd-run length containing each odd time t < N (looks beyond N via v_2)."""
-    full = [0]*N
+    """Full and clipped odd-run lengths for each time t < N (0 at even times).
+
+    The full length looks beyond N via v_2; the clipped length is min(k, N - start)."""
+    full, clipped = [0]*N, [0]*N
     t = 0
     while t < N:
         if xs[t] % 2 == 0:
@@ -81,16 +83,14 @@ def run_lengths(xs, N):
             continue
         e = ones_tail(xs[t])
         assert e is not None
-        start = t
-        # elapsed inside the run before `start` is zero only if t is the run start or t == 0
         back = 0
-        while start - back - 1 >= 0 and xs[start - back - 1] % 2 == 1:
+        while t - back - 1 >= 0 and xs[t - back - 1] % 2 == 1:
             back += 1
-        k = back + e
+        start, k = t - back, back + e
         for s in range(t, min(N, t + e)):
-            full[s] = k
+            full[s], clipped[s] = k, min(k, N - start)
         t += e
-    return full
+    return full, clipped
 
 
 def check_orbit_identities(x0, N):
@@ -105,7 +105,7 @@ def check_orbit_identities(x0, N):
             assert left == sum(1 for t in range(N) if xs[t] % (2*mod) in pre)
             assert left == sum(1 for t in range(1, N + 1) if xs[t] % mod == a)
             cases += 1
-    full = run_lengths(xs, N)
+    full, clipped = run_lengths(xs, N)
     e0, eN = ones_tail(xs[0]), ones_tail(xs[N])
     for D in range(1, 40):
         H = sum(1 for t in range(N) if in_U(xs[t], D))
@@ -120,9 +120,11 @@ def check_orbit_identities(x0, N):
         # Physical equivalence with time in runs of full length >= E.
         for E in range(D, 45):
             R = sum(1 for t in range(N) if full[t] >= E)
+            Rc = sum(1 for t in range(N) if clipped[t] >= E)
             if E == D:
-                assert H <= R
-            assert H*E >= R*(E - D + 1)
+                assert H <= R and H <= Rc + D - 1
+            assert H*E >= R*(E - D + 1) and H*E >= Rc*(E - D + 1)
+            assert 0 <= R - Rc <= E - 1
         # Marked times are exactly the times with D future odd parities.
         word = parities(x0, N + D)
         assert H == sum(1 for t in range(N) if word[t:t+D] == '1'*D)
@@ -262,6 +264,71 @@ def check_cofactors(word, D):
     return len(pairs)
 
 
+def check_nowhere_dense():
+    """F_M = {x : nu_N(U_1) >= 1/2 for all N >= M} misses a whole class inside every class."""
+    cases = 0
+    for j in range(0, 9):
+        for r in range(1 << j):
+            for M in (1, 5, 17):
+                N = 2*j + M + 1
+                word = parities(r, j) + '0'*(N - j)
+                y = canonical_residue(word)
+                assert parities(y, N) == word and (y - r) % (1 << j) == 0
+                assert 2*word.count('1') < N and N >= M
+                cases += 1
+    return cases
+
+
+def runs_of(word):
+    """Start, length of each maximal run of ones in a formal parity word."""
+    out, t = [], 0
+    while t < len(word):
+        if word[t] == '1':
+            u = t
+            while u < len(word) and word[u] == '1':
+                u += 1
+            out.append((t, u - t))
+            t = u
+        else:
+            t += 1
+    return out
+
+
+def check_tight_not_ui(stages=6):
+    """W = prod_j (110)^(4^j) 1^(2^j) 0: tails <= 2/(3E) at every N, but M_E(N_j) >= 1/5."""
+    word, ends = '', []
+    for j in range(1, stages + 1):
+        word += '110'*4**j + '1'*2**j + '0'
+        ends.append((j, len(word)))
+    assert ends[-1][1] == sum(3*4**i + 2**i + 1 for i in range(1, stages + 1))
+    runs = runs_of(word)
+    longs = [k for _, k in runs if k != 2]
+    assert longs == [1 << j for j in range(2, stages + 1)]  # runs of length >= 3 are the long runs
+    cases = 0
+    for E in (3, 4, 8, 16):
+        active = [(s, k) for s, k in runs if k >= E]
+        for N in range(1, len(word) + 1):
+            tail = sum(min(k, N - s) for s, k in active if s < N and min(k, N - s) >= E)
+            assert 3*E*tail <= 2*N
+            cases += 1
+    for j, Nj in ends:
+        if j >= 2:
+            assert Nj <= 5*4**j
+            for E in (3, 4):
+                if 2**j >= E:
+                    M = sum(min(k, Nj - s)**2 for s, k in runs if s < Nj and min(k, Nj - s) >= E)
+                    assert 5*M >= Nj
+                    cases += 1
+    # Example 1: clipped versus full first moments of the single terminal run.
+    for m in range(2, 30):
+        n = (1 << m) - 1
+        for N in range(1, m + 1):
+            full, clipped = run_lengths(orbit(n, N + 1), N)
+            assert sum(clipped) == N*N and sum(full) == N*m
+            cases += 1
+    return cases
+
+
 def check_cycles():
     # Integer periodic points of T on Z_2 found by direct iteration; exact drift sign.
     cycles = {}
@@ -300,9 +367,12 @@ def main():
     assert max(len(r) for r in slow.split('0')) <= 2 + isqrt((152).bit_length())
     c8 = check_cofactors(dispersed, 3)
     c9 = check_cycles()
+    c10 = check_nowhere_dense()
+    c11 = check_tight_not_ui()
     print(f"{c1} continuity cases, {c2} orbit identity cases, {c3} all-ones cases, "
           f"{c4} Terras levels, {c5} realizations, {c6 + c7} diagonal cases, "
-          f"{c8} distinct successor cofactors and {c9} cycles reached from |x| <= 300 passed.")
+          f"{c8} distinct successor cofactors, {c9} cycles reached from |x| <= 300, "
+          f"{c10} nowhere-density cases and {c11} tightness/moment cases passed.")
 
 
 if __name__ == "__main__":
