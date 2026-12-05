@@ -188,6 +188,23 @@ At each run start the full odd length is bounded by the number of earlier good o
 
 On one nonrepeating positive orbit, only $o(N)$ visits to the Phase 5.21 class have height at most $2^{d_N}N^{1/\alpha}/\log(3N)$. A concentration horizon therefore requires linear mass on marked inputs at high adjusted levels. Repeated marked successors with a common odd cofactor and gap also force exponential spacing of the possible predecessor lengths. The open test is to bound the upper time density of the remaining high marked inputs strictly below $c/16$ for fixed $n,S,r$. [Report](phase5.22-report.md)
 
+## Phase 5.23 — 2-adic empirical measures and the atom at −1
+
+**Outcome C (no-go).**
+
+**Proved.** On one fixed positive orbit, every empirical accumulation measure on $\mathbb Z_2$ is $T$-invariant. Moreover
+$$\lim_D\limsup_N H_D(N)/N=\max_{\mu\in\Omega(n)}\mu(\{-1\}),$$
+and the maximum is attained. The fixed-depth and atomic targets are therefore equivalent. Each suffices for the Phase 5.22 requirement but is strictly stronger than it.
+
+**Also proved.**
+- Exact flux and layer-cake identities.
+- Atoms of invariant measures lie on cycles.
+- A drift bound limits atoms at contracting cycles only, never at $-1$.
+
+**Why the target is not reached.** Invariance, closed or finite-prefix properties of the source, Haar-typical or generic behaviour, and drift cannot prove the atomic bound. Atom one is comeagre in $\mathbb Z_2$, and genuine non-integral 2-adic orbits with $\Omega=\{\delta_{-1}\}$ have every finite prefix realized by positive integers.
+
+**Next question.** The missing property is the stabilization of the source coupled to real heights. The next question is whether the time-weighted run lengths of one fixed positive orbit are uniformly integrable. [Report](phase5.23-report.md) · [Literature audit](phase5.23-literature-audit.md) · [Exact verifier](../results/phase5.23/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
