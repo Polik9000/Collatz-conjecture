@@ -219,6 +219,10 @@ and the maximum is attained. Hence the fixed-depth target (B) is equivalent to t
 
 On any nonrepeating positive orbit, only $O_{S,r}(N^{999/1000})$ marks satisfy $x_t+1\le2^{d_N}N^{25/24}$. The proof counts the descendants of low-odd-count words on the same sparse orbit. At finite logarithmically normalized heights the odd proportion is exactly $\log_3 2$ as a measure identity. Linear normalization retains a terminal flux. Every finite parity schedule can also be embedded after binary stabilization on a varying positive source with a quantitatively bounded preamble. The uncontrolled part is the time spent at higher marks. The next test is a cumulative ternary return charge across high-cofactor junctions. [Report](phase5.24-report.md) · [Literature audit](phase5.24-literature-audit.md) · [Verifier](../results/phase5.24/verify.py)
 
+## Phase 5.25 — Cumulative ternary compatibility
+
+**Outcome C (no-go).** Exponentially many positive histories at the same clock reach the same endpoint, with a linear stabilization reserve and a positive fraction of marks above the 5.24 cutoff. Every overlapping ternary equation can also hold on one mixed-completion trajectory with formal marked density one. Fixed-source positive integrality is still missing. Study the clipped marked mass between consecutive tail minima of one divergent positive orbit. [Report](phase5.25-report.md) · [Literature audit](phase5.25-literature-audit.md) · [Verifier](../results/phase5.25/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
