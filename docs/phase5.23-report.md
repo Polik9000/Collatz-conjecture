@@ -13,7 +13,7 @@ so the fixed-depth target (B) is equivalent to the atomic target (D), and (A) is
    - the marked counts $H_D(M)$ for $M\le N$ (Theorem 6(a)).
    Real heights are **not** reproduced, and the realizing integer changes with $N$;
 4. the drift inequality $\int\varphi\,d\mu\ge0$ holds for every limit measure;
-5. the formal-level, window, crossing and energy constraints of 5.18–5.22 hold. The integer-height bound 5.22 (1) is not included.
+5. the formal-level, window, crossing and energy constraints of 5.18–5.22 hold for the empty prime pool $S=\varnothing$ (for $S\neq\varnothing$ the adjusted level needs odd-prime valuations, which are undefined at these non-integral points). The integer-height bound 5.22 (1) is not included.
 
 Hence no argument whose only inputs are items 1–5 can prove (D) or the Phase 5.22 requirement. The no-go is limited to these listed ingredients. It does not determine which further property a successful proof must use.
 
@@ -224,7 +224,7 @@ Neither Haar-almost-everywhere reasoning nor Baire-category reasoning decides an
 The resulting parity sequence is $Q_\infty(x)$ for a **unique** $x\in\mathbb Z_2\setminus\mathbb Z$, and $(T^tx)$ is an honest $T$-orbit. Its properties:
 - Run lengths tend to infinity and every gap has length at most two, so $\Omega(x)=\{\delta_{-1}\}$.
 - The formal drift is $\int\varphi\,d\delta_{-1}=\log(3/2)>0$.
-- The level, window, crossing and energy constraints of 5.18–5.22 hold for the formal levels, as shown in [5.21 §4](phase5.21-report.md) and [5.22 §4](phase5.22-report.md). The sparse height bound 5.22 (1) concerns actual integer images and is undefined for a non-integral point; it is not claimed here.
+- The level, window, crossing and energy constraints of 5.18–5.22 hold for the formal levels for the empty prime pool $S=\varnothing$ (for $S\neq\varnothing$ the adjusted level needs odd-prime valuations, which are undefined at these non-integral points), as shown in [5.21 §4](phase5.21-report.md) and [5.22 §4](phase5.22-report.md). The sparse height bound 5.22 (1) concerns actual integer images and is undefined for a non-integral point; it is not claimed here.
 - For every $N$ and $D$, the first $N+D$ parities and the counts $H_D(M)$, $M\le N$, are realized by a positive integer, by (a). These integers are the least representatives $r_{N+D}$, which tend to infinity. Their real heights are not described by the formal levels.
 
 **Exactly what fails is stabilization.** A point $x\in\mathbb Z_2$ lies in $\mathbb N$ iff its least positive representatives $r_j\in[1,2^j]$ modulo $2^j$ are eventually constant:
@@ -255,7 +255,7 @@ None of them excludes mass at large heights, and each is consistent with the for
 
 **Outcome C checklist.**
 - **False:**
-  - that the listed ingredients imply (D) or the Phase 5.22 requirement (Theorem 6). The ingredients are: invariance of the limit measures, closed conditions on the source, finite parity words and residues together with the marked counts of Theorem 6(a), the drift inequality, and the formal-level constraints of 5.18–5.22;
+  - that the listed ingredients imply (D) or the Phase 5.22 requirement (Theorem 6). The ingredients are: invariance of the limit measures, closed conditions on the source, finite parity words and residues together with the marked counts of Theorem 6(a), the drift inequality, and the formal-level constraints of 5.18–5.22 for $S=\varnothing$;
   - that the sources with $\Omega=\{\delta_{-1}\}$ are comeagre. They are meagre (Theorem 6(b));
   - the converse of Theorem 2(f) for 2-adic orbits (§5(e)).
 - **Inconclusive:** Haar-measure and Baire-category reasoning for the countable set $\mathbb N$.
@@ -269,7 +269,7 @@ None of them excludes mass at large heights, and each is consistent with the for
 |---|---|---|
 | R1. Return dynamics | Exact identities (3.1)–(3.3) proved | They identify the atom with escaping run lengths but do not bound it; δ₋₁ has return time one |
 | R2. 5.22 spacing | No aggregate bound | In the verifier's positive lift of a dispersed prefix, all 23 marked successors have distinct cofactor–gap pairs $(w,g)$, so each class bound reads $b_*\le1$ while the marked fraction is near one; nothing forces cofactor repetition on a fixed orbit |
-| R3. 5.18–5.22 | Consistent with atom 1 | All are numerical constraints on formal levels, and the dispersed schedule satisfies them (5.21 §4, 5.22 §4); 5.22 (1) is a height statement invisible to measures on $\mathbb Z_2$ |
+| R3. 5.18–5.22 | Consistent with atom 1 | All are numerical constraints on formal levels, and the dispersed schedule satisfies them for the empty pool (5.21 §4, 5.22 §4); 5.22 (1) is a height statement invisible to measures on $\mathbb Z_2$ |
 | R4. Symbolic dynamics | No-go for the listed ingredients, Theorem 6 | $\mathbb N$ is countable, dense, meagre and Haar-null. Membership in it is not a closed condition, and it is not detected by finite parity or residue observations |
 | Measure invariance | Insufficient | $\delta_{-1}$ |
 
@@ -307,7 +307,7 @@ So the atom at $-1$ vanishes iff every limit point of $(P_N)$ is carried by the 
 
 (d) **Uniform integrability is strictly stronger.** Call the first moment *uniformly integrable* if $\lim_E\limsup_NM_E(N)=0$. Markov's inequality gives $P_N([E,\infty))\le M_E(N)/E$, so uniform integrability implies tightness, and tightness implies atom zero. The converse fails for 2-adic orbits: the point described below is tight but not uniformly integrable.
 
-(e) **Clipping matters for moments.** Replacing $\ell_i$ by $k_i$ changes only the terminal run. It changes $\int_{[E,\infty)}K\,dP_N$ by $\ell(k-\ell)/N$ if $\ell\ge E$, and by $\ell k/N$ if $\ell<E\le k$. This need not be small, unlike the change in (a).
+(e) **Clipping matters for moments.** Replacing $\ell_i$ by $k_i$ changes only the terminal run. It changes $\int_{[E,\infty)}K\,dP_N$ by $\ell(k-\ell)/N$ if $\ell\ge E$, and by $\ell k/N$ if $\ell<E\le k$. Unlike the change in (a), this is not a priori small.
 
 *Proof.*
 
@@ -335,7 +335,7 @@ $$W=\prod_{j\ge1}(110)^{4^j}\,1^{2^j}0.$$
 
 The verifier checks both inequalities exactly for $j\le6$, at every $N$ for the tail bound.
 
-(e) For $n=2^m-1$ and $N\le m$ there is one run, clipped to $\ell=N$ with full length $k=m$. Then $M_1(N)=N$, while the full-length moment is $m$. For a fixed positive source the terminal run has $k\le\log_2(n+1)+\rho N$, where $\rho=\log_2(3/2)$, so the terminal term $\ell(k-\ell)/N$ is $O_n(N)$. That is not negligible against $M_E(N)$. ∎
+(e) For $n=2^m-1$ and $N\le m$ there is one run, clipped to $\ell=N$ with full length $k=m$. Then $M_1(N)=N$, while the full-length moment is $m$. For a fixed positive source the terminal run has $k\le\log_2(n+1)+\rho N$, where $\rho=\log_2(3/2)$, so the only a priori bound on the terminal term $\ell(k-\ell)/N$ is $O_n(N)$. It therefore cannot be dropped from a moment formulation. (Example 1 varies the source and is only an illustration.) ∎
 
 **Next open questions.**
 1. The estimate Phase 5.22 actually needs: is $\limsup_NH_{d_N}(N)/N<c/16$ on every divergent positive orbit? Theorem 6(g) shows that the listed ingredients cannot prove it.
@@ -364,7 +364,7 @@ No source found bounds the time frequency of long odd runs on a single orbit. Th
 - (3.1), (3.2) and the inequalities of Theorem 2(d) for depths up to 39 on 13 sources, including negative integers;
 - Example 1;
 - Terras's bijection up to $2^{12}$;
-- finite realizability of 2-adic statistics by positive integers;
+- finite realizability by positive integers of the first $N+D$ parities and the marked counts $H_D(M)$, $M\le N$;
 - both diagonal schedules, including disagreement with every enumerated source and growth of the least representatives;
 - distinct successor cofactors on a lift;
 - the cycles reached from $|x|\le300$ and their drift signs (not a completeness claim).

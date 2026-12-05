@@ -201,7 +201,7 @@ and the maximum is attained. Hence the fixed-depth target (B) is equivalent to t
 - Atoms of invariant measures lie on cycles.
 - A drift bound limits atoms at contracting cycles only, never at $-1$.
 
-**Why the target is not reached.** There are non-integral 2-adic sources whose empirical measures converge to $\delta_{-1}$. They satisfy invariance, every closed condition true on $\mathbb N$, the drift inequality and the formal-level constraints of 5.18–5.22. Their finite parity words, residues and marked counts are reproduced by positive integers, but not their real heights. So these listed ingredients cannot prove the atomic bound or the Phase 5.22 requirement $\limsup H_{d_N}(N)/N<c/16$.
+**Why the target is not reached.** There are non-integral 2-adic sources whose empirical measures converge to $\delta_{-1}$. They satisfy invariance, every closed condition true on $\mathbb N$, the drift inequality and, for the empty prime pool, the formal-level constraints of 5.18–5.22. For a nonempty pool these constraints are undefined at non-integral points. Their finite parity words, residues and marked counts are reproduced by positive integers, but not their real heights. So these listed ingredients cannot prove the atomic bound or the Phase 5.22 requirement $\limsup H_{d_N}(N)/N<c/16$.
 
 **Category and measure are inconclusive.**
 - The sources with $\delta_{-1}\in\Omega$ are comeagre and Haar-null.

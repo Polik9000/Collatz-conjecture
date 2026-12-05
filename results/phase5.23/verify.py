@@ -156,7 +156,7 @@ def check_haar_bijection():
 
 
 def check_realizability():
-    """Every finite statistic of a 2-adic orbit is shared by a positive integer."""
+    """The first N+D parities and the counts H_D(M), M <= N, of a 2-adic orbit are shared by a positive integer."""
     cases = 0
     for x in (-1, -3, -5, -7, -17, -1000003, 7, 27):
         for N in (5, 20, 60):
@@ -239,7 +239,7 @@ def check_diagonal(lengths, stages, Ds):
         N = len(word) - D
         H = formal_H(word, N, D)
         assert H >= N - (D + 2)*runs - sum(lengths(i) for i in range(stages + 1) if lengths(i) < D)
-        # A positive integer reproduces this finite statistic exactly (source depends on N).
+        # A positive integer reproduces these parities and this marked count exactly (source depends on N).
         n = canonical_residue(word)
         xs = orbit(n, N)
         assert sum(1 for y in xs[:N] if in_U(y, D)) == H
