@@ -188,6 +188,33 @@ At each run start the full odd length is bounded by the number of earlier good o
 
 On one nonrepeating positive orbit, only $o(N)$ visits to the Phase 5.21 class have height at most $2^{d_N}N^{1/\alpha}/\log(3N)$. A concentration horizon therefore requires linear mass on marked inputs at high adjusted levels. Repeated marked successors with a common odd cofactor and gap also force exponential spacing of the possible predecessor lengths. The open test is to bound the upper time density of the remaining high marked inputs strictly below $c/16$ for fixed $n,S,r$. [Report](phase5.22-report.md)
 
+## Phase 5.23 — 2-adic empirical measures and the atom at −1
+
+**Outcome C (no-go).**
+
+**Proved.** On one fixed positive orbit, every empirical accumulation measure on $\mathbb Z_2$ is $T$-invariant. Moreover
+$$\lim_D\limsup_N H_D(N)/N=\max_{\mu\in\Omega(n)}\mu(\{-1\}),$$
+and the maximum is attained. Hence the fixed-depth target (B) is equivalent to the atomic target (D), and either suffices for the Phase 5.22 requirement. On 2-adic orbits (D) is strictly stronger than that requirement; on positive orbits the converse is unproved.
+
+**Also proved.**
+- Exact flux and layer-cake identities.
+- Atoms of invariant measures lie on cycles.
+- A drift bound limits atoms at contracting cycles only, never at $-1$.
+
+**Why the target is not reached.** There are non-integral 2-adic sources whose empirical measures converge to $\delta_{-1}$. They satisfy invariance, every closed condition true on $\mathbb N$, the drift inequality and, for the empty prime pool, the formal-level constraints of 5.18–5.22. For a nonempty pool these constraints are undefined at non-integral points. Their finite parity words, residues and marked counts are reproduced by positive integers, but not their real heights. So these listed ingredients cannot prove the atomic bound or the Phase 5.22 requirement $\limsup H_{d_N}(N)/N<c/16$.
+
+**Category and measure are inconclusive.**
+- The sources with $\delta_{-1}\in\Omega$ are comeagre and Haar-null.
+- The sources with $\Omega=\{\delta_{-1}\}$, and all drift-compatible sources, are meagre.
+- Haar-almost every source has atom zero.
+
+**Next question.**
+- Atom zero is exactly asymptotic tightness of the time-weighted clipped run-length distribution.
+- Uniform integrability of its first moment is sufficient but strictly stronger, at least on 2-adic orbits.
+- Coupling the source's stabilization with real heights is a proposed direction, not a proved necessity.
+
+[Report](phase5.23-report.md) · [Literature audit](phase5.23-literature-audit.md) · [Exact verifier](../results/phase5.23/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
