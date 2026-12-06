@@ -243,6 +243,10 @@ Finite sets of merger states capture the normalized energy up to arbitrarily sma
 
 The actual inverse law dominates complete arithmetic paths after replacing terminal nonunits. At each depth their maximal height and valuation errors are sublinear in mass. On a fixed divergent tail the center of the depth-$K$ total becomes $2(K-i)+A_i$ uniformly on interior strips. A binary source sieve exponentially suppresses early deficits in sufficiently long source intervals. Small-anchor paths with a later deterministic deficit remain possible. Under the joint central floor each square-root-window bin around the transported center carries mass on the inverse square-root scale. [Proof](phase5.30-report.md) · [Dependencies](phase5.30-literature-audit.md) · [Exact verifier](../results/phase5.30/verify.py)
 
+## Phase 5.31 — Fixed-anchor arithmetic at side entries
+
+Across all off-path parents of one nonrepeating spine, copies of a long anchored word have exponentially small total layer weight, even allowing an unrestricted initial segment in the range of report (2). The proof combines ternary word identity, exclusion of the original positive representative, sparse orbit counting and the elementary cylinder cap. No inverse-density input is required. Repeated observation of the original incoming sources still costs exactly the sum of their transport factors. A first-entry count also permits an arbitrary final word of up to exponentially many steps in the range of report (5). The next question is how much information survives an interior change between two long matching segments. [Report](phase5.31-report.md) · [Dependencies and obstruction](phase5.31-literature-audit.md) · [Verifier](../results/phase5.31/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
