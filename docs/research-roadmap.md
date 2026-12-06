@@ -247,6 +247,10 @@ The actual inverse law dominates complete arithmetic paths after replacing termi
 
 Across all off-path parents of one nonrepeating spine, copies of a long anchored word have exponentially small total layer weight, even allowing an unrestricted initial segment in the range of report (2). The proof combines ternary word identity, exclusion of the original positive representative, sparse orbit counting and the elementary cylinder cap. No inverse-density input is required. Repeated observation of the original incoming sources still costs exactly the sum of their transport factors. A first-entry count also permits an arbitrary final word of up to exponentially many steps in the range of report (5). The next question is how much information survives an interior change between two long matching segments. [Report](phase5.31-report.md) · [Dependencies and obstruction](phase5.31-literature-audit.md) · [Verifier](../results/phase5.31/verify.py)
 
+## Phase 5.32 — Approximate words before first entry
+
+A fixed number of arbitrary valuation changes still gives exponential first-entry suppression. Distinct states matching a run have a large binary difference, which controls the small positive representative left by the shifted ternary cylinder. At the original anchor, every central bin with a conditional mass floor needs exponentially many Hamming balls of radius one percent of the depth. The comparable lower bound is for avoidance. Test whether a central total forces concentration in an intermediate ternary fiber whose off-spine representatives have a provable size gap. [Report](phase5.32-report.md) · [Dependency and obstruction audit](phase5.32-literature-audit.md) · [Verifier](../results/phase5.32/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
