@@ -231,6 +231,10 @@ On a prescribed-branch dyadic trajectory the entire future certifies every excur
 
 Using the uniform predecessor floor, the normalized Syracuse atom profiles of a hypothetical divergent orbit converge uniformly after shifting depth by the elapsed odd clock. The earliest atom exceeding a sufficiently small fixed multiple of the height has depth within a bounded distance of that clock. A block's off-path residual at every depth is bounded by its bypass density. With the fixed-target Cesàro trace, the depth-averaged residual conversely detects that density up to universal factors. The open problem is a nonsummable lower bound for the part of these profiles supplied by off-path integer branches. [Proof and hypotheses](phase5.27-report.md) · [Literature audit](phase5.27-literature-audit.md) · [Exact verifier](../results/phase5.27/verify.py)
 
+## Phase 5.28 — Global inverse energy and synchronized mergers
+
+The normalized finite-mask energy admits a uniformly summable expansion in divergent-component profile second moments under the audited density inputs. The energy of pairs synchronized by time $t$ is at most the earlier masked energy plus an exponentially small height tail. As $t$ grows it equals that earlier energy up to $o(t)$ uniformly in the final depth. A matching occupation upper bound or a sublinear estimate for the remaining late mergers is open. [Proof](phase5.28-report.md) · [Dependencies](phase5.28-literature-audit.md) · [Exact verifier](../results/phase5.28/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
