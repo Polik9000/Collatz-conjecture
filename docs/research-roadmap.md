@@ -223,6 +223,10 @@ On any nonrepeating positive orbit, only $O_{S,r}(N^{999/1000})$ marks satisfy $
 
 **Outcome C (no-go).** Exponentially many positive histories at the same clock reach the same endpoint, with a linear stabilization reserve and a positive fraction of marks above the 5.24 cutoff. Every overlapping ternary equation can also hold on one mixed-completion trajectory with formal marked density one. Fixed-source positive integrality is still missing. Study the clipped marked mass between consecutive tail minima of one divergent positive orbit. [Report](phase5.25-report.md) · [Literature audit](phase5.25-literature-audit.md) · [Verifier](../results/phase5.25/verify.py)
 
+## Phase 5.26 — Sampling at tail minima
+
+On a prescribed-branch dyadic trajectory the entire future certifies every excursion boundary. Marked occupation tends to zero at all completed horizons, yet its upper density above the Phase 5.24 cutoff is one before selected descents. The low-mark allowance even holds throughout the construction. Other paths place marks directly at the floor. The strict positive-integer bound remains open. Next test arithmetic integrality of high-occupation prefixes at their observation time, with an explicit size restriction on the source representative. [Report and obstruction scope](phase5.26-report.md) · [Literature audit](phase5.26-literature-audit.md)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
