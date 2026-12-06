@@ -227,6 +227,10 @@ On any nonrepeating positive orbit, only $O_{S,r}(N^{999/1000})$ marks satisfy $
 
 On a prescribed-branch dyadic trajectory the entire future certifies every excursion boundary. Marked occupation tends to zero at all completed horizons, yet its upper density above the Phase 5.24 cutoff is one before selected descents. The low-mark allowance even holds throughout the construction. Other paths place marks directly at the floor. The strict positive-integer bound remains open. Next test arithmetic integrality of high-occupation prefixes at their observation time, with an explicit size restriction on the source representative. [Report and obstruction scope](phase5.26-report.md) · [Literature audit](phase5.26-literature-audit.md)
 
+## Phase 5.27 — Inverse profiles along a fixed orbit
+
+Using the uniform predecessor floor, the normalized Syracuse atom profiles of a hypothetical divergent orbit converge uniformly after shifting depth by the elapsed odd clock. The earliest atom exceeding a sufficiently small fixed multiple of the height has depth within a bounded distance of that clock. A block's off-path residual at every depth is bounded by its bypass density. With the fixed-target Cesàro trace, the depth-averaged residual conversely detects that density up to universal factors. The open problem is a nonsummable lower bound for the part of these profiles supplied by off-path integer branches. [Proof and hypotheses](phase5.27-report.md) · [Literature audit](phase5.27-literature-audit.md) · [Exact verifier](../results/phase5.27/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
