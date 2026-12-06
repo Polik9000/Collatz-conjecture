@@ -44,7 +44,23 @@ $$
 $$
 In particular the supremum of the finite arithmetic residuals is comparable to the true bypass density, with constants independent of both anchors and their separation. This compares a single supremum with the full mass including branches first reached arbitrarily deep.
 
-**Proof.** Write $\beta_y$ for the relative odd natural mean of the correction product from a visiting source to its first hit of $y$, giving other sources weight zero. At a nonperiodic target the imported trace gives Cesàro mean $\lambda\beta_y$ for $f_y(k)$. For the finitely many $k<s-r$ the removed spine leaf in (1) does not affect the limit. A shift by the fixed block length preserves the Cesàro mean. Thus the middle term of (3) is $\lambda(\beta_{x_s}-p\beta_{x_r})$. On every visitor to $x_r$ the first-hit product to $x_s$ factors exactly, since a prior visit to $x_s$ would give a cycle. What remains is the mean of the first-hit product on odd members of $B$. Each of these sources joins the divergent orbit, so Phase 5.15 bounds the product between $e^{-U_*}$ and one, uniformly in the source. The relative odd density of $B$ equals $d(B)$: for even sources, membership is exactly membership of their half, so subtract the count through $X/2$ from the count through $X$. Taking means proves (3). The proof takes $K\to\infty$ separately at each fixed pair; only the bounds on the resulting limit are uniform. It supplies neither a finite search deadline nor a positive gain on the next block.
+**Proof.** Let $w_y(q)$ be the product of $3v/(3v+1)$ over odd departures from $q$ up to its first hit of $y$, and set it to zero on nonvisitors. For an odd-source function $g$ write
+$$
+ L_X(g)=\frac{2}{\log X}\sum_{\substack{q\le X\\q\ {\rm odd}}}\frac{g(q)}q.
+$$
+Valbuena's proposition `ct-weighted-density` gives $\beta_y=\lim_X L_X(w_y)=D_y$ in his notation. The factor two converts his odd harmonic sum to a relative odd logarithmic mean. At a nonperiodic odd target the cycle factor equals one, so `ct-canonical-identification` gives the depth Cesàro mean $\lambda\beta_y$ for $f_y(k)$. The index shift from $\rho_k$ to $\rho_{k+1}$ preserves this mean. Fix the block before taking $K\to\infty$. The finitely many $k<s-r$ terms and the fixed shift $s-r$ leave the Cesàro limit in (3) equal to $\lambda(\beta_{x_s}-p\beta_{x_r})$.
+
+An odd visitor to $x_r$ first reaches $x_s$ after $x_r$, since a previous visit would force a cycle. First-hit products therefore factor pointwise:
+$$
+ w_{x_s}-p w_{x_r}=w_{x_s}\mathbf 1_B.
+$$
+Each member of $B$ joins the divergent orbit, so Phase 5.15 puts this last function between $e^{-U_*}\mathbf 1_B$ and $\mathbf 1_B$ on odd sources. To evaluate the indicator, let $A(X)=\#(B\cap[1,X])$. Natural densities of the two nested visitor sets exist, hence $A(X)=d(B)X+o(X)$. Both targets are odd, so $2n\in B$ exactly when $n\in B$. The odd count is $A_{\rm odd}(X)=A(X)-A(X/2)=d(B)X/2+o(X)$. Partial summation gives
+$$
+ \sum_{\substack{q\le X\\q\ {\rm odd},\,q\in B}}\frac1q
+ =\frac{A_{\rm odd}(X)}X+\int_1^X\frac{A_{\rm odd}(t)}{t^2}\,dt
+ =\frac{d(B)}2\log X+o(\log X).
+$$
+Thus $L_X(\mathbf 1_B)\to d(B)$. Applying $L_X$ to the pointwise bounds and passing to the limit proves (3) with the stated constants. Only the unweighted indicator uses natural density.
 
 ## 2. Translation in the odd clock
 
@@ -80,7 +96,15 @@ $$
 $$
 The left side uses two finite ternary distributions and the exact valuations on the given segment. It requires no natural densities or asymptotic counts to evaluate. One may replace the logarithmic denominator by the integer bit length for a rational certificate. By (1), $G_j\ge c_0 q/(2\log a_j)$ since $d(a_j)\le1$. Smaller depths have their own prescribed-leaf subtraction in (1). The same result follows from a truncated sum over explicitly enumerated off-path leaves if that sum meets the threshold. For any disjoint sequence of blocks the sum of their depth suprema in (1) is at most $2/c_0$. A macroscopic atom on its own cannot trigger (2): a complete inherited atom is transported with the prescribed product.
 
-For $E(a)=a d(a)/\rho_{h(a)}(a)$, the published forum maximum estimate, if used, gives $E(a_j)\ge(3/5)d(a_0)a_j^{\log_3 2}$. The independent elementary bound $\rho_k\le2^k$ already gives the weaker polynomial exponent $1-\log_3 2$: the transfer operator has total row weight at most two. The sharp estimate concerns full-Haar normalized mass. At $a=1$ use $h=0,\rho_0=1$; positive-depth nonunit denominators vanish. None of the depth localization proof uses the sharp maximum.
+Set $E(a)=a d(a)/\rho_{h(a)}(a)$. Valbuena's proposition `ct-cylinder-max` bounds the mass of every depth-$k$ cylinder by $(2k+3)2^{-k}$ for $k\ge1$. His stationary series modulo $3^k$ is exactly $B_k$, since the terms after $k$ vanish on projection. Our full-Haar normalized atom is $3^k$ times that mass. Thus $\rho_k(y)\le(2k+3)(3/2)^k$. At $h=\lfloor\log_3 x_i\rfloor\ge1$, nesting gives $d(x_i)\ge d(x_0)>0$, and the unit denominator is positive. Since $(3/2)^h\le x_i^{1-\log_3 2}$,
+$$
+ E(x_i)\ge\frac{d(x_0)x_i^{\log_3 2}}{2h+3}
+ \ge \frac{d(x_0)\log 3}{5}\frac{x_i^{\log_3 2}}{\log x_i}
+ \qquad(x_i\ge3).
+$$
+This gives the stronger polynomial exponent at every sufficiently late odd state with one logarithmic loss, independently of the separate sharp maximal-atom certificate.
+
+The published forum maximum estimate, if used, gives $E(a_j)\ge(3/5)d(a_0)a_j^{\log_3 2}$. The independent elementary bound $\rho_k\le2^k$ already gives the weaker polynomial exponent $1-\log_3 2$: the transfer operator has total row weight at most two. The sharp estimate concerns full-Haar normalized mass. At $a=1$ use $h=0,\rho_0=1$; positive-depth nonunit denominators vanish. None of the depth localization proof uses the sharp maximum.
 
 ### A residue condition producing actual side mass
 
