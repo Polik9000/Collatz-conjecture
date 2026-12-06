@@ -239,6 +239,10 @@ The normalized finite-mask energy admits a uniformly summable expansion in diver
 
 Finite sets of merger states capture the normalized energy up to arbitrarily small error under the audited density inputs. A summable majorant reduces a divergence obstruction to persistent simultaneous amplitudes at two fixed distinct parents of a divergent state. Under the additional marginal atom floor, every fixed pair of unit parents has a positive depth liminf proportional from below to its branching density product, including on convergent trees. A constraint coupling this incoming mass to a nonrepeating outgoing orbit is open. [Proof](phase5.29-report.md) · [Dependencies](phase5.29-literature-audit.md) · [Exact verifier](../results/phase5.29/verify.py)
 
+## Phase 5.30 — Incoming path concentration and moving-root valuations
+
+The actual inverse law dominates complete arithmetic paths after replacing terminal nonunits. At each depth their maximal height and valuation errors are sublinear in mass. On a fixed divergent tail the center of the depth-$K$ total becomes $2(K-i)+A_i$ uniformly on interior strips. A binary source sieve exponentially suppresses early deficits in sufficiently long source intervals. Small-anchor paths with a later deterministic deficit remain possible. Under the joint central floor each square-root-window bin around the transported center carries mass on the inverse square-root scale. [Proof](phase5.30-report.md) · [Dependencies](phase5.30-literature-audit.md) · [Exact verifier](../results/phase5.30/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
