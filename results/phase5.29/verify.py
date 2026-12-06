@@ -55,6 +55,14 @@ def split_row(atoms):
 
 def verify():
     layers = atom_layers(4)
+    # Finite instances of positive transfer of the marginal floor.
+    for n in range(1, 5):
+        floor = min(a for r, a in enumerate(layers[n]) if r % 3)
+        for j in range(5-n):
+            later = layers[n+j]
+            earlier = layers[1+j]
+            assert all(a >= floor * earlier[r % len(earlier)] / 2
+                       for r, a in enumerate(later))
     parts = [[F(1)]]
     count = 0
     for k in range(1, 5):

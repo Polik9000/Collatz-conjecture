@@ -237,7 +237,7 @@ The normalized finite-mask energy admits a uniformly summable expansion in diver
 
 ## Phase 5.29 — Spatial localization of first synchronized mergers
 
-Finite sets of merger states capture the normalized energy up to arbitrarily small error under the audited density inputs. A summable majorant reduces a divergence obstruction to persistent simultaneous amplitudes at two fixed distinct parents of a divergent state. The same phenomenon is possible on convergent trees. A separating arithmetic constraint is open. [Proof](phase5.29-report.md) · [Dependencies](phase5.29-literature-audit.md) · [Exact verifier](../results/phase5.29/verify.py)
+Finite sets of merger states capture the normalized energy up to arbitrarily small error under the audited density inputs. A summable majorant reduces a divergence obstruction to persistent simultaneous amplitudes at two fixed distinct parents of a divergent state. Under the additional marginal atom floor, every fixed pair of unit parents has a positive depth liminf proportional from below to its branching density product, including on convergent trees. A constraint coupling this incoming mass to a nonrepeating outgoing orbit is open. [Proof](phase5.29-report.md) · [Dependencies](phase5.29-literature-audit.md) · [Exact verifier](../results/phase5.29/verify.py)
 
 ## Stop conditions and honesty rules
 
