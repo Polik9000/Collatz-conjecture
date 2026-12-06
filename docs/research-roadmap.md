@@ -235,6 +235,10 @@ Using the uniform predecessor floor, the normalized Syracuse atom profiles of a 
 
 The normalized finite-mask energy admits a uniformly summable expansion in divergent-component profile second moments under the audited density inputs. The energy of pairs synchronized by time $t$ is at most the earlier masked energy plus an exponentially small height tail. As $t$ grows it equals that earlier energy up to $o(t)$ uniformly in the final depth. A matching occupation upper bound or a sublinear estimate for the remaining late mergers is open. [Proof](phase5.28-report.md) · [Dependencies](phase5.28-literature-audit.md) · [Exact verifier](../results/phase5.28/verify.py)
 
+## Phase 5.29 — Spatial localization of first synchronized mergers
+
+Finite sets of merger states capture the normalized energy up to arbitrarily small error under the audited density inputs. A summable majorant reduces a divergence obstruction to persistent simultaneous amplitudes at two fixed distinct parents of a divergent state. Under the additional marginal atom floor, every fixed pair of unit parents has a positive depth liminf proportional from below to its branching density product, including on convergent trees. A constraint coupling this incoming mass to a nonrepeating outgoing orbit is open. [Proof](phase5.29-report.md) · [Dependencies](phase5.29-literature-audit.md) · [Exact verifier](../results/phase5.29/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
