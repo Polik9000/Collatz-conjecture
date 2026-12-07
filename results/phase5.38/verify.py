@@ -1,6 +1,6 @@
 """Phase 5.38 verifier: peaks, the return map F and a P-domain lag bound.
 
-Run:  python3 -O0 results/phase5.38/verify.py   (assertions must be enabled)
+Run:  python3 results/phase5.38/verify.py [census_limit]   (do not pass -O)
 Exact integer arithmetic only.  Sections match docs/phase5.38-report.md.
 """
 import random
@@ -216,6 +216,23 @@ def section2():
         tested += 1
         if tested == 250:
             break
+    # (a') climbs of length zero (y = 1 mod 4): proper branches, r >= 1
+    tested0 = 0
+    for y in range(13, 100000, 12):        # y = 1 mod 12
+        D = v(y - 1, 3)
+        p = (4 * y - 1) // 3
+        for m in P:
+            if m >= p:
+                break
+            z = m
+            for r in range(1, D + 1):
+                z = ck_U(z)
+                assert z != y, (y, m, r)
+        tested0 += 1
+        if tested0 == 250:
+            break
+    # r = 0 is excluded in Theorem A: y itself can lie in P below p
+    assert ck_exp(13) == 3 and (4 * 13 - 1) // 3 == 17 and ck_U(17) == 13
     # (b) inverse search at larger D, lag up to D (+0) at every climb site
     rng = random.Random(5)
     big = 0
@@ -244,8 +261,8 @@ def section2():
             seen += 1
         else:
             assert y % 9 == 5
-    print("§2 Theorem A: brute force %d starts, inverse search %d starts; "
-          "a(p)=3 side branch %d: ok" % (tested, big, seen))
+    print("§2 Theorem A: brute force %d+%d starts, inverse search %d starts; "
+          "a(p)=3 side branch %d: ok" % (tested, tested0, big, seen))
 
 
 # ----------------------------------------------- §3 Theorem B (CRT families)

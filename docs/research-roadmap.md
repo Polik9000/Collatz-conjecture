@@ -267,6 +267,14 @@ Under the joint floor and basin inputs, aligned central first-entry bins at any 
 
 **Outcome B, conditional.** The supremum of finite prefix-free unit side-branch multiplier sums is comparable to the amplified fresh density at a nonreturning site. Such certificates share a disjoint fixed-origin budget. Every finite threshold also has a certificate inside every coarse terminal class, simultaneously at prescribed sites of convergent lifts and across all sufficiently deep central bins under JF. The unresolved issue is the depth and cost of certificates along one positive escaping spine. Seek quantitative depth control on the actual disjoint side trees. [Report](phase5.36-report.md) · [Literature audit](phase5.36-literature-audit.md) · [Exact checks](../results/phase5.36/verify.py)
 
+## Phase 5.37 — Smaller-source mergers on an initial climb
+
+A smaller positive odd source that first joins an initial exponent-one climb from $n$ with $3\mid n$ at step $i$ after $k$ steps has $k-i>v_3(n)$. No fixed pair of bounds on observation time and excess incoming length works for all starts. [Report](phase5.37-report.md) · [Verifier](../results/phase5.37/verify.py)
+
+## Phase 5.38 — Descent between the ends of rising runs
+
+**Outcome C.** The peak return map is the 5.15 run successor up to an endpoint factor 2. A proper side branch from a member of P below $p=(4y-1)/3$ needs lag greater than $v_3(y-1)$ at the initial climb of $y$, and explicit CRT families defeat every fixed (depth, window) rule. The open step is a rank that decreases along one fixed escaping orbit. [Report](phase5.38-report.md) · [Verifier](../results/phase5.38/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.

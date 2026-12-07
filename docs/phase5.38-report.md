@@ -2,7 +2,7 @@
 
 **Verdict: Outcome C, no-go. Collatz remains open.** Neither divergence nor nontrivial cycles are excluded. The return map F on peaks is exactly the run successor of 5.15, read in the order $3p+1$. Trimming a peak only moves a power of two into the next step, and over any block it telescopes to an endpoint factor in $\{1/2,1,2\}$. So the F route is an index shift of the 5.15 cocycle.
 
-The new proved statement is a lag bound in the P order (Theorem A). Let $y=U(p)$ with $p=(4y-1)/3$ and $3\mid y-1$, and put $D=v_3(y-1)$. Then no member of P at or below p, other than p itself, enters the initial climb from y at site i after r steps with $r-i\le D$. In 5.37 the same kind of bound needs $3\mid n$, and such n are never U-images. Here it comes back at the other ternary pole, the fixed point 1.
+The new proved statement is a lag bound in the P order (Theorem A). Let $y=U(p)$ with $p=(4y-1)/3$ and $3\mid y-1$, and put $D=v_3(y-1)$. Then no member of P at or below p, other than p itself, enters the initial climb from y at site i after $r\ge1$ steps with $r-i\le D$. In 5.37 the same kind of bound needs $3\mid n$, and such n are never U-images. Here it comes back at the other ternary pole, the fixed point 1.
 
 Consequence (Theorem B): for every D and J there are infinitely many $p\in P$, in explicit progressions, with $F^j(p)>p$ for $j\le J$. For these p, no side branch of length at most D enters any state up to the J-th return at a P-member below p. These survivors are **finite realizers that change with (D,J)**. Each fixed one eventually descends. The missing statement is exactly the disjunction for one fixed p.
 
@@ -42,7 +42,9 @@ The factor $4^{-h_i}$ removed at return i equals $2^{a_{i+1}-g_i-1}$. Over a blo
 
 ## 4. Theorem A: a P-order lag bound on the climb
 
-**Theorem A.** Let $y>1$ be odd with $y\equiv1\pmod3$. Put $D=v_3(y-1)$ and $p=(4y-1)/3$, so that $a(p)=2$ and $U(p)=y$. Let $x_0,\dots,x_\ell$ be the climb from y. Suppose $m\in P$, $m\neq p$, and $U^r(m)=x_i$ with $r-i\le D$. Then $m>p$.
+**Theorem A.** Let $y>1$ be odd with $y\equiv1\pmod3$. Put $D=v_3(y-1)$ and $p=(4y-1)/3$, so that $a(p)=2$ and $U(p)=y$. Let $x_0,\dots,x_\ell$ be the climb from y. Suppose $m\in P$, $m\neq p$, and $U^r(m)=x_i$ with $r\ge1$ and $r-i\le D$. Then $m>p$.
+
+*Remark (r = 0).* The bound $r\ge1$ is needed. If $\ell=0$ and $a(y)\in\{2,3\}$, then $y$ itself lies in P, $y<p$, and $U^0(y)=x_0$. Example: $y=13$, $p=17$, $D=1$. This case is harmless for the induction, because $y$ is then a smaller member of P in the component of p, so such a p is never the least nonconvergent one.
 
 *Proof.* Put $P_b(v)=(2^bv-1)/3$. Let $b_1,\dots,b_r$ be the reverse letters, so $m=P_{b_r}\circ\dots\circ P_{b_1}(x_i)$ and $a(m)=b_r\in\{2,3\}$. An integral positive odd predecessor replays its exact exponent (5.35 §1).
 
@@ -58,13 +60,13 @@ and $L(y)=m$.
 
 If $i\ge1$, compare with the baseline $P_1^j(x_i(t))=x_{i-j}(t)$. We have $P_b\ge P_1$ on positives, $P_3(x)=4P_1(x)+1$ and $P_1(4v+1)=4P_1(v)+1$. Hence $v_j(t)\ge4x_{i-j}(t)+1$ for $j\le\min(i,r)$, at both t = 1 and t = y. If $r<i$, then $m\ge4x_{i-r}(y)+1>4y>p$ and we are done. Otherwise $v_i(1)\ge5$ is an integer, and $v_i(1),\dots,v_r(1)$ are positive integers.
 
-*Rigidity at 1.* Suppose $L(1)=1$. Going forward, $v_j=(3v_{j+1}+1)/2^{b_{j+1}}$ in positive integers, starting from 1, gives only the values 1 and 2. A 2 cannot be followed by anything, since $7/2^b$ is not an integer. For $i\ge1$ this contradicts $v_i(1)\ge5$. For i = 0 every letter equals 2, so $A=(4/3)^r$.
+*Rigidity at 1.* Suppose $L(1)=1$. Going forward, $v_j=(3v_{j+1}+1)/2^{b_{j+1}}$ in positive integers, starting from 1, gives only the values 1 and 2. A 2 cannot be followed by anything, since $7/2^b$ is not an integer. For $i\ge1$ this contradicts $v_i(1)\ge5$. For i = 0 every letter equals 2, so $A=(4/3)^r$, and $A\ge4/3$ because $r\ge1$.
 
 *Comparison.* Both $L$ and $p(t)=(4t-1)/3$ are affine, and $p(1)=1$. Hence
 $$m-p=(L(1)-1)+(A-4/3)(y-1).$$
 If $A>4/3$, this is positive because $L(1)\ge1$ and $y>1$. The equality $A=4/3$ forces $r=i+1$ and $S=i+2$. That rules out $i\ge1$, because $S\ge r+2$ there, and leaves the single word (2), which gives m = p.
 
-If $A<4/3$: each letter is at least 1, so $R\ge3^r-2^r$ and $2^S\ge2^r$, which gives $C\ge1$. Then $L(1)<8/3-1$, so $L(1)=1$. By rigidity, either $i\ge1$, which is impossible, or $A=(4/3)^r\ge4/3$, a contradiction. ∎
+If $A<4/3$: each letter is at least 1, so $R\ge3^r-2^r$ and $2^S\ge2^r$, which gives $C\ge1$. Then $L(1)<8/3-1$, so $L(1)=1$. By rigidity, either $i\ge1$, which is impossible, or $A=(4/3)^r\ge4/3$ (here $r\ge1$ is used), a contradiction. ∎
 
 **Comparison with 5.37.** 5.37 proves $k-i>v_3(n)$ for $3\mid n$ and $m<n$, using two evaluations at $t=0,-1$. Starts divisible by three are never U-images, so the reduction to P might seem to escape that obstruction. Theorem A shows it does not. The 3-adic point 1 (the fixed point) replaces 0. One evaluation plus forward rigidity replaces the pair. The comparison uses the P order, a factor $4/3$ above y, so more sources count as smaller. In exact searches the smallest excess of lag over D attained by a P-member below p was 2, at y = 103, m = 121, r = 3. Sharpness is not claimed.
 
