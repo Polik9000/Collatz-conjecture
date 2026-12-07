@@ -275,6 +275,10 @@ A smaller positive odd source that first joins an initial exponent-one climb fro
 
 **Outcome C.** The peak return map is the 5.15 run successor up to an endpoint factor 2. A proper side branch from a member of P below $p=(4y-1)/3$ needs lag greater than $v_3(y-1)$ at the initial climb of $y$, and explicit CRT families defeat every fixed (depth, window) rule. The open step is a rank that decreases along one fixed escaping orbit. [Report](phase5.38-report.md) · [Verifier](../results/phase5.38/verify.py)
 
+## Phase 5.39 — Depth and window growing with p
+
+**Outcome C.** Depth-one entries are exactly the returns of F, up to window states that already lie in P below p. An optimized CRT family gives survivors for every rule with depth at most $c_D\ln p$ and window at most $c_J\ln p$ whenever $1.792c_D+1.878c_J<1$. Census certificates below $10^8$ give starts that survive every depth for up to 68 returns. A rule with unbounded depth closes the induction exactly when Collatz holds, and a logarithmic window is a stopping-time bound. The open step is the descent of one fixed orbit, not the depth of side branches. [Report](phase5.39-report.md) · [Literature audit](phase5.39-literature-audit.md) · [Verifier](../results/phase5.39/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
