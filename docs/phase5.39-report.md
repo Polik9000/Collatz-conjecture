@@ -29,7 +29,7 @@ $$J_1(p)=\min\bigl(j^*(p),\,J_0(p)\bigr).$$
 
 *Proof.* $U(m)=w$ means $3m+1=2^bw$ with $b=a(m)$. If $3\mid w$ this is impossible modulo 3. Membership in P forces $b\in\{2,3\}$, and since $2^2\equiv1$ and $2^3\equiv2\pmod 3$, exactly one of them makes $(2^bw-1)/3$ an integer. It is the one with $2^b w=\kappa(w)$.
 
-Now take the states of the window in turn. At $y$ the depth-1 entry is p itself. At a climb site $x_i$ with $i\ge1$ we have $x_i\equiv2\pmod3$, so the entry is $(8x_i-1)/3>(4y-1)/3=p$. At $\rho_j$ the entry is the unique member of P mapping to $\rho_j$, which is $F^j(p)$ (5.38 §3). It lies below p exactly when $j\ge j^*$. ∎
+Now take the states of the window in turn. At $y$ the depth-1 entry is p itself. At a climb site $x_i$ with $i\ge1$ we have $x_i\equiv2\pmod3$, so the entry is $(8x_i-1)/3>(4y-1)/3=p$. At $\rho_j$ the entry is the unique member of P mapping to $\rho_j$, which is $F^j(p)$ (5.38 §3). It lies below p exactly when $j\ge j^*$. The remaining states are the interior climb sites and peaks of later segments. Such a state $x$ in segment j (label $j+1$) satisfies $x+1\ge\tfrac32(\rho_j+1)$ and $x\equiv2\pmod3$, so its depth-1 entry is $(8x-1)/3\ge4\rho_j+1>(8\rho_j-1)/3\ge F^j(p)$. If that entry lies below p, then already $F^j(p)<p$, so $j^*\le j<j+1$, and these states never give an earlier label. ∎
 
 The r = 0 term matters. For example, p = 17 has y = 13 in P, so $J_0(17)=0<j^*(17)=1$. This is the same edge case that broke 5.38 Theorem A, and the verifier checks it on every start rather than filtering it out. A rule of depth 1 is therefore the F route together with entries of the form "a window state lies in P below p".
 
@@ -76,7 +76,7 @@ For logarithmic windows the relevant quantity is the record ratio. $J_\infty(853
 (i) every positive integer reaches 1;
 (ii) $J_\infty(p)<\infty$ for every $p\in P$, $p>1$;
 (iii) $p^*(\infty,J)\to\infty$ as $J\to\infty$.
-For a constant $C>0$, the inequality $\ln p^*(\infty,J)\ge J/C$ for all J is equivalent to $J_\infty(p)<C\ln p+1$ for all $p>1$ in P.
+For a constant $C>0$, the inequality $\ln p^*(\infty,J)\ge J/C$ for all J is equivalent to $J_\infty(p)\le C\ln p+1$ for all $p>1$ in P.
 
 *Proof.* (i)⇒(ii): if p reaches 1, then $F^j(p)=1<p$ for some j, so $J_\infty\le j^*<\infty$. (ii)⇒(iii): below any bound there are finitely many p, each with a finite delay. (iii)⇒(i): suppose some orbit does not reach 1. By 5.38 §2 some member of P does not reach 1. Let $p_0$ be the least such. Every smaller member of P converges, so none lies in the component of $p_0$. Then $J_\infty(p_0)=\infty$, and $p^*(\infty,J)\le p_0$ for all J. For the quantitative form, $J_\infty(p)\ge J+1$ is equivalent to "p is an $(\infty,J)$-survivor". ∎
 
