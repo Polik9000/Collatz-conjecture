@@ -263,6 +263,10 @@ Under the joint floor and basin inputs, aligned central first-entry bins at any 
 
 **Outcome C.** The unit-residue mean of the central source count with offset at most $h$ has order $h2^S/(3^n\sqrt n)$. Rich classes can coexist at many nearly equal heights on one convergent orbit with disjoint first-entry trees, even in a thin common source window. Adjacent odd sources can first merge after linearly many differing exponents. A fixed initial height across unbounded observations remains the missing restriction. Next test the least representative cost for multiple thick classes with the intervening valuation words and their multiplicities retained. [Report](phase5.35-report.md) · [Literature audit](phase5.35-literature-audit.md) · [Exact checks](../results/phase5.35/verify.py)
 
+## Phase 5.36 — Finite certificates for fixed-origin basin amplification
+
+**Outcome B, conditional.** The supremum of finite prefix-free unit side-branch multiplier sums is comparable to the amplified fresh density at a nonreturning site. Such certificates share a disjoint fixed-origin budget. Every finite threshold also has a certificate inside every coarse terminal class, simultaneously at prescribed sites of convergent lifts and across all sufficiently deep central bins under JF. The unresolved issue is the depth and cost of certificates along one positive escaping spine. Seek quantitative depth control on the actual disjoint side trees. [Report](phase5.36-report.md) · [Literature audit](phase5.36-literature-audit.md) · [Exact checks](../results/phase5.36/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
