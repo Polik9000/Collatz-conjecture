@@ -279,6 +279,10 @@ A smaller positive odd source that first joins an initial exponent-one climb fro
 
 **Outcome C.** Depth-one entries are exactly the returns of F, up to window states that already lie in P below p. An optimized CRT family gives survivors for every rule with depth at most $c_D\ln p$ and window at most $c_J\ln p$ whenever $1.792c_D+1.878c_J<1$. Census certificates below $10^8$ give starts that survive every depth for up to 68 returns. A rule with unbounded depth closes the induction exactly when Collatz holds, and a logarithmic window is a stopping-time bound. The open step is the descent of one fixed orbit, not the depth of side branches. [Report](phase5.39-report.md) · [Literature audit](phase5.39-literature-audit.md) · [Verifier](../results/phase5.39/verify.py)
 
+## Phase 5.40 — Collatz m-cycles with Barina's bound 2^71
+
+**Outcome C. Direction change: from Proposition E to one citable statement about cycles.** Simons–de Weger m ≤ 68 and Hercher m ≤ 91 are reproduced exactly; Hercher's printed iteration is matched step by step, and the replay also runs from K ≥ 1. With $X_0=2^{71}-1$ (Barina 2025), Hercher's method still gives only m ≤ 91. At m = 92 the bottleneck is the convergent $p_{43}/q_{43}$ of $\log_2 3$, with $q_{43}\approx2.06\cdot10^{20}$ and $a_{44}=37$. Exactly one pair $(K,L)=(q_{43},p_{43}-q_{43})$ survives. Without new ideas, m ≤ 92 needs $X_0\ge15905\cdot2^{60}\approx2^{73.96}$, and m ≤ 100 needs $X_0\ge62740\cdot2^{60}\approx2^{75.94}$. Public unrefereed claims (m ≤ 95, 101, 111) add new ingredients. [Report](phase5.40-report.md) · [Literature audit](phase5.40-literature-audit.md) · [Verifier](../results/phase5.40/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
