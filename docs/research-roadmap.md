@@ -255,6 +255,10 @@ A fixed number of arbitrary valuation changes still gives exponential first-entr
 
 Under the uniform joint atom floor, every central bin at a fixed unit has mass at least $c_y/\sqrt n$ on paths with prescribed square-root block windows. At each of finitely many proportional cuts their actual prefix multiplicities are $\exp(t\log(4/3)+O_y(\sqrt n))$. The residue collision exponent on this restriction is the smaller of ternary precision and log height. For most bins the maximal-clock argument also controls a near-full restriction. The necessary mass fits the capacity. Seek an additional restriction on fresh side entries that removes an exponential fraction of representatives while retaining a proved floor on the same event. [Report](phase5.33-report.md) · [Dependencies and obstruction](phase5.33-literature-audit.md) · [Exact verifier](../results/phase5.33/verify.py)
 
+## Phase 5.34 — Fresh side entries at a common integer scale
+
+Under the joint floor and basin inputs, aligned central first-entry bins at any fixed finite set of sites consume a positive fraction of its actual fresh visitor capacity. At arbitrarily thin fixed scale windows, both required and available counts are proportional to the window width times the summed late-site density increments. The density increments are summable. Unconditionally, the normalized height of a source tends to the upper bin edge along an escaping spine exactly when its entry index tends to infinity. The next target is an admissible-integer deficit inside these narrowed intervals at enough aligned depths to beat the reciprocal or density-amplified fresh floor. [Report](phase5.34-report.md) · [Dependencies and obstruction](phase5.34-literature-audit.md) · [Verifier](../results/phase5.34/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
