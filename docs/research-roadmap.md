@@ -259,6 +259,10 @@ Under the uniform joint atom floor, every central bin at a fixed unit has mass a
 
 Under the joint floor and basin inputs, aligned central first-entry bins at any fixed finite set of sites consume a positive fraction of its actual fresh visitor capacity. At arbitrarily thin fixed scale windows, both required and available counts are proportional to the window width times the summed late-site density increments. The density increments are summable. Unconditionally, the normalized height of a source tends to the upper bin edge along an escaping spine exactly when its entry index tends to infinity. The next target is an admissible-integer deficit inside these narrowed intervals at enough aligned depths to beat the reciprocal or density-amplified fresh floor. [Report](phase5.34-report.md) · [Dependencies and obstruction](phase5.34-literature-audit.md) · [Verifier](../results/phase5.34/verify.py)
 
+## Phase 5.35 — Finite first-entry obstructions from exact affine remainders
+
+**Outcome C.** The unit-residue mean of the central source count with offset at most $h$ has order $h2^S/(3^n\sqrt n)$. Rich classes can coexist at many nearly equal heights on one convergent orbit with disjoint first-entry trees, even in a thin common source window. Adjacent odd sources can first merge after linearly many differing exponents. A fixed initial height across unbounded observations remains the missing restriction. Next test the least representative cost for multiple thick classes with the intervening valuation words and their multiplicities retained. [Report](phase5.35-report.md) · [Literature audit](phase5.35-literature-audit.md) · [Exact checks](../results/phase5.35/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
