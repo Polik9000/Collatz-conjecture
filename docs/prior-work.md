@@ -77,6 +77,10 @@ Terras's coefficient stopping time conjecture asks whether tau(n)=chi(n) for eve
 
 Elias De Jesús's November 2026 preprint reports that any counterexample to Terras's coefficient stopping time conjecture would need at least 82 maximal runs of odd inputs in its first-crossing word, at least 10,439,860,591 shortcut steps, and at least 6,586,818,670 odd inputs. The current version is a preprint, not a peer-reviewed journal article or a formal Lean verification. Its hosting page discloses AI-assisted mathematical exploration and checking, and reports independent review of parts of the argument. This is useful recent work to audit, but it does not prove the full Collatz conjecture or the finiteness of all paradoxical prefixes.
 
+## Related target: nontrivial cycles with few local minima
+
+An m-cycle is a cycle with m local minima. Simons and de Weger (Acta Arith. 117 (2005); updated version 1.44, 2010) proved that no m-cycle with m ≤ 68, and later m ≤ 75, exists. Hercher (J. Integer Seq. 26 (2023), Art. 23.3.5; corrigendum June 2026) proved m ≤ 91 from the verification bound $X_0=695\cdot2^{60}$. Barina (J. Supercomputing 81 (2025) 810) verified convergence for every n < $2^{71}$. Phase 5.40 reproduces both proofs exactly. It shows that Hercher's method with $X_0=2^{71}$ still stops at m ≤ 91, and that m ≤ 100 would need $X_0\approx2^{75.94}$. Unrefereed public claims (m ≤ 95, 101, 111; 2026) add new ingredients. See [phase5.40-report.md](phase5.40-report.md) and [phase5.40-literature-audit.md](phase5.40-literature-audit.md).
+
 ## What about popcount and gcd?
 
 The earlier ideas involving popcount(n), popcount(T(n)), or gcd(n, stopping time) remain exploratory descriptive statistics. No useful proof-level connection has been established in this project. They should be retained only if a precise statistic, null model, and reproducible range are specified.
