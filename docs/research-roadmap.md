@@ -251,6 +251,10 @@ Across all off-path parents of one nonrepeating spine, copies of a long anchored
 
 A fixed number of arbitrary valuation changes still gives exponential first-entry suppression. Distinct states matching a run have a large binary difference, which controls the small positive representative left by the shifted ternary cylinder. At the original anchor, every central bin with a conditional mass floor needs exponentially many Hamming balls of radius one percent of the depth. The comparable lower bound is for avoidance. Test whether a central total forces concentration in an intermediate ternary fiber whose off-spine representatives have a provable size gap. [Report](phase5.32-report.md) · [Dependency and obstruction audit](phase5.32-literature-audit.md) · [Verifier](../results/phase5.32/verify.py)
 
+## Phase 5.33 — Intermediate integers at fixed total
+
+Under the uniform joint atom floor, every central bin at a fixed unit has mass at least $c_y/\sqrt n$ on paths with prescribed square-root block windows. At each of finitely many proportional cuts their actual prefix multiplicities are $\exp(t\log(4/3)+O_y(\sqrt n))$. The residue collision exponent on this restriction is the smaller of ternary precision and log height. For most bins the maximal-clock argument also controls a near-full restriction. The necessary mass fits the capacity. Seek an additional restriction on fresh side entries that removes an exponential fraction of representatives while retaining a proved floor on the same event. [Report](phase5.33-report.md) · [Dependencies and obstruction](phase5.33-literature-audit.md) · [Exact verifier](../results/phase5.33/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
