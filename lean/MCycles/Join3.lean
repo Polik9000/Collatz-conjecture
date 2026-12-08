@@ -131,7 +131,7 @@ theorem xor_eq_zero_iff' {a b : Nat} : a ^^^ b = 0 ↔ a = b := by
   · rintro rfl
     exact Nat.xor_self a
 
-theorem pow_succ_two (w : Nat) : 2 ^ (w + 1) = 2 ^ w * 2 := Nat.pow_succ
+theorem pow_succ_two (w : Nat) : 2 ^ (w + 1) = 2 ^ w * 2 := by rw [Nat.pow_succ]
 
 /-- **Zero fields.** Bit `f i + w` of `((X ^^^ h·1⃗) + (2^w − 1)·1⃗) &&& 2^w·1⃗` says whether field `i`
 of `X` differs from `h` (fields of width `f = w + 1` whose top bit is zero). -/
