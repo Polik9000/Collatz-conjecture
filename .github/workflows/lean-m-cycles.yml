@@ -1,0 +1,225 @@
+name: lean-m-cycles
+
+# Phase 5.42: build the Lean project in lean/ (which depends on Lee Marshall's m <= 111 repository at a
+# pinned commit) in GitHub Actions. A full build does not fit one 6-hour job, so it runs in chained
+# stages; every stage restores the modules built before (actions/cache) and continues. When the build
+# is complete, the audit job greps for forbidden constructs and prints the axioms of the main theorems.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/lean-m-cycles.yml
+      - lean/**
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-m-cycles-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  forbidden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No sorry, axiom, native_decide, implemented_by or unsafe in lean/
+        run: |
+          set -euo pipefail
+          if grep -rnE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b' --include=*.lean lean; then
+            echo "forbidden construct found" >&2
+            exit 1
+          fi
+          echo "clean"
+
+  stage1:
+    name: build stage 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: forbidden
+    outputs:
+      built: ${{ steps.build.outputs.built }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s1
+          restore-keys: mcyc-v1-
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build (at most 290 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "290"
+        run: lean/ci/stage.sh
+      - name: Save the build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s1
+
+  stage2:
+    name: build stage 2
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: stage1
+    outputs:
+      built: ${{ steps.build.outputs.built }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s2
+          restore-keys: mcyc-v1-
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build (at most 290 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "290"
+        run: lean/ci/stage.sh
+      - name: Save the build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s2
+
+  stage3:
+    name: build stage 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: stage2
+    outputs:
+      built: ${{ steps.build.outputs.built }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s3
+          restore-keys: mcyc-v1-
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build (at most 290 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "290"
+        run: lean/ci/stage.sh
+      - name: Save the build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s3
+
+  stage4:
+    name: build stage 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: stage3
+    outputs:
+      built: ${{ steps.build.outputs.built }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s4
+          restore-keys: mcyc-v1-
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build (at most 290 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "290"
+        run: lean/ci/stage.sh
+      - name: Save the build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s4
+
+  audit:
+    needs: stage4
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-none
+          restore-keys: mcyc-v1-
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: The build is complete
+        working-directory: lean
+        run: lake build --no-build MCycles
+      - name: Pinned dependency commit
+        run: git -C lean/.lake/packages/collatz rev-parse HEAD
+      - name: No forbidden constructs in the pinned dependency either
+        working-directory: lean/.lake/packages/collatz
+        run: |
+          set -euo pipefail
+          if grep -rnE '(^|[^`])\bsorry\b|(^|[^`])native_decide|ofReduceBool|implemented_by|^\s*(private\s+)?axiom\b|\bunsafe\b' Collatz Collatz.lean; then
+            echo "forbidden construct found" >&2; exit 1
+          fi
+      - name: "#print axioms of the main theorems"
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          lake env lean scripts/Audit.lean | tee audit.out
+          if grep -E "sorryAx|ofReduceBool|ofReduceNat" audit.out; then exit 1; fi
