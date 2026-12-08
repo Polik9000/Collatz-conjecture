@@ -23,6 +23,23 @@ set_option Elab.async false
 set_option maxRecDepth 100000
 """
 
+GROUP = 32
+
+def grouped(name, tag, x):
+    """`def name : Nat` for x, in two levels: groups of GROUP pieces (`pk`), then the groups
+    (`pkG`). A flat `pk` over n pieces makes the kernel build n partial sums of up to n pieces
+    each (quadratic memory: about 2 GB for the 1,350 pieces of YS at N = 1371, run 48181952781)."""
+    ps = []
+    while True:
+        ps.append(x % 2**PIECE); x >>= PIECE
+        if x == 0: break
+    gs = [ps[i:i + GROUP] for i in range(0, len(ps), GROUP)]
+    out = []
+    for j, g in enumerate(gs):
+        out.append(f"def {name}_{j} : Nat := pk{tag} [\n" + ',\n'.join('    0x' + format(p, 'x') for p in g) + ']\n')
+    out.append(f"def {name} : Nat := pkG{tag} [" + ', '.join(f'{name}_{j}' for j in range(len(gs))) + ']\n')
+    return '\n'.join(out)
+
 def data_text(N, B, r, tag):
     return (f"""
 namespace MCycles.Join3
@@ -31,12 +48,16 @@ namespace MCycles.Join3
 def pk{tag} : List Nat → Nat :=
   List.rec (motive := fun _ => Nat) 0 (fun p _ ih => Nat.add p (Nat.shiftLeft ih {PIECE}))
 
-/-- The packed fields for `N = {N}`, `w = {r['w']}`. -/
-def ys{tag} : Nat := pk{tag} {hexlist(r['YS'])}
+/-- Little-endian groups of {GROUP} pieces ({GROUP * PIECE} bits). -/
+def pkG{tag} : List Nat → Nat :=
+  List.rec (motive := fun _ => Nat) 0 (fun p _ ih => Nat.add p (Nat.shiftLeft ih {GROUP * PIECE}))
 
-/-- `3^(-K) mod 2^{r['W']}` for `K = 0, …, {N}` ({r['W']} bits each). -/
-def cs{tag} : Nat := pk{tag} {hexlist(r['CS'])}
+/-! The packed fields for `N = {N}`, `w = {r['w']}`: `ys{tag}`. -/
 
+{grouped('ys' + tag, tag, r['YS'])}
+/-! `3^(-K) mod 2^{r['W']}` for `K = 0, …, {N}` ({r['W']} bits each): `cs{tag}`. -/
+
+{grouped('cs' + tag, tag, r['CS'])}
 end MCycles.Join3
 """)
 
