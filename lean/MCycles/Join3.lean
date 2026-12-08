@@ -371,7 +371,8 @@ theorem key {N B w W k0 l0 k1 l1 k2 a a1 a2 c0 c : Nat}
     rw [← hY'] at hd
     have h1s : 1 ≤ 2 ^ l1s := Nat.one_le_two_pow
     have hcast : ((c * (2 ^ l1s - 1) : Nat) : Int) = (c : Int) * (2 ^ l1s - 1) := by
-      push_cast [Nat.cast_sub h1s]; try ring
+      rw [Nat.cast_mul, Nat.cast_sub h1s]
+      norm_num
     rw [hcast] at hd
     obtain ⟨s, hs⟩ := hd
     rcases Nat.le_or_lt l1 L with hle | hlt
@@ -657,7 +658,7 @@ theorem qCore_sound {N B E1 W w i3 CS k0 c0 A Y O G s0 l0 x t n YS : Nat} {ks : 
     (hO : O = ones (w + 1) n) (hG : G = 2 ^ w * O) (hYlt : Y < 2 ^ ((w + 1) * n))
     (hYG : Y &&& G = 0) (hYS : YRange N w W YS (k0 + 1) N) : LCond B A k0 l0 := by
   simp only [qCore, Bool.and_eq_true, Nat.beq_eq, Nat.ble_eq] at h
-  obtain ⟨⟨⟨⟨⟨⟨hbit, hlt⟩, hjW⟩, hloop⟩, hZ⟩, hhits⟩ := h
+  obtain ⟨⟨⟨⟨⟨hbit, hlt⟩, hjW⟩, hloop⟩, hZ⟩, hhits⟩ := h
   simp only [Nat.add_eq, Nat.sub_eq] at hlt hjW hhits
   have hz : x.testBit (A + t) = true := by
     have h1 := testBit_of_land hbit

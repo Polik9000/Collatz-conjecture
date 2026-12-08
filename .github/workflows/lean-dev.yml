@@ -41,7 +41,9 @@ jobs:
         run: lake exe cache get
       - name: Build MCycles.Join3
         working-directory: lean
-        run: /usr/bin/time -v lake build MCycles.Join3 2>&1 | tail -150
+        run: |
+          set -o pipefail
+          /usr/bin/time -v lake build MCycles.Join3 2>&1 | tail -150
       - name: Run lean/dev/*.lean
         working-directory: lean
         run: |
