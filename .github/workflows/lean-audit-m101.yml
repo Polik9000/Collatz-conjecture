@@ -1,0 +1,60 @@
+name: lean-audit-m101
+
+# Phase 5.41 follow-up: machine replay of the public Lean proof "no Collatz m-cycles with
+# m <= 101" (justinalick/collatz-m-cycles-101-lean) at the audited commit.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/lean-audit-m101.yml
+      - results/phase5.41/lean/**
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - name: Check out the audited repository at the pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: justinalick/collatz-m-cycles-101-lean
+          ref: d18959450f9acb5c0fa8c54310bc799a636d7db4
+          path: lean101
+      - name: Check out this repository (for the replay file)
+        uses: actions/checkout@v4
+        with:
+          path: ours
+      - name: Record the commit that is built
+        run: git -C lean101 rev-parse HEAD
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean101
+          use-mathlib-cache: true
+          test: false
+          lint: false
+      - name: No sorry, native_decide, axiom, implemented_by or unsafe in the sources
+        working-directory: lean101
+        run: |
+          set -euo pipefail
+          if grep -rnE '(^|[^`])\bsorry\b|(^|[^`])native_decide|ofReduceBool|implemented_by|^\s*(private\s+)?axiom\b|\bunsafe\b' Collatz Collatz.lean; then
+            echo "forbidden construct found" >&2
+            exit 1
+          fi
+      - name: Author's axiom audit (every Collatz declaration)
+        working-directory: lean101
+        run: lake env lean scripts/AxiomAudit.lean
+      - name: Author's statement file (#print axioms main_statement)
+        working-directory: lean101
+        run: lake env lean scripts/Statement.lean
+      - name: Our independent restatement (#print axioms replay_main)
+        working-directory: lean101
+        run: |
+          set -euo pipefail
+          cp ../ours/results/phase5.41/lean/Replay.lean scripts/Replay.lean
+          lake env lean scripts/Replay.lean | tee replay.out
+          grep -q "replay_main" replay.out
+          if grep -E "sorryAx|ofReduceBool" replay.out; then exit 1; fi
