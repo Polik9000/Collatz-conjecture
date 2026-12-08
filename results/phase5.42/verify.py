@@ -1,8 +1,10 @@
 """Phase 5.42 verifier: independent check of the three-rise bounds that the
-Lean proof of "no Collatz m-cycle with m <= 112" adds to the published
+Lean proof of "no Collatz m-cycle with m <= 112" (and m <= 113) adds to the published
 m <= 111 proof (LeeMarshall1113/collatz-m-cycles, commit 4c5dfaf).
 
-Run:  python3 results/phase5.42/verify.py          (do not pass -O)
+Run:  python3 results/phase5.42/verify.py          (do not pass -O; about 1 min)
+      python3 results/phase5.42/verify.py --all    (also the m = 113 points 1185, 1244, 1371;
+                                                    about 5 min more)
 
 No Lean and no code from other repositories is used.  This file does not
 import our own generator (lean/scripts/) either: the join and the exact
@@ -23,7 +25,8 @@ Sections (see docs/phase5.42-report.md, section 7):
       a violating (k0, l0, k1, l1) always has field(K, min(l1, L)) in
       {h, h - 1 mod 2^w}
   §3  the grid points used for m <= 111 (79, ..., 522) and the new
-      point (845, 866): T(N, B) holds, and T(N, B - 1) fails; the
+      points (731, 747), (767, 785), (845, 866) [with --all also (1185, 1203),
+      (1244, 1268), (1371, 1390)]: T(N, B) holds, and T(N, B - 1) fails; the
       violation found gives an odd n < 2^N whose first three rises
       (computed directly) sum to B
   §4  the certificate sizes reported in the report (fields, queries,
@@ -232,7 +235,10 @@ def main():
     print(f"§2 window lemma on {cnt} random violating instances      ok  ({time.time() - t0:.1f} s)")
 
     # §3
-    pts = [(79, 88), (122, 135), (203, 216), (325, 340), (498, 512), (522, 539), (845, 866)]
+    pts = [(79, 88), (122, 135), (203, 216), (325, 340), (498, 512), (522, 539),
+           (731, 747), (767, 785), (845, 866)]
+    if "--all" in sys.argv[1:]:
+        pts += [(1185, 1203), (1244, 1268), (1371, 1390)]
     st = {}
     for N, B in pts:
         s = {} if N == 845 else None
