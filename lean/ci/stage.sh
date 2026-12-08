@@ -10,6 +10,17 @@ if lake build --no-build MCycles >/dev/null 2>&1; then
   echo "built=true" >> "$GITHUB_OUTPUT"; echo "changed=false" >> "$GITHUB_OUTPUT"
   exit 0
 fi
+# Run 48149730001 lost its runner after 2.5 h of stage 1 (memory). Add swap so that a peak of
+# several large modules at once slows the build down instead of killing the runner.
+if [ -n "${CI:-}" ] && ! swapon --show | grep -q swap5p42; then
+  for f in /mnt/swap5p42 /swap5p42; do
+    if sudo fallocate -l 16G "$f" 2>/dev/null && sudo chmod 600 "$f" && sudo mkswap "$f" >/dev/null && sudo swapon "$f"; then
+      break
+    fi
+    sudo rm -f "$f"
+  done
+  swapon --show; free -m; df -h / /mnt 2>/dev/null || true
+fi
 ( while true; do
     echo "[mem] $(date -u +%H:%M:%S) $(free -m | awk 'NR==2{printf "used %d MB, available %d MB", $3, $7}')"
     sleep 300
