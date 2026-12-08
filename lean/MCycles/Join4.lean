@@ -259,7 +259,10 @@ theorem rBlk_sound {w β s kb r N c K : Nat} (hK : K < 2 ^ kb) : ∀ n l1 (row :
     · exact hnew j (by omega) (by omega) hr
 
 theorem pow_mod_step {i3 K M : Nat} (hK : 1 ≤ K) : i3 ^ (K - 1) % M * i3 % M = i3 ^ K % M := by
-  rw [Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod, ← Nat.pow_succ, Nat.sub_add_cancel hK]
+  have e : i3 ^ K = i3 ^ (K - 1) * i3 := by
+    conv => lhs; rw [show K = K - 1 + 1 by omega]
+    rw [Nat.pow_succ]
+  rw [e, Nat.mul_mod, Nat.mod_mod, ← Nat.mul_mod]
 
 theorem rLoop_succ (N w W i3 β s kb r cnt K c : Nat) (row : List Cell) :
     rLoop N w W i3 β s kb r (cnt + 1) K c row = rLoop N w W i3 β s kb r cnt (K + 1) (c * i3 % 2 ^ W)
@@ -300,7 +303,7 @@ theorem rLoop_sound {N w W i3 β s kb r : Nat} : ∀ cnt K c (row : List Cell),
     intro K c row hlen hc hK hkb
     rw [rLoop_succ]
     have hc' : c * i3 % 2 ^ W = i3 ^ K % 2 ^ W := by rw [hc]; exact pow_mod_step hK
-    obtain ⟨hl1, hold1, hnew1⟩ := rBlk_sound (w := w) (β := β) (s := s) (r := r) (N := N)
+    obtain ⟨hl1, hold1, hnew1⟩ := rBlk_sound (w := w) (β := β) (s := s) (kb := kb) (r := r) (N := N)
       (c := c * i3 % 2 ^ W) (K := K) (by omega) (bL N w K) 1 row hlen
     have hc'' : c * i3 % 2 ^ W = i3 ^ (K + 1 - 1) % 2 ^ W := by rw [hc', Nat.add_sub_cancel]
     obtain ⟨hl2, hnew2⟩ := ih (K + 1) _ _ hl1 hc'' (by omega) (by omega)
@@ -464,7 +467,7 @@ theorem testBit_imsk {w p : Nat} : ∀ ms : List Nat, (imsk w ms).testBit p = tr
 theorem lmem_true {K : Nat} : ∀ ks : List Nat, lmem K ks = true → K ∈ ks := by
   intro ks
   induction ks with
-  | nil => intro h; exact absurd h (by decide)
+  | nil => intro h; exact absurd (show false = true from h) Bool.false_ne_true
   | cons a ks ih =>
     intro h
     have e : lmem K (a :: ks) = (Nat.beq a K || lmem K ks) := rfl
