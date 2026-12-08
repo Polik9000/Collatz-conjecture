@@ -333,8 +333,160 @@ jobs:
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s8
 
-  audit:
+  stage9:
+    name: build stage 9
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
     needs: stage8
+    outputs:
+      built: ${{ steps.build.outputs.built }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s9
+          restore-keys: mcyc-v1-
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build (at most 290 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "290"
+        run: lean/ci/stage.sh
+      - name: Save the build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s9
+
+  stage10:
+    name: build stage 10
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: stage9
+    outputs:
+      built: ${{ steps.build.outputs.built }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s10
+          restore-keys: mcyc-v1-
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build (at most 290 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "290"
+        run: lean/ci/stage.sh
+      - name: Save the build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s10
+
+  stage11:
+    name: build stage 11
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: stage10
+    outputs:
+      built: ${{ steps.build.outputs.built }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s11
+          restore-keys: mcyc-v1-
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build (at most 290 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "290"
+        run: lean/ci/stage.sh
+      - name: Save the build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s11
+
+  stage12:
+    name: build stage 12
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: stage11
+    outputs:
+      built: ${{ steps.build.outputs.built }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean/lean-toolchain)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s12
+          restore-keys: mcyc-v1-
+      - name: Mathlib cache
+        working-directory: lean
+        run: lake exe cache get
+      - name: Build (at most 290 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "290"
+        run: lean/ci/stage.sh
+      - name: Save the build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s12
+
+  audit:
+    needs: stage12
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

@@ -49,7 +49,7 @@ jobs:
         working-directory: lean
         run: |
           set -o pipefail
-          /usr/bin/time -v lake build MCycles.Join3 MCycles.Join4 2>&1 | tail -600
+          /usr/bin/time -v lake build MCycles.Join3 MCycles.Join4 Collatz.MCycleSteps3 2>&1 | tail -600
       - name: Build extra targets
         if: ${{ inputs.targets != '' }}
         working-directory: lean
