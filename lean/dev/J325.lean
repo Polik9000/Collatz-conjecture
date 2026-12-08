@@ -1,6 +1,7 @@
 import MCycles.Join3
 
 set_option Elab.async false
+set_option maxRecDepth 100000
 
 namespace MCycles.Join3
 
