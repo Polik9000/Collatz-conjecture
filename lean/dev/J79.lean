@@ -25,16 +25,16 @@ end MCycles.Join3
 namespace MCycles.Join3
 
 theorem yr79_0 : YRange 79 12 272 ys79 2 22 :=
-  yOK_sound (i3 := ((2 ^ (272 + 1) + 1) / 3)) (c := (Collatz.TwoRise.powMod (2 ^ 272) 64 ((2 ^ (272 + 1) + 1) / 3) 1 1)) (by decide +kernel)
+  yOK_sound (N := 79) (w := 12) (W := 272) (YS := ys79) (K := 2) (cnt := 20) (i3 := ((2 ^ (272 + 1) + 1) / 3)) (c := (Collatz.TwoRise.powMod (2 ^ 272) 64 ((2 ^ (272 + 1) + 1) / 3) 1 1)) (by decide +kernel)
 
 theorem yr79_1 : YRange 79 12 272 ys79 22 42 :=
-  yOK_sound (i3 := ((2 ^ (272 + 1) + 1) / 3)) (c := (Collatz.TwoRise.powMod (2 ^ 272) 64 ((2 ^ (272 + 1) + 1) / 3) 21 1)) (by decide +kernel)
+  yOK_sound (N := 79) (w := 12) (W := 272) (YS := ys79) (K := 22) (cnt := 20) (i3 := ((2 ^ (272 + 1) + 1) / 3)) (c := (Collatz.TwoRise.powMod (2 ^ 272) 64 ((2 ^ (272 + 1) + 1) / 3) 21 1)) (by decide +kernel)
 
 theorem yr79_2 : YRange 79 12 272 ys79 42 62 :=
-  yOK_sound (i3 := ((2 ^ (272 + 1) + 1) / 3)) (c := (Collatz.TwoRise.powMod (2 ^ 272) 64 ((2 ^ (272 + 1) + 1) / 3) 41 1)) (by decide +kernel)
+  yOK_sound (N := 79) (w := 12) (W := 272) (YS := ys79) (K := 42) (cnt := 20) (i3 := ((2 ^ (272 + 1) + 1) / 3)) (c := (Collatz.TwoRise.powMod (2 ^ 272) 64 ((2 ^ (272 + 1) + 1) / 3) 41 1)) (by decide +kernel)
 
 theorem yr79_3 : YRange 79 12 272 ys79 62 79 :=
-  yOK_sound (i3 := ((2 ^ (272 + 1) + 1) / 3)) (c := (Collatz.TwoRise.powMod (2 ^ 272) 64 ((2 ^ (272 + 1) + 1) / 3) 61 1)) (by decide +kernel)
+  yOK_sound (N := 79) (w := 12) (W := 272) (YS := ys79) (K := 62) (cnt := 17) (i3 := ((2 ^ (272 + 1) + 1) / 3)) (c := (Collatz.TwoRise.powMod (2 ^ 272) 64 ((2 ^ (272 + 1) + 1) / 3) 61 1)) (by decide +kernel)
 
 theorem yr79 : YRange 79 12 272 ys79 2 79 := (((yr79_0).trans yr79_1).trans yr79_2).trans yr79_3
 
