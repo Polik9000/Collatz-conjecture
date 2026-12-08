@@ -7,10 +7,6 @@ name: lean-m-cycles
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - .github/workflows/lean-m-cycles.yml
-      - lean/**
 
 permissions:
   contents: read
