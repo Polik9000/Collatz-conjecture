@@ -1,6 +1,6 @@
 import MCycles.M112.MCycle112Shapes
 import Collatz.MCycleGrid111
-import MCycles.Grid3_112
+import MCycles.Grid3_112Def
 
 /-!
 # Certificates of the listed shapes of `data112`, chunks 16..19

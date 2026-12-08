@@ -18,7 +18,7 @@ def post():
         s = open(p, encoding="utf-8").read()
         for a, b in [("import Collatz.MCycleChain3\n", "import Collatz.MCycleChain3D\n"),
                      (f"import Collatz.MCycleGrid{M}\n", "import Collatz.MCycleGrid111\n"),
-                     ("import Collatz.MCycleGrid3_107\n", f"import MCycles.Grid3_{M}\n"),
+                     ("import Collatz.MCycleGrid3_107\n", f"import MCycles.Grid3_{M}Def\n"),
                      (f"import Collatz.MCycle{M}", f"import MCycles.M{M}.MCycle{M}"),
                      ("grid3_107", f"grid3_{M}"), (f"grid{M}", "grid111"),
                      ("certsOK3", "certsOK3D"), ("mOK3", "mOK3D")]:

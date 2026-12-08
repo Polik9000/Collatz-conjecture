@@ -1,4 +1,4 @@
-import Collatz.MCycleGrid3_111
+import MCycles.Grid3_112Def
 import MCycles.J845.All
 
 /-!
@@ -9,9 +9,6 @@ join (`MCycles.Join3`, certificate in `MCycles/J845/`), not by Marshall's `lRang
 -/
 
 namespace Collatz
-
-/-- The three-rise bounds `(N, B)` used for `m = 112`. -/
-def grid3_112 : List (ℕ × ℕ) := grid3_111 ++ [(845, 866)]
 
 theorem grid3_112_ok : ∀ e ∈ grid3_112, ThreeRiseBound e.1 e.2 := by
   intro e h
