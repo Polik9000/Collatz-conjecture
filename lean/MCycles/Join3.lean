@@ -1,4 +1,6 @@
 import Collatz.ThreeRiseSplit
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
 
 /-!
 # Three-rise bounds by a packed join (Phase 5.42)
@@ -177,7 +179,7 @@ theorem zf {w : Nat} (h : Nat) (hh : h < 2 ^ w) : ∀ n X, X < 2 ^ ((w + 1) * n)
       have e : 2 ^ ((w + 1) * (n + 1)) = 2 ^ (w + 1) * 2 ^ ((w + 1) * n) := by
         rw [← Nat.pow_add]; congr 1; ring
       rw [e] at hX
-      exact Nat.lt_of_mul_lt_mul_left (by omega : 2 ^ (w + 1) * X1 < 2 ^ (w + 1) * 2 ^ ((w + 1) * n))
+      exact Nat.lt_of_mul_lt_mul_left (Nat.lt_of_le_of_lt (Nat.le_add_right _ _) hX)
     have hs0 : x0 ^^^ h < 2 ^ w := Nat.xor_lt_two_pow hx0w hh
     have ht0 : (x0 ^^^ h) + (2 ^ w - 1) < 2 ^ (w + 1) := by omega
     rw [hH, hA, hGs, split_xor hx0 hhf]
@@ -239,7 +241,7 @@ theorem tri_eq (m : Nat) : tri m = m * (m + 1) / 2 := rfl
 theorem fB_eq (N w K : Nat) : fB N w K = tri (bL N w 2) - tri (bL N w K) := rfl
 
 theorem tri_succ (m : Nat) : tri (m + 1) = tri m + (m + 1) := by
-  rw [tri_eq, tri_eq, show (m + 1) * (m + 1 + 1) = m * (m + 1) + 2 * (m + 1) by ring,
+  rw [tri_eq, tri_eq, show (m + 1) * (m + 1 + 1) = m * (m + 1) + 2 * (m + 1) by rw [Nat.mul_comm]; exact Nat.add_mul m 2 (m + 1),
     Nat.add_mul_div_left _ _ (by norm_num)]
 
 theorem tri_mono {a b : Nat} (h : a ≤ b) : tri a ≤ tri b := by
@@ -273,7 +275,7 @@ def yf (N w c K l1 : Nat) : Nat :=
     (Nat.sub (Nat.sub N K) 1)) (Nat.pow 2 w)
 
 theorem yf_eq (N w c K l1 : Nat) :
-    yf N w c K l1 = ((c * (2 ^ l1 - 1)) % 2 ^ (N + w - 1 - K) >>> (N - K - 1)) % 2 ^ w := rfl
+    yf N w c K l1 = (((c * (2 ^ l1 - 1)) % 2 ^ (N + w - 1 - K)) >>> (N - K - 1)) % 2 ^ w := rfl
 
 /-- The query key of `(k₀, ℓ₀)`, `A = N − k₀`: the `w`-bit window at `A − 1` of
 `(c₀ >>> ℓ₀) − c₀ mod 2^{A − 1 + w}`. -/
@@ -375,7 +377,7 @@ theorem key {N B w W k0 l0 k1 l1 k2 a a1 a2 c0 c : Nat}
       norm_num
     rw [hcast] at hd
     obtain ⟨s, hs⟩ := hd
-    rcases Nat.le_or_lt l1 L with hle | hlt
+    rcases (Nat.lt_or_ge L l1).symm with hle | hlt
     · have : l1s = l1 := by rw [hl1s]; exact min_eq_left hle
       rw [this] at hs
       exact ⟨s, hs⟩
