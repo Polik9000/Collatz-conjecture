@@ -21,6 +21,10 @@ on:
 permissions:
   contents: read
 
+# Kernel numeral size limit (see lean/ci/stage.sh); a resource limit, not an axiom.
+env:
+  LEAN_NAT_MAX_SIZE: "268435456"
+
 concurrency:
   group: lean-dev-${{ github.ref }}-${{ inputs.targets }}
   cancel-in-progress: true
