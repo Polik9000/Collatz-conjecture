@@ -183,10 +183,13 @@ def main():
         ms = marshall_segs()
         assert len(ms) == 73, len(ms)
         assert ms[-1] == MARSHALL_LAST
+        assert ms == SEGS, "our descent differs from Marshall's fareySegs"
         for s in ms:
             a, b, c, d = s
             assert c * b - a * d == 1 and below_delta(a, b) and not below_delta(c, d)
-        print("Marshall's 73 segments are all Farey pairs around delta (exact test)")
+        print("our descent equals Marshall's 73 fareySegs, entry by entry")
+        for m in (112, 113):
+            assert ceil_ok(m, read_kceil("lean/MCycles/M%d/MCycle%dDef.lean" % (m, m)), ms)
 
     for m, path in [(112, "lean/MCycles/M112/MCycle112Def.lean"),
                     (113, "lean/MCycles/M113/MCycle113Def.lean")]:

@@ -61,12 +61,12 @@ jobs:
           set -o pipefail
           ( while true; do echo "[mem] $(date -u +%H:%M:%S) $(free -m | awk 'NR==2{printf "used %d MB, available %d MB", $3, $7}') $(ps -eo rss,args --sort=-rss | awk 'NR>1 && NR<5 {printf " | %d MB %s", $1/1024, substr($NF,1,60)}')"; sleep 10; done ) &
           /usr/bin/time -v lake build ${{ inputs.targets }} 2>&1
-      - name: Run lean/dev/CeilOK.lean (needs Collatz.NoRhin, so only with extra targets)
+      - name: Run lean/dev/CeilOK.lean and SoundEff.lean (need Collatz.EffMeasure / NoRhin, so only with extra targets)
         if: ${{ inputs.targets != '' }}
         working-directory: lean
         run: |
           set -uo pipefail
-          /usr/bin/time -v lake env lean dev/CeilOK.lean 2>&1 | grep -vE '^\s+(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major|Percent|System time|User time)' | tail -60
+          for f in dev/CeilOK.lean dev/SoundEff.lean; do echo "=== $f"; /usr/bin/time -v lake env lean "$f" 2>&1 | grep -vE '^\s+(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major|Percent|System time|User time)' | tail -60; done
       - name: Run lean/dev/*.lean
         if: ${{ inputs.targets == '' }}
         working-directory: lean
@@ -74,7 +74,7 @@ jobs:
           set -uo pipefail
           shopt -s nullglob
           for f in dev/*.lean; do
-            case "$f" in dev/CeilOK.lean) continue;; esac
+            case "$f" in dev/CeilOK.lean|dev/SoundEff.lean) continue;; esac
             echo "=== $f"
             /usr/bin/time -v lake env lean "$f" 2>&1 | grep -vE '^\s+(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major|Percent|System time|User time)' | tail -60 || true
           done
