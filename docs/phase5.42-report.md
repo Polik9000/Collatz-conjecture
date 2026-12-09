@@ -25,7 +25,13 @@ Marshall's README says the rise bounds for m ≤ 127 "would take more than 10^6 
 
 ## 2. Marshall's m ≤ 111 built in Actions (task 2)
 
-Workflow [`.github/workflows/lean-m-cycles.yml`](../.github/workflows/lean-m-cycles.yml). It runs only on `workflow_dispatch`. It has a grep job for forbidden constructs, then up to 12 build stages of at most 290 minutes each, and an audit job. Each stage restores the `.lake/build` of the earlier stages from the Actions cache. Marshall's repository is a `lake` dependency pinned at `4c5dfafd793e408578ef41d1608aee876587e40d`. Its sources are not copied into our repository. `lean/LICENSE` is Marshall's Apache-2.0 text, and `lean/NOTICE` contains our statement of changes plus his NOTICE verbatim.
+Workflow [`.github/workflows/lean-m-cycles.yml`](../.github/workflows/lean-m-cycles.yml). It runs only on `workflow_dispatch`. It has a grep job for forbidden constructs, then up to 20 build stages, and an audit job. Each stage runs `lake build MCycles` for at most 170 minutes, then stops it with SIGINT and saves `.lake/build` to the Actions cache. The next stage restores it and continues. The script is [`lean/ci/stage.sh`](../lean/ci/stage.sh). It also adds a 16 GB swap file and logs memory every 5 minutes.
+
+Three changes were needed before the m = 113 build fitted in the 16 GB runner. Each was found from a failed run:
+
+* Run 48149730001 lost the runner in stage 1 ("hosted runner lost communication"). Diagnostic runs in `lean-dev.yml` showed that one field-validation (Y) module took 9.6 GB. The cause was the packed numbers: `pk [p₀, p₁, …]` as one flat `List.rec` keeps every partial sum alive, so memory grows like the square of the number of pieces. The data now packs in two levels (groups of 32 pieces, [`regroup_data.py`](../lean/scripts/regroup_data.py)), and the Y modules are smaller ([`resplit_y.py`](../lean/scripts/resplit_y.py)). After this change a C module needs at most 3.9 GB.
+* The kernel then refused `Nat.pow` in `J1371.C0` because the result was larger than its default numeral limit. Both workflows set `LEAN_NAT_MAX_SIZE=268435456`. This is a resource limit of the Lean kernel. It adds no axiom, and the audit job prints the axioms of every theorem.
+* Stages are 170 minutes instead of 290, so a stage that is stopped loses less work. Marshall's repository is a `lake` dependency pinned at `4c5dfafd793e408578ef41d1608aee876587e40d`. Its sources are not copied into our repository. `lean/LICENSE` is Marshall's Apache-2.0 text, and `lean/NOTICE` contains our statement of changes plus his NOTICE verbatim.
 
 [BUILD-PENDING: table of runs, wall time per stage, CPU, peak RAM, slowest modules, axioms of `no_111_cycle_2_71`.]
 
