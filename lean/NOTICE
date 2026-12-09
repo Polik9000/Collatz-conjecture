@@ -16,12 +16,16 @@ STATEMENT OF CHANGES (Apache License 2.0, section 4(b))
      (research/scripts/mcycle109/gen109.py, research/scripts/lean127/gen111.py, which import his
      chain3/threerise code), driven by lean/scripts/gen_m.py. Changes against his output: the m value,
      one added three-rise grid point per new point, module names and imports renamed to the MCycles
-     namespace (lean/scripts/gen_m.py, lean/scripts/par_imports.py).
+     namespace (lean/scripts/gen_m.py, lean/scripts/par_imports.py). For m = 113, maxRecDepth 400000
+     instead of 100000. For m = 112 and 113, the theorem shapes<m>_split is stated with right-nested
+     appends, and certs<m> in MCycle<m>Data is proved by an explicit chain of a lemma ok_app instead of
+     simp only [certsOK3D_append, ...] (lean/scripts/gen_m.py, function right_nest).
   2. lean/scripts/genjoin.py imports Marshall's Python mirror research/scripts/mcycle105/threerise_mirror.py
      from the fetched dependency (not copied).
   3. New work, not derived from the dependency: lean/MCycles/Join3.lean (the packed-join checker and its
      soundness proof), lean/MCycles/J731/, J767/, J845/, J1185/, J1244/, J1371/ (its certificates),
-     lean/MCycles/Grid3_112*.lean, Grid3_113*.lean, MCycle112.lean, MCycle113.lean, lean/scripts/genjoin.py, genlean.py, genmods.py. These use the
+     lean/MCycles/Grid3_112*.lean, Grid3_113*.lean, MCycle112.lean, MCycle113.lean, lean/scripts/genjoin.py, genlean.py, genmods.py,
+     regroup_data.py, resplit_y.py, lean/ci/stage.sh, lean/dev/. These use the
      definitions and lemmas of the dependency (Collatz.ThreeRise, Collatz.TwoRise, MCycleChain3D).
 
 ---------------------------------------------------------------------------------------------------

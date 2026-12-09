@@ -1,6 +1,6 @@
 # Phase 5.42 — Cheaper three-rise certificates and a machine-checked m > 111
 
-**Verdict.** [VERDICT-PENDING]
+**Verdict.** **Minimum goal reached, main goal not reached; Outcome C for the speed criterion.** There is no Collatz cycle with m ≤ 113 local minima, **machine-checked modulo stated hypotheses**: `hX` (every n ≤ 2^71 reaches 1, Bařina 2025) and `RhinBound` (Simons–de Weger Lemma 12). The Lean theorem `Collatz.no_113_cycle_2_71` was built by our workflow (run [48263243485](https://github.com/Polik9000/Collatz-conjecture/actions/runs/48263243485), "Build completed successfully (8663 jobs)"), and `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`. As far as our literature audit of 2026-12-08 found, this is the first machine-checked bound for an m > 111. It is not refereed. Like Marshall's `no_111_cycle_2_71`, it assumes `RhinBound`; Marshall's headline m ≤ 111 does not. The new certificate is 73–134× faster than Marshall's three-rise checker, below the required 100× at N = 845. m ≤ 121 is out of reach with this method (§8).
 
 Labels follow CONTRIBUTING.md: **exact identity**, **finite computation**, **heuristic**, and for Lean **machine-checked modulo stated hypotheses**. The last label is used only for a theorem whose module was built by our GitHub Actions workflow and whose `#print axioms` lists only `propext`, `Classical.choice` and `Quot.sound`.
 
@@ -10,7 +10,7 @@ Labels follow CONTRIBUTING.md: **exact identity**, **finite computation**, **heu
 * **What m = 112 and m = 113 need (§3, finite computation).** Marshall's chain of minima stays as it is. m = 112 needs one more three-rise bound, B3(845) ≤ 866. m = 113 needs six: B3(731) ≤ 747, B3(767) ≤ 785, B3(845) ≤ 866, B3(1185) ≤ 1203, B3(1244) ≤ 1268 and B3(1371) ≤ 1390. Marshall's checker tests about N³/6 triples per bound. On the GitHub runner this is about 34–40 CPU hours for N = 845 alone (extrapolated from measured modules) and about 530 CPU hours for the six m = 113 points.
 * **New certificate (§4).** The packed join `MCycles.Join3` (Lean, about 900 lines, soundness proved). A violation of the bound forces an equality between a w-bit "query key" that depends on (k0, l0) only and a "field" that depends on (k0 + k1, l1) only (`key`, exact identity, proved in Lean). All fields are packed into one natural number. The kernel compares a query with all fields at once using a few big-number operations. Only the hits go to Marshall's exact triple test `tOK`.
 * **Speed (§5, measured on the same runner type).** N = 325: 94× fewer CPU seconds than Marshall's modules. N = 522: about 134×. N = 845: about 73–85×, estimated from the N = 522 measurement. **The 100× criterion holds at N = 522 but not at N = 845**, the point that m = 112 needs. Under the stop rule of the phase prompt this is **Outcome C for the speed criterion**.
-* **Lean result (§6).** [LEAN-PENDING]
+* **Lean result (§6).** `no_112_cycle_2_71` and `no_113_cycle_2_71` are built and audited (only `propext`, `Classical.choice`, `Quot.sound`). With `hX` and `RhinBound`, every Collatz cycle other than (1, 2) has at least 114 local minima. The full build took about 17 hours of stage wall time and 52 CPU hours, at most 13.2 GB per process (§2).
 * **Independent check (§7).** `results/phase5.42/verify.py` checks every new bound without Lean and without our generator, by a hash join written from scratch. It also shows that each bound is sharp: B − 1 fails, with an explicit n < 2^N. It takes about 1 minute; `--all` adds the m = 113 points.
 
 ## 1. Literature audit (task 1)
@@ -63,7 +63,23 @@ Module times by part (sum of the per-module times printed by `lake`):
 
 The M113 walk is sequential: 1,282 modules on the critical path, about 22 s each when the runner is not busy with other modules.
 
-[AXIOMS-PENDING]
+**Axioms (audit job of run [48263243485](https://github.com/Polik9000/Collatz-conjecture/actions/runs/48263243485)).** The job greps Marshall's sources at the pinned commit for `sorry`, `native_decide`, `ofReduceBool`, `implemented_by`, `axiom` and `unsafe`, then runs [`lean/scripts/Audit.lean`](../lean/scripts/Audit.lean):
+
+```
+'Collatz.no_111_cycle_2_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCycles.Join3.allTriples_845_866' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.grid3_112_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.no_112_cycle_2_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCycles.Join3.allTriples_731_747' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCycles.Join3.allTriples_767_785' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCycles.Join3.allTriples_1185_1203' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCycles.Join3.allTriples_1244_1268' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MCycles.Join3.allTriples_1371_1390' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.grid3_113_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.no_113_cycle_2_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+The kernel numeral limit `LEAN_NAT_MAX_SIZE` and the elaborator limits `maxRecDepth` and `maxHeartbeats` are resource settings. They do not appear among the axioms and do not change what the kernel accepts.
 
 ## 3. Where the time goes (task 3)
 
@@ -144,7 +160,7 @@ All times are from GitHub `ubuntu-latest` runners (4 cores, 16 GB). "Old" is Mar
 
 ## 6. Lean project and theorems (task 5)
 
-[LEAN-PENDING: build table; axioms output; statement of no_112_cycle_2_71 / no_113_cycle_2_71.]
+**Machine-checked modulo `hX` and `RhinBound`.** Both theorems below were built in run [48263243485](https://github.com/Polik9000/Collatz-conjecture/actions/runs/48263243485); the build table and the `#print axioms` output are in §2.
 
 Statements (file [`lean/MCycles/MCycle112.lean`](../lean/MCycles/MCycle112.lean), [`MCycle113.lean`](../lean/MCycles/MCycle113.lean)):
 
