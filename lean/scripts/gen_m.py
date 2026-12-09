@@ -27,7 +27,25 @@ def right_nest(s):
             for x in reversed(parts[:-1]):
                 nest = f"{x} ++ ({nest})"
             s = s[:m.start(3)] + nest + s[m.end(3):]
-    s = re.sub(r"(certs\d+_\d+), Bool.and_self\]", r"\1, Bool.and_self, Bool.true_and]", s)
+    # Data: Marshall's `simp only [certsOK3D_append, certs<m>_0, ...]` ran out of heartbeats on 1858
+    # right-nested chunks (lean-dev run 48261769968). Use an explicit term instead: a nested chain of
+    # `ok_app`, whose elaboration is linear in the number of chunks.
+    d = re.search(r"\n  simp only \[certsOK3D_append, ((?:certs\d+_\d+, )+)Bool.and_self[^\]]*\]", s)
+    if d:
+        names = [x.strip() for x in d.group(1).split(",") if x.strip()]
+        term = names[-1]
+        for x in reversed(names[:-1]):
+            term = f"ok_app {x} ({term})"
+        s = s[:d.start()] + "\n  exact " + term + s[d.end():]
+        helper = (
+            "/-- Two chunks that pass `certsOK3D` give their concatenation. -/\n"
+            "private theorem ok_app {m S : ℕ} {g2 g3 : List (ℕ × ℕ)} {certs : List ShapeCert}\n"
+            "    {a b : List (ℕ × ℕ)} (ha : certsOK3D m S g2 g3 certs a = true)\n"
+            "    (hb : certsOK3D m S g2 g3 certs b = true) : certsOK3D m S g2 g3 certs (a ++ b) = true := by\n"
+            "  simp only [certsOK3D_append, ha, hb, Bool.and_self]\n\n")
+        k = s.index("/-- The certificate check of all listed shapes")
+        s = s[:k] + helper + s[k:]
+        s = s.replace("set_option maxRecDepth 100000", "set_option maxRecDepth 400000")
     return s
 
 def post():
