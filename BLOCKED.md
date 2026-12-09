@@ -12,3 +12,16 @@ Recorded during Phase 5.41 while the owner was away. Nothing here blocks the mer
 5. **`RhinBound` versus Marshall's Rhin-free bound.** The m = 112 and m = 113 theorems use Marshall's `mOK3D_sound`, which takes `RhinBound` as a hypothesis (like Marshall's `no_111_cycle_2_71`). A Rhin-free version would need the same walk with Marshall's Gelfond-type bound. It was not attempted.
 6. **`LEAN_NAT_MAX_SIZE`.** The build raises the Lean kernel's numeral size limit. This is a resource setting and adds no axiom, but a reader who builds with default settings will get a kernel error in the J1371 modules. Should the README state this, or should the certificates be cut into smaller numbers (slower build)?
 7. **m ≤ 121 is out of reach with this method.** It needs three-rise bounds up to N = 38,243. The Join3 cost grows like N⁴ (estimate about 2·10⁵ CPU years, heuristic). A new idea is needed; see the 5.43 proposal in the Phase 5.42 report.
+
+## Phase 5.43 (recorded while the owner was away)
+
+8. **Name collision with another "Phase 5.43".** The unmerged branch `claude/new-session-vbi3gn` has its own
+   Phase 5.43 (near-smooth weighted wave-time estimate) with the same files `docs/phase5.43-report.md`,
+   `results/phase5.43/verify.py` and an edit of `docs/research-roadmap.md`. This Lean phase used the paths
+   named in its task. Whichever is merged second needs one of them renamed (suggestion: this one becomes
+   5.43b) and the `tests.yml` loop adjusted.
+9. **Branch.** The session was told to develop on `ccr-612b5bac-085h10`, the task names
+   `research/phase-5-43-barina-only`. Actions caches are branch-scoped, so the long Lean build was run on
+   the second one only (explicitly named in the task). The first branch holds the first two commits.
+10. **Points 4, 6 (now documented in `lean/README.md`) and 7 above are unchanged / still for the owner.**
+    Point 5 (`RhinBound`) is closed by Phase 5.43 Part A for m = 112, 113.
