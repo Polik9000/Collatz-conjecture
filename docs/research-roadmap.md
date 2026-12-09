@@ -291,6 +291,10 @@ A smaller positive odd source that first joins an initial exponent-one climb fro
 
 **Minimum goal reached (m ≤ 113), main goal (m ≤ 121) not reached; Outcome C for the speed criterion.** With `hX` (every n ≤ 2^71 reaches 1) and `RhinBound`, there is no Collatz cycle with m ≤ 113 local minima: **machine-checked modulo stated hypotheses** (Lean 4, built in our GitHub Actions workflow, `#print axioms` only `propext`, `Classical.choice`, `Quot.sound`). It extends Marshall's m ≤ 111 by six new three-rise bounds, for example B3(845) ≤ 866, all sharp. The new checker `Join3` packs all "fields" of a 2-adic window identity into one number and compares a query with all of them in a few big-number operations. It is 94× faster than Marshall's checker at N = 325, about 134× at N = 522 and about 73–85× at N = 845, so the 100× criterion fails where m = 112 needs it. The full build took about 17 hours of stage wall time and 52 CPU hours. The cost grows like N⁴, so m ≤ 121 (bounds up to N = 38,243) needs a new idea. [Report](phase5.42-report.md) · [Literature audit](phase5.42-literature-audit.md) · [Verifier](../results/phase5.42/verify.py)
 
+## Phase 5.43 — Effective near-smooth weighted wave-time estimate
+
+**Outcome B (partial).** On any non-repeating orbit, the time spent in waves whose start μ has log(μ/[μ]_S) ≤ √(log μ) is O_S(N log log N/√log N) for N ≥ log n, **conditional on Yu's 2-adic linear-forms bound** (statement not re-checked this session; prior-art search not run). Exact return-gap lemma (R ≤ 3^d − 2^d) re-derived and tested on 12,519 pairs. It limits one class of divergent behaviour; it does not reach Collatz or cycles. [Report](phase5.43-report.md) · [Verifier](../results/phase5.43/verify.py)
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
