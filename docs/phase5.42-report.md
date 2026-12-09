@@ -63,7 +63,10 @@ Module times by part (sum of the per-module times printed by `lake`):
 
 The M113 walk is sequential: 1,282 modules on the critical path, about 22 s each when the runner is not busy with other modules.
 
-**Axioms (audit job of run [48263243485](https://github.com/Polik9000/Collatz-conjecture/actions/runs/48263243485)).** The job greps Marshall's sources at the pinned commit for `sorry`, `native_decide`, `ofReduceBool`, `implemented_by`, `axiom` and `unsafe`, then runs [`lean/scripts/Audit.lean`](../lean/scripts/Audit.lean):
+**Axioms (audit job of run [48263243485](https://github.com/Polik9000/Collatz-conjecture/actions/runs/48263243485)).** The job greps Marshall's sources at the pinned commit for `sorry`, `native_decide`, `ofReduceBool`, `implemented_by`, `axiom` and `unsafe`, then runs [`lean/scripts/Audit.lean`](../lean/scripts/Audit.lean) (output below).
+
+`#print axioms` cannot see `set_option debug.skipKernelTC`, which would skip the kernel check without adding an axiom, nor declarations added by metaprograms. A review after the run checked by hand that neither `lean/` nor the pinned dependency contains `skipKernelTC`, `run_cmd`, `addDecl` or `elab`/`macro` definitions; the grep steps of `lean-m-cycles.yml` and `lean-dev.yml` now include these patterns for later runs.
+
 
 ```
 'Collatz.no_111_cycle_2_71' depends on axioms: [propext, Classical.choice, Quot.sound]

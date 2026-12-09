@@ -24,10 +24,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: No sorry, axiom, native_decide, implemented_by or unsafe in lean/
+      - name: No sorry, axiom, native_decide, implemented_by, unsafe or kernel-check bypass in lean/
         run: |
           set -euo pipefail
-          if grep -rnE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b' --include=*.lean lean; then
+          if grep -rnE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b|skipKernelTC|\brun_cmd\b|\baddDecl' --include=*.lean lean; then
             echo "forbidden construct found" >&2
             exit 1
           fi
@@ -822,7 +822,7 @@ jobs:
         working-directory: lean/.lake/packages/collatz
         run: |
           set -euo pipefail
-          if grep -rnE '(^|[^`])\bsorry\b|(^|[^`])native_decide|ofReduceBool|implemented_by|^\s*(private\s+)?axiom\b|\bunsafe\b' Collatz Collatz.lean; then
+          if grep -rnE '(^|[^`])\bsorry\b|(^|[^`])native_decide|ofReduceBool|implemented_by|^\s*(private\s+)?axiom\b|\bunsafe\b|skipKernelTC|\brun_cmd\b|\baddDecl' Collatz Collatz.lean; then
             echo "forbidden construct found" >&2; exit 1
           fi
       - name: "#print axioms of the main theorems"
