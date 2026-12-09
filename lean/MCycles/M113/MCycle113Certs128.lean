@@ -1,0 +1,26 @@
+import MCycles.M113.MCycle113Shapes
+import Collatz.MCycleGrid111
+import MCycles.Grid3_113Def
+
+/-!
+# Certificates of the listed shapes of `data113`, chunks 508..511
+-/
+
+set_option Elab.async false
+set_option maxRecDepth 400000
+
+namespace Collatz
+
+theorem certs113_508 : certsOK3D 113 20 grid111 grid3_113 data113.certs shapes113_508 = true := by
+  decide +kernel
+
+theorem certs113_509 : certsOK3D 113 20 grid111 grid3_113 data113.certs shapes113_509 = true := by
+  decide +kernel
+
+theorem certs113_510 : certsOK3D 113 20 grid111 grid3_113 data113.certs shapes113_510 = true := by
+  decide +kernel
+
+theorem certs113_511 : certsOK3D 113 20 grid111 grid3_113 data113.certs shapes113_511 = true := by
+  decide +kernel
+
+end Collatz

@@ -1,0 +1,331 @@
+import MCycles.Grid3_112
+import MCycles.M112.MCycle112Certs1
+import MCycles.M112.MCycle112Certs2
+import MCycles.M112.MCycle112Certs3
+import MCycles.M112.MCycle112Certs4
+import MCycles.M112.MCycle112Certs5
+import MCycles.M112.MCycle112Certs6
+import MCycles.M112.MCycle112Certs7
+import MCycles.M112.MCycle112Certs8
+import MCycles.M112.MCycle112Certs9
+import MCycles.M112.MCycle112Certs10
+import MCycles.M112.MCycle112Certs11
+import MCycles.M112.MCycle112Certs12
+import MCycles.M112.MCycle112Certs13
+import MCycles.M112.MCycle112Certs14
+import MCycles.M112.MCycle112Certs15
+import MCycles.M112.MCycle112Certs16
+import MCycles.M112.MCycle112Certs17
+import MCycles.M112.MCycle112Certs18
+import MCycles.M112.MCycle112Certs19
+import MCycles.M112.MCycle112Certs20
+import MCycles.M112.MCycle112Certs21
+import MCycles.M112.MCycle112Certs22
+import MCycles.M112.MCycle112Certs23
+import MCycles.M112.MCycle112Certs24
+import MCycles.M112.MCycle112Certs25
+import MCycles.M112.MCycle112Certs26
+import MCycles.M112.MCycle112Certs27
+import MCycles.M112.MCycle112Certs28
+import MCycles.M112.MCycle112Certs29
+import MCycles.M112.MCycle112Certs30
+import MCycles.M112.MCycle112Certs31
+import MCycles.M112.MCycle112Certs32
+import MCycles.M112.MCycle112Certs33
+import MCycles.M112.MCycle112Certs34
+import MCycles.M112.MCycle112Certs35
+import MCycles.M112.MCycle112Certs36
+import MCycles.M112.MCycle112Certs37
+import MCycles.M112.MCycle112Certs38
+import MCycles.M112.MCycle112Certs39
+import MCycles.M112.MCycle112Certs40
+import MCycles.M112.MCycle112Certs41
+import MCycles.M112.MCycle112Certs42
+import MCycles.M112.MCycle112Certs43
+import MCycles.M112.MCycle112Certs44
+import MCycles.M112.MCycle112Certs45
+import MCycles.M112.MCycle112Certs46
+import MCycles.M112.MCycle112Certs47
+import MCycles.M112.MCycle112Certs48
+import MCycles.M112.MCycle112Certs49
+import MCycles.M112.MCycle112Certs50
+import MCycles.M112.MCycle112Certs51
+import MCycles.M112.MCycle112Certs52
+import MCycles.M112.MCycle112Certs53
+import MCycles.M112.MCycle112Certs54
+import MCycles.M112.MCycle112Certs55
+import MCycles.M112.MCycle112Certs56
+import MCycles.M112.MCycle112Certs57
+import MCycles.M112.MCycle112Certs58
+import MCycles.M112.MCycle112Certs59
+import MCycles.M112.MCycle112Certs60
+import MCycles.M112.MCycle112Certs61
+import MCycles.M112.MCycle112Certs62
+import MCycles.M112.MCycle112Certs63
+import MCycles.M112.MCycle112Certs64
+import MCycles.M112.MCycle112Certs65
+import MCycles.M112.MCycle112Certs66
+import MCycles.M112.MCycle112Certs67
+import MCycles.M112.MCycle112Certs68
+import MCycles.M112.MCycle112Certs69
+import MCycles.M112.MCycle112Certs70
+import MCycles.M112.MCycle112Certs71
+import MCycles.M112.MCycle112Certs72
+import MCycles.M112.MCycle112Certs73
+import MCycles.M112.MCycle112Certs74
+import MCycles.M112.MCycle112Certs75
+import MCycles.M112.MCycle112Certs76
+import MCycles.M112.MCycle112Certs77
+import MCycles.M112.MCycle112Certs78
+import MCycles.M112.MCycle112Certs79
+import MCycles.M112.MCycle112Certs80
+import MCycles.M112.MCycle112Certs81
+import MCycles.M112.MCycle112Certs82
+import MCycles.M112.MCycle112Certs83
+import MCycles.M112.MCycle112Certs84
+import MCycles.M112.MCycle112Certs85
+import MCycles.M112.MCycle112Certs86
+import MCycles.M112.MCycle112Certs87
+import MCycles.M112.MCycle112Certs88
+import MCycles.M112.MCycle112Certs89
+import MCycles.M112.MCycle112Certs90
+import MCycles.M112.MCycle112Certs91
+import MCycles.M112.MCycle112Certs92
+import MCycles.M112.MCycle112Certs93
+import MCycles.M112.MCycle112Certs94
+import MCycles.M112.MCycle112Certs95
+import MCycles.M112.MCycle112Certs96
+import MCycles.M112.MCycle112Certs97
+import MCycles.M112.MCycle112Certs98
+import MCycles.M112.MCycle112Certs99
+import MCycles.M112.MCycle112Certs100
+import MCycles.M112.MCycle112Certs101
+import MCycles.M112.MCycle112Certs102
+import MCycles.M112.MCycle112Certs103
+import MCycles.M112.MCycle112Certs104
+import MCycles.M112.MCycle112Certs105
+import MCycles.M112.MCycle112Certs106
+import MCycles.M112.MCycle112Certs107
+import MCycles.M112.MCycle112Certs108
+import MCycles.M112.MCycle112Certs109
+import MCycles.M112.MCycle112Certs110
+import MCycles.M112.MCycle112Certs111
+import MCycles.M112.MCycle112Certs112
+import MCycles.M112.MCycle112Certs113
+import MCycles.M112.MCycle112Certs114
+import MCycles.M112.MCycle112Certs115
+import MCycles.M112.MCycle112Certs116
+import MCycles.M112.MCycle112Certs117
+import MCycles.M112.MCycle112Certs118
+import MCycles.M112.MCycle112Certs119
+import MCycles.M112.MCycle112Certs120
+import MCycles.M112.MCycle112Certs121
+import MCycles.M112.MCycle112Certs122
+import MCycles.M112.MCycle112Certs123
+import MCycles.M112.MCycle112Certs124
+import MCycles.M112.MCycle112Certs125
+import MCycles.M112.MCycle112Certs126
+import MCycles.M112.MCycle112Certs127
+import MCycles.M112.MCycle112Certs128
+import MCycles.M112.MCycle112Certs129
+import MCycles.M112.MCycle112Certs130
+import MCycles.M112.MCycle112Certs131
+import MCycles.M112.MCycle112Certs132
+import MCycles.M112.MCycle112Certs133
+import MCycles.M112.MCycle112Certs134
+import MCycles.M112.MCycle112Certs135
+import MCycles.M112.MCycle112Certs136
+import MCycles.M112.MCycle112Certs137
+import MCycles.M112.MCycle112Certs138
+import MCycles.M112.MCycle112Certs139
+import MCycles.M112.MCycle112Certs140
+import MCycles.M112.MCycle112Certs141
+import MCycles.M112.MCycle112Certs142
+import MCycles.M112.MCycle112Certs143
+import MCycles.M112.MCycle112Certs144
+import MCycles.M112.MCycle112Certs145
+import MCycles.M112.MCycle112Certs146
+import MCycles.M112.MCycle112Certs147
+import MCycles.M112.MCycle112Certs148
+import MCycles.M112.MCycle112Certs149
+import MCycles.M112.MCycle112Certs150
+import MCycles.M112.MCycle112Certs151
+import MCycles.M112.MCycle112Certs152
+import MCycles.M112.MCycle112Certs153
+import MCycles.M112.MCycle112Certs154
+import MCycles.M112.MCycle112Certs155
+import MCycles.M112.MCycle112Certs156
+import MCycles.M112.MCycle112Certs157
+import MCycles.M112.MCycle112Certs158
+import MCycles.M112.MCycle112Certs159
+import MCycles.M112.MCycle112Certs160
+import MCycles.M112.MCycle112Certs161
+import MCycles.M112.MCycle112Certs162
+import MCycles.M112.MCycle112Certs163
+import MCycles.M112.MCycle112Certs164
+import MCycles.M112.MCycle112Certs165
+import MCycles.M112.MCycle112Certs166
+import MCycles.M112.MCycle112Certs167
+import MCycles.M112.MCycle112Certs168
+import MCycles.M112.MCycle112Certs169
+import MCycles.M112.MCycle112Certs170
+import MCycles.M112.MCycle112Certs171
+import MCycles.M112.MCycle112Certs172
+import MCycles.M112.MCycle112Certs173
+import MCycles.M112.MCycle112Certs174
+import MCycles.M112.MCycle112Certs175
+import MCycles.M112.MCycle112Certs176
+import MCycles.M112.MCycle112Certs177
+import MCycles.M112.MCycle112Certs178
+import MCycles.M112.MCycle112Certs179
+import MCycles.M112.MCycle112Certs180
+import MCycles.M112.MCycle112Certs181
+import MCycles.M112.MCycle112Certs182
+import MCycles.M112.MCycle112Certs183
+import MCycles.M112.MCycle112Certs184
+import MCycles.M112.MCycle112Certs185
+import MCycles.M112.MCycle112Certs186
+import MCycles.M112.MCycle112Certs187
+import MCycles.M112.MCycle112Certs188
+import MCycles.M112.MCycle112Certs189
+import MCycles.M112.MCycle112Certs190
+import MCycles.M112.MCycle112Certs191
+import MCycles.M112.MCycle112Certs192
+import MCycles.M112.MCycle112Certs193
+import MCycles.M112.MCycle112Certs194
+import MCycles.M112.MCycle112Certs195
+import MCycles.M112.MCycle112Certs196
+import MCycles.M112.MCycle112Certs197
+import MCycles.M112.MCycle112Certs198
+import MCycles.M112.MCycle112Certs199
+import MCycles.M112.MCycle112Certs200
+import MCycles.M112.MCycle112Certs201
+import MCycles.M112.MCycle112Certs202
+import MCycles.M112.MCycle112Certs203
+import MCycles.M112.MCycle112Certs204
+import MCycles.M112.MCycle112Certs205
+import MCycles.M112.MCycle112Certs206
+import MCycles.M112.MCycle112Certs207
+import MCycles.M112.MCycle112Certs208
+import MCycles.M112.MCycle112Certs209
+import MCycles.M112.MCycle112Certs210
+import MCycles.M112.MCycle112Certs211
+import MCycles.M112.MCycle112Certs212
+import MCycles.M112.MCycle112Certs213
+import MCycles.M112.MCycle112Certs214
+import MCycles.M112.MCycle112Certs215
+import MCycles.M112.MCycle112Certs216
+import MCycles.M112.MCycle112Certs217
+import MCycles.M112.MCycle112Certs218
+import MCycles.M112.MCycle112Certs219
+import MCycles.M112.MCycle112Certs220
+import MCycles.M112.MCycle112Certs221
+import MCycles.M112.MCycle112Certs222
+import MCycles.M112.MCycle112Certs223
+import MCycles.M112.MCycle112Certs224
+import MCycles.M112.MCycle112Certs225
+import MCycles.M112.MCycle112Certs226
+import MCycles.M112.MCycle112Certs227
+import MCycles.M112.MCycle112Certs228
+import MCycles.M112.MCycle112Certs229
+import MCycles.M112.MCycle112Certs230
+import MCycles.M112.MCycle112Certs231
+import MCycles.M112.MCycle112Certs232
+import MCycles.M112.MCycle112Certs233
+import MCycles.M112.MCycle112Certs234
+import MCycles.M112.MCycle112Certs235
+import MCycles.M112.MCycle112Certs236
+import MCycles.M112.MCycle112Certs237
+import MCycles.M112.MCycle112Certs238
+import MCycles.M112.MCycle112Certs239
+import MCycles.M112.MCycle112Certs240
+import MCycles.M112.MCycle112Certs241
+import MCycles.M112.MCycle112Certs242
+import MCycles.M112.MCycle112Certs243
+import MCycles.M112.MCycle112Certs244
+import MCycles.M112.MCycle112Certs245
+import MCycles.M112.MCycle112Certs246
+import MCycles.M112.MCycle112Certs247
+import MCycles.M112.MCycle112Certs248
+import MCycles.M112.MCycle112Certs249
+import MCycles.M112.MCycle112Certs250
+import MCycles.M112.MCycle112Certs251
+import MCycles.M112.MCycle112Certs252
+import MCycles.M112.MCycle112Certs253
+import MCycles.M112.MCycle112Certs254
+import MCycles.M112.MCycle112Certs255
+import MCycles.M112.MCycle112Certs256
+import MCycles.M112.MCycle112Certs257
+import MCycles.M112.MCycle112Certs258
+import MCycles.M112.MCycle112Certs259
+import MCycles.M112.MCycle112Certs260
+import MCycles.M112.MCycle112Certs261
+import MCycles.M112.MCycle112Certs262
+import MCycles.M112.MCycle112Certs263
+import MCycles.M112.MCycle112Certs264
+import MCycles.M112.MCycle112Certs265
+import MCycles.M112.MCycle112Certs266
+import MCycles.M112.MCycle112Certs267
+import MCycles.M112.MCycle112Certs268
+import MCycles.M112.MCycle112Certs269
+import MCycles.M112.MCycle112Certs270
+import MCycles.M112.MCycle112Certs271
+import MCycles.M112.MCycle112Certs272
+import MCycles.M112.MCycle112Certs273
+import MCycles.M112.MCycle112Certs274
+import MCycles.M112.MCycle112Certs275
+import MCycles.M112.MCycle112Certs276
+import MCycles.M112.MCycle112Certs277
+import MCycles.M112.MCycle112Certs278
+import MCycles.M112.MCycle112Certs279
+import MCycles.M112.MCycle112Certs280
+import MCycles.M112.MCycle112Certs281
+import MCycles.M112.MCycle112Certs282
+import MCycles.M112.MCycle112Certs283
+import MCycles.M112.MCycle112Certs284
+import MCycles.M112.MCycle112Certs285
+import MCycles.M112.MCycle112Certs286
+import MCycles.M112.MCycle112Certs287
+import MCycles.M112.MCycle112Certs288
+import MCycles.M112.MCycle112Certs289
+import MCycles.M112.MCycle112Certs290
+import MCycles.M112.MCycle112Certs291
+import MCycles.M112.MCycle112Certs292
+import MCycles.M112.MCycle112Certs293
+import MCycles.M112.MCycle112Certs294
+import MCycles.M112.MCycle112Certs295
+
+/-!
+# No Collatz 112-cycle when every `n ≤ 2⁷¹` reaches 1 (three-rise chain)
+
+`data112` is in `MCycle112Def.lean`; its walk is evaluated in `MCycle112Walk1..794` and the
+certificates in `MCycle112Certs1..295`; `data112_ok` assembles them into `mOK3D`.
+-/
+
+set_option maxRecDepth 400000
+
+namespace Collatz
+
+/-- Two chunks that pass `certsOK3D` give their concatenation. -/
+private theorem ok_app {m S : ℕ} {g2 g3 : List (ℕ × ℕ)} {certs : List ShapeCert}
+    {a b : List (ℕ × ℕ)} (ha : certsOK3D m S g2 g3 certs a = true)
+    (hb : certsOK3D m S g2 g3 certs b = true) : certsOK3D m S g2 g3 certs (a ++ b) = true := by
+  simp only [certsOK3D_append, ha, hb, Bool.and_self]
+
+/-- The certificate check of all listed shapes, from the chunks. -/
+theorem certs112 : certsOK3D 112 20 grid111 grid3_112 data112.certs shapes112 = true := by
+  rw [shapes112_split]
+  exact ok_app certs112_0 (ok_app certs112_1 (ok_app certs112_2 (ok_app certs112_3 (ok_app certs112_4 (ok_app certs112_5 (ok_app certs112_6 (ok_app certs112_7 (ok_app certs112_8 (ok_app certs112_9 (ok_app certs112_10 (ok_app certs112_11 (ok_app certs112_12 (ok_app certs112_13 (ok_app certs112_14 (ok_app certs112_15 (ok_app certs112_16 (ok_app certs112_17 (ok_app certs112_18 (ok_app certs112_19 (ok_app certs112_20 (ok_app certs112_21 (ok_app certs112_22 (ok_app certs112_23 (ok_app certs112_24 (ok_app certs112_25 (ok_app certs112_26 (ok_app certs112_27 (ok_app certs112_28 (ok_app certs112_29 (ok_app certs112_30 (ok_app certs112_31 (ok_app certs112_32 (ok_app certs112_33 (ok_app certs112_34 (ok_app certs112_35 (ok_app certs112_36 (ok_app certs112_37 (ok_app certs112_38 (ok_app certs112_39 (ok_app certs112_40 (ok_app certs112_41 (ok_app certs112_42 (ok_app certs112_43 (ok_app certs112_44 (ok_app certs112_45 (ok_app certs112_46 (ok_app certs112_47 (ok_app certs112_48 (ok_app certs112_49 (ok_app certs112_50 (ok_app certs112_51 (ok_app certs112_52 (ok_app certs112_53 (ok_app certs112_54 (ok_app certs112_55 (ok_app certs112_56 (ok_app certs112_57 (ok_app certs112_58 (ok_app certs112_59 (ok_app certs112_60 (ok_app certs112_61 (ok_app certs112_62 (ok_app certs112_63 (ok_app certs112_64 (ok_app certs112_65 (ok_app certs112_66 (ok_app certs112_67 (ok_app certs112_68 (ok_app certs112_69 (ok_app certs112_70 (ok_app certs112_71 (ok_app certs112_72 (ok_app certs112_73 (ok_app certs112_74 (ok_app certs112_75 (ok_app certs112_76 (ok_app certs112_77 (ok_app certs112_78 (ok_app certs112_79 (ok_app certs112_80 (ok_app certs112_81 (ok_app certs112_82 (ok_app certs112_83 (ok_app certs112_84 (ok_app certs112_85 (ok_app certs112_86 (ok_app certs112_87 (ok_app certs112_88 (ok_app certs112_89 (ok_app certs112_90 (ok_app certs112_91 (ok_app certs112_92 (ok_app certs112_93 (ok_app certs112_94 (ok_app certs112_95 (ok_app certs112_96 (ok_app certs112_97 (ok_app certs112_98 (ok_app certs112_99 (ok_app certs112_100 (ok_app certs112_101 (ok_app certs112_102 (ok_app certs112_103 (ok_app certs112_104 (ok_app certs112_105 (ok_app certs112_106 (ok_app certs112_107 (ok_app certs112_108 (ok_app certs112_109 (ok_app certs112_110 (ok_app certs112_111 (ok_app certs112_112 (ok_app certs112_113 (ok_app certs112_114 (ok_app certs112_115 (ok_app certs112_116 (ok_app certs112_117 (ok_app certs112_118 (ok_app certs112_119 (ok_app certs112_120 (ok_app certs112_121 (ok_app certs112_122 (ok_app certs112_123 (ok_app certs112_124 (ok_app certs112_125 (ok_app certs112_126 (ok_app certs112_127 (ok_app certs112_128 (ok_app certs112_129 (ok_app certs112_130 (ok_app certs112_131 (ok_app certs112_132 (ok_app certs112_133 (ok_app certs112_134 (ok_app certs112_135 (ok_app certs112_136 (ok_app certs112_137 (ok_app certs112_138 (ok_app certs112_139 (ok_app certs112_140 (ok_app certs112_141 (ok_app certs112_142 (ok_app certs112_143 (ok_app certs112_144 (ok_app certs112_145 (ok_app certs112_146 (ok_app certs112_147 (ok_app certs112_148 (ok_app certs112_149 (ok_app certs112_150 (ok_app certs112_151 (ok_app certs112_152 (ok_app certs112_153 (ok_app certs112_154 (ok_app certs112_155 (ok_app certs112_156 (ok_app certs112_157 (ok_app certs112_158 (ok_app certs112_159 (ok_app certs112_160 (ok_app certs112_161 (ok_app certs112_162 (ok_app certs112_163 (ok_app certs112_164 (ok_app certs112_165 (ok_app certs112_166 (ok_app certs112_167 (ok_app certs112_168 (ok_app certs112_169 (ok_app certs112_170 (ok_app certs112_171 (ok_app certs112_172 (ok_app certs112_173 (ok_app certs112_174 (ok_app certs112_175 (ok_app certs112_176 (ok_app certs112_177 (ok_app certs112_178 (ok_app certs112_179 (ok_app certs112_180 (ok_app certs112_181 (ok_app certs112_182 (ok_app certs112_183 (ok_app certs112_184 (ok_app certs112_185 (ok_app certs112_186 (ok_app certs112_187 (ok_app certs112_188 (ok_app certs112_189 (ok_app certs112_190 (ok_app certs112_191 (ok_app certs112_192 (ok_app certs112_193 (ok_app certs112_194 (ok_app certs112_195 (ok_app certs112_196 (ok_app certs112_197 (ok_app certs112_198 (ok_app certs112_199 (ok_app certs112_200 (ok_app certs112_201 (ok_app certs112_202 (ok_app certs112_203 (ok_app certs112_204 (ok_app certs112_205 (ok_app certs112_206 (ok_app certs112_207 (ok_app certs112_208 (ok_app certs112_209 (ok_app certs112_210 (ok_app certs112_211 (ok_app certs112_212 (ok_app certs112_213 (ok_app certs112_214 (ok_app certs112_215 (ok_app certs112_216 (ok_app certs112_217 (ok_app certs112_218 (ok_app certs112_219 (ok_app certs112_220 (ok_app certs112_221 (ok_app certs112_222 (ok_app certs112_223 (ok_app certs112_224 (ok_app certs112_225 (ok_app certs112_226 (ok_app certs112_227 (ok_app certs112_228 (ok_app certs112_229 (ok_app certs112_230 (ok_app certs112_231 (ok_app certs112_232 (ok_app certs112_233 (ok_app certs112_234 (ok_app certs112_235 (ok_app certs112_236 (ok_app certs112_237 (ok_app certs112_238 (ok_app certs112_239 (ok_app certs112_240 (ok_app certs112_241 (ok_app certs112_242 (ok_app certs112_243 (ok_app certs112_244 (ok_app certs112_245 (ok_app certs112_246 (ok_app certs112_247 (ok_app certs112_248 (ok_app certs112_249 (ok_app certs112_250 (ok_app certs112_251 (ok_app certs112_252 (ok_app certs112_253 (ok_app certs112_254 (ok_app certs112_255 (ok_app certs112_256 (ok_app certs112_257 (ok_app certs112_258 (ok_app certs112_259 (ok_app certs112_260 (ok_app certs112_261 (ok_app certs112_262 (ok_app certs112_263 (ok_app certs112_264 (ok_app certs112_265 (ok_app certs112_266 (ok_app certs112_267 (ok_app certs112_268 (ok_app certs112_269 (ok_app certs112_270 (ok_app certs112_271 (ok_app certs112_272 (ok_app certs112_273 (ok_app certs112_274 (ok_app certs112_275 (ok_app certs112_276 (ok_app certs112_277 (ok_app certs112_278 (ok_app certs112_279 (ok_app certs112_280 (ok_app certs112_281 (ok_app certs112_282 (ok_app certs112_283 (ok_app certs112_284 (ok_app certs112_285 (ok_app certs112_286 (ok_app certs112_287 (ok_app certs112_288 (ok_app certs112_289 (ok_app certs112_290 (ok_app certs112_291 (ok_app certs112_292 (ok_app certs112_293 (ok_app certs112_294 (ok_app certs112_295 (ok_app certs112_296 (ok_app certs112_297 (ok_app certs112_298 (ok_app certs112_299 (ok_app certs112_300 (ok_app certs112_301 (ok_app certs112_302 (ok_app certs112_303 (ok_app certs112_304 (ok_app certs112_305 (ok_app certs112_306 (ok_app certs112_307 (ok_app certs112_308 (ok_app certs112_309 (ok_app certs112_310 (ok_app certs112_311 (ok_app certs112_312 (ok_app certs112_313 (ok_app certs112_314 (ok_app certs112_315 (ok_app certs112_316 (ok_app certs112_317 (ok_app certs112_318 (ok_app certs112_319 (ok_app certs112_320 (ok_app certs112_321 (ok_app certs112_322 (ok_app certs112_323 (ok_app certs112_324 (ok_app certs112_325 (ok_app certs112_326 (ok_app certs112_327 (ok_app certs112_328 (ok_app certs112_329 (ok_app certs112_330 (ok_app certs112_331 (ok_app certs112_332 (ok_app certs112_333 (ok_app certs112_334 (ok_app certs112_335 (ok_app certs112_336 (ok_app certs112_337 (ok_app certs112_338 (ok_app certs112_339 (ok_app certs112_340 (ok_app certs112_341 (ok_app certs112_342 (ok_app certs112_343 (ok_app certs112_344 (ok_app certs112_345 (ok_app certs112_346 (ok_app certs112_347 (ok_app certs112_348 (ok_app certs112_349 (ok_app certs112_350 (ok_app certs112_351 (ok_app certs112_352 (ok_app certs112_353 (ok_app certs112_354 (ok_app certs112_355 (ok_app certs112_356 (ok_app certs112_357 (ok_app certs112_358 (ok_app certs112_359 (ok_app certs112_360 (ok_app certs112_361 (ok_app certs112_362 (ok_app certs112_363 (ok_app certs112_364 (ok_app certs112_365 (ok_app certs112_366 (ok_app certs112_367 (ok_app certs112_368 (ok_app certs112_369 (ok_app certs112_370 (ok_app certs112_371 (ok_app certs112_372 (ok_app certs112_373 (ok_app certs112_374 (ok_app certs112_375 (ok_app certs112_376 (ok_app certs112_377 (ok_app certs112_378 (ok_app certs112_379 (ok_app certs112_380 (ok_app certs112_381 (ok_app certs112_382 (ok_app certs112_383 (ok_app certs112_384 (ok_app certs112_385 (ok_app certs112_386 (ok_app certs112_387 (ok_app certs112_388 (ok_app certs112_389 (ok_app certs112_390 (ok_app certs112_391 (ok_app certs112_392 (ok_app certs112_393 (ok_app certs112_394 (ok_app certs112_395 (ok_app certs112_396 (ok_app certs112_397 (ok_app certs112_398 (ok_app certs112_399 (ok_app certs112_400 (ok_app certs112_401 (ok_app certs112_402 (ok_app certs112_403 (ok_app certs112_404 (ok_app certs112_405 (ok_app certs112_406 (ok_app certs112_407 (ok_app certs112_408 (ok_app certs112_409 (ok_app certs112_410 (ok_app certs112_411 (ok_app certs112_412 (ok_app certs112_413 (ok_app certs112_414 (ok_app certs112_415 (ok_app certs112_416 (ok_app certs112_417 (ok_app certs112_418 (ok_app certs112_419 (ok_app certs112_420 (ok_app certs112_421 (ok_app certs112_422 (ok_app certs112_423 (ok_app certs112_424 (ok_app certs112_425 (ok_app certs112_426 (ok_app certs112_427 (ok_app certs112_428 (ok_app certs112_429 (ok_app certs112_430 (ok_app certs112_431 (ok_app certs112_432 (ok_app certs112_433 (ok_app certs112_434 (ok_app certs112_435 (ok_app certs112_436 (ok_app certs112_437 (ok_app certs112_438 (ok_app certs112_439 (ok_app certs112_440 (ok_app certs112_441 (ok_app certs112_442 (ok_app certs112_443 (ok_app certs112_444 (ok_app certs112_445 (ok_app certs112_446 (ok_app certs112_447 (ok_app certs112_448 (ok_app certs112_449 (ok_app certs112_450 (ok_app certs112_451 (ok_app certs112_452 (ok_app certs112_453 (ok_app certs112_454 (ok_app certs112_455 (ok_app certs112_456 (ok_app certs112_457 (ok_app certs112_458 (ok_app certs112_459 (ok_app certs112_460 (ok_app certs112_461 (ok_app certs112_462 (ok_app certs112_463 (ok_app certs112_464 (ok_app certs112_465 (ok_app certs112_466 (ok_app certs112_467 (ok_app certs112_468 (ok_app certs112_469 (ok_app certs112_470 (ok_app certs112_471 (ok_app certs112_472 (ok_app certs112_473 (ok_app certs112_474 (ok_app certs112_475 (ok_app certs112_476 (ok_app certs112_477 (ok_app certs112_478 (ok_app certs112_479 (ok_app certs112_480 (ok_app certs112_481 (ok_app certs112_482 (ok_app certs112_483 (ok_app certs112_484 (ok_app certs112_485 (ok_app certs112_486 (ok_app certs112_487 (ok_app certs112_488 (ok_app certs112_489 (ok_app certs112_490 (ok_app certs112_491 (ok_app certs112_492 (ok_app certs112_493 (ok_app certs112_494 (ok_app certs112_495 (ok_app certs112_496 (ok_app certs112_497 (ok_app certs112_498 (ok_app certs112_499 (ok_app certs112_500 (ok_app certs112_501 (ok_app certs112_502 (ok_app certs112_503 (ok_app certs112_504 (ok_app certs112_505 (ok_app certs112_506 (ok_app certs112_507 (ok_app certs112_508 (ok_app certs112_509 (ok_app certs112_510 (ok_app certs112_511 (ok_app certs112_512 (ok_app certs112_513 (ok_app certs112_514 (ok_app certs112_515 (ok_app certs112_516 (ok_app certs112_517 (ok_app certs112_518 (ok_app certs112_519 (ok_app certs112_520 (ok_app certs112_521 (ok_app certs112_522 (ok_app certs112_523 (ok_app certs112_524 (ok_app certs112_525 (ok_app certs112_526 (ok_app certs112_527 (ok_app certs112_528 (ok_app certs112_529 (ok_app certs112_530 (ok_app certs112_531 (ok_app certs112_532 (ok_app certs112_533 (ok_app certs112_534 (ok_app certs112_535 (ok_app certs112_536 (ok_app certs112_537 (ok_app certs112_538 (ok_app certs112_539 (ok_app certs112_540 (ok_app certs112_541 (ok_app certs112_542 (ok_app certs112_543 (ok_app certs112_544 (ok_app certs112_545 (ok_app certs112_546 (ok_app certs112_547 (ok_app certs112_548 (ok_app certs112_549 (ok_app certs112_550 (ok_app certs112_551 (ok_app certs112_552 (ok_app certs112_553 (ok_app certs112_554 (ok_app certs112_555 (ok_app certs112_556 (ok_app certs112_557 (ok_app certs112_558 (ok_app certs112_559 (ok_app certs112_560 (ok_app certs112_561 (ok_app certs112_562 (ok_app certs112_563 (ok_app certs112_564 (ok_app certs112_565 (ok_app certs112_566 (ok_app certs112_567 (ok_app certs112_568 (ok_app certs112_569 (ok_app certs112_570 (ok_app certs112_571 (ok_app certs112_572 (ok_app certs112_573 (ok_app certs112_574 (ok_app certs112_575 (ok_app certs112_576 (ok_app certs112_577 (ok_app certs112_578 (ok_app certs112_579 (ok_app certs112_580 (ok_app certs112_581 (ok_app certs112_582 (ok_app certs112_583 (ok_app certs112_584 (ok_app certs112_585 (ok_app certs112_586 (ok_app certs112_587 (ok_app certs112_588 (ok_app certs112_589 (ok_app certs112_590 (ok_app certs112_591 (ok_app certs112_592 (ok_app certs112_593 (ok_app certs112_594 (ok_app certs112_595 (ok_app certs112_596 (ok_app certs112_597 (ok_app certs112_598 (ok_app certs112_599 (ok_app certs112_600 (ok_app certs112_601 (ok_app certs112_602 (ok_app certs112_603 (ok_app certs112_604 (ok_app certs112_605 (ok_app certs112_606 (ok_app certs112_607 (ok_app certs112_608 (ok_app certs112_609 (ok_app certs112_610 (ok_app certs112_611 (ok_app certs112_612 (ok_app certs112_613 (ok_app certs112_614 (ok_app certs112_615 (ok_app certs112_616 (ok_app certs112_617 (ok_app certs112_618 (ok_app certs112_619 (ok_app certs112_620 (ok_app certs112_621 (ok_app certs112_622 (ok_app certs112_623 (ok_app certs112_624 (ok_app certs112_625 (ok_app certs112_626 (ok_app certs112_627 (ok_app certs112_628 (ok_app certs112_629 (ok_app certs112_630 (ok_app certs112_631 (ok_app certs112_632 (ok_app certs112_633 (ok_app certs112_634 (ok_app certs112_635 (ok_app certs112_636 (ok_app certs112_637 (ok_app certs112_638 (ok_app certs112_639 (ok_app certs112_640 (ok_app certs112_641 (ok_app certs112_642 (ok_app certs112_643 (ok_app certs112_644 (ok_app certs112_645 (ok_app certs112_646 (ok_app certs112_647 (ok_app certs112_648 (ok_app certs112_649 (ok_app certs112_650 (ok_app certs112_651 (ok_app certs112_652 (ok_app certs112_653 (ok_app certs112_654 (ok_app certs112_655 (ok_app certs112_656 (ok_app certs112_657 (ok_app certs112_658 (ok_app certs112_659 (ok_app certs112_660 (ok_app certs112_661 (ok_app certs112_662 (ok_app certs112_663 (ok_app certs112_664 (ok_app certs112_665 (ok_app certs112_666 (ok_app certs112_667 (ok_app certs112_668 (ok_app certs112_669 (ok_app certs112_670 (ok_app certs112_671 (ok_app certs112_672 (ok_app certs112_673 (ok_app certs112_674 (ok_app certs112_675 (ok_app certs112_676 (ok_app certs112_677 (ok_app certs112_678 (ok_app certs112_679 (ok_app certs112_680 (ok_app certs112_681 (ok_app certs112_682 (ok_app certs112_683 (ok_app certs112_684 (ok_app certs112_685 (ok_app certs112_686 (ok_app certs112_687 (ok_app certs112_688 (ok_app certs112_689 (ok_app certs112_690 (ok_app certs112_691 (ok_app certs112_692 (ok_app certs112_693 (ok_app certs112_694 (ok_app certs112_695 (ok_app certs112_696 (ok_app certs112_697 (ok_app certs112_698 (ok_app certs112_699 (ok_app certs112_700 (ok_app certs112_701 (ok_app certs112_702 (ok_app certs112_703 (ok_app certs112_704 (ok_app certs112_705 (ok_app certs112_706 (ok_app certs112_707 (ok_app certs112_708 (ok_app certs112_709 (ok_app certs112_710 (ok_app certs112_711 (ok_app certs112_712 (ok_app certs112_713 (ok_app certs112_714 (ok_app certs112_715 (ok_app certs112_716 (ok_app certs112_717 (ok_app certs112_718 (ok_app certs112_719 (ok_app certs112_720 (ok_app certs112_721 (ok_app certs112_722 (ok_app certs112_723 (ok_app certs112_724 (ok_app certs112_725 (ok_app certs112_726 (ok_app certs112_727 (ok_app certs112_728 (ok_app certs112_729 (ok_app certs112_730 (ok_app certs112_731 (ok_app certs112_732 (ok_app certs112_733 (ok_app certs112_734 (ok_app certs112_735 (ok_app certs112_736 (ok_app certs112_737 (ok_app certs112_738 (ok_app certs112_739 (ok_app certs112_740 (ok_app certs112_741 (ok_app certs112_742 (ok_app certs112_743 (ok_app certs112_744 (ok_app certs112_745 (ok_app certs112_746 (ok_app certs112_747 (ok_app certs112_748 (ok_app certs112_749 (ok_app certs112_750 (ok_app certs112_751 (ok_app certs112_752 (ok_app certs112_753 (ok_app certs112_754 (ok_app certs112_755 (ok_app certs112_756 (ok_app certs112_757 (ok_app certs112_758 (ok_app certs112_759 (ok_app certs112_760 (ok_app certs112_761 (ok_app certs112_762 (ok_app certs112_763 (ok_app certs112_764 (ok_app certs112_765 (ok_app certs112_766 (ok_app certs112_767 (ok_app certs112_768 (ok_app certs112_769 (ok_app certs112_770 (ok_app certs112_771 (ok_app certs112_772 (ok_app certs112_773 (ok_app certs112_774 (ok_app certs112_775 (ok_app certs112_776 (ok_app certs112_777 (ok_app certs112_778 (ok_app certs112_779 (ok_app certs112_780 (ok_app certs112_781 (ok_app certs112_782 (ok_app certs112_783 (ok_app certs112_784 (ok_app certs112_785 (ok_app certs112_786 (ok_app certs112_787 (ok_app certs112_788 (ok_app certs112_789 (ok_app certs112_790 (ok_app certs112_791 (ok_app certs112_792 (ok_app certs112_793 (ok_app certs112_794 (ok_app certs112_795 (ok_app certs112_796 (ok_app certs112_797 (ok_app certs112_798 (ok_app certs112_799 (ok_app certs112_800 (ok_app certs112_801 (ok_app certs112_802 (ok_app certs112_803 (ok_app certs112_804 (ok_app certs112_805 (ok_app certs112_806 (ok_app certs112_807 (ok_app certs112_808 (ok_app certs112_809 (ok_app certs112_810 (ok_app certs112_811 (ok_app certs112_812 (ok_app certs112_813 (ok_app certs112_814 (ok_app certs112_815 (ok_app certs112_816 (ok_app certs112_817 (ok_app certs112_818 (ok_app certs112_819 (ok_app certs112_820 (ok_app certs112_821 (ok_app certs112_822 (ok_app certs112_823 (ok_app certs112_824 (ok_app certs112_825 (ok_app certs112_826 (ok_app certs112_827 (ok_app certs112_828 (ok_app certs112_829 (ok_app certs112_830 (ok_app certs112_831 (ok_app certs112_832 (ok_app certs112_833 (ok_app certs112_834 (ok_app certs112_835 (ok_app certs112_836 (ok_app certs112_837 (ok_app certs112_838 (ok_app certs112_839 (ok_app certs112_840 (ok_app certs112_841 (ok_app certs112_842 (ok_app certs112_843 (ok_app certs112_844 (ok_app certs112_845 (ok_app certs112_846 (ok_app certs112_847 (ok_app certs112_848 (ok_app certs112_849 (ok_app certs112_850 (ok_app certs112_851 (ok_app certs112_852 (ok_app certs112_853 (ok_app certs112_854 (ok_app certs112_855 (ok_app certs112_856 (ok_app certs112_857 (ok_app certs112_858 (ok_app certs112_859 (ok_app certs112_860 (ok_app certs112_861 (ok_app certs112_862 (ok_app certs112_863 (ok_app certs112_864 (ok_app certs112_865 (ok_app certs112_866 (ok_app certs112_867 (ok_app certs112_868 (ok_app certs112_869 (ok_app certs112_870 (ok_app certs112_871 (ok_app certs112_872 (ok_app certs112_873 (ok_app certs112_874 (ok_app certs112_875 (ok_app certs112_876 (ok_app certs112_877 (ok_app certs112_878 (ok_app certs112_879 (ok_app certs112_880 (ok_app certs112_881 (ok_app certs112_882 (ok_app certs112_883 (ok_app certs112_884 (ok_app certs112_885 (ok_app certs112_886 (ok_app certs112_887 (ok_app certs112_888 (ok_app certs112_889 (ok_app certs112_890 (ok_app certs112_891 (ok_app certs112_892 (ok_app certs112_893 (ok_app certs112_894 (ok_app certs112_895 (ok_app certs112_896 (ok_app certs112_897 (ok_app certs112_898 (ok_app certs112_899 (ok_app certs112_900 (ok_app certs112_901 (ok_app certs112_902 (ok_app certs112_903 (ok_app certs112_904 (ok_app certs112_905 (ok_app certs112_906 (ok_app certs112_907 (ok_app certs112_908 (ok_app certs112_909 (ok_app certs112_910 (ok_app certs112_911 (ok_app certs112_912 (ok_app certs112_913 (ok_app certs112_914 (ok_app certs112_915 (ok_app certs112_916 (ok_app certs112_917 (ok_app certs112_918 (ok_app certs112_919 (ok_app certs112_920 (ok_app certs112_921 (ok_app certs112_922 (ok_app certs112_923 (ok_app certs112_924 (ok_app certs112_925 (ok_app certs112_926 (ok_app certs112_927 (ok_app certs112_928 (ok_app certs112_929 (ok_app certs112_930 (ok_app certs112_931 (ok_app certs112_932 (ok_app certs112_933 (ok_app certs112_934 (ok_app certs112_935 (ok_app certs112_936 (ok_app certs112_937 (ok_app certs112_938 (ok_app certs112_939 (ok_app certs112_940 (ok_app certs112_941 (ok_app certs112_942 (ok_app certs112_943 (ok_app certs112_944 (ok_app certs112_945 (ok_app certs112_946 (ok_app certs112_947 (ok_app certs112_948 (ok_app certs112_949 (ok_app certs112_950 (ok_app certs112_951 (ok_app certs112_952 (ok_app certs112_953 (ok_app certs112_954 (ok_app certs112_955 (ok_app certs112_956 (ok_app certs112_957 (ok_app certs112_958 (ok_app certs112_959 (ok_app certs112_960 (ok_app certs112_961 (ok_app certs112_962 (ok_app certs112_963 (ok_app certs112_964 (ok_app certs112_965 (ok_app certs112_966 (ok_app certs112_967 (ok_app certs112_968 (ok_app certs112_969 (ok_app certs112_970 (ok_app certs112_971 (ok_app certs112_972 (ok_app certs112_973 (ok_app certs112_974 (ok_app certs112_975 (ok_app certs112_976 (ok_app certs112_977 (ok_app certs112_978 (ok_app certs112_979 (ok_app certs112_980 (ok_app certs112_981 (ok_app certs112_982 (ok_app certs112_983 (ok_app certs112_984 (ok_app certs112_985 (ok_app certs112_986 (ok_app certs112_987 (ok_app certs112_988 (ok_app certs112_989 (ok_app certs112_990 (ok_app certs112_991 (ok_app certs112_992 (ok_app certs112_993 (ok_app certs112_994 (ok_app certs112_995 (ok_app certs112_996 (ok_app certs112_997 (ok_app certs112_998 (ok_app certs112_999 (ok_app certs112_1000 (ok_app certs112_1001 (ok_app certs112_1002 (ok_app certs112_1003 (ok_app certs112_1004 (ok_app certs112_1005 (ok_app certs112_1006 (ok_app certs112_1007 (ok_app certs112_1008 (ok_app certs112_1009 (ok_app certs112_1010 (ok_app certs112_1011 (ok_app certs112_1012 (ok_app certs112_1013 (ok_app certs112_1014 (ok_app certs112_1015 (ok_app certs112_1016 (ok_app certs112_1017 (ok_app certs112_1018 (ok_app certs112_1019 (ok_app certs112_1020 (ok_app certs112_1021 (ok_app certs112_1022 (ok_app certs112_1023 (ok_app certs112_1024 (ok_app certs112_1025 (ok_app certs112_1026 (ok_app certs112_1027 (ok_app certs112_1028 (ok_app certs112_1029 (ok_app certs112_1030 (ok_app certs112_1031 (ok_app certs112_1032 (ok_app certs112_1033 (ok_app certs112_1034 (ok_app certs112_1035 (ok_app certs112_1036 (ok_app certs112_1037 (ok_app certs112_1038 (ok_app certs112_1039 (ok_app certs112_1040 (ok_app certs112_1041 (ok_app certs112_1042 (ok_app certs112_1043 (ok_app certs112_1044 (ok_app certs112_1045 (ok_app certs112_1046 (ok_app certs112_1047 (ok_app certs112_1048 (ok_app certs112_1049 (ok_app certs112_1050 (ok_app certs112_1051 (ok_app certs112_1052 (ok_app certs112_1053 (ok_app certs112_1054 (ok_app certs112_1055 (ok_app certs112_1056 (ok_app certs112_1057 (ok_app certs112_1058 (ok_app certs112_1059 (ok_app certs112_1060 (ok_app certs112_1061 (ok_app certs112_1062 (ok_app certs112_1063 (ok_app certs112_1064 (ok_app certs112_1065 (ok_app certs112_1066 (ok_app certs112_1067 (ok_app certs112_1068 (ok_app certs112_1069 (ok_app certs112_1070 (ok_app certs112_1071 (ok_app certs112_1072 (ok_app certs112_1073 (ok_app certs112_1074 (ok_app certs112_1075 (ok_app certs112_1076 (ok_app certs112_1077 (ok_app certs112_1078 (ok_app certs112_1079 (ok_app certs112_1080 (ok_app certs112_1081 (ok_app certs112_1082 (ok_app certs112_1083 (ok_app certs112_1084 (ok_app certs112_1085 (ok_app certs112_1086 (ok_app certs112_1087 (ok_app certs112_1088 (ok_app certs112_1089 (ok_app certs112_1090 (ok_app certs112_1091 (ok_app certs112_1092 (ok_app certs112_1093 (ok_app certs112_1094 (ok_app certs112_1095 (ok_app certs112_1096 (ok_app certs112_1097 (ok_app certs112_1098 (ok_app certs112_1099 (ok_app certs112_1100 (ok_app certs112_1101 (ok_app certs112_1102 (ok_app certs112_1103 (ok_app certs112_1104 (ok_app certs112_1105 (ok_app certs112_1106 (ok_app certs112_1107 (ok_app certs112_1108 (ok_app certs112_1109 (ok_app certs112_1110 (ok_app certs112_1111 (ok_app certs112_1112 (ok_app certs112_1113 (ok_app certs112_1114 (ok_app certs112_1115 (ok_app certs112_1116 (ok_app certs112_1117 (ok_app certs112_1118 (ok_app certs112_1119 (ok_app certs112_1120 (ok_app certs112_1121 (ok_app certs112_1122 (ok_app certs112_1123 (ok_app certs112_1124 (ok_app certs112_1125 (ok_app certs112_1126 (ok_app certs112_1127 (ok_app certs112_1128 (ok_app certs112_1129 (ok_app certs112_1130 (ok_app certs112_1131 (ok_app certs112_1132 (ok_app certs112_1133 (ok_app certs112_1134 (ok_app certs112_1135 (ok_app certs112_1136 (ok_app certs112_1137 (ok_app certs112_1138 (ok_app certs112_1139 (ok_app certs112_1140 (ok_app certs112_1141 (ok_app certs112_1142 (ok_app certs112_1143 (ok_app certs112_1144 (ok_app certs112_1145 (ok_app certs112_1146 (ok_app certs112_1147 (ok_app certs112_1148 (ok_app certs112_1149 (ok_app certs112_1150 (ok_app certs112_1151 (ok_app certs112_1152 (ok_app certs112_1153 (ok_app certs112_1154 (ok_app certs112_1155 (ok_app certs112_1156 (ok_app certs112_1157 (ok_app certs112_1158 (ok_app certs112_1159 (ok_app certs112_1160 (ok_app certs112_1161 (ok_app certs112_1162 (ok_app certs112_1163 (ok_app certs112_1164 (ok_app certs112_1165 (ok_app certs112_1166 (ok_app certs112_1167 (ok_app certs112_1168 (ok_app certs112_1169 (ok_app certs112_1170 (ok_app certs112_1171 (ok_app certs112_1172 (ok_app certs112_1173 (ok_app certs112_1174 (ok_app certs112_1175 (ok_app certs112_1176 (ok_app certs112_1177 (ok_app certs112_1178 (certs112_1179)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
+theorem data112_ok : mOK3D 112 20 grid111 grid3_112 data112 = true := by
+  unfold mOK3D
+  rw [data112_shapes, certs112, Bool.and_true]
+  decide +kernel
+
+/-- **No Collatz 112-cycle** whose elements all exceed `2⁷¹`, given `RhinBound`. -/
+theorem no_112_cycle_of_floor (hR : RhinBound) {x p : ℕ} (hx : 0 < x) (hp : 0 < p)
+    (hcyc : T^[p] x = x) (hx1 : x ≠ 1) (hx2 : x ≠ 2) (hlow : ∀ j, 2 ^ 71 < T^[j] x) :
+    numLocalMin x p ≠ 112 := fun hm =>
+  mOK3D_sound hR grid111_ok grid3_112_ok (by norm_num) data112_ok hx hp hcyc hx1 hx2 hm hlow
+
+end Collatz

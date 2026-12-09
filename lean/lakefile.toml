@@ -1,0 +1,25 @@
+name = "mcycles"
+version = "0.1.0"
+defaultTargets = ["MCycles"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+weak.linter.mathlibStandardSet = false
+maxSynthPendingDepth = 3
+
+# Lee Marshall's m <= 111 repository (Apache-2.0), itself built on Justin Alick's m <= 101
+# repository (Apache-2.0, commit d18959450f9acb5c0fa8c54310bc799a636d7db4). Pinned commit.
+[[require]]
+name = "collatz"
+git = "https://github.com/LeeMarshall1113/collatz-m-cycles"
+rev = "4c5dfafd793e408578ef41d1608aee876587e40d"
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[lean_lib]]
+name = "MCycles"
