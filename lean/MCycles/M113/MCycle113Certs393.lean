@@ -7,7 +7,7 @@ import MCycles.Grid3_113Def
 -/
 
 set_option Elab.async false
-set_option maxRecDepth 100000
+set_option maxRecDepth 400000
 
 namespace Collatz
 

@@ -472,7 +472,7 @@ import MCycles.M113.MCycle113Certs465
 certificates in `MCycle113Certs1..465`; `data113_ok` assembles them into `mOK3D`.
 -/
 
-set_option maxRecDepth 100000
+set_option maxRecDepth 400000
 
 namespace Collatz
 

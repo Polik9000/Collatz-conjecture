@@ -8,7 +8,7 @@ one run of single steps.
 -/
 
 set_option Elab.async false
-set_option maxRecDepth 100000
+set_option maxRecDepth 400000
 
 namespace Collatz
 

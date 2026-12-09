@@ -4,7 +4,7 @@ import MCycles.M113.MCycle113Walk1307
 # The listed shapes of `data113`, from the walk pieces, in chunks of 5
 -/
 
-set_option maxRecDepth 100000
+set_option maxRecDepth 400000
 
 namespace Collatz
 
