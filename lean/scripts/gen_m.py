@@ -1,4 +1,4 @@
-"""m = 112: Marshall's gen111 chain + one new B3 point (845, 866) proved by MCycles.Join3.
+"""m = 112, 113 (and, with NEW3 in the environment, m >= 114): Marshall's gen111 chain + one new B3 point (845, 866) proved by MCycles.Join3.
 Output: Lean modules for the MCycles project (imports renamed, grid3_112)."""
 import os, sys, glob, threading, re
 MR = os.environ.get("MARSHALL", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".lake", "packages", "collatz"))
@@ -8,7 +8,9 @@ G = G1.G
 M = int(os.environ.get("M", "112"))
 OUT = sys.argv[1]
 NEW = {112: [(845, 866)],
-       113: [(731, 747), (767, 785), (845, 866), (1185, 1203), (1244, 1268), (1371, 1390)]}[M]
+       113: [(731, 747), (767, 785), (845, 866), (1185, 1203), (1244, 1268), (1371, 1390)]}.get(M, [])
+if os.environ.get("NEW3"):      # Phase 5.43: m >= 114, extra three-rise points as "N:B,N:B,..."
+    NEW = [tuple(int(t) for t in x.split(":")) for x in os.environ["NEW3"].split(",")]
 G.GRID3 = G.GRID3 + NEW
 G.GRID3.sort()
 G.B2NEW[M] = G.B2NEW[111]
@@ -73,5 +75,5 @@ def main():
     post()
 
 if __name__ == "__main__":
-    sys.setrecursionlimit(3000000); threading.stack_size(250 * 2 ** 20)
+    sys.setrecursionlimit(int(os.environ.get("RECLIMIT", "3000000"))); threading.stack_size(250 * 2 ** 20)
     th = threading.Thread(target=main); th.start(); th.join()
