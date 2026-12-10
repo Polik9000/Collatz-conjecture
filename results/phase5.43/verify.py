@@ -188,11 +188,12 @@ def main():
             a, b, c, d = s
             assert c * b - a * d == 1 and below_delta(a, b) and not below_delta(c, d)
         print("our descent equals Marshall's 73 fareySegs, entry by entry")
-        for m in (112, 113):
+        for m in (112, 113, 114):
             assert ceil_ok(m, read_kceil("lean/MCycles/M%d/MCycle%dDef.lean" % (m, m)), ms)
 
     for m, path in [(112, "lean/MCycles/M112/MCycle112Def.lean"),
-                    (113, "lean/MCycles/M113/MCycle113Def.lean")]:
+                    (113, "lean/MCycles/M113/MCycle113Def.lean"),
+                    (114, "lean/MCycles/M114/MCycle114Def.lean")]:
         kc = read_kceil(path)
         gc = rat_ceil(geom(DELTA_UP, m))
         ok = ceil_ok(m, kc)

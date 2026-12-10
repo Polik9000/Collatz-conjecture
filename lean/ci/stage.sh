@@ -9,7 +9,7 @@ set -uo pipefail
 # LEAN_NAT_MAX_SIZE environment variable"). This is a resource limit only; it adds no axiom.
 export LEAN_NAT_MAX_SIZE="${LEAN_NAT_MAX_SIZE:-268435456}"
 cd "$(dirname "$0")/.."
-if lake build --no-build MCycles >/dev/null 2>&1; then
+if lake build --no-build "${TARGET:-MCycles}" >/dev/null 2>&1; then
   echo "already up to date"
   echo "built=true" >> "$GITHUB_OUTPUT"; echo "changed=false" >> "$GITHUB_OUTPUT"
   exit 0
@@ -31,7 +31,7 @@ fi
   done ) &
 MON=$!
 start=$(date +%s)
-/usr/bin/time -v timeout -s INT "${BUILD_MINUTES}m" lake build MCycles 2>&1 | tee build.log
+/usr/bin/time -v timeout -s INT "${BUILD_MINUTES}m" lake build "${TARGET:-MCycles}" 2>&1 | tee build.log
 rc=${PIPESTATUS[0]}
 kill "$MON" 2>/dev/null || true
 echo "stage wall time: $(( $(date +%s) - start )) s, lake exit code $rc"

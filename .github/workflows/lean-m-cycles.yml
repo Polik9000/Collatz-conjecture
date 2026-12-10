@@ -7,6 +7,11 @@ name: lean-m-cycles
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: "lake target: MCycles (m <= 113) or MCycles114 (m <= 114)"
+        required: false
+        default: "MCycles"
 
 permissions:
   contents: read
@@ -14,6 +19,7 @@ permissions:
 # Kernel numeral size limit (see lean/ci/stage.sh); a resource limit, not an axiom.
 env:
   LEAN_NAT_MAX_SIZE: "268435456"
+  TARGET: ${{ inputs.target || 'MCycles' }}
 
 concurrency:
   group: lean-m-cycles-${{ github.ref }}
@@ -815,7 +821,7 @@ jobs:
         run: lake exe cache get
       - name: The build is complete
         working-directory: lean
-        run: lake build --no-build MCycles
+        run: lake build --no-build "$TARGET"
       - name: Pinned dependency commit
         run: git -C lean/.lake/packages/collatz rev-parse HEAD
       - name: No forbidden constructs in the pinned dependency either
@@ -830,4 +836,5 @@ jobs:
         run: |
           set -euo pipefail
           lake env lean scripts/Audit.lean | tee audit.out
+          if [ "$TARGET" = "MCycles114" ]; then lake env lean scripts/Audit114.lean | tee -a audit.out; fi
           if grep -E "sorryAx|ofReduceBool|ofReduceNat" audit.out; then exit 1; fi
