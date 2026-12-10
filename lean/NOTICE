@@ -1,4 +1,4 @@
-lean/ — Phase 5.42 of Polik9000/Collatz-conjecture
+lean/ — Phases 5.42 and 5.43 of Polik9000/Collatz-conjecture
 
 This directory depends on, and contains files generated with the generators of:
 
@@ -27,6 +27,16 @@ STATEMENT OF CHANGES (Apache License 2.0, section 4(b))
      lean/MCycles/Grid3_112*.lean, Grid3_113*.lean, MCycle112.lean, MCycle113.lean, lean/scripts/genjoin.py, genlean.py, genmods.py,
      regroup_data.py, resplit_y.py, lean/ci/stage.sh, lean/dev/. These use the
      definitions and lemmas of the dependency (Collatz.ThreeRise, Collatz.TwoRise, MCycleChain3D).
+  4. Phase 5.43: lean/MCycles/NoRhinEff.lean is a copy of Collatz/NoRhin.lean of the dependency
+     (commit 4c5dfaf); the only change is the import line: `import Collatz` is replaced by
+     `import Collatz.MCycle101 ... MCycle111`, because in that commit the root module imports
+     Collatz.Gelfond.Main, which imports Collatz.NoRhin, which imports the root (an import cycle:
+     lake reports "build cycle detected", run 48365499863). lean/MCycles/Gelfond100.lean copies
+     `EffMeasure100`, `setup_exists` and `effMeasure100` from Collatz/Gelfond/Main.lean (statements and
+     proofs verbatim) for the same reason. lean/MCycles/NoRhin113.lean (new work) proves
+     `no_112_cycle_of_floor_eff`, `no_113_cycle_of_floor_eff`, `no_113_cycle_2_71_eff` and
+     `no_113_cycle_barina_only` from the dependency's `mOK3D_sound_eff`, `effMeasure_of_100` and the
+     data of Phase 5.42. lean/README.md, lean/dev/CeilOK.lean, lean/dev/SoundEff.lean are new.
 
 ---------------------------------------------------------------------------------------------------
 NOTICE of collatz-m-cycles (verbatim):
