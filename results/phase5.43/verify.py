@@ -24,6 +24,7 @@ This file does NOT use Lean and no code of other repositories.  It builds everyt
 """
 import os
 import re
+import sys
 from fractions import Fraction
 
 if not __debug__:
