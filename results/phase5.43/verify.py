@@ -2,6 +2,7 @@
 that removes `RhinBound` from the Lean theorems for m = 112 and m = 113.
 
 Run:  python3 results/phase5.43/verify.py        (do not pass -O; a few seconds)
+      python3 results/phase5.43/verify.py --all  (also the hash join at (2141, 2159); about 35 minutes)
 
 Background (docs/phase5.43-report.md).  In Marshall's repository (commit 4c5dfaf, Apache-2.0)
 the soundness theorem `mOK3D_sound_eff` needs, for the shape check of one m, the ceiling
@@ -166,6 +167,17 @@ def ceil_ok(m, kf, segs=None):
     return tail_ok(m, gc, L)
 
 
+def rises(n):
+    """k0 + k1 + k2 of the first three rises from odd n (T(n) = (3n+1)/2 or n/2)."""
+    s = 0
+    for _ in range(3):
+        k = ((n + 1) & -(n + 1)).bit_length() - 1
+        s += k
+        n = 3 ** k * ((n + 1) >> k) - 1
+        n >>= ((n & -n).bit_length() - 1)
+    return s
+
+
 def read_kceil(path):
     t = open(os.path.join(ROOT, path)).read()
     return int(re.search(r"Kceil := (\d+)", t).group(1))
@@ -212,6 +224,24 @@ def main():
         # Kceil must also be a valid ceiling for the walk: it is only used as K < Kceil
         assert kc > 10 ** 20
 
+    # Part B: sharpness of the new three-rise point (2141, 2159): an odd n < 2^2141 whose first three
+    # rises sum to 2159, so B3(2141) >= 2159 (the upper bound B3(2141) <= 2159 is the Lean proof)
+    wit = [l for l in open(os.path.join(ROOT, "results", "phase5.43", "witness_2141_2159.txt"))
+           if not l.startswith("#")]
+    n = int(wit[0])
+    assert n % 2 == 1 and n < 2 ** 2141 and rises(n) == 2159
+    print("witness: odd n < 2^2141 with three rises summing to 2159: ok")
+    if "--all" in sys.argv:
+        # about 35 minutes: the hash join of Phase 5.42 at (2141, 2159) and (2141, 2158)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "v542", os.path.join(ROOT, "results", "phase5.42", "verify.py"))
+        v542 = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(v542)
+        assert v542.check_point(2141, 2159) is True
+        bad = v542.check_point(2141, 2158)
+        assert bad is not True and v542.rises(2 ** bad[0] * bad[5] - 1) == 2159
+        print("join: T(2141, 2159) holds, T(2141, 2158) fails (--all)")
     print("all checks passed")
 
 
