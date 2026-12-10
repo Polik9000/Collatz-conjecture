@@ -1,4 +1,4 @@
-import Collatz.NoRhin
+import MCycles.NoRhinEff
 
 /-! Phase 5.43 dev check: the call shape of `mOK3D_sound_eff` used in `MCycles/NoRhin113.lean`,
 with the data as hypotheses; the two ceiling facts are taken from `dev/CeilOK.lean` (restated). -/

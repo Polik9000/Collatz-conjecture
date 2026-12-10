@@ -1,6 +1,6 @@
-import Collatz.NoRhin
+import MCycles.NoRhinEff
+import MCycles.Gelfond100
 import Collatz.MidRange
-import Collatz.Gelfond.Main
 import MCycles.MCycle112
 import MCycles.MCycle113
 
@@ -14,6 +14,10 @@ the ceiling `K < Kceil` is checked by `ceilOK m Kceil` instead of being read fro
 Here the same two steps are done for `m = 112, 113`. The data (`data112`, `data113`) and the
 three-rise grids of Phase 5.42 are reused unchanged; the only new kernel checks are
 `ceilOK 112 data112.Kceil` and `ceilOK 113 data113.Kceil`.
+
+Build note: at the pinned commit Marshall's `Collatz.NoRhin` and `Collatz.Gelfond.Main` form an import
+cycle with the root module `Collatz` and cannot be built. `MCycles/NoRhinEff.lean` and
+`MCycles/Gelfond100.lean` are copies of the needed parts (only the imports changed; see their headers).
 
 Hypotheses of the main theorem `no_113_cycle_barina_only`: `hX` only. `EffMeasure` is discharged by
 Marshall's `effMeasure_of_100 Gelfond.effMeasure100`.

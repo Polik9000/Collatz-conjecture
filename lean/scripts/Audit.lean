@@ -17,3 +17,4 @@ import MCycles
 #print axioms Collatz.no_113_cycle_of_floor_eff
 #print axioms Collatz.no_113_cycle_2_71_eff
 #print axioms Collatz.no_113_cycle_barina_only
+#print axioms Collatz.Gelfond.effMeasure100
