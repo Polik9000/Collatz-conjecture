@@ -20,9 +20,9 @@ operations on numerals above a size limit (default much smaller) with the error
 
 So every build must set
 
-    export LEAN_NAT_MAX_SIZE=268435456
+    export LEAN_NAT_MAX_SIZE=2147483648
 
-(`lean/ci/stage.sh` and the workflows do this). This is a resource limit of the kernel
+(`lean/ci/stage.sh` and the workflows do this). The value 268435456 was enough for m <= 113 (modules `J1371`); the point (2141, 2159) of m = 114 needs more: with 268435456 the modules `MCycles/J2141/C*` fail with the same error (run 48560362182), so the value was raised to 2147483648 for m = 114. This is a resource limit of the kernel
 (a guard against runaway computation); it adds no axiom and does not change what is accepted as a
 proof: the kernel still reduces the same terms, it is only allowed to handle larger numerals.
 A reader who builds with the default value gets the error above in the J1371 modules. The

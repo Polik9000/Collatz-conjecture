@@ -7,7 +7,7 @@ set -uo pipefail
 # The packed numbers of the N = 1185, 1244, 1371 certificates exceed the kernel's default numeral
 # size limit (run 48185464478: "the kernel refused to evaluate `Nat.pow` ... increase the
 # LEAN_NAT_MAX_SIZE environment variable"). This is a resource limit only; it adds no axiom.
-export LEAN_NAT_MAX_SIZE="${LEAN_NAT_MAX_SIZE:-268435456}"
+export LEAN_NAT_MAX_SIZE="${LEAN_NAT_MAX_SIZE:-2147483648}"
 cd "$(dirname "$0")/.."
 if lake build --no-build "${TARGET:-MCycles}" >/dev/null 2>&1; then
   echo "already up to date"

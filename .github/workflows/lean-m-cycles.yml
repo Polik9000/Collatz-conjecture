@@ -18,7 +18,7 @@ permissions:
 
 # Kernel numeral size limit (see lean/ci/stage.sh); a resource limit, not an axiom.
 env:
-  LEAN_NAT_MAX_SIZE: "268435456"
+  LEAN_NAT_MAX_SIZE: "2147483648"
   TARGET: ${{ inputs.target || 'MCycles' }}
 
 concurrency:
