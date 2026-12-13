@@ -295,6 +295,14 @@ A smaller positive odd source that first joins an initial exponent-one climb fro
 
 **Part A reached: with Bařina's `2^71` verification (`hX`) as the only hypothesis, there is no Collatz cycle with m ≤ 113 local minima** (`no_113_cycle_barina_only`): **machine-checked modulo stated hypotheses** (Lean 4, Actions run 48539367399, `#print axioms` only `propext`, `Classical.choice`, `Quot.sound`). `RhinBound` is gone for m = 112, 113: two more kernel checks `ceilOK m Kceil`, using Marshall's `mOK3D_sound_eff`, `effMeasure_of_100` and his Gelfond-type bound. Found on the way: at the pinned commit Marshall's `Collatz.NoRhin` and `Collatz.Gelfond.Main` form an import cycle with the root module and do not build; we use verbatim copies with the import line changed (see report). **Part B reached: with `hX` only, no Collatz cycle with m ≤ 114 local minima** (`no_114_cycle_barina_only`, Actions run 49115383035, same three axioms). It needs one new three-rise point, N = 2141 with bound 2159 (exact B3(2141) = 2159; 2158 is violated by an explicit witness), and Marshall's chain for m = 114. [Report](phase5.43-report.md) · [Literature audit](phase5.43-literature-audit.md) · [Verifier](../results/phase5.43/verify.py)
 
+## Naming rule for "Phase 5.43" (decided in Phase 5.44, BLOCKED point 8)
+
+The canonical **Phase 5.43** is the Lean phase on `main` (no Collatz m-cycle for m ≤ 114, modulo hX; `docs/phase5.43-report.md`).
+The unmerged branch `claude/new-session-vbi3gn` holds a different attempt, also called 5.43 (near-smooth weighted wave-time
+estimate), which was outside the task of that phase. If it is ever merged, it is renamed **5.43b** first: its report, its
+`results/phase5.43/verify.py` and its `docs/research-roadmap.md` entry, and the phase loop in `.github/workflows/tests.yml`.
+That branch was only read in Phase 5.44; it is neither changed nor deleted.
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.

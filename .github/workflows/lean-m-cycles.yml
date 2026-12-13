@@ -12,6 +12,10 @@ on:
         description: "lake target: MCycles (m <= 113) or MCycles114 (m <= 114)"
         required: false
         default: "MCycles"
+      cache_prefix:
+        description: "prefix of the build-cache keys; the default (mcyc-v1) reuses earlier builds, a new value gives a clean build from scratch (only the Mathlib cache is restored)"
+        required: false
+        default: "mcyc-v1"
 
 permissions:
   contents: read
@@ -58,8 +62,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s1
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s1
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -75,7 +79,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s1
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s1
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -101,8 +105,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s2
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s2
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -118,7 +122,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s2
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s2
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -144,8 +148,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s3
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s3
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -161,7 +165,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s3
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s3
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -187,8 +191,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s4
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s4
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -204,7 +208,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s4
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s4
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -230,8 +234,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s5
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s5
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -247,7 +251,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s5
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s5
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -273,8 +277,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s6
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s6
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -290,7 +294,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s6
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s6
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -316,8 +320,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s7
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s7
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -333,7 +337,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s7
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s7
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -359,8 +363,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s8
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s8
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -376,7 +380,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s8
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s8
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -402,8 +406,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s9
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s9
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -419,7 +423,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s9
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s9
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -445,8 +449,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s10
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s10
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -462,7 +466,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s10
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s10
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -488,8 +492,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s11
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s11
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -505,7 +509,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s11
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s11
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -531,8 +535,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s12
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s12
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -548,7 +552,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s12
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s12
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -574,8 +578,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s13
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s13
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -591,7 +595,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s13
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s13
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -617,8 +621,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s14
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s14
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -634,7 +638,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s14
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s14
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -660,8 +664,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s15
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s15
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -677,7 +681,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s15
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s15
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -703,8 +707,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s16
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s16
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -720,7 +724,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s16
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s16
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -746,8 +750,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s17
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s17
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -763,7 +767,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s17
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s17
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -789,8 +793,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s18
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s18
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -806,7 +810,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s18
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s18
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -832,8 +836,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s19
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s19
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -849,7 +853,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s19
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s19
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -875,8 +879,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s20
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s20
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
@@ -892,7 +896,7 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s20
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-${{ github.run_id }}-${{ github.run_attempt }}-s20
       - name: Stop on a build error (not the stage time limit)
         if: steps.build.outputs.failed == 'true'
         run: |
@@ -914,8 +918,8 @@ jobs:
           path: |
             lean/.lake/packages/collatz
             lean/.lake/build
-          key: mcyc-v1-none
-          restore-keys: mcyc-v1-
+          key: ${{ inputs.cache_prefix || 'mcyc-v1' }}-none
+          restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
         run: lake exe cache get
