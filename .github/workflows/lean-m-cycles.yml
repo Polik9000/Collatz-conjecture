@@ -7,13 +7,19 @@ name: lean-m-cycles
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: "lake target: MCycles (m <= 113) or MCycles114 (m <= 114)"
+        required: false
+        default: "MCycles"
 
 permissions:
   contents: read
 
 # Kernel numeral size limit (see lean/ci/stage.sh); a resource limit, not an axiom.
 env:
-  LEAN_NAT_MAX_SIZE: "268435456"
+  LEAN_NAT_MAX_SIZE: "2147483648"
+  TARGET: ${{ inputs.target || 'MCycles' }}
 
 concurrency:
   group: lean-m-cycles-${{ github.ref }}
@@ -70,6 +76,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s1
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage2:
     name: build stage 2
@@ -108,6 +119,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s2
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage3:
     name: build stage 3
@@ -146,6 +162,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s3
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage4:
     name: build stage 4
@@ -184,6 +205,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s4
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage5:
     name: build stage 5
@@ -222,6 +248,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s5
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage6:
     name: build stage 6
@@ -260,6 +291,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s6
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage7:
     name: build stage 7
@@ -298,6 +334,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s7
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage8:
     name: build stage 8
@@ -336,6 +377,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s8
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage9:
     name: build stage 9
@@ -374,6 +420,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s9
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage10:
     name: build stage 10
@@ -412,6 +463,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s10
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage11:
     name: build stage 11
@@ -450,6 +506,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s11
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage12:
     name: build stage 12
@@ -488,6 +549,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s12
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage13:
     name: build stage 13
@@ -526,6 +592,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s13
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage14:
     name: build stage 14
@@ -564,6 +635,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s14
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage15:
     name: build stage 15
@@ -602,6 +678,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s15
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage16:
     name: build stage 16
@@ -640,6 +721,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s16
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage17:
     name: build stage 17
@@ -678,6 +764,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s17
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage18:
     name: build stage 18
@@ -716,6 +807,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s18
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage19:
     name: build stage 19
@@ -754,6 +850,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s19
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   stage20:
     name: build stage 20
@@ -792,6 +893,11 @@ jobs:
             lean/.lake/packages/collatz
             lean/.lake/build
           key: mcyc-v1-${{ github.run_id }}-${{ github.run_attempt }}-s20
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: |
+          echo "lake build stopped with an error, not at the stage time limit; the next stages would only repeat it (run 48560362182 did so for 53 h)" >&2
+          exit 1
 
   audit:
     needs: stage20
@@ -815,7 +921,7 @@ jobs:
         run: lake exe cache get
       - name: The build is complete
         working-directory: lean
-        run: lake build --no-build MCycles
+        run: lake build --no-build "$TARGET"
       - name: Pinned dependency commit
         run: git -C lean/.lake/packages/collatz rev-parse HEAD
       - name: No forbidden constructs in the pinned dependency either
@@ -830,4 +936,5 @@ jobs:
         run: |
           set -euo pipefail
           lake env lean scripts/Audit.lean | tee audit.out
+          if [ "$TARGET" = "MCycles114" ]; then lake env lean scripts/Audit114.lean | tee -a audit.out; fi
           if grep -E "sorryAx|ofReduceBool|ofReduceNat" audit.out; then exit 1; fi

@@ -23,3 +23,7 @@ rev = "v4.35.0-rc3"
 
 [[lean_lib]]
 name = "MCycles"
+
+# Phase 5.43 Part B: m <= 114 (separate target so that the m <= 113 build stays independent).
+[[lean_lib]]
+name = "MCycles114"
