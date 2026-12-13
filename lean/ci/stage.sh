@@ -38,4 +38,14 @@ echo "stage wall time: $(( $(date +%s) - start )) s, lake exit code $rc"
 grep -E "Built Collatz\.|Built MCycles" build.log | sed -E 's/.*Built ([^ ]+) \(([0-9.]+)(m?s)\).*/\2\3 \1/' | sort -h | tail -40 || true
 echo "changed=true" >> "$GITHUB_OUTPUT"
 if [ "$rc" -eq 0 ]; then echo "built=true" >> "$GITHUB_OUTPUT"; else echo "built=false" >> "$GITHUB_OUTPUT"; fi
+# Exit code 124 is `timeout` stopping lake at the stage limit: the next stage continues the build.
+# Any other non-zero code is a real build error (kernel limit, heartbeats, ...). The workflow saves the
+# cache and then fails the job on `failed=true`, so that the remaining stages do not repeat the same
+# error for hours (run 48560362182 repeated a LEAN_NAT_MAX_SIZE error in all 20 stages, about 53 h).
+if [ "$rc" -ne 0 ] && [ "$rc" -ne 124 ]; then
+  echo "lake build failed with exit code $rc (not the stage time limit)" >&2
+  echo "failed=true" >> "$GITHUB_OUTPUT"
+else
+  echo "failed=false" >> "$GITHUB_OUTPUT"
+fi
 exit 0
