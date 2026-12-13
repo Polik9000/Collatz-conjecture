@@ -15,7 +15,7 @@ Recorded during Phase 5.41 while the owner was away. Nothing here blocks the mer
 
 ## Phase 5.43 (recorded while the owner was away)
 
-8. **Name collision with another "Phase 5.43".** The unmerged branch `claude/new-session-vbi3gn` has its own
+8. **[RESOLVED in Phase 5.44 by a naming rule]** **Name collision with another "Phase 5.43".** The unmerged branch `claude/new-session-vbi3gn` has its own
    Phase 5.43 (near-smooth weighted wave-time estimate) with the same files `docs/phase5.43-report.md`,
    `results/phase5.43/verify.py` and an edit of `docs/research-roadmap.md`. This Lean phase used the paths
    named in its task. Whichever is merged second needs one of them renamed (suggestion: this one becomes
@@ -25,7 +25,26 @@ Recorded during Phase 5.41 while the owner was away. Nothing here blocks the mer
    the second one only (explicitly named in the task). The first branch holds the first two commits.
 10. **Points 4, 6 (now documented in `lean/README.md`) and 7 above are unchanged / still for the owner.**
     Point 5 (`RhinBound`) is closed by Phase 5.43 Part A for m = 112, 113.
-11. **m = 114 build cost and heartbeats.** The generated m = 114 modules needed `set_option maxHeartbeats 2000000`
+11. **[RESOLVED in Phase 5.44]** **m = 114 build cost and heartbeats.** The generated m = 114 modules needed `set_option maxHeartbeats 2000000`
     (Walk157, Walk460 and later walks, Shapes, Certs, Data) and `LEAN_NAT_MAX_SIZE=2^31` for `J2141.C*`.
     `gen_m.py`/`genmods.py` do not emit these yet; the files in the tree were patched by hand (sed). Folding this
     into the generators is left for the owner.
+
+## Phase 5.44 (recorded while the owner was away)
+
+8a. **Resolution of point 8.** The canonical "Phase 5.43" is the Lean phase on `main`. The unmerged branch
+    `claude/new-session-vbi3gn` (checked on 13 Dec 2026: 1 commit ahead, 17 behind `main`; it was only read) is outside the task of that phase.
+    If it is ever merged it is renamed 5.43b first (report, `results/phase5.43/verify.py`, roadmap entry, phase loop in `tests.yml`).
+    Written down in `docs/research-roadmap.md`. The branch itself is neither changed nor deleted. The owner may delete it.
+11a. **Resolution of point 11.** `lean/scripts/gen_m.py` now writes the `maxHeartbeats` lines itself (rule in the code, in
+    `lean/README.md`, checked by `results/phase5.44/verify.py`). Regenerating m = 112, 113 and 114 with `lean/scripts/regen.sh`
+    gives files that are byte-identical to the tree (also see the report). One more generator defect was found and fixed:
+    Marshall's modules reset Python's recursion limit to 100000 when they are first imported, which stops the m = 114 walk
+    with `RecursionError`; `gen_m.py` now only lets the limit rise.
+12. **Preprint: for the owner (nothing was uploaded or sent).** `docs/preprint/main.tex` has `TODO(owner)` for: author name(s),
+    affiliation, contact e-mail, who takes responsibility for the claims, funding / conflicts, the repository commit or release to
+    cite, and two bibliography entries copied from Marshall's NOTICE (`rhin1987` pages, `barina2025` title and article number).
+    arXiv needs an account and, for a first submission in math, usually an endorsement: that is a personal step, and the decision
+    to submit at all is the owner's. Marshall's and Alick's work is cited, not copied; it may be polite to tell Marshall about the
+    import cycle (Section 5 of the preprint) before or when the paper is public. No issue or pull request was opened in his repository.
+13. **Clean build cost: see the report (Part B).** The limit of this phase is 40 runner hours in Actions. Result and numbers: `docs/phase5.44-report.md`.
