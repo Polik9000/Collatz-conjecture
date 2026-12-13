@@ -748,6 +748,7 @@ certificates in `MCycle114Certs1..740`; `data114_ok` assembles them into `mOK3D`
 -/
 
 set_option maxRecDepth 400000
+set_option maxHeartbeats 2000000
 
 namespace Collatz
 

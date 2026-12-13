@@ -5,6 +5,7 @@ import MCycles.M114.MCycle114Walk2167
 -/
 
 set_option maxRecDepth 400000
+set_option maxHeartbeats 2000000
 
 namespace Collatz
 
