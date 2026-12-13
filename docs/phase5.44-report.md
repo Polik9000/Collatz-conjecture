@@ -35,6 +35,6 @@ it touches `docs/phase5.43-report.md`, `docs/research-roadmap.md`, `results/phas
 | 113 | 1,775 | identical | about 8 min |
 | 114 | 2,910 | **identical** (the grid is `NEW3="731:747,767:785,845:866,1185:1203,1244:1268,1371:1390,2141:2159"`) | about 25 min |
 
-J2141-PLACEHOLDER
+The J2141 certificates (502 files: 380 `C*`, 119 `Y*`, Data, YAll, All) were regenerated with `python3 lean/scripts/genmods.py 2141 2159 50000000 0 380 OUTDIR` (about 40 min on one core): `diff -rq` against `lean/MCycles/J2141` is empty, so they are byte-identical (BUDGET 50,000,000 and CMODS 380 were inferred from the tree and are now confirmed).
 
 `LEAN_NAT_MAX_SIZE=2^31` for `J2141.C*` is now in `lean/README.md` (with the earlier value 2^28 for m ≤ 113).
