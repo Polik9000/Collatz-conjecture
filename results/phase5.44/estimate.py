@@ -69,7 +69,24 @@ def table():
     return rows
 
 
+def sci(x):
+    """three significant digits, LaTeX"""
+    if x < 1000:
+        return f"{x:.3g}"
+    e = int(math.floor(math.log10(x)))
+    return f"{x / 10 ** e:.2f}\\cdot 10^{{{e}}}"
+
+
+def latex_rows():
+    out = []
+    for r in table():
+        out.append(f"{r['m']} & {r['N']} & ${sci(r['gen_h'] + r['lean_h'])}$ & {r['shapes']:,} & ${sci(r['walk_cert_h'])}$ & "
+                   f"${sci(r['low_h'])}$ & ${sci(r['high_h'])}$ \\\\".replace(",", "{,}"))
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
+    print(latex_rows())
     print(f"g = {growth():.4f}, Lean/generation = {LEAN_OVER_GEN:.2f}, high factor = {HIGH_FACTOR:.2f}")
     print("| m | N (raw) | N (grid) | Join3 CPU h | Lean check CPU h | shapes | walk+certs CPU h | total low | total high |")
     print("|---|---|---|---|---|---|---|---|---|")

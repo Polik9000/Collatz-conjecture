@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------------------------------------------------------------------------------------------
+% Numbers of this paper. results/phase5.44/verify.py recomputes each of them from lean/ and results/
+% and fails when one differs.  Do not edit by hand without running it.
+% BEGIN VERIFIED MACROS
+\newcommand{\vKceilCXII}{50660226781917416279566755}
+\newcommand{\vKceilCXIII}{80294559741495009681921412}
+\newcommand{\vKceilCXIV}{128673091319053792893574139}
+\newcommand{\vFareySegments}{73}
+\newcommand{\vShapesCXII}{5896}
+\newcommand{\vShapesCXIII}{9290}
+\newcommand{\vShapesCXIV}{14785}
+\newcommand{\vWalkModsCXII}{794}
+\newcommand{\vWalkModsCXIII}{1307}
+\newcommand{\vWalkModsCXIV}{2167}
+\newcommand{\vCertModsCXII}{295}
+\newcommand{\vCertModsCXIII}{465}
+\newcommand{\vCertModsCXIV}{740}
+\newcommand{\vNodesCXIV}{13092212}
+\newcommand{\vFilesCXIV}{2910}
+\newcommand{\vKfail}{27444133206411171953}
+\newcommand{\vPfail}{43497921996957973433}
+\newcommand{\vNewPoints}{7}
+\newcommand{\vNnew}{2141}
+\newcommand{\vBnew}{2159}
+\newcommand{\vRiseA}{1240}
+\newcommand{\vRiseB}{707}
+\newcommand{\vRiseC}{212}
+\newcommand{\vJCmods}{380}
+\newcommand{\vJYmods}{119}
+\newcommand{\vJFiles}{502}
+\newcommand{\vJBytesMB}{57}
+\newcommand{\vMarshallCommit}{4c5dfafd793e408578ef41d1608aee876587e40d}
+\newcommand{\vMarshallShort}{4c5dfaf}
+\newcommand{\vAlickCommit}{d18959450f9acb5c0fa8c54310bc799a636d7db4}
+\newcommand{\vHeartbeatFiles}{2451}
+\newcommand{\vOldRun}{49115383035}
+\newcommand{\vOldRunnerH}{74}
+\newcommand{\vNeedCXV}{3499}
+\newcommand{\vNeedCXXI}{38243}
+\newcommand{\vCostCXVlow}{470}
+\newcommand{\vCostCXVhigh}{710}
+\newcommand{\vShapesCXXI}{371081}
+% END VERIFIED MACROS
+
+\title{No Collatz cycle with at most 114 local minima,\\ modulo Ba\v{r}ina's verification to $2^{71}$:\\
+a machine-checked extension in Lean~4}
+\author{TODO(owner): author name(s)\\ TODO(owner): affiliation\\ TODO(owner): contact e-mail}
+\date{Draft of 13 December 2026 (Phase 5.44); not submitted anywhere}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report a Lean~4 development in which the kernel accepts the following statement: if every positive integer
+$n \le 2^{71}$ reaches $1$ under the Collatz map (a computation by Ba\v{r}ina, not formalised here), then every
+non-trivial positive cycle of the Collatz map has at least $115$ local minima, that is, there is no cycle with
+$m \le 114$ local minima. The development builds on the Lean proofs of Alick ($m \le 101$) and Marshall ($m \le 111$),
+whose checker infrastructure we use through a pinned dependency. What is new is (i) a faster checker (``Join3'') for
+the three-rise bounds that the chain argument needs, (ii) the application of Marshall's effective, Rhin-free
+measure bound to $m = 112, 113, 114$ through a short kernel computation, (iii) one new bound,
+$B_3(\vNnew) \le \vBnew$, which is sharp, and (iv) a description of an import cycle in the pinned commit of the
+dependency and of how we avoid it. We state exactly which parts are proved in the kernel and which are not, give
+the cost of the build, and explain why the method does not reach $m = 121$. The text was written with the help of an
+AI system; see Section~\ref{sec:ai}.
+\end{abstract}
+
+\section{Introduction}
+Let $T(n)=n/2$ for even $n$ and $T(n)=(3n+1)/2$ for odd $n$. A \emph{cycle} is a periodic orbit of $T$; the only known
+one is $1\to2\to1$. A cycle has \emph{$m$ local minima} if exactly $m$ of its odd elements have an even predecessor in the
+cycle. Simons and de Weger~\cite{simonsdeweger2005} proved that a non-trivial cycle has $m \ge 76$ local minima;
+Hercher~\cite{hercher2023} improved this to $m \ge 92$. In 2026 two Lean~4~\cite{lean4} developments, by
+Alick~\cite{alick101} and Marshall~\cite{marshall111}, pushed this to $m \ge 102$ and $m \ge 112$ with
+machine-checked proofs, using the hypothesis that every $n \le 2^{71}$ reaches~$1$ (Ba\v{r}ina~\cite{barina2025}).
+
+We extend the machine-checked bound by three: $m \ge 115$, again with the $2^{71}$ verification as the only
+hypothesis. The claim category used in this paper is \emph{machine-checked modulo stated hypotheses}: a statement
+whose Lean build ran to the end, and whose axiom audit shows only \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. Other categories used below are \emph{exact identity}, \emph{finite computation} and
+\emph{heuristic}. As far as we found on 13 December 2026 (Section~\ref{sec:lit}), this is the largest bound that is
+machine-checked, and it is conditional. We do not claim it as a record without that qualification.
+
+\section{The statement}\label{sec:stmt}
+We use Marshall's definitions unchanged (file \texttt{Collatz/Defs.lean} and \texttt{Collatz/Statements.lean} of~\cite{marshall111}):
+\begin{verbatim}
+def T (n : N) : N := if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
+def Reaches (f : N -> N) (n m : N) : Prop := exists k, f^[k] n = m
+def numLocalMin (x p : N) : N :=
+  ((range p).filter (fun i => T^[i] x % 2 = 1 /\ T^[i + p - 1] x % 2 = 0)).card
+\end{verbatim}
+(\texttt{N} stands for \texttt{$\mathbb{N}$}; \texttt{f\^{}[k]} is the $k$-fold iterate.) The main theorem, in the file
+\texttt{lean/MCycles/NoRhin114.lean} of~\cite{thisrepo}, is
+\begin{verbatim}
+theorem no_114_cycle_barina_only
+    (hX : forall n, 0 < n -> n <= 2 ^ 71 -> Reaches T n 1) :
+    forall x p, 0 < x -> 0 < p -> T^[p] x = x -> x != 1 -> x != 2 ->
+      115 <= numLocalMin x p
+\end{verbatim}
+\begin{theorem}[machine-checked modulo \texttt{hX}]\label{thm:main}
+Assume \texttt{hX}. Let $x,p>0$ with $T^{p}(x)=x$, $x\notin\{1,2\}$. Then $x$ lies on a cycle with at least $115$
+local minima. Equivalently, there is no cycle with $m\le 114$ local minima other than $1\to2\to1$.
+\end{theorem}
+\noindent\textbf{What ``modulo \texttt{hX}'' means.} \texttt{hX} is a \emph{hypothesis} of the theorem, not an axiom. It
+says that all $n \le 2^{71}$ reach~$1$. This is a very large computation by Ba\v{r}ina~\cite{barina2025}; it is
+\emph{not} proved in Lean here, and we did not recompute it. Lean proves the implication ``\texttt{hX} implies the bound''.
+A reader who does not trust the computation gets a conditional result. The hypothesis is used only to know that every
+element of a non-trivial cycle exceeds $2^{71}$. The Lean statement has no other hypothesis: neither Rhin's
+measure~\cite{rhin1987,simonsdeweger2005} (\texttt{RhinBound}, used in earlier versions of the $m\le113$ results) nor
+any other unproved input. The axiom audit of the green build prints, for \texttt{no\_114\_cycle\_barina\_only} and
+\texttt{no\_113\_cycle\_barina\_only}, exactly \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}.
+The Lean sources contain no \texttt{sorry}, \texttt{axiom}, \texttt{native\_decide}, \texttt{implemented\_by} or
+\texttt{unsafe}; a workflow checks this with \texttt{grep} before every build. (An axiom audit does not see
+\texttt{debug.skipKernelTC} or declarations added by metaprograms; the same \texttt{grep} also looks for these.)
+
+\section{Method}\label{sec:method}
+\subsection{What the proof does}
+We recall only what is needed; the mathematics is in Alick's and Marshall's repositories (especially Marshall's
+\texttt{METHOD.md}), and we do not reprove it. An odd $n$ with $n+1=2^{k}a$, $a$ odd, starts a \emph{rise} of $k$ odd
+steps, followed by a descent of even steps to the next odd number. For a cycle with $m$ local minima, $K$ odd steps and
+period $p$, put $\Lambda=p\ln2-K\ln3>0$. Hercher's Theorem~21 bounds $\Lambda$ from above in terms of the least element
+and $m$. Together with an effective lower bound for $\Lambda$ in terms of $K$ this leaves, for each $m$, finitely many
+\emph{shapes} $(K,p)$; they are enumerated by a walk through Farey fractions approximating $\log_2 3$. Each shape is then
+excluded by a \emph{chain certificate}: the local minima $n_0,n_1,\dots$ can grow only so fast, because long runs of odd
+steps from an $N$-bit number are rare. This is quantified by the bounds $B_r(N)$: the sum of $r$ consecutive rises from
+an odd $n<2^N$ is at most $B_r(N)$. Alick used $r=2$; Marshall added $r=3$, which closes more shapes and so allows
+larger $m$. The Lean checkers check $B_r(N)\le B$ at finitely many grid points $(N,B)$.
+
+\subsection{What is taken from others}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Alick}~\cite{alick101} (commit \texttt{\vAlickCommit}, Apache-2.0): the Lean proof for $m\le101$ and the
+chain method with two-rise bounds.
+\item \textbf{Marshall}~\cite{marshall111} (commit \texttt{\vMarshallCommit}, Apache-2.0; copyright of the original work
+Alick, modifications Marshall): the three-rise checker \texttt{AllTriples} and the grids, the soundness theorem
+\texttt{mOK3D\_sound\_eff}, the generators (\texttt{gen105}, \texttt{gen109}, \texttt{gen111}) that produce the shape lists and
+certificates, the effective Gelfond-type measure \texttt{Gelfond.effMeasure100} (a from-scratch Lean proof of an
+effective lower bound for $|p\log2-K\log3|$), the lemma \texttt{effMeasure\_of\_100}, and the ceiling check \texttt{ceilOK}.
+All of this reaches us as a \texttt{lake} dependency pinned to that commit. Marshall's own theorem reaches $m\le111$.
+Marshall's computed (not kernel-checked) tables go beyond that; we use none of them in the Lean result.
+\item The two-rise grid and all earlier chain lemmas are used as they are.
+\end{itemize}
+The project \texttt{lean/} of~\cite{thisrepo} is a separate Lean package (\texttt{lakefile.toml}) that requires the above
+commit and Mathlib~\cite{mathlib2020} (\texttt{v4.35.0-rc3}). Its \texttt{NOTICE} file lists, as Apache-2.0 section~4(b) asks, what we changed.
+
+\subsection{What is new}
+\paragraph{(1) Join3, a three-rise checker (finite computation, kernel-checked).}
+Marshall's checker for $B_3(N)\le B$ runs a triple test \texttt{tOK} for each triple $(k_0,\ell_0,k_1)$,
+about $N^3/6$ of them, at a kernel cost of about a millisecond each. Join3 (\texttt{lean/MCycles/Join3.lean}) hands to
+\texttt{tOK} only the triples that survive a cheap necessary test and refutes all others at once, with one bit-parallel
+comparison per pair $(k_0,\ell_0)$: all candidate ``fields'' (one per $(K,\ell_1)$) are packed into one large natural
+number, and the query key of the pair is compared with every field in one kernel operation. A certificate lists the blocks that contain a hit; the kernel
+checks that all hits lie in those blocks and runs \texttt{tOK} on the listed triples. The soundness theorem, which turns
+this check into Marshall's own hypothesis \texttt{LRange3}, is proved in Lean: the checker is a verified function, not a
+trusted program. In our measurements, on the same runner, it was about $73$--$134$ times
+faster than Marshall's checker (Phase~5.42 report in~\cite{thisrepo}; we did not reach the $100\times$ that we had hoped for at every point).
+Join3 is used for the six three-rise points $(731,747)$, $(767,785)$, $(845,866)$, $(1185,1203)$, $(1244,1268)$,
+$(1371,1390)$ (needed for $m=112,113$) and for the new point of Section~\ref{sec:point}. In total
+$\vNewPoints$ points are added to Marshall's grid of $m\le111$.
+
+\paragraph{(2) Removal of \texttt{RhinBound} for $m=112,113,114$ (kernel-checked).}
+Marshall's soundness theorem \texttt{mOK3D\_sound\_eff} takes, instead of Rhin's measure, the effective measure of his
+Gelfond-type lemma and a \emph{ceiling} $K_{\mathrm{ceil}}$ with the property that every shape of the cycle has $K<K_{\mathrm{ceil}}$. The ceiling is
+certified by the finite check \texttt{ceilOK}$\,m\,K_{\mathrm{ceil}}$: in exact rational arithmetic it runs over a chain of
+$\vFareySegments$ Farey segments around $\log_2 3$, starting at $K_{\mathrm{ceil}}$, and a tail estimate for $K\ge10^{36}$. For $m=112,113,114$ the data
+use $K_{\mathrm{ceil}}=\vKceilCXII$, $\vKceilCXIII$ and $\vKceilCXIV$ respectively, and \texttt{ceilOK} is evaluated by
+\texttt{decide +kernel} (new files \texttt{NoRhin113.lean}, \texttt{NoRhin114.lean}, a few lines each). We also recomputed
+\texttt{ceilOK} in exact fractions in Python (\texttt{results/phase5.43/verify.py}), which agrees; the smallest passing ceilings are
+about $3.85\cdot10^{24}$, $6.94\cdot10^{24}$ and $1.10\cdot10^{25}$, so the values used have a large margin.
+
+\paragraph{(3) The data for $m=112,113,114$.} The generators of~\cite{marshall111} were run with the enlarged grid
+(\texttt{lean/scripts/gen\_m.py}), producing for $m=114$: $\vShapesCXIV$ listed shapes, a Farey walk of
+$\vNodesCXIV$ nodes split into $\vWalkModsCXIV$ modules, and $\vCertModsCXIV$ certificate modules (for $m=112$:
+$\vShapesCXII$ shapes, $\vWalkModsCXII$ and $\vCertModsCXII$ modules; for $m=113$: $\vShapesCXIII$, $\vWalkModsCXIII$,
+$\vCertModsCXIII$). Our modifications of the generator output: module names and imports, a right-nested form of the
+shape-list identity (the left-nested form of Marshall's generator makes the kernel re-copy every prefix), and, for
+resource limits only, \texttt{maxRecDepth} and \texttt{maxHeartbeats} options. Regenerating the $m=114$ modules with the
+generators of the repository reproduces all $\vFilesCXIV$ files byte for byte
+(\texttt{lean/scripts/regen.sh}; Section~\ref{sec:repro}).
+
+\section{The point $B_3(\vNnew)=\vBnew$}\label{sec:point}
+With the twelve three-rise points available for $m\le113$, exactly one shape of $m=114$ is not excluded:
+$(K,p)=(\vKfail,\vPfail)$ (in Marshall's computed tables this is the hardest shape for every $m\ge110$). It is excluded by one more point.
+The smallest point of Marshall's style grid that works is $N=\vNnew$ with bound $B=\vBnew$.
+\begin{proposition}[finite computation, kernel-checked for $\le$; exact for $\ge$]\label{prop:sharp}
+Every odd $n<2^{\vNnew}$ has first three rises summing to at most $\vBnew$: $B_3(\vNnew)\le\vBnew$. This
+is proved in Lean (\texttt{MCycles.Join3.allTriples\_2141\_2159}, modules \texttt{lean/MCycles/J2141/}). The bound is
+sharp: $\vBnew$ is attained, so $B_3(\vNnew)=\vBnew$ exactly, and the value $\vBnew-1=2158$ would not suffice.
+\end{proposition}
+The lower bound is a witness (\texttt{results/phase5.43/witness\_2141\_2159.txt}): an odd $n=2^{\vRiseA}a-1<2^{\vNnew}$,
+found by the hash join of Phase~5.42, whose first three rises are $\vRiseA$, $\vRiseB$ and $\vRiseC$ odd steps; and
+$\vRiseA+\vRiseB+\vRiseC=\vBnew$. The sum is recomputed with exact integer arithmetic by \texttt{results/phase5.44/verify.py}. So the point
+$(\vNnew,2158)$ is \emph{false}, and $(\vNnew,\vBnew)$ is the least true bound at this $N$. The Lean proof of the upper bound consists of
+$\vJCmods$ chunk modules, $\vJYmods$ field-validation modules and a few assembling modules ($\vJFiles$ files,
+about $\vJBytesMB$\,MB of certificate data), generated by \texttt{lean/scripts/genmods.py}. Each chunk module checks in about five minutes on one core. The
+numbers in the certificate are packed with a kernel numeral limit that has to be raised (Section~\ref{sec:repro}).
+
+\section{A circular import in the pinned commit}\label{sec:cycle}
+This section reports a finding about \cite{marshall111} at commit \texttt{\vMarshallShort}, in the hope that it is useful to its
+author; the author's mathematics is not in question. In that commit the root module \texttt{Collatz.lean} imports
+\texttt{Collatz.Gelfond.Main} (its last line); \texttt{Collatz/Gelfond/Main.lean} imports \texttt{Collatz.NoRhin}; and
+\texttt{Collatz/NoRhin.lean} begins with \texttt{import Collatz}. This is a cycle \texttt{Collatz} $\to$
+\texttt{Collatz.Gelfond.Main} $\to$ \texttt{Collatz.NoRhin} $\to$ \texttt{Collatz}. \texttt{lake} reports
+``build cycle detected'' (our run 48365499863). Consequently the theorem that depends on the cycle,
+\texttt{main\_statement\_111\_barina\_only}, cannot be built from that commit by \texttt{lake build}. On 13 December 2026 the repository was still at that commit and
+the cycle was still there.
+
+Workaround (no edit of the dependency): our package contains \texttt{lean/MCycles/NoRhinEff.lean}, a verbatim copy of
+\texttt{Collatz/NoRhin.lean} in which the single line \texttt{import Collatz} is replaced by the imports of the modules
+\texttt{Collatz.MCycle101}\ldots\texttt{MCycle111} that the root provides to this file, and
+\texttt{lean/MCycles/Gelfond100.lean}, which restates \texttt{EffMeasure100}, \texttt{setup\_exists} and
+\texttt{effMeasure100} with their proofs copied verbatim from \texttt{Collatz/Gelfond/Main.lean}. Both files carry a comment naming the
+source and the change. A reviewer compared them with the originals: the only difference in \texttt{NoRhinEff.lean} is the import line.
+Since \texttt{Gelfond.effMeasure100} is a theorem of Marshall's repository whose statement and proof we copied, the final theorem rests on
+the same mathematics; what changes is only the dependency graph. We do not claim it as our result.
+
+\section{Reproducibility and cost}\label{sec:repro}
+\paragraph{Where it runs.} A cloud agent session cannot install the Lean toolchain, so every Lean build is run by GitHub
+Actions (workflow \texttt{lean-m-cycles.yml}): runners with 4 cores and 16\,GB, jobs of at most six hours. The build is
+chained in stages of 170 minutes; between stages the directory \texttt{.lake/build} is kept in the Actions cache, and a stage that finds an error in \texttt{lake}
+stops the whole run. The final job runs \texttt{lake build --no-build MCycles114}, prints the commit of the
+dependency, \texttt{grep}s for forbidden constructs, and prints \texttt{\#print axioms}. A kernel numeral limit has to be raised,
+\texttt{LEAN\_NAT\_MAX\_SIZE=2147483648}: the packed certificates of the modules \texttt{J2141.C*} contain numbers with tens
+of millions of bits, and the default limit makes the kernel refuse \texttt{Nat.pow}. This is a resource limit of the kernel;
+it adds no axiom and accepts no new term. Likewise $\vHeartbeatFiles$ of the generated files set
+\texttt{maxHeartbeats 2000000} (a limit of the elaborator). The generators now write these option lines themselves
+(rule in \texttt{lean/scripts/gen\_m.py} and \texttt{lean/README.md}).
+
+\paragraph{Cost.} (Provisional text; replaced when the clean build finishes.) The green run that proved
+Theorem~\ref{thm:main} is \texttt{\vOldRun}; it is \emph{incremental}, because it reused the cache of failed earlier runs, so its own
+time is not the cost of the build. The sum of the job times of the five runs for $m=114$ was about $\vOldRunnerH$ runner hours, mostly
+wasted by repeated failures (an upper bound).
+
+\paragraph{Recipe.} (Provisional.) See \texttt{lean/README.md}.
+
+\section{Limits and future work}\label{sec:limits}
+\begin{itemize}[leftmargin=*]
+\item \textbf{\texttt{hX} is not proved in Lean.} The result is conditional on Ba\v{r}ina's computation. Nothing in our
+work checks, or could check in reasonable time, a verification up to $2^{71}$.
+\item \textbf{Marshall's claims beyond $m\le111$.} His repository states computed results for $m$ up to $121$
+(three-rise) and $127$ and $133$ (four-rise and later). By his own statement \texttt{computed/} is not checked by the Lean
+kernel. We do not use or endorse them; our theorem is the machine-checked part only.
+\item \textbf{The build is not cheap.} See above. We did not try to make it cheaper than what the generators give.
+\item \textbf{$m\le121$ is out of reach by this method} (heuristic, nothing was built). The needed points grow roughly like a
+geometric sequence: $522$, $845$, $1371$, $\vNnew$ for $m=111,\dots,114$, ratio about $1.6$ per step. Join3 costs about $N^4$, and
+the Lean check about twice the generation. Table~\ref{tab:future} extrapolates under the assumptions in
+\texttt{results/phase5.44/estimate.py}: one new point per $m$ in the ``low'' column and about three in the ``high'' column,
+walk and certificates in proportion to the number of shapes (survivor counts from Marshall's log), CPU hours on one core.
+For $m=115$ we get $N\approx\vNeedCXV$ and roughly $\vCostCXVlow$ to $\vCostCXVhigh$ CPU hours, several times
+what the new modules of $m=114$ cost; for $m=121$ a point at $N=\vNeedCXXI$ (the top of Marshall's computed grid, which is a lower
+bound for the needed point) alone costs about $10^{6}$ CPU hours. These are order-of-magnitude figures, \emph{heuristic}.
+A new idea (a faster checker with a lower power of $N$, or a different bound than $B_3$) is needed beyond $m\approx116$.
+\end{itemize}
+\begin{table}[ht]
+\centering
+\caption{Heuristic cost (CPU hours, one core) of extending the Lean result from $m\le114$. ``Point'' is the three-rise point $N$;
+``Join3+Lean'' the cost of generating and kernel-checking it; $|S|$ the listed shapes; ``W+C'' walk and certificates. Nothing in this table was built.}
+\label{tab:future}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$m$ & point $N$ & Join3+Lean & $|S|$ & W+C & total (low) & total (high)\\
+\midrule
+% BEGIN TABLE
+115 & 3499 & $335$ & 23{,}429 & $132$ & $467$ & $707$ \\
+116 & 5582 & $2.17\cdot 10^{3}$ & 37{,}126 & $208$ & $2.38\cdot 10^{3}$ & $3.93\cdot 10^{3}$ \\
+117 & 8903 & $1.41\cdot 10^{4}$ & 58{,}826 & $330$ & $1.44\cdot 10^{4}$ & $2.44\cdot 10^{4}$ \\
+118 & 14197 & $9.09\cdot 10^{4}$ & 93{,}209 & $523$ & $9.14\cdot 10^{4}$ & $1.56\cdot 10^{5}$ \\
+119 & 22633 & $5.87\cdot 10^{5}$ & 147{,}741 & $829$ & $5.88\cdot 10^{5}$ & $1.01\cdot 10^{6}$ \\
+120 & 36078 & $3.79\cdot 10^{6}$ & 234{,}108 & $1.31\cdot 10^{3}$ & $3.79\cdot 10^{6}$ & $6.50\cdot 10^{6}$ \\
+121 & 38243 & $4.79\cdot 10^{6}$ & 371{,}081 & $2.08\cdot 10^{3}$ & $4.79\cdot 10^{6}$ & $8.21\cdot 10^{6}$ \\
+% END TABLE
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent The number of listed shapes for $m=121$ is $\vShapesCXXI$ (estimated from Marshall's log: survivors times $1.11$).
+
+\section{Literature and prior work}\label{sec:lit}
+On 13 December 2026 we looked for a machine-checked result for $m>111$ and for new commits in Marshall's repository
+(general web search and a fresh clone; this is not a systematic review). We found none: Marshall's repository is
+still at commit \texttt{\vMarshallShort}, and the Lean project that we saw discussed on the Lean Zulip proves a different, conditional statement. So we
+describe our result as the largest machine-checked bound that we know of, conditional on \texttt{hX}.
+
+\section{Use of AI tools}\label{sec:ai}
+The Lean files, generators, Python checks and this text were produced with the help of Claude (Anthropic), a large language
+model, working in an automated coding environment under the direction of the repository's owner. The same is true of the
+two repositories we build on~\cite{alick101,marshall111}; Marshall's own README discloses it. The authors of this
+paper \textbf{have not independently re-derived} the mathematics of the chain argument; correctness rests on the Lean kernel
+accepting the statement, and on the fixed definitions in Section~\ref{sec:stmt}, which a reader can and should read.
+A separate review of the Phase 5.43 results re-read the green run, the diffs to the pinned files and the statement and confirmed
+the points reported here; it also found a defect of the build workflow (a stage script that hid errors), which was fixed. TODO(owner): state who takes responsibility for the claims.
+
+\section*{Acknowledgements and declarations}
+We thank the authors of~\cite{alick101,marshall111} for releasing their work under Apache-2.0 and for documenting the
+limits of their results so openly. Compute: GitHub Actions free-tier runners. TODO(owner): funding, conflicts of interest,
+arXiv endorsement and submission decision (nothing has been uploaded).
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}
