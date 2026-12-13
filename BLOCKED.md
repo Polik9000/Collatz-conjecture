@@ -25,3 +25,7 @@ Recorded during Phase 5.41 while the owner was away. Nothing here blocks the mer
    the second one only (explicitly named in the task). The first branch holds the first two commits.
 10. **Points 4, 6 (now documented in `lean/README.md`) and 7 above are unchanged / still for the owner.**
     Point 5 (`RhinBound`) is closed by Phase 5.43 Part A for m = 112, 113.
+11. **m = 114 build cost and heartbeats.** The generated m = 114 modules needed `set_option maxHeartbeats 2000000`
+    (Walk157, Walk460 and later walks, Shapes, Certs, Data) and `LEAN_NAT_MAX_SIZE=2^31` for `J2141.C*`.
+    `gen_m.py`/`genmods.py` do not emit these yet; the files in the tree were patched by hand (sed). Folding this
+    into the generators is left for the owner.
