@@ -48,3 +48,6 @@ Recorded during Phase 5.41 while the owner was away. Nothing here blocks the mer
     to submit at all is the owner's. Marshall's and Alick's work is cited, not copied; it may be polite to tell Marshall about the
     import cycle (Section 5 of the preprint) before or when the paper is public. No issue or pull request was opened in his repository.
 13. **Clean build cost: see the report (Part B).** The limit of this phase is 40 runner hours in Actions. Result and numbers: `docs/phase5.44-report.md`.
+
+### Phase 5.44 – clean build, attempt 1 (run 49142886190)
+Stage 1 finished (2 h 50 min, 36,846 CPU s user time, max RSS 6.2 GB, 3842/5219 modules), the cache was saved. Stage 2 died after 2 h 28 min with "The hosted runner lost communication with the server" (no log kept by GitHub; most likely memory starvation, as in run 48149730001). Runner time used by attempt 1: about 5.4 h. Attempt 2 (run 49217939882) resumes from the stage-1 cache (same cache prefix `mcyc-clean544`) and is the last allowed attempt; its cost adds to attempt 1.
