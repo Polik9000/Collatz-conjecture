@@ -50,6 +50,12 @@
 \newcommand{\vHeartbeatFiles}{2451}
 \newcommand{\vOldRun}{49115383035}
 \newcommand{\vOldRunnerH}{74}
+\newcommand{\vCleanRun}{49217939882}
+\newcommand{\vCleanWallH}{27.3}
+\newcommand{\vCleanRunnerH}{32.5}
+\newcommand{\vCleanCpuH}{75.6}
+\newcommand{\vCleanPeakGB}{12.0}
+\newcommand{\vCleanStages}{10}
 \newcommand{\vNeedCXV}{3499}
 \newcommand{\vNeedCXXI}{38243}
 \newcommand{\vCostCXVlow}{470}
@@ -238,12 +244,21 @@ it adds no axiom and accepts no new term. Likewise $\vHeartbeatFiles$ of the gen
 \texttt{maxHeartbeats 2000000} (a limit of the elaborator). The generators now write these option lines themselves
 (rule in \texttt{lean/scripts/gen\_m.py} and \texttt{lean/README.md}).
 
-\paragraph{Cost.} (Provisional text; replaced when the clean build finishes.) The green run that proved
-Theorem~\ref{thm:main} is \texttt{\vOldRun}; it is \emph{incremental}, because it reused the cache of failed earlier runs, so its own
-time is not the cost of the build. The sum of the job times of the five runs for $m=114$ was about $\vOldRunnerH$ runner hours, mostly
-wasted by repeated failures (an upper bound).
+\paragraph{Cost.} A clean build of \texttt{MCycles114} (no \texttt{.lake/build} of earlier runs, only the Mathlib cache) was run in
+Phase~5.44 in three Actions runs; the run that built everything is \texttt{\vCleanRun}. In total it needed $\vCleanStages$ working stages of 170 minutes,
+$\vCleanWallH$ hours of Lean wall time, $\vCleanCpuH$ CPU hours (user time on four cores, about 69\,\% utilisation) and a peak resident
+memory of $\vCleanPeakGB$\,GB. The three runs of the build used $\vCleanRunnerH$ runner hours: one stage was lost with the runner
+(``hosted runner lost communication''), eleven further stages only found everything up to date, and a third run only repeated the audit
+after a workflow error (the audit module \texttt{MCycles} had not been built for this target). The audit shows only the three standard axioms
+for \texttt{no\_113\_cycle\_barina\_only} and \texttt{no\_114\_cycle\_barina\_only}. For comparison, the earlier green run
+\texttt{\vOldRun} was incremental (it reused the cache of failed runs); the five runs of Phase~5.43 together used about $\vOldRunnerH$ runner hours, mostly
+wasted by failures. These figures are \emph{finite computations}, measured once.
 
-\paragraph{Recipe.} (Provisional.) See \texttt{lean/README.md}.
+\paragraph{Recipe.} In Actions: run \texttt{lean-m-cycles.yml} with \texttt{target=MCycles114} and a fresh \texttt{cache\_prefix}; if a stage is lost, start
+again with the same prefix. Locally: \texttt{export LEAN\_NAT\_MAX\_SIZE=2147483648}, \texttt{lake exe cache get}, \texttt{lake build MCycles114},
+then \texttt{lake build MCycles} and \texttt{lake env lean scripts/Audit.lean}, \texttt{scripts/Audit114.lean}; about 30 hours on four cores with
+at least 16\,GB RAM and 16\,GB swap. The generated modules can be recomputed byte for byte by \texttt{lean/scripts/regen.sh} and
+\texttt{genmods.py} (Section~\ref{sec:repro} and \texttt{lean/README.md}).
 
 \section{Limits and future work}\label{sec:limits}
 \begin{itemize}[leftmargin=*]

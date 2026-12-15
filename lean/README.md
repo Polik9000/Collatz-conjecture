@@ -11,7 +11,28 @@ includes the first); see the cost table and the recipe below. Both are run in Gi
 `.github/workflows/lean-m-cycles.yml` (chained stages of 170 minutes, build cache in between). A cloud agent
 session cannot install the Lean toolchain (elan is blocked), so no Lean build runs outside Actions here.
 
-RECIPE-PLACEHOLDER
+### Recipe (measured in Phase 5.44, clean build of `MCycles114`)
+
+1. Fork or clone the repository; the pinned Marshall commit and Mathlib versions are in `lean/lakefile.toml` and `lean/lake-manifest.json`.
+2. In GitHub Actions run the workflow `lean-m-cycles.yml` with `target=MCycles114` and a **new** `cache_prefix` (this is a clean build: no
+   `.lake/build` of earlier runs is restored; only the Mathlib cache is downloaded):
+
+       gh api -X POST repos/OWNER/REPO/actions/workflows/lean-m-cycles.yml/dispatches \
+          -f ref=BRANCH -f 'inputs[target]=MCycles114' -f 'inputs[cache_prefix]=my-clean-build'
+
+   If a stage dies (for example the runner is lost), start the workflow again with the **same** prefix: it resumes from the cache of the
+   last finished stage.
+3. Locally (a machine with 4 cores, at least 16 GB RAM plus 16 GB swap, about 30 hours):
+
+       cd lean && export LEAN_NAT_MAX_SIZE=2147483648 && lake exe cache get && lake build MCycles114
+       lake build MCycles && lake env lean scripts/Audit.lean && lake env lean scripts/Audit114.lean
+
+4. Read the result: `Audit.lean` and `Audit114.lean` print `'Collatz.no_114_cycle_barina_only' depends on axioms: [propext, Classical.choice, Quot.sound]`
+   (and the same for `no_113_cycle_barina_only`); any line with `sorryAx`, `ofReduceBool` or `ofReduceNat` is a failure (the workflow checks this).
+
+Measured cost (run 49217939882 and the earlier attempt 49142886190, see `docs/phase5.44-report.md`, section 3): 10 working stages of 170 minutes,
+27.3 hours of Lean wall time, 75.6 CPU hours (user time, 4 cores, about 69 % utilised), peak 12.0 GB resident, 32.5 runner hours for the three
+runs of the build (one stage was lost with the runner; one run only repeated the audit).
 
 ## Regenerating the generated modules (Phase 5.44)
 
