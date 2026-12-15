@@ -939,6 +939,9 @@ jobs:
         working-directory: lean
         run: |
           set -euo pipefail
+          # With TARGET=MCycles114 the facade module `MCycles` (imported by Audit.lean) is not built by
+          # the stages; all its dependencies are (they are imported by MCycles.NoRhin114), so this is quick.
+          lake build MCycles
           lake env lean scripts/Audit.lean | tee audit.out
           if [ "$TARGET" = "MCycles114" ]; then lake env lean scripts/Audit114.lean | tee -a audit.out; fi
           if grep -E "sorryAx|ofReduceBool|ofReduceNat" audit.out; then exit 1; fi
