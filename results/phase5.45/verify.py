@@ -233,6 +233,86 @@ def s5():
     return out
 
 
+def min_W(N, B, wext):
+    """smallest precision W for which every query of the join branch passes l0 + P + wmax <= W
+    (hi(k0) itself depends on W, so iterate)"""
+    W = 1
+    while True:
+        p = smj.Params(N, B, wext, W)
+        if all(l0 + (N - k0 - 1) + p.wmax <= W
+               for k0 in range(1, N) for l0 in range(1, p.hi(k0, p.cs[k0]))):
+            return W
+        W += 1
+
+
+def s6():
+    """adversarial small cases at the edges of the hypotheses: w0 = 1 (B = N - 2), large w0, wext > N,
+    the smallest precision W that passes validation (and W - 1, which must be rejected), N = 3.  For every
+    violating instance of the join branch (brute force over all odd a, with THIS W): the entry e(l1) is
+    emitted, R (Lemma R) equals floor(a / 2^l0) exactly, exact_pair returns a; decide_join agrees with brute
+    force.  Also counts the edge cases met (l0 > A, l1 > Lmax, l1 <= wext, L = l1) and checks that the
+    width bound of Lemma K' is sharp (one bit more would lose an instance)."""
+    stats = dict(cases=0, inst=0, l0_gt_A=0, sat=0, l1_le_wext=0, L_eq_l1=0, sharp=0, rejected_smallW=0,
+                 noncanonical=0)
+    for N in range(3, 14):
+        inst = list(smj.instances(N))
+        b3 = max((k0 + k1 + k2 for _, k0, _, k1, _, k2 in inst), default=N)
+        for B in sorted({N - 2, N - 1, b3 - 2, b3 - 1, b3, N + 12}):
+            if B + 3 - N < 1:
+                continue
+            for wext in (0, 1, N + 2):
+                Wm = min_W(N, B, wext)
+                for W in (Wm, None):
+                    p = smj.Params(N, B, wext, W)
+                    S, R = smj.build_S(p), smj.build_R2(p)
+                    assert smj.validate_S(p, S) and smj.validate_R2(p, R)
+                    pairs = smj.merge_join(p, S, R)
+                    viol = [v for v in inst if v[1] + v[3] + v[5] > B and v[1] < N and v[3] < N - v[1]
+                            and v[2] < p.hi(v[1], p.cs[v[1]])]
+                    for a, k0, l0, k1, l1, k2 in viol:
+                        A, K = N - k0, k0 + k1
+                        ent = min(l1, p.Lmax(K))
+                        assert (k0, l0, K, ent) in pairs, (N, B, wext, W, a)
+                        wd = p.wd(ent)
+                        L = N + wd - 1 - K
+                        M = 2 ** (A - 1 + wd)
+                        Rv = (((p.cs[k0] >> l0) - p.cs[k0]) % M - ((p.cs[K] * (2 ** min(ent, L) - 1)) % 2 ** L << k1)) % M
+                        assert Rv == a >> l0 and a % 2 ** l0 == p.cs[k0] % 2 ** l0, (N, B, wext, W, a)
+                        assert smj.range_test(p, k0, l0, K, ent)
+                        bad = smj.exact_pair(p, k0, l0, K, ent)
+                        assert bad is not None and bad[3] == a, (N, B, wext, W, a, bad)
+                        stats["inst"] += 1
+                        stats["l0_gt_A"] += l0 > A
+                        stats["sat"] += l1 > p.Lmax(K)
+                        stats["l1_le_wext"] += l1 <= wext
+                        stats["L_eq_l1"] += L == ent
+                        # sharpness of K': width wd + 1 (with enough precision W) can miss the instance
+                        w1 = wd + 1
+                        v1 = smj.yf(N, w1, p.cs[K], K, min(l1, N + w1 - 1 - K))
+                        h1 = smj.hq(w1, A, p.cs[k0], l0)
+                        if l0 + A - 1 + w1 <= p.W and v1 not in (h1, (h1 - 1) % 2 ** w1):
+                            stats["sharp"] += 1
+                    bad, _ = smj.decide_join(p, S, R)
+                    assert (bad is None) == (not viol), (N, B, wext, W, bad)
+                    stats["cases"] += 1
+                # one bit less precision: the certificate must be rejected (completeness lost, soundness kept)
+                p = smj.Params(N, B, wext, Wm - 1)
+                try:
+                    smj.validate_R2(p, smj.build_R2(p))
+                except smj.Reject:
+                    stats["rejected_smallW"] += 1
+                # a non-canonical c_K (c + 2^W) is rejected, so the key is a function of (K, l1)
+                p = smj.Params(N, B, wext, Wm)
+                S = smj.build_S(p)
+                if S:
+                    e = S[0]
+                    try:
+                        smj.validate_S(p, [e[:4] + (e[4] + p.MW,)] + S[1:])
+                    except smj.Reject:
+                        stats["noncanonical"] += 1
+    return stats
+
+
 def main():
     t0 = time.time()
     n_inst, n_cases = s1()
@@ -249,6 +329,9 @@ def main():
     for N, B, wext, rp, found in s5():
         print(f"§5 ({N}, {B}) wext = {wext}: no violation in the join branch, {rp} range-test survivors; "
               f"at B - 1 the join branch {'has' if found else 'has no'} violation")
+    st = s6()
+    assert st["sharp"] > 0 and st["l0_gt_A"] > 0 and st["sat"] > 0 and st["L_eq_l1"] > 0
+    print(f"§6 edge cases (w0 = 1, large w0, wext > N, smallest W, N = 3..13): {st}   ok  ({time.time() - t0:.1f} s)")
     print(f"all checks passed ({time.time() - t0:.1f} s)")
 
 

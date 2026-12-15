@@ -59,12 +59,15 @@ def rev(x, n):
 
 
 class Params:
-    def __init__(self, N, B, wext=0):
+    def __init__(self, N, B, wext=0, W=None):
+        """W = None: a generous precision.  An explicit W may be too small for some query; then
+        validate_R2 rejects the certificate ("R2: precision W"), so a small W costs completeness, never
+        soundness.  w0 >= 1 is a hypothesis of the method (Join3's chunkOK checks 1 <= w as well)."""
         self.N, self.B, self.wext = N, B, wext
         self.w0 = B + 3 - N
-        assert self.w0 >= 1
+        assert self.w0 >= 1 and wext >= 0 and N >= 3
         self.wmax = self.w0 + wext
-        self.W = 2 * N + 2 * self.wmax + 64
+        self.W = 2 * N + 2 * self.wmax + 64 if W is None else W
         self.MW = 2 ** self.W
         self.i3 = pow(3, -1, self.MW)
         cs = [1]
