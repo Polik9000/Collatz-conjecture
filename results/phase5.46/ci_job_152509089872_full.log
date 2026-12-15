@@ -1,0 +1,1232 @@
+﻿2026-12-15T12:00:37.4212650Z Current runner version: '2.338.2'
+2026-12-15T12:00:37.4240922Z ##[group]Runner Image Provisioner
+2026-12-15T12:00:37.4241873Z Hosted Compute Agent
+2026-12-15T12:00:37.4242484Z Version: 20261111.635
+2026-12-15T12:00:37.4243116Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T12:00:37.4243875Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T12:00:37.4244566Z Worker ID: {3415d381-061f-4b2e-96d6-5fc45b589e2a}
+2026-12-15T12:00:37.4245262Z Region: eastus2
+2026-12-15T12:00:37.4245787Z Cloud: Azure
+2026-12-15T12:00:37.4246356Z ##[endgroup]
+2026-12-15T12:00:37.4247650Z ##[group]Operating System
+2026-12-15T12:00:37.4248503Z Ubuntu
+2026-12-15T12:00:37.4249050Z 26.04.1
+2026-12-15T12:00:37.4249544Z LTS
+2026-12-15T12:00:37.4250100Z ##[endgroup]
+2026-12-15T12:00:37.4250663Z ##[group]Runner Image
+2026-12-15T12:00:37.4251668Z Image: ubuntu-26.04
+2026-12-15T12:00:37.4252254Z Version: 20261129.15.1
+2026-12-15T12:00:37.4253508Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-15T12:00:37.4255009Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-15T12:00:37.4255938Z ##[endgroup]
+2026-12-15T12:00:37.4257047Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T12:00:37.4259431Z Contents: read
+2026-12-15T12:00:37.4260041Z Metadata: read
+2026-12-15T12:00:37.4260580Z ##[endgroup]
+2026-12-15T12:00:37.4262567Z Secret source: Actions
+2026-12-15T12:00:37.4263484Z Cache mode: write
+2026-12-15T12:00:37.4264419Z Prepare workflow directory
+2026-12-15T12:00:37.4637798Z Prepare all required actions
+2026-12-15T12:00:37.4706047Z Getting action download info
+2026-12-15T12:00:37.7133213Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-15T12:00:37.9095130Z Complete job name: dev
+2026-12-15T12:00:37.9914593Z ##[group]Run actions/checkout@v4
+2026-12-15T12:00:37.9915402Z with:
+2026-12-15T12:00:37.9916031Z   repository: Polik9000/Collatz-conjecture
+2026-12-15T12:00:37.9920358Z   token: ***
+2026-12-15T12:00:37.9920907Z   ssh-strict: true
+2026-12-15T12:00:37.9921421Z   ssh-user: git
+2026-12-15T12:00:37.9921925Z   persist-credentials: true
+2026-12-15T12:00:37.9922491Z   clean: true
+2026-12-15T12:00:37.9923058Z   sparse-checkout-cone-mode: true
+2026-12-15T12:00:37.9923643Z   fetch-depth: 1
+2026-12-15T12:00:37.9924153Z   fetch-tags: false
+2026-12-15T12:00:37.9924673Z   show-progress: true
+2026-12-15T12:00:37.9925209Z   lfs: false
+2026-12-15T12:00:37.9925721Z   submodules: false
+2026-12-15T12:00:37.9926229Z   set-safe-directory: true
+2026-12-15T12:00:37.9926829Z   allow-unsafe-pr-checkout: false
+2026-12-15T12:00:37.9927582Z env:
+2026-12-15T12:00:37.9928256Z   LEAN_NAT_MAX_SIZE: 2147483648
+2026-12-15T12:00:37.9928912Z ##[endgroup]
+2026-12-15T12:00:38.2387023Z Syncing repository: Polik9000/Collatz-conjecture
+2026-12-15T12:00:38.2391412Z ##[group]Getting Git version info
+2026-12-15T12:00:38.2393556Z Working directory is '/home/runner/work/Collatz-conjecture/Collatz-conjecture'
+2026-12-15T12:00:38.2396727Z [command]/usr/bin/git version
+2026-12-15T12:00:38.2398509Z git version 2.56.1
+2026-12-15T12:00:38.2403171Z ##[endgroup]
+2026-12-15T12:00:38.2411978Z Temporarily overriding HOME='/home/runner/work/_temp/bb764185-ae50-4a76-aeae-dd5e1308e8eb' before making global git config changes
+2026-12-15T12:00:38.2416174Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T12:00:38.2420429Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Collatz-conjecture/Collatz-conjecture
+2026-12-15T12:00:38.2463814Z Deleting the contents of '/home/runner/work/Collatz-conjecture/Collatz-conjecture'
+2026-12-15T12:00:38.2468442Z ##[group]Initializing the repository
+2026-12-15T12:00:38.2472232Z [command]/usr/bin/git init /home/runner/work/Collatz-conjecture/Collatz-conjecture
+2026-12-15T12:00:38.2559205Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T12:00:38.2562961Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T12:00:38.2566641Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T12:00:38.2569793Z hint: call:
+2026-12-15T12:00:38.2571407Z hint:
+2026-12-15T12:00:38.2573235Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T12:00:38.2576668Z hint:
+2026-12-15T12:00:38.2579002Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T12:00:38.2583060Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T12:00:38.2586068Z hint:
+2026-12-15T12:00:38.2587633Z hint: 	git branch -m <name>
+2026-12-15T12:00:38.2589888Z hint:
+2026-12-15T12:00:38.2592393Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T12:00:38.2597364Z Initialized empty Git repository in /home/runner/work/Collatz-conjecture/Collatz-conjecture/.git/
+2026-12-15T12:00:38.2605506Z [command]/usr/bin/git remote add origin https://github.com/Polik9000/Collatz-conjecture
+2026-12-15T12:00:38.2631241Z ##[endgroup]
+2026-12-15T12:00:38.2634135Z ##[group]Disabling automatic garbage collection
+2026-12-15T12:00:38.2636750Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T12:00:38.2672178Z ##[endgroup]
+2026-12-15T12:00:38.2674816Z ##[group]Setting up auth
+2026-12-15T12:00:38.2678318Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T12:00:38.2710910Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T12:00:38.3149358Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T12:00:38.3182435Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T12:00:38.3458873Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T12:00:38.3489063Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T12:00:38.3705457Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T12:00:38.3744171Z ##[endgroup]
+2026-12-15T12:00:38.3746213Z ##[group]Fetching the repository
+2026-12-15T12:00:38.3755798Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +95cb2e5f32dcd8eadb5859bff21a784b2fca1980:refs/remotes/origin/mc/T-20261215-1235-COLLATZ-P546-KERNEL-BENCH
+2026-12-15T12:00:43.9114018Z From https://github.com/Polik9000/Collatz-conjecture
+2026-12-15T12:00:43.9116238Z  * [new ref]         95cb2e5f32dcd8eadb5859bff21a784b2fca1980 -> origin/mc/T-20261215-1235-COLLATZ-P546-KERNEL-BENCH
+2026-12-15T12:00:43.9118762Z ##[endgroup]
+2026-12-15T12:00:43.9119438Z ##[group]Determining the checkout info
+2026-12-15T12:00:43.9120756Z ##[endgroup]
+2026-12-15T12:00:43.9128417Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T12:00:43.9185701Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T12:00:43.9216646Z ##[group]Checking out the ref
+2026-12-15T12:00:43.9230817Z [command]/usr/bin/git checkout --progress --force -B mc/T-20261215-1235-COLLATZ-P546-KERNEL-BENCH refs/remotes/origin/mc/T-20261215-1235-COLLATZ-P546-KERNEL-BENCH
+2026-12-15T12:00:44.8213920Z Switched to a new branch 'mc/T-20261215-1235-COLLATZ-P546-KERNEL-BENCH'
+2026-12-15T12:00:44.8217463Z branch 'mc/T-20261215-1235-COLLATZ-P546-KERNEL-BENCH' set up to track 'origin/mc/T-20261215-1235-COLLATZ-P546-KERNEL-BENCH'.
+2026-12-15T12:00:44.8246596Z ##[endgroup]
+2026-12-15T12:00:44.8301073Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T12:00:44.8324995Z 95cb2e5f32dcd8eadb5859bff21a784b2fca1980
+2026-12-15T12:00:44.8548701Z ##[group]Run set -euo pipefail
+2026-12-15T12:00:44.8549558Z [36;1mset -euo pipefail[0m
+2026-12-15T12:00:44.8550471Z [36;1mif grep -rnE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b|skipKernelTC|\brun_cmd\b|\baddDecl' --include=*.lean lean; then[0m
+2026-12-15T12:00:44.8551383Z [36;1m  echo "forbidden construct found" >&2[0m
+2026-12-15T12:00:44.8551770Z [36;1m  exit 1[0m
+2026-12-15T12:00:44.8552078Z [36;1mfi[0m
+2026-12-15T12:00:44.8578273Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:00:44.8578773Z env:
+2026-12-15T12:00:44.8579083Z   LEAN_NAT_MAX_SIZE: 2147483648
+2026-12-15T12:00:44.8579446Z ##[endgroup]
+2026-12-15T12:00:45.6434605Z ##[group]Run curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+2026-12-15T12:00:45.6435690Z [36;1mcurl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none[0m
+2026-12-15T12:00:45.6436380Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-15T12:00:45.6461072Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:00:45.6461547Z env:
+2026-12-15T12:00:45.6461918Z   LEAN_NAT_MAX_SIZE: 2147483648
+2026-12-15T12:00:45.6462361Z ##[endgroup]
+2026-12-15T12:00:45.7177314Z info: downloading installer
+2026-12-15T12:00:45.9791357Z ##[group]Run lake exe cache get
+2026-12-15T12:00:45.9791790Z [36;1mlake exe cache get[0m
+2026-12-15T12:00:45.9818886Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:00:45.9819414Z env:
+2026-12-15T12:00:45.9819738Z   LEAN_NAT_MAX_SIZE: 2147483648
+2026-12-15T12:00:45.9820102Z ##[endgroup]
+2026-12-15T12:00:46.2720736Z info: downloading https://releases.lean-lang.org/lean4/v4.35.0-rc3/lean-4.35.0-rc3-linux.tar.zst
+2026-12-15T12:00:54.1460718Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0-rc3
+2026-12-15T12:01:02.5986404Z info: mathlib: materializing new dependency
+2026-12-15T12:01:02.6824483Z info: mathlib: fetching revision 'c55e6e786f49471c72fbddbec5415808896aec1e' from https://github.com/leanprover-community/mathlib4
+2026-12-15T12:01:04.2542328Z info: mathlib: checking out revision 'c55e6e786f49471c72fbddbec5415808896aec1e'
+2026-12-15T12:01:15.3998449Z info: collatz: materializing new dependency
+2026-12-15T12:01:15.4298372Z info: collatz: fetching revision '4c5dfafd793e408578ef41d1608aee876587e40d' from https://github.com/LeeMarshall1113/collatz-m-cycles
+2026-12-15T12:01:16.0504188Z info: collatz: checking out revision '4c5dfafd793e408578ef41d1608aee876587e40d'
+2026-12-15T12:01:18.0824359Z info: plausible: materializing new dependency
+2026-12-15T12:01:18.0987702Z info: plausible: fetching revision 'fb13df72ecefd8ddbf9291021d7f33a8673eb57b' from https://github.com/leanprover-community/plausible
+2026-12-15T12:01:18.2991120Z info: plausible: checking out revision 'fb13df72ecefd8ddbf9291021d7f33a8673eb57b'
+2026-12-15T12:01:18.7311945Z info: LeanSearchClient: materializing new dependency
+2026-12-15T12:01:18.7493621Z info: LeanSearchClient: fetching revision '29ff470276c725ae01505d55b17148c18fc7dfd3' from https://github.com/leanprover-community/LeanSearchClient
+2026-12-15T12:01:18.9559276Z info: LeanSearchClient: checking out revision '29ff470276c725ae01505d55b17148c18fc7dfd3'
+2026-12-15T12:01:19.3678855Z info: importGraph: materializing new dependency
+2026-12-15T12:01:19.3836845Z info: importGraph: fetching revision '7e81a29bda33a6b257bd37557a6aa6aebe175d96' from https://github.com/leanprover-community/import-graph
+2026-12-15T12:01:19.5978843Z info: importGraph: checking out revision '7e81a29bda33a6b257bd37557a6aa6aebe175d96'
+2026-12-15T12:01:20.0557474Z info: proofwidgets: materializing new dependency
+2026-12-15T12:01:20.0774907Z info: proofwidgets: fetching revision 'c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1' from https://github.com/leanprover-community/ProofWidgets4
+2026-12-15T12:01:20.3035083Z info: proofwidgets: checking out revision 'c643bbb3c24f8a25f9c14e3a6b1ceb13d01f3de1'
+2026-12-15T12:01:21.5242951Z info: aesop: materializing new dependency
+2026-12-15T12:01:21.5423191Z info: aesop: fetching revision 'a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea' from https://github.com/leanprover-community/aesop
+2026-12-15T12:01:21.7646609Z info: aesop: checking out revision 'a90fbf7b02ff06a0deebf74088dff9e5fe02c9ea'
+2026-12-15T12:01:22.2894427Z info: Qq: materializing new dependency
+2026-12-15T12:01:22.3052525Z info: Qq: fetching revision '37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9' from https://github.com/leanprover-community/quote4
+2026-12-15T12:01:22.4895840Z info: Qq: checking out revision '37b0ba0b26109cf9f9c541f0f9557e50cfa1a3b9'
+2026-12-15T12:01:22.8625650Z info: batteries: materializing new dependency
+2026-12-15T12:01:22.8781491Z info: batteries: fetching revision '3b7c8101932390d60e92a3f3d917901d5b5a773b' from https://github.com/leanprover-community/batteries
+2026-12-15T12:01:23.2957699Z info: batteries: checking out revision '3b7c8101932390d60e92a3f3d917901d5b5a773b'
+2026-12-15T12:01:23.8515644Z info: Cli: materializing new dependency
+2026-12-15T12:01:23.8679156Z info: Cli: fetching revision '843844fa601dd56767b1eb22b7ada5b64d5e567a' from https://github.com/leanprover/lean4-cli
+2026-12-15T12:01:24.0793490Z info: Cli: checking out revision '843844fa601dd56767b1eb22b7ada5b64d5e567a'
+2026-12-15T12:01:25.1336167Z ✔ [5/43] Built Cache.Cli (381ms)
+2026-12-15T12:01:25.2338829Z ✔ [6/43] Built Cache.Lean (469ms)
+2026-12-15T12:01:25.3359811Z ✔ [7/43] Built Cache.Env (484ms)
+2026-12-15T12:01:25.3389885Z ✔ [8/43] Built Cache.Cli:c.o (178ms)
+2026-12-15T12:01:25.3449199Z ✔ [9/43] Built Cache.Lean:c.o (175ms)
+2026-12-15T12:01:25.5342838Z ✔ [10/43] Built Cache.Env:c.o (211ms)
+2026-12-15T12:01:25.7345053Z ✔ [11/43] Built Cache.Infra (398ms)
+2026-12-15T12:01:25.9348262Z ✔ [12/43] Built Batteries.Tactic.OpenPrivate (1.0s)
+2026-12-15T12:01:25.9349965Z ✔ [13/43] Built Cache.Infra:c.o (203ms)
+2026-12-15T12:01:26.9363748Z ✔ [14/43] Built Batteries.Tactic.OpenPrivate:c.o (1.0s)
+2026-12-15T12:01:27.1371155Z ✔ [15/43] Built Cache.IO (1.2s)
+2026-12-15T12:01:27.8379871Z ✔ [16/43] Built Cache.Hashing (674ms)
+2026-12-15T12:01:28.3392056Z ✔ [17/43] Built Cache.Hashing:c.o (487ms)
+2026-12-15T12:01:28.4393524Z ✔ [18/43] Built Cache.IO:c.o (1.3s)
+2026-12-15T12:01:29.5406898Z ✔ [19/43] Built Cache.Requests (1.7s)
+2026-12-15T12:01:30.0431478Z ✔ [20/43] Built Cache.Marker (473ms)
+2026-12-15T12:01:30.1432630Z ✔ [21/43] Built Cache.Marker:c.o (151ms)
+2026-12-15T12:01:30.7490349Z ✔ [22/43] Built Cache.Upload.Dest (763ms)
+2026-12-15T12:01:30.8466302Z ✔ [23/43] Built Cache.Query (802ms)
+2026-12-15T12:01:31.0469218Z ✔ [24/43] Built Cache.Upload.Dest:c.o (229ms)
+2026-12-15T12:01:31.4466357Z ✔ [25/43] Built Cache.Query:c.o (387ms)
+2026-12-15T12:01:31.5486024Z ✔ [26/43] Built Cache.Upload.Rclone (769ms)
+2026-12-15T12:01:31.7491359Z ✔ [27/43] Built Cache.Upload.Curl (946ms)
+2026-12-15T12:01:31.7519618Z ✔ [28/43] Built Cache.Upload.Rclone:c.o (203ms)
+2026-12-15T12:01:31.9549847Z ✔ [29/43] Built Cache.Upload.Curl:c.o (234ms)
+2026-12-15T12:01:32.3553309Z ✔ [30/43] Built Cache.Warning (981ms)
+2026-12-15T12:01:32.5559981Z ✔ [31/43] Built Cache.Upload.Azure (805ms)
+2026-12-15T12:01:32.6557209Z ✔ [32/43] Built Cache.Warning:c.o (323ms)
+2026-12-15T12:01:32.7561154Z ✔ [33/43] Built Cache.Upload.Azure:c.o (155ms)
+2026-12-15T12:01:32.8563630Z ✔ [34/43] Built Cache.Upload.S3 (869ms)
+2026-12-15T12:01:32.8598903Z ✔ [35/43] Built Cache.Requests:c.o (3.3s)
+2026-12-15T12:01:33.1566664Z ✔ [36/43] Built Cache.Upload.S3:c.o (260ms)
+2026-12-15T12:01:33.3569850Z ✔ [37/43] Built Cache.Upload.Defs (498ms)
+2026-12-15T12:01:33.4570907Z ✔ [38/43] Built Cache.Upload.Defs:c.o (131ms)
+2026-12-15T12:01:33.8565023Z ✔ [39/43] Built Cache.Upload (447ms)
+2026-12-15T12:01:33.9566761Z ✔ [40/43] Built Cache.Upload:c.o (99ms)
+2026-12-15T12:01:34.7575442Z ✔ [41/43] Built Cache.Main (943ms)
+2026-12-15T12:01:35.4584784Z ✔ [42/43] Built Cache.Main:c.o (745ms)
+2026-12-15T12:01:36.0591648Z ✔ [43/43] Built cache:exe (551ms)
+2026-12-15T12:01:38.0954315Z Current branch: HEAD
+2026-12-15T12:01:38.0955087Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-15T12:01:38.0956403Z Attempting to download 8943 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+2026-12-15T12:01:38.2041665Z 
+2026-12-15T12:01:38.3064824Z Downloaded: 1 file(s) [attempted 1/8943 = 0%, 249 KB/s], Decompressed: 0
+2026-12-15T12:01:38.4073588Z Downloaded: 87 file(s) [attempted 87/8943 = 0%, 1051 KB/s], Decompressed: 3
+2026-12-15T12:01:38.5111073Z Downloaded: 173 file(s) [attempted 173/8943 = 1%, 2991 KB/s], Decompressed: 3
+2026-12-15T12:01:38.6105960Z Downloaded: 260 file(s) [attempted 260/8943 = 2%, 54 KB/s], Decompressed: 53
+2026-12-15T12:01:38.7110076Z Downloaded: 337 file(s) [attempted 337/8943 = 3%, 2117 KB/s], Decompressed: 53
+2026-12-15T12:01:38.8146485Z Downloaded: 408 file(s) [attempted 408/8943 = 4%, 320 KB/s], Decompressed: 53
+2026-12-15T12:01:38.9123854Z Downloaded: 497 file(s) [attempted 497/8943 = 5%, 1899 KB/s], Decompressed: 176
+2026-12-15T12:01:39.0337263Z Downloaded: 595 file(s) [attempted 595/8943 = 6%, 318 KB/s], Decompressed: 176
+2026-12-15T12:01:39.1350210Z Downloaded: 684 file(s) [attempted 684/8943 = 7%, 2410 KB/s], Decompressed: 176
+2026-12-15T12:01:39.2356469Z Downloaded: 768 file(s) [attempted 768/8943 = 8%, 2206 KB/s], Decompressed: 176
+2026-12-15T12:01:39.3430163Z Downloaded: 845 file(s) [attempted 845/8943 = 9%, 313 KB/s], Decompressed: 176
+2026-12-15T12:01:39.4462963Z Downloaded: 925 file(s) [attempted 925/8943 = 10%, 2066 KB/s], Decompressed: 176
+2026-12-15T12:01:39.5465237Z Downloaded: 1021 file(s) [attempted 1021/8943 = 11%, 533 KB/s], Decompressed: 176
+2026-12-15T12:01:39.6451260Z Downloaded: 1078 file(s) [attempted 1078/8943 = 12%, 256 KB/s], Decompressed: 176
+2026-12-15T12:01:39.7519717Z Downloaded: 1145 file(s) [attempted 1145/8943 = 12%, 128 KB/s], Decompressed: 176
+2026-12-15T12:01:39.8529001Z Downloaded: 1223 file(s) [attempted 1223/8943 = 13%, 928 KB/s], Decompressed: 488
+2026-12-15T12:01:39.9540096Z Downloaded: 1321 file(s) [attempted 1321/8943 = 14%, 220 KB/s], Decompressed: 488
+2026-12-15T12:01:40.0570244Z Downloaded: 1414 file(s) [attempted 1414/8943 = 15%, 185 KB/s], Decompressed: 488
+2026-12-15T12:01:40.1599886Z Downloaded: 1519 file(s) [attempted 1519/8943 = 16%, 1706 KB/s], Decompressed: 488
+2026-12-15T12:01:40.2670195Z Downloaded: 1612 file(s) [attempted 1612/8943 = 18%, 230 KB/s], Decompressed: 488
+2026-12-15T12:01:40.3713666Z Downloaded: 1715 file(s) [attempted 1715/8943 = 19%, 784 KB/s], Decompressed: 488
+2026-12-15T12:01:40.4799806Z Downloaded: 1817 file(s) [attempted 1817/8943 = 20%, 1592 KB/s], Decompressed: 488
+2026-12-15T12:01:40.5834492Z Downloaded: 1917 file(s) [attempted 1917/8943 = 21%, 144 KB/s], Decompressed: 488
+2026-12-15T12:01:40.6849996Z Downloaded: 2013 file(s) [attempted 2013/8943 = 22%, 1131 KB/s], Decompressed: 488
+2026-12-15T12:01:40.7988381Z Downloaded: 2117 file(s) [attempted 2117/8943 = 23%, 1069 KB/s], Decompressed: 488
+2026-12-15T12:01:40.9129942Z Downloaded: 2217 file(s) [attempted 2217/8943 = 24%, 920 KB/s], Decompressed: 488
+2026-12-15T12:01:41.0253036Z Downloaded: 2306 file(s) [attempted 2306/8943 = 25%, 1637 KB/s], Decompressed: 488
+2026-12-15T12:01:41.1289481Z Downloaded: 2363 file(s) [attempted 2363/8943 = 26%, 651 KB/s], Decompressed: 488
+2026-12-15T12:01:41.2321553Z Downloaded: 2477 file(s) [attempted 2477/8943 = 27%, 251 KB/s], Decompressed: 488
+2026-12-15T12:01:41.3305118Z Downloaded: 2611 file(s) [attempted 2611/8943 = 29%, 1974 KB/s], Decompressed: 488
+2026-12-15T12:01:41.4314363Z Downloaded: 2743 file(s) [attempted 2743/8943 = 30%, 620 KB/s], Decompressed: 488
+2026-12-15T12:01:41.5319697Z Downloaded: 2864 file(s) [attempted 2864/8943 = 32%, 1204 KB/s], Decompressed: 488
+2026-12-15T12:01:41.6304643Z Downloaded: 3014 file(s) [attempted 3014/8943 = 33%, 1251 KB/s], Decompressed: 488
+2026-12-15T12:01:41.7341389Z Downloaded: 3141 file(s) [attempted 3141/8943 = 35%, 320 KB/s], Decompressed: 488
+2026-12-15T12:01:41.8339805Z Downloaded: 3228 file(s) [attempted 3228/8943 = 36%, 410 KB/s], Decompressed: 488
+2026-12-15T12:01:42.0489637Z Downloaded: 3382 file(s) [attempted 3382/8943 = 37%, 325 KB/s], Decompressed: 488
+2026-12-15T12:01:42.1574502Z Downloaded: 3391 file(s) [attempted 3391/8943 = 37%, 292 KB/s], Decompressed: 1199
+2026-12-15T12:01:42.2599870Z Downloaded: 3544 file(s) [attempted 3544/8943 = 39%, 270 KB/s], Decompressed: 1199
+2026-12-15T12:01:42.3652983Z Downloaded: 3628 file(s) [attempted 3628/8943 = 40%, 332 KB/s], Decompressed: 1199
+2026-12-15T12:01:42.4680123Z Downloaded: 3740 file(s) [attempted 3740/8943 = 41%, 130 KB/s], Decompressed: 1199
+2026-12-15T12:01:42.5759600Z Downloaded: 3860 file(s) [attempted 3860/8943 = 43%, 2722 KB/s], Decompressed: 1199
+2026-12-15T12:01:42.6759413Z Downloaded: 4006 file(s) [attempted 4006/8943 = 44%, 444 KB/s], Decompressed: 1199
+2026-12-15T12:01:42.7781048Z Downloaded: 4160 file(s) [attempted 4160/8943 = 46%, 1423 KB/s], Decompressed: 1199
+2026-12-15T12:01:42.8801113Z Downloaded: 4290 file(s) [attempted 4290/8943 = 47%, 6135 KB/s], Decompressed: 1199
+2026-12-15T12:01:42.9800609Z Downloaded: 4436 file(s) [attempted 4436/8943 = 49%, 990 KB/s], Decompressed: 1199
+2026-12-15T12:01:43.0804523Z Downloaded: 4561 file(s) [attempted 4561/8943 = 51%, 844 KB/s], Decompressed: 1199
+2026-12-15T12:01:43.1859864Z Downloaded: 4684 file(s) [attempted 4684/8943 = 52%, 581 KB/s], Decompressed: 1199
+2026-12-15T12:01:43.2920072Z Downloaded: 4807 file(s) [attempted 4807/8943 = 53%, 3182 KB/s], Decompressed: 1199
+2026-12-15T12:01:43.3969060Z Downloaded: 4866 file(s) [attempted 4866/8943 = 54%, 211 KB/s], Decompressed: 1199
+2026-12-15T12:01:43.4941661Z Downloaded: 4984 file(s) [attempted 4984/8943 = 55%, 1140 KB/s], Decompressed: 1199
+2026-12-15T12:01:43.6256654Z Downloaded: 5098 file(s) [attempted 5098/8943 = 57%, 971 KB/s], Decompressed: 1199
+2026-12-15T12:01:43.7268990Z Downloaded: 5171 file(s) [attempted 5171/8943 = 57%, 217 KB/s], Decompressed: 1199
+2026-12-15T12:01:43.8281631Z Downloaded: 5309 file(s) [attempted 5309/8943 = 59%, 453 KB/s], Decompressed: 1199
+2026-12-15T12:01:43.9289860Z Downloaded: 5423 file(s) [attempted 5423/8943 = 60%, 205 KB/s], Decompressed: 1199
+2026-12-15T12:01:44.0302673Z Downloaded: 5555 file(s) [attempted 5555/8943 = 62%, 898 KB/s], Decompressed: 1199
+2026-12-15T12:01:44.1389627Z Downloaded: 5673 file(s) [attempted 5673/8943 = 63%, 580 KB/s], Decompressed: 1199
+2026-12-15T12:01:44.2370981Z Downloaded: 5826 file(s) [attempted 5826/8943 = 65%, 886 KB/s], Decompressed: 1199
+2026-12-15T12:01:44.3502221Z Downloaded: 5974 file(s) [attempted 5974/8943 = 66%, 153 KB/s], Decompressed: 1199
+2026-12-15T12:01:44.4530459Z Downloaded: 6092 file(s) [attempted 6092/8943 = 68%, 300 KB/s], Decompressed: 1199
+2026-12-15T12:01:44.5519646Z Downloaded: 6183 file(s) [attempted 6183/8943 = 69%, 731 KB/s], Decompressed: 1199
+2026-12-15T12:01:44.6510873Z Downloaded: 6320 file(s) [attempted 6320/8943 = 70%, 5614 KB/s], Decompressed: 1199
+2026-12-15T12:01:44.7607955Z Downloaded: 6459 file(s) [attempted 6459/8943 = 72%, 812 KB/s], Decompressed: 1199
+2026-12-15T12:01:44.8652462Z Downloaded: 6574 file(s) [attempted 6574/8943 = 73%, 1291 KB/s], Decompressed: 1199
+2026-12-15T12:01:44.9666506Z Downloaded: 6729 file(s) [attempted 6729/8943 = 75%, 3021 KB/s], Decompressed: 1199
+2026-12-15T12:01:45.0730064Z Downloaded: 6877 file(s) [attempted 6877/8943 = 76%, 1514 KB/s], Decompressed: 1199
+2026-12-15T12:01:45.1732492Z Downloaded: 7013 file(s) [attempted 7013/8943 = 78%, 321 KB/s], Decompressed: 1199
+2026-12-15T12:01:45.2773298Z Downloaded: 7159 file(s) [attempted 7159/8943 = 80%, 3852 KB/s], Decompressed: 1199
+2026-12-15T12:01:45.3780118Z Downloaded: 7295 file(s) [attempted 7295/8943 = 81%, 522 KB/s], Decompressed: 1199
+2026-12-15T12:01:45.4818628Z Downloaded: 7396 file(s) [attempted 7396/8943 = 82%, 674 KB/s], Decompressed: 1199
+2026-12-15T12:01:45.5803898Z Downloaded: 7493 file(s) [attempted 7493/8943 = 83%, 1592 KB/s], Decompressed: 1199
+2026-12-15T12:01:45.6816840Z Downloaded: 7628 file(s) [attempted 7628/8943 = 85%, 378 KB/s], Decompressed: 1199
+2026-12-15T12:01:45.7881690Z Downloaded: 7744 file(s) [attempted 7744/8943 = 86%, 1192 KB/s], Decompressed: 1199
+2026-12-15T12:01:45.8883809Z Downloaded: 7828 file(s) [attempted 7828/8943 = 87%, 6657 KB/s], Decompressed: 1199
+2026-12-15T12:01:45.9939763Z Downloaded: 7948 file(s) [attempted 7948/8943 = 88%, 1724 KB/s], Decompressed: 1199
+2026-12-15T12:01:46.0955981Z Downloaded: 8074 file(s) [attempted 8074/8943 = 90%, 4392 KB/s], Decompressed: 1199
+2026-12-15T12:01:46.2009471Z Downloaded: 8185 file(s) [attempted 8185/8943 = 91%, 1475 KB/s], Decompressed: 1199
+2026-12-15T12:01:46.3038735Z Downloaded: 8317 file(s) [attempted 8317/8943 = 93%, 176 KB/s], Decompressed: 1199
+2026-12-15T12:01:46.4174928Z Downloaded: 8449 file(s) [attempted 8449/8943 = 94%, 2299 KB/s], Decompressed: 1199
+2026-12-15T12:01:46.5412092Z Downloaded: 8567 file(s) [attempted 8567/8943 = 95%, 977 KB/s], Decompressed: 1199
+2026-12-15T12:01:46.6422731Z Downloaded: 8661 file(s) [attempted 8661/8943 = 96%, 2183 KB/s], Decompressed: 1199
+2026-12-15T12:01:46.7415692Z Downloaded: 8770 file(s) [attempted 8770/8943 = 98%, 3025 KB/s], Decompressed: 1199
+2026-12-15T12:01:46.8119755Z Downloaded: 8870 file(s) [attempted 8870/8943 = 99%, 197 KB/s], Decompressed: 1199
+2026-12-15T12:01:46.8148385Z Downloaded: 8943 file(s) [attempted 8943/8943 = 100%, 197 KB/s], Decompressed: 1199
+2026-12-15T12:02:16.9708222Z Decompressed 8943 file(s)
+2026-12-15T12:02:16.9709202Z Already decompressed 8943 file(s)
+2026-12-15T12:02:17.0413549Z ##[group]Run set -o pipefail
+2026-12-15T12:02:17.0413986Z [36;1mset -o pipefail[0m
+2026-12-15T12:02:17.0414504Z [36;1m/usr/bin/time -v lake build MCycles.Join3 MCycles.Join4 Collatz.MCycleSteps3 2>&1 | tail -600[0m
+2026-12-15T12:02:17.0436643Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:02:17.0437010Z env:
+2026-12-15T12:02:17.0437414Z   LEAN_NAT_MAX_SIZE: 2147483648
+2026-12-15T12:02:17.0437828Z ##[endgroup]
+2026-12-15T12:03:52.7007823Z ✔ [3511/3543] Built Collatz.Defs (2.2s)
+2026-12-15T12:03:52.7009016Z ✔ [3512/3543] Built Collatz.TwoRiseCheck (2.9s)
+2026-12-15T12:03:52.7009778Z ✔ [3513/3543] Built Collatz.FareyCertificate (3.9s)
+2026-12-15T12:03:52.7010605Z ⚠ [3514/3543] Built Collatz.CycleWindows (4.4s)
+2026-12-15T12:03:52.7011508Z warning: Collatz/CycleWindows.lean:85:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7012623Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7013769Z ```
+2026-12-15T12:03:52.7014136Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7014825Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7015290Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7015683Z ```
+2026-12-15T12:03:52.7016122Z ✔ [3515/3543] Built Collatz.LogTwoThreeBounds (6.2s)
+2026-12-15T12:03:52.7016612Z ⚠ [3516/3543] Built Collatz.RotationBound (7.3s)
+2026-12-15T12:03:52.7017208Z warning: Collatz/RotationBound.lean:77:32: Unused tactic linter: `ring` does nothing
+2026-12-15T12:03:52.7017554Z 
+2026-12-15T12:03:52.7017831Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-15T12:03:52.7018650Z warning: Collatz/RotationBound.lean:77:32: this tactic is never executed
+2026-12-15T12:03:52.7019019Z 
+2026-12-15T12:03:52.7019264Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-15T12:03:52.7019909Z warning: Collatz/RotationBound.lean:62:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-15T12:03:52.7020331Z 
+2026-12-15T12:03:52.7020594Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-15T12:03:52.7021262Z warning: Collatz/RotationBound.lean:270:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-15T12:03:52.7021622Z 
+2026-12-15T12:03:52.7021910Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-15T12:03:52.7022481Z ✔ [3518/3543] Built Collatz.InverseTree (3.5s)
+2026-12-15T12:03:52.7022960Z ✔ [3519/3543] Built Collatz.ParityVector (2.6s)
+2026-12-15T12:03:52.7023420Z ✔ [3520/3543] Built Collatz.Checker (1.8s)
+2026-12-15T12:03:52.7023841Z ✔ [3521/3543] Built Collatz.Cycles (3.3s)
+2026-12-15T12:03:52.7024581Z ⚠ [3522/3543] Built Collatz.ThreeRiseCheck (5.2s)
+2026-12-15T12:03:52.7025156Z warning: Collatz/ThreeRiseCheck.lean:532:2: Unused tactic linter: `push_cast` does nothing
+2026-12-15T12:03:52.7025544Z 
+2026-12-15T12:03:52.7025837Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-15T12:03:52.7026470Z warning: Collatz/ThreeRiseCheck.lean:537:53: Variable name `hl0` is not explicitly referenced.
+2026-12-15T12:03:52.7026828Z 
+2026-12-15T12:03:52.7027299Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-15T12:03:52.7027916Z   [apply] _hl0
+2026-12-15T12:03:52.7028388Z 
+2026-12-15T12:03:52.7028632Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-15T12:03:52.7029203Z ✔ [3523/3543] Built Collatz.Steiner (5.1s)
+2026-12-15T12:03:52.7029665Z ✔ [3524/3543] Built Collatz.Records (1.6s)
+2026-12-15T12:03:52.7030086Z ✔ [3525/3543] Built Collatz.ThreeRiseSplit (1.3s)
+2026-12-15T12:03:52.7030516Z ✔ [3526/3543] Built Collatz.Reductions (1.4s)
+2026-12-15T12:03:52.7030985Z ⚠ [3527/3543] Built Collatz.SharpCycleBound (5.7s)
+2026-12-15T12:03:52.7031687Z warning: Collatz/SharpCycleBound.lean:208:23: Unused tactic linter: `ring` does nothing
+2026-12-15T12:03:52.7032042Z 
+2026-12-15T12:03:52.7032288Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-15T12:03:52.7032844Z warning: Collatz/SharpCycleBound.lean:208:23: this tactic is never executed
+2026-12-15T12:03:52.7033180Z 
+2026-12-15T12:03:52.7033659Z Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+2026-12-15T12:03:52.7034265Z ⚠ [3528/3543] Built MCycles.Join3 (13s)
+2026-12-15T12:03:52.7034750Z warning: MCycles/Join3.lean:194:44: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-15T12:03:52.7035074Z 
+2026-12-15T12:03:52.7035258Z Hint: Replace the deprecated name:
+2026-12-15T12:03:52.7035965Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-15T12:03:52.7036470Z warning: MCycles/Join3.lean:203:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-15T12:03:52.7036841Z 
+2026-12-15T12:03:52.7036986Z Hint: Replace the deprecated name:
+2026-12-15T12:03:52.7037411Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-15T12:03:52.7037927Z warning: MCycles/Join3.lean:219:44: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-15T12:03:52.7038502Z 
+2026-12-15T12:03:52.7038677Z Hint: Replace the deprecated name:
+2026-12-15T12:03:52.7039083Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-15T12:03:52.7039613Z warning: MCycles/Join3.lean:223:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-15T12:03:52.7039979Z 
+2026-12-15T12:03:52.7040110Z Hint: Replace the deprecated name:
+2026-12-15T12:03:52.7040486Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-15T12:03:52.7040958Z ✔ [3529/3543] Built Collatz.HarmonicResidue (6.0s)
+2026-12-15T12:03:52.7041412Z ⚠ [3530/3543] Built Collatz.HercherLocal (7.1s)
+2026-12-15T12:03:52.7042071Z warning: Collatz/HercherLocal.lean:180:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7042746Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7043228Z ```
+2026-12-15T12:03:52.7043566Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7043965Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7044413Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7044812Z ```
+2026-12-15T12:03:52.7045154Z ⚠ [3531/3543] Built MCycles.Join4 (3.6s)
+2026-12-15T12:03:52.7045644Z warning: MCycles/Join4.lean:65:53: This simp argument is unused:
+2026-12-15T12:03:52.7046090Z   lget_nil
+2026-12-15T12:03:52.7046375Z 
+2026-12-15T12:03:52.7046570Z Hint: Omit it from the simp argument list.
+2026-12-15T12:03:52.7046957Z   [apply] simp
+2026-12-15T12:03:52.7047150Z 
+2026-12-15T12:03:52.7047384Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-15T12:03:52.7048346Z warning: MCycles/Join4.lean:118:70: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-15T12:03:52.7048738Z 
+2026-12-15T12:03:52.7048914Z Hint: Replace the deprecated name:
+2026-12-15T12:03:52.7049369Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-15T12:03:52.7049891Z warning: MCycles/Join4.lean:124:70: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-15T12:03:52.7050247Z 
+2026-12-15T12:03:52.7050428Z Hint: Replace the deprecated name:
+2026-12-15T12:03:52.7050871Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-15T12:03:52.7051390Z warning: MCycles/Join4.lean:208:37: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-15T12:03:52.7051806Z 
+2026-12-15T12:03:52.7051930Z Hint: Replace the deprecated name:
+2026-12-15T12:03:52.7052423Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-15T12:03:52.7052851Z warning: MCycles/Join4.lean:634:37: This simp argument is unused:
+2026-12-15T12:03:52.7053310Z   Nat.sub_eq
+2026-12-15T12:03:52.7053502Z 
+2026-12-15T12:03:52.7053707Z Hint: Omit it from the simp argument list.
+2026-12-15T12:03:52.7054216Z   [apply] simp only [Nat.add_eq, Nat.mul_eq, mod_eq', pow_eq'] at hw hW hi hc0
+2026-12-15T12:03:52.7054638Z 
+2026-12-15T12:03:52.7054998Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-15T12:03:52.7055538Z ✔ [3532/3543] Built Collatz.Terras (43s)
+2026-12-15T12:03:52.7056006Z ✔ [3533/3543] Built Collatz.Statements (1.3s)
+2026-12-15T12:03:52.7056579Z ✔ [3534/3543] Built Collatz.HercherBootstrap (2.7s)
+2026-12-15T12:03:52.7057058Z ⚠ [3535/3543] Built Collatz.HercherMinima (3.2s)
+2026-12-15T12:03:52.7057718Z warning: Collatz/HercherMinima.lean:39:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7058930Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7059448Z ```
+2026-12-15T12:03:52.7059802Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7060193Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7060781Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7061172Z ```
+2026-12-15T12:03:52.7061678Z warning: Collatz/HercherMinima.lean:78:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7062458Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7062988Z ```
+2026-12-15T12:03:52.7063372Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7063779Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7064310Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7064740Z ```
+2026-12-15T12:03:52.7065225Z warning: Collatz/HercherMinima.lean:278:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-15T12:03:52.7065659Z 
+2026-12-15T12:03:52.7065814Z Hint: Replace the deprecated name:
+2026-12-15T12:03:52.7066252Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-15T12:03:52.7066759Z warning: Collatz/HercherMinima.lean:283:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-15T12:03:52.7067230Z 
+2026-12-15T12:03:52.7067426Z Hint: Replace the deprecated name:
+2026-12-15T12:03:52.7067853Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-15T12:03:52.7068504Z ⚠ [3536/3543] Built Collatz.HercherWindow (2.8s)
+2026-12-15T12:03:52.7069082Z warning: Collatz/HercherWindow.lean:236:34: Variable name `hx` is not explicitly referenced.
+2026-12-15T12:03:52.7069496Z 
+2026-12-15T12:03:52.7069918Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-15T12:03:52.7070660Z   [apply] _hx
+2026-12-15T12:03:52.7070864Z 
+2026-12-15T12:03:52.7071114Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-15T12:03:52.7071830Z warning: Collatz/HercherWindow.lean:236:60: Variable name `hcyc` is not explicitly referenced.
+2026-12-15T12:03:52.7072210Z 
+2026-12-15T12:03:52.7072671Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-15T12:03:52.7073437Z   [apply] _hcyc
+2026-12-15T12:03:52.7073706Z 
+2026-12-15T12:03:52.7073959Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-15T12:03:52.7074542Z ⚠ [3537/3543] Built Collatz.HercherVertex (3.9s)
+2026-12-15T12:03:52.7075149Z warning: Collatz/HercherVertex.lean:219:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7075922Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7076426Z ```
+2026-12-15T12:03:52.7076808Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7077218Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7078442Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7078950Z ```
+2026-12-15T12:03:52.7079478Z warning: Collatz/HercherVertex.lean:313:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7080232Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7080724Z ```
+2026-12-15T12:03:52.7081073Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7081588Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7082062Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7082453Z ```
+2026-12-15T12:03:52.7083222Z ⚠ [3538/3543] Built Collatz.HercherChain91 (4.9s)
+2026-12-15T12:03:52.7083819Z warning: Collatz/HercherChain91.lean:244:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7084553Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7085073Z ```
+2026-12-15T12:03:52.7085439Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7085834Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7086264Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7086683Z ```
+2026-12-15T12:03:52.7087104Z ⚠ [3539/3543] Built Collatz.HercherNo91 (4.7s)
+2026-12-15T12:03:52.7087680Z warning: Collatz/HercherNo91.lean:126:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7088525Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7089014Z ```
+2026-12-15T12:03:52.7089345Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7089814Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7090252Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7090642Z ```
+2026-12-15T12:03:52.7091021Z ⚠ [3540/3543] Built Collatz.HercherRhin (5.1s)
+2026-12-15T12:03:52.7091615Z warning: Collatz/HercherRhin.lean:46:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7092322Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7092814Z ```
+2026-12-15T12:03:52.7093161Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7093561Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7094067Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7094463Z ```
+2026-12-15T12:03:52.7094816Z ⚠ [3541/3543] Built Collatz.HercherAll (12s)
+2026-12-15T12:03:52.7095412Z warning: Collatz/HercherAll.lean:36:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7096086Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7096574Z ```
+2026-12-15T12:03:52.7096917Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7097312Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7097815Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7098433Z ```
+2026-12-15T12:03:52.7098900Z warning: Collatz/HercherAll.lean:164:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+2026-12-15T12:03:52.7099459Z 
+2026-12-15T12:03:52.7099639Z Hint: Replace the deprecated name:
+2026-12-15T12:03:52.7100087Z   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+2026-12-15T12:03:52.7100633Z warning: Collatz/HercherAll.lean:166:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+2026-12-15T12:03:52.7101048Z 
+2026-12-15T12:03:52.7101192Z Hint: Replace the deprecated name:
+2026-12-15T12:03:52.7101595Z   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+2026-12-15T12:03:52.7102239Z warning: Collatz/HercherAll.lean:190:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7102914Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7103451Z ```
+2026-12-15T12:03:52.7103756Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7104134Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7104640Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7105012Z ```
+2026-12-15T12:03:52.7105504Z warning: Collatz/HercherAll.lean:930:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7106266Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7106753Z ```
+2026-12-15T12:03:52.7107215Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7107607Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7108359Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7108769Z ```
+2026-12-15T12:03:52.7109298Z warning: Collatz/HercherAll.lean:938:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+2026-12-15T12:03:52.7110008Z If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+2026-12-15T12:03:52.7110522Z ```
+2026-12-15T12:03:52.7110863Z open Lean.Parser.Tactic in
+2026-12-15T12:03:52.7111273Z macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+2026-12-15T12:03:52.7111745Z   `(tactic| push $cfg:optConfig Not $[$loc]?)
+2026-12-15T12:03:52.7112131Z ```
+2026-12-15T12:03:52.7112526Z ⚠ [3542/3543] Built Collatz.MCycleSteps (3.8s)
+2026-12-15T12:03:52.7113057Z warning: Collatz/MCycleSteps.lean:107:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-15T12:03:52.7113496Z 
+2026-12-15T12:03:52.7113761Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-15T12:03:52.7114436Z ⚠ [3543/3543] Built Collatz.MCycleSteps3 (2.6s)
+2026-12-15T12:03:52.7115011Z warning: Collatz/MCycleSteps3.lean:94:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-15T12:03:52.7115413Z 
+2026-12-15T12:03:52.7115665Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-15T12:03:52.7116170Z Build completed successfully (3543 jobs).
+2026-12-15T12:03:52.7116778Z 	Command being timed: "lake build MCycles.Join3 MCycles.Join4 Collatz.MCycleSteps3"
+2026-12-15T12:03:52.7117333Z 	User time (seconds): 183.90
+2026-12-15T12:03:52.7117714Z 	System time (seconds): 18.37
+2026-12-15T12:03:52.7118296Z 	Percent of CPU this job got: 211%
+2026-12-15T12:03:52.7118741Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:35.64
+2026-12-15T12:03:52.7119210Z 	Average shared text size (kbytes): 0
+2026-12-15T12:03:52.7119622Z 	Average unshared data size (kbytes): 0
+2026-12-15T12:03:52.7120036Z 	Average stack size (kbytes): 0
+2026-12-15T12:03:52.7120398Z 	Average total size (kbytes): 0
+2026-12-15T12:03:52.7120773Z 	Maximum resident set size (kbytes): 6166292
+2026-12-15T12:03:52.7121217Z 	Average resident set size (kbytes): 0
+2026-12-15T12:03:52.7121617Z 	Major (requiring I/O) page faults: 95
+2026-12-15T12:03:52.7122019Z 	Minor (reclaiming a frame) page faults: 2495703
+2026-12-15T12:03:52.7122430Z 	Voluntary context switches: 72938
+2026-12-15T12:03:52.7122791Z 	Involuntary context switches: 63208
+2026-12-15T12:03:52.7123158Z 	Swaps: 0
+2026-12-15T12:03:52.7123491Z 	File system inputs: 13736
+2026-12-15T12:03:52.7123819Z 	File system outputs: 179488
+2026-12-15T12:03:52.7124197Z 	Socket messages sent: 0
+2026-12-15T12:03:52.7124571Z 	Socket messages received: 0
+2026-12-15T12:03:52.7125046Z 	Signals delivered: 0
+2026-12-15T12:03:52.7125370Z 	Page size (bytes): 4096
+2026-12-15T12:03:52.7125682Z 	Exit status: 0
+2026-12-15T12:03:52.7222710Z ##[group]Run set -uo pipefail
+2026-12-15T12:03:52.7223208Z [36;1mset -uo pipefail[0m
+2026-12-15T12:03:52.7223593Z [36;1mshopt -s nullglob[0m
+2026-12-15T12:03:52.7223993Z [36;1mfor f in dev/*.lean; do[0m
+2026-12-15T12:03:52.7224963Z [36;1m  case "$f" in dev/CeilOK.lean|dev/SoundEff.lean) continue;; esac[0m
+2026-12-15T12:03:52.7225409Z [36;1m  echo "=== $f"[0m
+2026-12-15T12:03:52.7226282Z [36;1m  /usr/bin/time -v lake env lean "$f" 2>&1 | grep -vE '^\s+(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major|Percent|System time|User time)' | tail -60 || true[0m
+2026-12-15T12:03:52.7227088Z [36;1mdone[0m
+2026-12-15T12:03:52.7262722Z shell: /usr/bin/bash -e {0}
+2026-12-15T12:03:52.7263230Z env:
+2026-12-15T12:03:52.7263576Z   LEAN_NAT_MAX_SIZE: 2147483648
+2026-12-15T12:03:52.7263981Z ##[endgroup]
+2026-12-15T12:03:52.7309120Z === dev/GridTest.lean
+2026-12-15T12:03:55.3186660Z 	Command being timed: "lake env lean dev/GridTest.lean"
+2026-12-15T12:03:55.3187594Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.58
+2026-12-15T12:03:55.3188290Z 	Maximum resident set size (kbytes): 3836352
+2026-12-15T12:03:55.3192163Z === dev/SMJ46_0Import.lean
+2026-12-15T12:03:56.2899322Z attribute application took 0.00278ms
+2026-12-15T12:03:56.2900212Z typeclass inference of OfNat took 0.102ms
+2026-12-15T12:03:56.2900954Z typeclass inference of OfNat took 0.0107ms
+2026-12-15T12:03:56.2902181Z instantiate metavars took 0.00439ms
+2026-12-15T12:03:56.2902799Z instantiate metavars took 0.000466ms
+2026-12-15T12:03:56.2903427Z typeclass inference of Decidable took 0.196ms
+2026-12-15T12:03:56.2903869Z typeclass inference of Decidable took 0.00573ms
+2026-12-15T12:03:56.2904296Z type checking took 0.154ms
+2026-12-15T12:03:56.2904737Z tactic execution of Lean.Parser.Tactic.decide took 0.324ms
+2026-12-15T12:03:56.2905316Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0139ms
+2026-12-15T12:03:56.2906179Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0205ms
+2026-12-15T12:03:56.2906766Z instantiate metavars took 0.00123ms
+2026-12-15T12:03:56.2907264Z instantiate metavars took 0.000229ms
+2026-12-15T12:03:56.2907762Z instantiate metavars took 0.000161ms
+2026-12-15T12:03:56.2908440Z instantiate metavars took 0.000138ms
+2026-12-15T12:03:56.2908931Z instantiate metavars took 0.000134ms
+2026-12-15T12:03:56.2909423Z share common exprs took 0.0363ms
+2026-12-15T12:03:56.2909925Z fix level params took 0.0039ms
+2026-12-15T12:03:56.2910436Z let-to-have transformation took 0.00247ms
+2026-12-15T12:03:56.2910988Z type checking took 0.0798ms
+2026-12-15T12:03:56.2911468Z attribute application took 0.00319ms
+2026-12-15T12:03:56.2911992Z attribute application took 0.00112ms
+2026-12-15T12:03:56.2912539Z process pre-definitions took 0.0772ms
+2026-12-15T12:03:56.2913101Z 'SMJ46.imp_base' does not depend on any axioms
+2026-12-15T12:03:56.2913669Z cumulative profiling times:
+2026-12-15T12:03:56.2914128Z 	attribute application 0.0064ms
+2026-12-15T12:03:56.2914714Z 	fix level params 0.00369ms
+2026-12-15T12:03:56.2915231Z 	instantiate metavars 0.00586ms
+2026-12-15T12:03:56.2915804Z 	let-to-have transformation 0.00217ms
+2026-12-15T12:03:56.2916303Z 	process pre-definitions 0.0768ms
+2026-12-15T12:03:56.2916761Z 	share common exprs 0.036ms
+2026-12-15T12:03:56.2917281Z 	tactic execution 0.357ms
+2026-12-15T12:03:56.2917781Z 	type checking 0.233ms
+2026-12-15T12:03:56.2918373Z 	typeclass inference 0.313ms
+2026-12-15T12:03:56.2918912Z 	Command being timed: "lake env lean dev/SMJ46_0Import.lean"
+2026-12-15T12:03:56.2919523Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.96
+2026-12-15T12:03:56.2920090Z 	Maximum resident set size (kbytes): 846996
+2026-12-15T12:03:56.2920609Z === dev/SMJ46_1Gen.lean
+2026-12-15T12:03:58.0436594Z typeclass inference of OfNat took 0.0286ms
+2026-12-15T12:03:58.0437322Z instantiate metavars took 0.00386ms
+2026-12-15T12:03:58.0439055Z instantiate metavars took 0.000259ms
+2026-12-15T12:03:58.0439568Z typeclass inference of Decidable took 0.101ms
+2026-12-15T12:03:58.0440273Z typeclass inference of Decidable took 0.00436ms
+2026-12-15T12:03:58.0440906Z type checking took 54.3ms
+2026-12-15T12:03:58.0441615Z tactic execution of Lean.Parser.Tactic.decide took 0.233ms
+2026-12-15T12:03:58.0442728Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0181ms
+2026-12-15T12:03:58.0443399Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0179ms
+2026-12-15T12:03:58.0444213Z instantiate metavars took 0.00407ms
+2026-12-15T12:03:58.0444876Z instantiate metavars took 0.000274ms
+2026-12-15T12:03:58.0445462Z instantiate metavars took 0.000136ms
+2026-12-15T12:03:58.0446320Z instantiate metavars took 0.000164ms
+2026-12-15T12:03:58.0446817Z instantiate metavars took 0.000127ms
+2026-12-15T12:03:58.0447264Z share common exprs took 0.0184ms
+2026-12-15T12:03:58.0447793Z fix level params took 0.0074ms
+2026-12-15T12:03:58.0450717Z let-to-have transformation took 0.00463ms
+2026-12-15T12:03:58.0451301Z type checking took 0.0655ms
+2026-12-15T12:03:58.0451872Z attribute application took 0.0041ms
+2026-12-15T12:03:58.0452389Z attribute application took 0.00068ms
+2026-12-15T12:03:58.0452998Z process pre-definitions took 0.094ms
+2026-12-15T12:03:58.0453519Z 'SMJ46.gen_1000' depends on axioms: [propext]
+2026-12-15T12:03:58.0454098Z attribute application took 0.00274ms
+2026-12-15T12:03:58.0454657Z typeclass inference of OfNat took 0.178ms
+2026-12-15T12:03:58.0455223Z typeclass inference of OfNat took 0.0474ms
+2026-12-15T12:03:58.0455789Z typeclass inference of OfNat took 0.0302ms
+2026-12-15T12:03:58.0456325Z instantiate metavars took 0.00385ms
+2026-12-15T12:03:58.0456809Z instantiate metavars took 0.000215ms
+2026-12-15T12:03:58.0457439Z typeclass inference of Decidable took 0.107ms
+2026-12-15T12:03:58.0458213Z typeclass inference of Decidable took 0.00452ms
+2026-12-15T12:03:58.0458823Z type checking took 722ms
+2026-12-15T12:03:58.0459415Z tactic execution of Lean.Parser.Tactic.decide took 0.259ms
+2026-12-15T12:03:58.0460115Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0193ms
+2026-12-15T12:03:58.0460684Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0235ms
+2026-12-15T12:03:58.0461129Z instantiate metavars took 0.00486ms
+2026-12-15T12:03:58.0461494Z instantiate metavars took 0.00029ms
+2026-12-15T12:03:58.0461859Z instantiate metavars took 0.000165ms
+2026-12-15T12:03:58.0462243Z instantiate metavars took 0.00019ms
+2026-12-15T12:03:58.0462641Z instantiate metavars took 0.000132ms
+2026-12-15T12:03:58.0462998Z share common exprs took 0.0194ms
+2026-12-15T12:03:58.0463359Z fix level params took 0.00744ms
+2026-12-15T12:03:58.0463737Z let-to-have transformation took 0.005ms
+2026-12-15T12:03:58.0464137Z type checking took 0.0766ms
+2026-12-15T12:03:58.0464507Z attribute application took 0.00386ms
+2026-12-15T12:03:58.0464857Z attribute application took 0.00118ms
+2026-12-15T12:03:58.0465204Z process pre-definitions took 0.0994ms
+2026-12-15T12:03:58.0465636Z 'SMJ46.gen_10000' depends on axioms: [propext]
+2026-12-15T12:03:58.0466056Z cumulative profiling times:
+2026-12-15T12:03:58.0466467Z 	attribute application 0.0198ms
+2026-12-15T12:03:58.0466818Z 	fix level params 0.0191ms
+2026-12-15T12:03:58.0467125Z 	instantiate metavars 0.0239ms
+2026-12-15T12:03:58.0467966Z 	let-to-have transformation 0.0121ms
+2026-12-15T12:03:58.0468707Z 	process pre-definitions 0.263ms
+2026-12-15T12:03:58.0469065Z 	share common exprs 0.0526ms
+2026-12-15T12:03:58.0469419Z 	tactic execution 0.871ms
+2026-12-15T12:03:58.0469749Z 	type checking 782ms
+2026-12-15T12:03:58.0470087Z 	typeclass inference 0.981ms
+2026-12-15T12:03:58.0470541Z 	Command being timed: "lake env lean dev/SMJ46_1Gen.lean"
+2026-12-15T12:03:58.0470991Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.75
+2026-12-15T12:03:58.0471414Z 	Maximum resident set size (kbytes): 846904
+2026-12-15T12:03:58.0471807Z === dev/SMJ46_2Sort.lean
+2026-12-15T12:04:11.0729291Z instantiate metavars took 0.000234ms
+2026-12-15T12:04:11.0730901Z typeclass inference of Decidable took 0.112ms
+2026-12-15T12:04:11.0731871Z typeclass inference of Decidable took 0.00488ms
+2026-12-15T12:04:11.0732497Z type checking took 718ms
+2026-12-15T12:04:11.0733391Z tactic execution of Lean.Parser.Tactic.decide took 0.262ms
+2026-12-15T12:04:11.0734177Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0198ms
+2026-12-15T12:04:11.0734918Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0229ms
+2026-12-15T12:04:11.0735496Z instantiate metavars took 0.00481ms
+2026-12-15T12:04:11.0736027Z instantiate metavars took 0.000262ms
+2026-12-15T12:04:11.0736560Z instantiate metavars took 0.000145ms
+2026-12-15T12:04:11.0737021Z instantiate metavars took 0.000135ms
+2026-12-15T12:04:11.0737479Z instantiate metavars took 0.000127ms
+2026-12-15T12:04:11.0737914Z share common exprs took 0.0239ms
+2026-12-15T12:04:11.0738578Z fix level params took 0.00776ms
+2026-12-15T12:04:11.0739103Z let-to-have transformation took 0.0166ms
+2026-12-15T12:04:11.0739592Z type checking took 0.0848ms
+2026-12-15T12:04:11.0740057Z attribute application took 0.00377ms
+2026-12-15T12:04:11.0740558Z attribute application took 0.00082ms
+2026-12-15T12:04:11.0741088Z process pre-definitions took 0.097ms
+2026-12-15T12:04:11.0741635Z 'SMJ46.sort_1000' depends on axioms: [propext]
+2026-12-15T12:04:11.0742121Z attribute application took 0.00286ms
+2026-12-15T12:04:11.0742639Z typeclass inference of OfNat took 0.133ms
+2026-12-15T12:04:11.0743166Z typeclass inference of OfNat took 0.052ms
+2026-12-15T12:04:11.0743727Z typeclass inference of OfNat took 0.00474ms
+2026-12-15T12:04:11.0744328Z typeclass inference of OfNat took 0.0434ms
+2026-12-15T12:04:11.0744895Z typeclass inference of OfNat took 0.03ms
+2026-12-15T12:04:11.0745445Z instantiate metavars took 0.00539ms
+2026-12-15T12:04:11.0745963Z instantiate metavars took 0.000274ms
+2026-12-15T12:04:11.0746571Z typeclass inference of Decidable took 0.119ms
+2026-12-15T12:04:11.0747234Z typeclass inference of Decidable took 0.00458ms
+2026-12-15T12:04:11.0747836Z type checking took 11.2s
+2026-12-15T12:04:11.0767752Z tactic execution of Lean.Parser.Tactic.decide took 0.266ms
+2026-12-15T12:04:11.0768723Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0197ms
+2026-12-15T12:04:11.0769524Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0216ms
+2026-12-15T12:04:11.0770264Z instantiate metavars took 0.00443ms
+2026-12-15T12:04:11.0770769Z instantiate metavars took 0.000232ms
+2026-12-15T12:04:11.0771347Z instantiate metavars took 0.000148ms
+2026-12-15T12:04:11.0771861Z instantiate metavars took 0.000176ms
+2026-12-15T12:04:11.0772358Z instantiate metavars took 0.000126ms
+2026-12-15T12:04:11.0772974Z share common exprs took 0.0215ms
+2026-12-15T12:04:11.0773476Z fix level params took 0.00773ms
+2026-12-15T12:04:11.0773997Z let-to-have transformation took 0.00484ms
+2026-12-15T12:04:11.0774573Z type checking took 0.087ms
+2026-12-15T12:04:11.0775066Z attribute application took 0.00375ms
+2026-12-15T12:04:11.0775672Z attribute application took 0.00105ms
+2026-12-15T12:04:11.0776204Z process pre-definitions took 0.0983ms
+2026-12-15T12:04:11.0776838Z 'SMJ46.sort_10000' depends on axioms: [propext]
+2026-12-15T12:04:11.0777434Z cumulative profiling times:
+2026-12-15T12:04:11.0777927Z 	attribute application 0.0323ms
+2026-12-15T12:04:11.0779242Z 	fix level params 0.0361ms
+2026-12-15T12:04:11.0779733Z 	instantiate metavars 0.0475ms
+2026-12-15T12:04:11.0780214Z 	let-to-have transformation 0.035ms
+2026-12-15T12:04:11.0780790Z 	process pre-definitions 0.466ms
+2026-12-15T12:04:11.0781297Z 	share common exprs 0.103ms
+2026-12-15T12:04:11.0781821Z 	tactic execution 1.58ms
+2026-12-15T12:04:11.0782367Z 	type checking 12s
+2026-12-15T12:04:11.0782806Z 	typeclass inference 1.89ms
+2026-12-15T12:04:11.0783430Z 	Command being timed: "lake env lean dev/SMJ46_2Sort.lean"
+2026-12-15T12:04:11.0784124Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:13.02
+2026-12-15T12:04:11.0784793Z 	Maximum resident set size (kbytes): 2190408
+2026-12-15T12:04:11.0785683Z === dev/SMJ46_3Merge.lean
+2026-12-15T12:04:12.9008631Z typeclass inference of Decidable took 0.00438ms
+2026-12-15T12:04:12.9010242Z type checking took 71.4ms
+2026-12-15T12:04:12.9011112Z tactic execution of Lean.Parser.Tactic.decide took 0.254ms
+2026-12-15T12:04:12.9011781Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0207ms
+2026-12-15T12:04:12.9012512Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0224ms
+2026-12-15T12:04:12.9013158Z instantiate metavars took 0.0044ms
+2026-12-15T12:04:12.9013628Z instantiate metavars took 0.000282ms
+2026-12-15T12:04:12.9014306Z instantiate metavars took 0.000156ms
+2026-12-15T12:04:12.9015055Z instantiate metavars took 0.000196ms
+2026-12-15T12:04:12.9015612Z instantiate metavars took 0.00014ms
+2026-12-15T12:04:12.9016154Z share common exprs took 0.0243ms
+2026-12-15T12:04:12.9017251Z fix level params took 0.00873ms
+2026-12-15T12:04:12.9018005Z let-to-have transformation took 0.00597ms
+2026-12-15T12:04:12.9019145Z type checking took 0.0752ms
+2026-12-15T12:04:12.9019920Z attribute application took 0.0042ms
+2026-12-15T12:04:12.9020562Z attribute application took 0.000718ms
+2026-12-15T12:04:12.9021235Z process pre-definitions took 0.0997ms
+2026-12-15T12:04:12.9021943Z 'SMJ46.merge_1000' does not depend on any axioms
+2026-12-15T12:04:12.9022663Z attribute application took 0.00288ms
+2026-12-15T12:04:12.9023413Z typeclass inference of OfNat took 0.144ms
+2026-12-15T12:04:12.9024120Z typeclass inference of OfNat took 0.0429ms
+2026-12-15T12:04:12.9024838Z typeclass inference of OfNat took 0.0554ms
+2026-12-15T12:04:12.9025555Z typeclass inference of OfNat took 0.0325ms
+2026-12-15T12:04:12.9026251Z typeclass inference of OfNat took 0.00341ms
+2026-12-15T12:04:12.9026937Z typeclass inference of OfNat took 0.0322ms
+2026-12-15T12:04:12.9027680Z typeclass inference of OfNat took 0.0249ms
+2026-12-15T12:04:12.9028627Z instantiate metavars took 0.00595ms
+2026-12-15T12:04:12.9029283Z instantiate metavars took 0.000227ms
+2026-12-15T12:04:12.9030005Z typeclass inference of Decidable took 0.121ms
+2026-12-15T12:04:12.9030789Z typeclass inference of Decidable took 0.00481ms
+2026-12-15T12:04:12.9031552Z type checking took 767ms
+2026-12-15T12:04:12.9032315Z tactic execution of Lean.Parser.Tactic.decide took 0.268ms
+2026-12-15T12:04:12.9033123Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0188ms
+2026-12-15T12:04:12.9033857Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0226ms
+2026-12-15T12:04:12.9034436Z instantiate metavars took 0.00448ms
+2026-12-15T12:04:12.9034959Z instantiate metavars took 0.000407ms
+2026-12-15T12:04:12.9035444Z instantiate metavars took 0.000135ms
+2026-12-15T12:04:12.9036142Z instantiate metavars took 0.000154ms
+2026-12-15T12:04:12.9036980Z instantiate metavars took 0.000127ms
+2026-12-15T12:04:12.9037584Z share common exprs took 0.0234ms
+2026-12-15T12:04:12.9038229Z fix level params took 0.00804ms
+2026-12-15T12:04:12.9038746Z let-to-have transformation took 0.00542ms
+2026-12-15T12:04:12.9039313Z type checking took 0.0819ms
+2026-12-15T12:04:12.9039795Z attribute application took 0.0034ms
+2026-12-15T12:04:12.9040310Z attribute application took 0.000712ms
+2026-12-15T12:04:12.9040855Z process pre-definitions took 0.0951ms
+2026-12-15T12:04:12.9041283Z 'SMJ46.merge_10000' does not depend on any axioms
+2026-12-15T12:04:12.9041687Z cumulative profiling times:
+2026-12-15T12:04:12.9042025Z 	attribute application 0.0247ms
+2026-12-15T12:04:12.9042380Z 	fix level params 0.0281ms
+2026-12-15T12:04:12.9042744Z 	instantiate metavars 0.0381ms
+2026-12-15T12:04:12.9043089Z 	let-to-have transformation 0.0189ms
+2026-12-15T12:04:12.9043451Z 	process pre-definitions 0.348ms
+2026-12-15T12:04:12.9043811Z 	share common exprs 0.0885ms
+2026-12-15T12:04:12.9044179Z 	tactic execution 1.16ms
+2026-12-15T12:04:12.9044525Z 	type checking 855ms
+2026-12-15T12:04:12.9044872Z 	typeclass inference 1.61ms
+2026-12-15T12:04:12.9045250Z 	Command being timed: "lake env lean dev/SMJ46_3Merge.lean"
+2026-12-15T12:04:12.9045701Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.82
+2026-12-15T12:04:12.9046399Z 	Maximum resident set size (kbytes): 846752
+2026-12-15T12:04:12.9046795Z === dev/SMJ46_4Valid106.lean
+2026-12-15T12:04:14.2738945Z instantiate metavars took 0.000252ms
+2026-12-15T12:04:14.2740060Z typeclass inference of Decidable took 0.122ms
+2026-12-15T12:04:14.2740791Z typeclass inference of Decidable took 0.005ms
+2026-12-15T12:04:14.2741538Z type checking took 24.5ms
+2026-12-15T12:04:14.2742729Z tactic execution of Lean.Parser.Tactic.decide took 0.247ms
+2026-12-15T12:04:14.2743770Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0164ms
+2026-12-15T12:04:14.2744835Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0216ms
+2026-12-15T12:04:14.2745678Z instantiate metavars took 0.00331ms
+2026-12-15T12:04:14.2746479Z instantiate metavars took 0.000241ms
+2026-12-15T12:04:14.2747041Z instantiate metavars took 0.000133ms
+2026-12-15T12:04:14.2747663Z instantiate metavars took 0.000174ms
+2026-12-15T12:04:14.2748596Z instantiate metavars took 0.000121ms
+2026-12-15T12:04:14.2749181Z share common exprs took 0.0179ms
+2026-12-15T12:04:14.2749726Z fix level params took 0.0065ms
+2026-12-15T12:04:14.2750252Z let-to-have transformation took 0.00446ms
+2026-12-15T12:04:14.2750836Z type checking took 0.0651ms
+2026-12-15T12:04:14.2751327Z attribute application took 0.00362ms
+2026-12-15T12:04:14.2751849Z attribute application took 0.000656ms
+2026-12-15T12:04:14.2752362Z process pre-definitions took 0.0831ms
+2026-12-15T12:04:14.2752908Z 'SMJ46.vP_106_W845_neg' depends on axioms: [propext]
+2026-12-15T12:04:14.2753485Z attribute application took 0.0027ms
+2026-12-15T12:04:14.2754017Z typeclass inference of OfNat took 0.148ms
+2026-12-15T12:04:14.2754689Z typeclass inference of OfNat took 0.0398ms
+2026-12-15T12:04:14.2755295Z typeclass inference of OfNat took 0.0293ms
+2026-12-15T12:04:14.2755828Z typeclass inference of OfNat took 0.0261ms
+2026-12-15T12:04:14.2756373Z typeclass inference of OfNat took 0.0325ms
+2026-12-15T12:04:14.2756972Z instantiate metavars took 0.0049ms
+2026-12-15T12:04:14.2757475Z instantiate metavars took 0.000222ms
+2026-12-15T12:04:14.2758250Z typeclass inference of Decidable took 0.111ms
+2026-12-15T12:04:14.2758855Z typeclass inference of Decidable took 0.00476ms
+2026-12-15T12:04:14.2759406Z type checking took 32ms
+2026-12-15T12:04:14.2759968Z tactic execution of Lean.Parser.Tactic.decide took 0.249ms
+2026-12-15T12:04:14.2760783Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0176ms
+2026-12-15T12:04:14.2761649Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0349ms
+2026-12-15T12:04:14.2762337Z instantiate metavars took 0.00318ms
+2026-12-15T12:04:14.2762855Z instantiate metavars took 0.000286ms
+2026-12-15T12:04:14.2763385Z instantiate metavars took 0.000162ms
+2026-12-15T12:04:14.2763902Z instantiate metavars took 0.000136ms
+2026-12-15T12:04:14.2764469Z instantiate metavars took 0.000146ms
+2026-12-15T12:04:14.2764978Z share common exprs took 0.0202ms
+2026-12-15T12:04:14.2765447Z fix level params took 0.00714ms
+2026-12-15T12:04:14.2766024Z let-to-have transformation took 0.00468ms
+2026-12-15T12:04:14.2766565Z type checking took 0.0674ms
+2026-12-15T12:04:14.2767079Z attribute application took 0.00359ms
+2026-12-15T12:04:14.2767681Z attribute application took 0.000756ms
+2026-12-15T12:04:14.2768422Z process pre-definitions took 0.0956ms
+2026-12-15T12:04:14.2769014Z 'SMJ46.vG_106_W845' does not depend on any axioms
+2026-12-15T12:04:14.2769563Z cumulative profiling times:
+2026-12-15T12:04:14.2770058Z 	attribute application 0.0458ms
+2026-12-15T12:04:14.2770514Z 	fix level params 0.128ms
+2026-12-15T12:04:14.2770934Z 	instantiate metavars 0.489ms
+2026-12-15T12:04:14.2771411Z 	let-to-have transformation 2.03ms
+2026-12-15T12:04:14.2771905Z 	process pre-definitions 2.86ms
+2026-12-15T12:04:14.2772473Z 	share common exprs 1.03ms
+2026-12-15T12:04:14.2772936Z 	tactic execution 1.23ms
+2026-12-15T12:04:14.2773339Z 	type checking 123ms
+2026-12-15T12:04:14.2773754Z 	typeclass inference 52.1ms
+2026-12-15T12:04:14.2774275Z 	Command being timed: "lake env lean dev/SMJ46_4Valid106.lean"
+2026-12-15T12:04:14.2775278Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.37
+2026-12-15T12:04:14.2776036Z 	Maximum resident set size (kbytes): 846688
+2026-12-15T12:04:14.2776609Z === dev/SMJ46_5Valid1078a.lean
+2026-12-15T12:04:18.1516137Z instantiate metavars took 0.0002ms
+2026-12-15T12:04:18.1517183Z typeclass inference of Decidable took 0.161ms
+2026-12-15T12:04:18.1517648Z typeclass inference of Decidable took 0.00704ms
+2026-12-15T12:04:18.1518228Z type checking took 728ms
+2026-12-15T12:04:18.1518708Z tactic execution of Lean.Parser.Tactic.decide took 0.315ms
+2026-12-15T12:04:18.1519357Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0225ms
+2026-12-15T12:04:18.1520097Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0262ms
+2026-12-15T12:04:18.1520680Z instantiate metavars took 0.00436ms
+2026-12-15T12:04:18.1521145Z instantiate metavars took 0.000231ms
+2026-12-15T12:04:18.1521838Z instantiate metavars took 0.00015ms
+2026-12-15T12:04:18.1522425Z instantiate metavars took 0.000237ms
+2026-12-15T12:04:18.1523062Z instantiate metavars took 0.000125ms
+2026-12-15T12:04:18.1523739Z share common exprs took 0.0205ms
+2026-12-15T12:04:18.1524366Z fix level params took 0.00736ms
+2026-12-15T12:04:18.1524933Z let-to-have transformation took 0.00525ms
+2026-12-15T12:04:18.1525590Z type checking took 0.0878ms
+2026-12-15T12:04:18.1526228Z attribute application took 0.00397ms
+2026-12-15T12:04:18.1526775Z attribute application took 0.000965ms
+2026-12-15T12:04:18.1527254Z process pre-definitions took 0.104ms
+2026-12-15T12:04:18.1527838Z 'SMJ46.vP_1078_W845' depends on axioms: [propext]
+2026-12-15T12:04:18.1528599Z attribute application took 0.00367ms
+2026-12-15T12:04:18.1529063Z typeclass inference of OfNat took 0.141ms
+2026-12-15T12:04:18.1529625Z typeclass inference of OfNat took 0.0385ms
+2026-12-15T12:04:18.1530175Z typeclass inference of OfNat took 0.0281ms
+2026-12-15T12:04:18.1530732Z typeclass inference of OfNat took 0.0251ms
+2026-12-15T12:04:18.1531285Z typeclass inference of OfNat took 0.0297ms
+2026-12-15T12:04:18.1531867Z instantiate metavars took 0.00597ms
+2026-12-15T12:04:18.1532394Z instantiate metavars took 0.000257ms
+2026-12-15T12:04:18.1532981Z typeclass inference of Decidable took 0.128ms
+2026-12-15T12:04:18.1533599Z typeclass inference of Decidable took 0.00468ms
+2026-12-15T12:04:18.1534226Z type checking took 445ms
+2026-12-15T12:04:18.1534819Z tactic execution of Lean.Parser.Tactic.decide took 0.276ms
+2026-12-15T12:04:18.1535628Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.021ms
+2026-12-15T12:04:18.1536412Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.024ms
+2026-12-15T12:04:18.1537055Z instantiate metavars took 0.00444ms
+2026-12-15T12:04:18.1537636Z instantiate metavars took 0.000283ms
+2026-12-15T12:04:18.1538562Z instantiate metavars took 0.00016ms
+2026-12-15T12:04:18.1539179Z instantiate metavars took 0.00016ms
+2026-12-15T12:04:18.1539688Z instantiate metavars took 0.000163ms
+2026-12-15T12:04:18.1540208Z share common exprs took 0.0307ms
+2026-12-15T12:04:18.1540844Z fix level params took 0.00741ms
+2026-12-15T12:04:18.1541356Z let-to-have transformation took 0.00537ms
+2026-12-15T12:04:18.1541947Z type checking took 0.0852ms
+2026-12-15T12:04:18.1542470Z attribute application took 0.00404ms
+2026-12-15T12:04:18.1542996Z attribute application took 0.00126ms
+2026-12-15T12:04:18.1543564Z process pre-definitions took 0.117ms
+2026-12-15T12:04:18.1544224Z 'SMJ46.vG_1078_W845' does not depend on any axioms
+2026-12-15T12:04:18.1544804Z cumulative profiling times:
+2026-12-15T12:04:18.1545303Z 	attribute application 0.045ms
+2026-12-15T12:04:18.1545787Z 	fix level params 0.379ms
+2026-12-15T12:04:18.1546318Z 	instantiate metavars 3.76ms
+2026-12-15T12:04:18.1546821Z 	let-to-have transformation 11.1ms
+2026-12-15T12:04:18.1547292Z 	process pre-definitions 10.5ms
+2026-12-15T12:04:18.1547804Z 	share common exprs 5.35ms
+2026-12-15T12:04:18.1548368Z 	tactic execution 1.11ms
+2026-12-15T12:04:18.1548804Z 	type checking 1.32s
+2026-12-15T12:04:18.1549800Z 	typeclass inference 299ms
+2026-12-15T12:04:18.1550374Z 	Command being timed: "lake env lean dev/SMJ46_5Valid1078a.lean"
+2026-12-15T12:04:18.1551236Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.87
+2026-12-15T12:04:18.1551803Z 	Maximum resident set size (kbytes): 847164
+2026-12-15T12:04:18.1552346Z === dev/SMJ46_5Valid1078b.lean
+2026-12-15T12:04:23.1115969Z instantiate metavars took 0.000299ms
+2026-12-15T12:04:23.1116610Z typeclass inference of Decidable took 0.134ms
+2026-12-15T12:04:23.1117201Z typeclass inference of Decidable took 0.00468ms
+2026-12-15T12:04:23.1117737Z type checking took 740ms
+2026-12-15T12:04:23.1118466Z tactic execution of Lean.Parser.Tactic.decide took 0.302ms
+2026-12-15T12:04:23.1119290Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0224ms
+2026-12-15T12:04:23.1120182Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.024ms
+2026-12-15T12:04:23.1121166Z instantiate metavars took 0.00522ms
+2026-12-15T12:04:23.1121980Z instantiate metavars took 0.000233ms
+2026-12-15T12:04:23.1122702Z instantiate metavars took 0.000383ms
+2026-12-15T12:04:23.1123510Z instantiate metavars took 0.000308ms
+2026-12-15T12:04:23.1124197Z instantiate metavars took 0.000232ms
+2026-12-15T12:04:23.1124787Z share common exprs took 0.0221ms
+2026-12-15T12:04:23.1125613Z fix level params took 0.00785ms
+2026-12-15T12:04:23.1126122Z let-to-have transformation took 0.00515ms
+2026-12-15T12:04:23.1126641Z type checking took 0.0972ms
+2026-12-15T12:04:23.1127118Z attribute application took 0.00426ms
+2026-12-15T12:04:23.1127605Z attribute application took 0.00147ms
+2026-12-15T12:04:23.1128292Z process pre-definitions took 0.166ms
+2026-12-15T12:04:23.1128839Z 'SMJ46.vP_1078_W1371' depends on axioms: [propext]
+2026-12-15T12:04:23.1129448Z attribute application took 0.00376ms
+2026-12-15T12:04:23.1129961Z typeclass inference of OfNat took 0.17ms
+2026-12-15T12:04:23.1130490Z typeclass inference of OfNat took 0.044ms
+2026-12-15T12:04:23.1131095Z typeclass inference of OfNat took 0.0309ms
+2026-12-15T12:04:23.1131664Z typeclass inference of OfNat took 0.0268ms
+2026-12-15T12:04:23.1132168Z typeclass inference of OfNat took 0.029ms
+2026-12-15T12:04:23.1132755Z instantiate metavars took 0.00453ms
+2026-12-15T12:04:23.1133281Z instantiate metavars took 0.000339ms
+2026-12-15T12:04:23.1133894Z typeclass inference of Decidable took 0.123ms
+2026-12-15T12:04:23.1134586Z typeclass inference of Decidable took 0.00519ms
+2026-12-15T12:04:23.1135154Z type checking took 465ms
+2026-12-15T12:04:23.1135798Z tactic execution of Lean.Parser.Tactic.decide took 0.282ms
+2026-12-15T12:04:23.1136632Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0216ms
+2026-12-15T12:04:23.1137510Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.024ms
+2026-12-15T12:04:23.1141546Z instantiate metavars took 0.00391ms
+2026-12-15T12:04:23.1142241Z instantiate metavars took 0.000355ms
+2026-12-15T12:04:23.1142785Z instantiate metavars took 0.000135ms
+2026-12-15T12:04:23.1143336Z instantiate metavars took 0.000226ms
+2026-12-15T12:04:23.1143946Z instantiate metavars took 0.000227ms
+2026-12-15T12:04:23.1144455Z share common exprs took 0.0206ms
+2026-12-15T12:04:23.1144969Z fix level params took 0.00736ms
+2026-12-15T12:04:23.1145523Z let-to-have transformation took 0.00506ms
+2026-12-15T12:04:23.1146050Z type checking took 0.0968ms
+2026-12-15T12:04:23.1146580Z attribute application took 0.00477ms
+2026-12-15T12:04:23.1147052Z attribute application took 0.000997ms
+2026-12-15T12:04:23.1147503Z process pre-definitions took 0.141ms
+2026-12-15T12:04:23.1148287Z 'SMJ46.vG_1078_W1371' does not depend on any axioms
+2026-12-15T12:04:23.1148904Z cumulative profiling times:
+2026-12-15T12:04:23.1149426Z 	attribute application 0.0508ms
+2026-12-15T12:04:23.1149881Z 	fix level params 0.419ms
+2026-12-15T12:04:23.1150292Z 	instantiate metavars 4ms
+2026-12-15T12:04:23.1150786Z 	let-to-have transformation 11.6ms
+2026-12-15T12:04:23.1151329Z 	process pre-definitions 10.4ms
+2026-12-15T12:04:23.1151994Z 	share common exprs 5.68ms
+2026-12-15T12:04:23.1152500Z 	tactic execution 1.47ms
+2026-12-15T12:04:23.1153386Z 	type checking 2.4s
+2026-12-15T12:04:23.1153833Z 	typeclass inference 300ms
+2026-12-15T12:04:23.1154495Z 	Command being timed: "lake env lean dev/SMJ46_5Valid1078b.lean"
+2026-12-15T12:04:23.1155265Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.95
+2026-12-15T12:04:23.1155685Z 	Maximum resident set size (kbytes): 846712
+2026-12-15T12:04:23.1156061Z === dev/SMJ46_6Valid9016.lean
+2026-12-15T12:05:29.2946293Z instantiate metavars took 0.000191ms
+2026-12-15T12:05:29.2947264Z typeclass inference of Decidable took 0.129ms
+2026-12-15T12:05:29.2948471Z typeclass inference of Decidable took 0.00473ms
+2026-12-15T12:05:29.2949124Z type checking took 7.41s
+2026-12-15T12:05:29.2949641Z tactic execution of Lean.Parser.Tactic.decide took 0.267ms
+2026-12-15T12:05:29.2950294Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0213ms
+2026-12-15T12:05:29.2951082Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0269ms
+2026-12-15T12:05:29.2951652Z instantiate metavars took 0.00431ms
+2026-12-15T12:05:29.2952088Z instantiate metavars took 0.000324ms
+2026-12-15T12:05:29.2952778Z instantiate metavars took 0.000141ms
+2026-12-15T12:05:29.2953486Z instantiate metavars took 0.000218ms
+2026-12-15T12:05:29.2953999Z instantiate metavars took 0.000221ms
+2026-12-15T12:05:29.2954892Z share common exprs took 0.0214ms
+2026-12-15T12:05:29.2955487Z fix level params took 0.00778ms
+2026-12-15T12:05:29.2955979Z let-to-have transformation took 0.00536ms
+2026-12-15T12:05:29.2956518Z type checking took 0.123ms
+2026-12-15T12:05:29.2956984Z attribute application took 0.00419ms
+2026-12-15T12:05:29.2957504Z attribute application took 0.00114ms
+2026-12-15T12:05:29.2958041Z process pre-definitions took 0.0955ms
+2026-12-15T12:05:29.2958831Z 'SMJ46.vP_9016_W845' depends on axioms: [propext]
+2026-12-15T12:05:29.2959416Z attribute application took 0.00567ms
+2026-12-15T12:05:29.2959956Z typeclass inference of OfNat took 0.148ms
+2026-12-15T12:05:29.2960574Z typeclass inference of OfNat took 0.045ms
+2026-12-15T12:05:29.2961209Z typeclass inference of OfNat took 0.0328ms
+2026-12-15T12:05:29.2961770Z typeclass inference of OfNat took 0.0317ms
+2026-12-15T12:05:29.2962348Z typeclass inference of OfNat took 0.041ms
+2026-12-15T12:05:29.2962893Z instantiate metavars took 0.00506ms
+2026-12-15T12:05:29.2963404Z instantiate metavars took 0.000248ms
+2026-12-15T12:05:29.2963966Z typeclass inference of Decidable took 0.121ms
+2026-12-15T12:05:29.2964559Z typeclass inference of Decidable took 0.00466ms
+2026-12-15T12:05:29.2965092Z type checking took 5.05s
+2026-12-15T12:05:29.2965721Z tactic execution of Lean.Parser.Tactic.decide took 0.255ms
+2026-12-15T12:05:29.2966527Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0209ms
+2026-12-15T12:05:29.2967340Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.026ms
+2026-12-15T12:05:29.2967970Z instantiate metavars took 0.00472ms
+2026-12-15T12:05:29.2968649Z instantiate metavars took 0.000341ms
+2026-12-15T12:05:29.2969161Z instantiate metavars took 0.000236ms
+2026-12-15T12:05:29.2969563Z instantiate metavars took 0.00023ms
+2026-12-15T12:05:29.2969934Z instantiate metavars took 0.000224ms
+2026-12-15T12:05:29.2970320Z share common exprs took 0.0234ms
+2026-12-15T12:05:29.2970699Z fix level params took 0.00788ms
+2026-12-15T12:05:29.2971096Z let-to-have transformation took 0.00526ms
+2026-12-15T12:05:29.2971513Z type checking took 0.0886ms
+2026-12-15T12:05:29.2971872Z attribute application took 0.00359ms
+2026-12-15T12:05:29.2972250Z attribute application took 0.00101ms
+2026-12-15T12:05:29.2972619Z process pre-definitions took 0.131ms
+2026-12-15T12:05:29.2973028Z 'SMJ46.vG_9016_W845' does not depend on any axioms
+2026-12-15T12:05:29.2973452Z cumulative profiling times:
+2026-12-15T12:05:29.2973780Z 	attribute application 0.0476ms
+2026-12-15T12:05:29.2974201Z 	fix level params 3.93ms
+2026-12-15T12:05:29.2974548Z 	instantiate metavars 44.1ms
+2026-12-15T12:05:29.2974914Z 	let-to-have transformation 122ms
+2026-12-15T12:05:29.2975304Z 	process pre-definitions 98.8ms
+2026-12-15T12:05:29.2977586Z 	share common exprs 76.4ms
+2026-12-15T12:05:29.2978041Z 	tactic execution 1.07ms
+2026-12-15T12:05:29.2978582Z 	type checking 14s
+2026-12-15T12:05:29.2979160Z 	typeclass inference 2.81s
+2026-12-15T12:05:29.2979765Z 	Command being timed: "lake env lean dev/SMJ46_6Valid9016.lean"
+2026-12-15T12:05:29.2980365Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:06.18
+2026-12-15T12:05:29.2980996Z 	Maximum resident set size (kbytes): 2028780
+2026-12-15T12:05:29.2981451Z === dev/SMJ46_7Range325a.lean
+2026-12-15T12:05:32.3369088Z typeclass inference of OfNat took 0.00196ms
+2026-12-15T12:05:32.3369856Z typeclass inference of OfNat took 0.00215ms
+2026-12-15T12:05:32.3370375Z typeclass inference of OfNat took 0.00189ms
+2026-12-15T12:05:32.3370777Z typeclass inference of OfNat took 0.00175ms
+2026-12-15T12:05:32.3371212Z typeclass inference of OfNat took 0.00195ms
+2026-12-15T12:05:32.3371734Z typeclass inference of OfNat took 0.00238ms
+2026-12-15T12:05:32.3372249Z instantiate metavars took 2.83ms
+2026-12-15T12:05:32.3372765Z instantiate metavars took 0.00133ms
+2026-12-15T12:05:32.3373272Z instantiate metavars took 0.000207ms
+2026-12-15T12:05:32.3373952Z instantiate metavars took 0.000255ms
+2026-12-15T12:05:32.3374664Z instantiate metavars took 0.000145ms
+2026-12-15T12:05:32.3375230Z share common exprs took 3.99ms
+2026-12-15T12:05:32.3375840Z fix level params took 0.306ms
+2026-12-15T12:05:32.3376545Z let-to-have transformation took 0.00451ms
+2026-12-15T12:05:32.3377383Z let-to-have transformation took 6.64ms
+2026-12-15T12:05:32.3378576Z type checking took 2.67ms
+2026-12-15T12:05:32.3379587Z attribute application took 0.00584ms
+2026-12-15T12:05:32.3380276Z attribute application took 0.00075ms
+2026-12-15T12:05:32.3380955Z process pre-definitions took 7.14ms
+2026-12-15T12:05:32.3381676Z attribute application took 0.00714ms
+2026-12-15T12:05:32.3382307Z typeclass inference of OfNat took 0.145ms
+2026-12-15T12:05:32.3383013Z typeclass inference of OfNat took 0.0481ms
+2026-12-15T12:05:32.3383642Z typeclass inference of OfNat took 0.0049ms
+2026-12-15T12:05:32.3384272Z typeclass inference of OfNat took 0.0675ms
+2026-12-15T12:05:32.3384973Z typeclass inference of OfNat took 0.0443ms
+2026-12-15T12:05:32.3385582Z typeclass inference of OfNat took 0.0306ms
+2026-12-15T12:05:32.3386226Z instantiate metavars took 0.00803ms
+2026-12-15T12:05:32.3386858Z instantiate metavars took 0.00027ms
+2026-12-15T12:05:32.3387528Z typeclass inference of Decidable took 0.126ms
+2026-12-15T12:05:32.3388467Z typeclass inference of Decidable took 0.00511ms
+2026-12-15T12:05:32.3389159Z type checking took 465ms
+2026-12-15T12:05:32.3389849Z tactic execution of Lean.Parser.Tactic.decide took 0.277ms
+2026-12-15T12:05:32.3390781Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0233ms
+2026-12-15T12:05:32.3391674Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0495ms
+2026-12-15T12:05:32.3392544Z instantiate metavars took 0.00498ms
+2026-12-15T12:05:32.3393169Z instantiate metavars took 0.00037ms
+2026-12-15T12:05:32.3393810Z instantiate metavars took 0.000241ms
+2026-12-15T12:05:32.3394481Z instantiate metavars took 0.000291ms
+2026-12-15T12:05:32.3395106Z instantiate metavars took 0.00021ms
+2026-12-15T12:05:32.3395802Z share common exprs took 0.0193ms
+2026-12-15T12:05:32.3396432Z fix level params took 0.00776ms
+2026-12-15T12:05:32.3397136Z let-to-have transformation took 0.00571ms
+2026-12-15T12:05:32.3397829Z type checking took 0.0998ms
+2026-12-15T12:05:32.3398623Z attribute application took 0.00422ms
+2026-12-15T12:05:32.3399288Z attribute application took 0.000775ms
+2026-12-15T12:05:32.3399875Z process pre-definitions took 0.108ms
+2026-12-15T12:05:32.3400486Z 'SMJ46.range_325_1000' does not depend on any axioms
+2026-12-15T12:05:32.3401195Z cumulative profiling times:
+2026-12-15T12:05:32.3401888Z 	attribute application 0.0518ms
+2026-12-15T12:05:32.3402500Z 	fix level params 0.409ms
+2026-12-15T12:05:32.3403038Z 	instantiate metavars 3.13ms
+2026-12-15T12:05:32.3403594Z 	let-to-have transformation 7.84ms
+2026-12-15T12:05:32.3404262Z 	process pre-definitions 8.85ms
+2026-12-15T12:05:32.3405362Z 	share common exprs 4.93ms
+2026-12-15T12:05:32.3405978Z 	tactic execution 1.29ms
+2026-12-15T12:05:32.3406658Z 	type checking 580ms
+2026-12-15T12:05:32.3407204Z 	typeclass inference 280ms
+2026-12-15T12:05:32.3407896Z 	Command being timed: "lake env lean dev/SMJ46_7Range325a.lean"
+2026-12-15T12:05:32.3411140Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.03
+2026-12-15T12:05:32.3411810Z 	Maximum resident set size (kbytes): 846972
+2026-12-15T12:05:32.3412208Z === dev/SMJ46_7Range325b.lean
+2026-12-15T12:06:37.7876379Z typeclass inference of OfNat took 0.002ms
+2026-12-15T12:06:37.7877386Z typeclass inference of OfNat took 0.00323ms
+2026-12-15T12:06:37.7877990Z typeclass inference of OfNat took 0.00205ms
+2026-12-15T12:06:37.7878863Z typeclass inference of OfNat took 0.00205ms
+2026-12-15T12:06:37.7881417Z typeclass inference of OfNat took 0.00193ms
+2026-12-15T12:06:37.7882332Z typeclass inference of OfNat took 0.00365ms
+2026-12-15T12:06:37.7886615Z instantiate metavars took 45.8ms
+2026-12-15T12:06:37.7887450Z instantiate metavars took 0.00394ms
+2026-12-15T12:06:37.7888419Z instantiate metavars took 0.000414ms
+2026-12-15T12:06:37.7889125Z instantiate metavars took 0.000454ms
+2026-12-15T12:06:37.7889851Z instantiate metavars took 0.00025ms
+2026-12-15T12:06:37.7890525Z share common exprs took 60.1ms
+2026-12-15T12:06:37.7891153Z fix level params took 1.68ms
+2026-12-15T12:06:37.7891807Z let-to-have transformation took 0.00799ms
+2026-12-15T12:06:37.7892469Z let-to-have transformation took 57.4ms
+2026-12-15T12:06:37.7893120Z type checking took 21.3ms
+2026-12-15T12:06:37.7893736Z attribute application took 0.00718ms
+2026-12-15T12:06:37.7894391Z attribute application took 0.000979ms
+2026-12-15T12:06:37.7895054Z process pre-definitions took 52.7ms
+2026-12-15T12:06:37.7895679Z attribute application took 0.00599ms
+2026-12-15T12:06:37.7896307Z typeclass inference of OfNat took 0.153ms
+2026-12-15T12:06:37.7896951Z typeclass inference of OfNat took 0.0657ms
+2026-12-15T12:06:37.7897649Z typeclass inference of OfNat took 0.00451ms
+2026-12-15T12:06:37.7912131Z typeclass inference of OfNat took 0.0358ms
+2026-12-15T12:06:37.7913039Z typeclass inference of OfNat took 0.0347ms
+2026-12-15T12:06:37.7913764Z typeclass inference of OfNat took 0.0275ms
+2026-12-15T12:06:37.7914507Z instantiate metavars took 0.00624ms
+2026-12-15T12:06:37.7915201Z instantiate metavars took 0.000288ms
+2026-12-15T12:06:37.7915943Z typeclass inference of Decidable took 0.162ms
+2026-12-15T12:06:37.7916751Z typeclass inference of Decidable took 0.00539ms
+2026-12-15T12:06:37.7917467Z type checking took 31.6s
+2026-12-15T12:06:37.7918483Z tactic execution of Lean.Parser.Tactic.decide took 0.3ms
+2026-12-15T12:06:37.7919455Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0242ms
+2026-12-15T12:06:37.7920448Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0285ms
+2026-12-15T12:06:37.7921318Z instantiate metavars took 0.00462ms
+2026-12-15T12:06:37.7921961Z instantiate metavars took 0.000373ms
+2026-12-15T12:06:37.7922649Z instantiate metavars took 0.000223ms
+2026-12-15T12:06:37.7923401Z instantiate metavars took 0.000221ms
+2026-12-15T12:06:37.7924131Z instantiate metavars took 0.000168ms
+2026-12-15T12:06:37.7924860Z share common exprs took 0.0245ms
+2026-12-15T12:06:37.7925535Z fix level params took 0.00853ms
+2026-12-15T12:06:37.7926286Z let-to-have transformation took 0.00536ms
+2026-12-15T12:06:37.7927053Z type checking took 0.107ms
+2026-12-15T12:06:37.7927801Z attribute application took 0.00369ms
+2026-12-15T12:06:37.7928749Z attribute application took 0.00129ms
+2026-12-15T12:06:37.7929442Z process pre-definitions took 0.121ms
+2026-12-15T12:06:37.7930217Z 'SMJ46.range_325_9000' does not depend on any axioms
+2026-12-15T12:06:37.7930968Z cumulative profiling times:
+2026-12-15T12:06:37.7931613Z 	attribute application 0.024ms
+2026-12-15T12:06:37.7932333Z 	fix level params 1.69ms
+2026-12-15T12:06:37.7932985Z 	instantiate metavars 45.8ms
+2026-12-15T12:06:37.7933727Z 	let-to-have transformation 57.4ms
+2026-12-15T12:06:37.7934940Z 	process pre-definitions 52.9ms
+2026-12-15T12:06:37.7935602Z 	share common exprs 60.2ms
+2026-12-15T12:06:37.7936329Z 	tactic execution 0.351ms
+2026-12-15T12:06:37.7937176Z 	type checking 31.6s
+2026-12-15T12:06:37.7937817Z 	typeclass inference 2.49s
+2026-12-15T12:06:37.7939952Z 	Command being timed: "lake env lean dev/SMJ46_7Range325b.lean"
+2026-12-15T12:06:37.7940877Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:05.44
+2026-12-15T12:06:37.7941733Z 	Maximum resident set size (kbytes): 1818456
+2026-12-15T12:06:37.7942548Z === dev/SMJ46_8Range845_1371.lean
+2026-12-15T12:06:46.3094640Z typeclass inference of OfNat took 0.00218ms
+2026-12-15T12:06:46.3095554Z typeclass inference of OfNat took 0.00322ms
+2026-12-15T12:06:46.3096297Z typeclass inference of OfNat took 0.00219ms
+2026-12-15T12:06:46.3096859Z typeclass inference of OfNat took 0.00371ms
+2026-12-15T12:06:46.3097363Z typeclass inference of OfNat took 0.00269ms
+2026-12-15T12:06:46.3097919Z typeclass inference of OfNat took 0.00337ms
+2026-12-15T12:06:46.3098684Z instantiate metavars took 3.44ms
+2026-12-15T12:06:46.3099210Z instantiate metavars took 0.00292ms
+2026-12-15T12:06:46.3099949Z instantiate metavars took 0.000214ms
+2026-12-15T12:06:46.3100501Z instantiate metavars took 0.000259ms
+2026-12-15T12:06:46.3100910Z instantiate metavars took 0.000244ms
+2026-12-15T12:06:46.3101341Z share common exprs took 5.15ms
+2026-12-15T12:06:46.3102192Z fix level params took 0.489ms
+2026-12-15T12:06:46.3102777Z let-to-have transformation took 0.00536ms
+2026-12-15T12:06:46.3103473Z let-to-have transformation took 11.5ms
+2026-12-15T12:06:46.3104245Z type checking took 4.51ms
+2026-12-15T12:06:46.3104732Z attribute application took 0.00843ms
+2026-12-15T12:06:46.3105251Z attribute application took 0.00116ms
+2026-12-15T12:06:46.3105767Z process pre-definitions took 9.84ms
+2026-12-15T12:06:46.3106283Z attribute application took 0.00652ms
+2026-12-15T12:06:46.3106780Z typeclass inference of OfNat took 0.174ms
+2026-12-15T12:06:46.3107376Z typeclass inference of OfNat took 0.0556ms
+2026-12-15T12:06:46.3108010Z typeclass inference of OfNat took 0.00493ms
+2026-12-15T12:06:46.3108794Z typeclass inference of OfNat took 0.0392ms
+2026-12-15T12:06:46.3109416Z typeclass inference of OfNat took 0.0341ms
+2026-12-15T12:06:46.3109966Z typeclass inference of OfNat took 0.0281ms
+2026-12-15T12:06:46.3110589Z instantiate metavars took 0.0063ms
+2026-12-15T12:06:46.3111125Z instantiate metavars took 0.000303ms
+2026-12-15T12:06:46.3111685Z typeclass inference of Decidable took 0.121ms
+2026-12-15T12:06:46.3112298Z typeclass inference of Decidable took 0.00534ms
+2026-12-15T12:06:46.3112848Z type checking took 2.27s
+2026-12-15T12:06:46.3113471Z tactic execution of Lean.Parser.Tactic.decide took 0.304ms
+2026-12-15T12:06:46.3114346Z tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0226ms
+2026-12-15T12:06:46.3115194Z tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0263ms
+2026-12-15T12:06:46.3115868Z instantiate metavars took 0.00459ms
+2026-12-15T12:06:46.3116377Z instantiate metavars took 0.000261ms
+2026-12-15T12:06:46.3116943Z instantiate metavars took 0.000231ms
+2026-12-15T12:06:46.3117497Z instantiate metavars took 0.000265ms
+2026-12-15T12:06:46.3118024Z instantiate metavars took 0.000225ms
+2026-12-15T12:06:46.3119005Z share common exprs took 0.0248ms
+2026-12-15T12:06:46.3119506Z fix level params took 0.00853ms
+2026-12-15T12:06:46.3120037Z let-to-have transformation took 0.00585ms
+2026-12-15T12:06:46.3120679Z type checking took 0.0899ms
+2026-12-15T12:06:46.3121153Z attribute application took 0.00414ms
+2026-12-15T12:06:46.3121637Z attribute application took 0.00121ms
+2026-12-15T12:06:46.3122010Z process pre-definitions took 0.204ms
+2026-12-15T12:06:46.3122430Z 'SMJ46.range_1371_1000' does not depend on any axioms
+2026-12-15T12:06:46.3122881Z cumulative profiling times:
+2026-12-15T12:06:46.3123247Z 	attribute application 0.0634ms
+2026-12-15T12:06:46.3123614Z 	fix level params 0.911ms
+2026-12-15T12:06:46.3123952Z 	instantiate metavars 6.77ms
+2026-12-15T12:06:46.3124290Z 	let-to-have transformation 19.8ms
+2026-12-15T12:06:46.3125089Z 	process pre-definitions 18.1ms
+2026-12-15T12:06:46.3125434Z 	share common exprs 9.62ms
+2026-12-15T12:06:46.3125888Z 	tactic execution 1.37ms
+2026-12-15T12:06:46.3126223Z 	type checking 4.58s
+2026-12-15T12:06:46.3126532Z 	typeclass inference 561ms
+2026-12-15T12:06:46.3126999Z 	Command being timed: "lake env lean dev/SMJ46_8Range845_1371.lean"
+2026-12-15T12:06:46.3127482Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:08.51
+2026-12-15T12:06:46.3127903Z 	Maximum resident set size (kbytes): 3064860
+2026-12-15T12:06:46.3128517Z === dev/ShapesSplit.lean
+2026-12-15T12:07:10.5162682Z 	Command being timed: "lake env lean dev/ShapesSplit.lean"
+2026-12-15T12:07:10.5163414Z 	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:24.20
+2026-12-15T12:07:10.5164107Z 	Maximum resident set size (kbytes): 1742404
+2026-12-15T12:07:10.5310818Z Post job cleanup.
+2026-12-15T12:07:10.6278738Z [command]/usr/bin/git version
+2026-12-15T12:07:10.6326479Z git version 2.56.1
+2026-12-15T12:07:10.6368517Z Temporarily overriding HOME='/home/runner/work/_temp/826914e9-929a-458b-9d76-4b657524e66b' before making global git config changes
+2026-12-15T12:07:10.6369944Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T12:07:10.6374629Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Collatz-conjecture/Collatz-conjecture
+2026-12-15T12:07:10.6415768Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T12:07:10.6447726Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T12:07:10.6763702Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T12:07:10.6790316Z http.https://github.com/.extraheader
+2026-12-15T12:07:10.6809411Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-15T12:07:10.6854875Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T12:07:10.7151707Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T12:07:10.7187533Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T12:07:10.7666923Z Cleaning up orphan processes
+2026-12-15T12:07:10.8152778Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
