@@ -303,6 +303,10 @@ estimate), which was outside the task of that phase. If it is ever merged, it is
 `results/phase5.43/verify.py` and its `docs/research-roadmap.md` entry, and the phase loop in `.github/workflows/tests.yml`.
 That branch was only read in Phase 5.44; it is neither changed nor deleted.
 
+## Phase 5.46 — Kernel micro-benchmark of the sort-merge join
+
+**Outcome B (partial).** The three building blocks of the Phase 5.45 sort-merge join were benchmarked in the Lean kernel (`lean/dev/SMJ46_*.lean`, `decide +kernel`, one normal `lean-dev` run 49535065544): 66–75 µs per entry per merge-sort level, 36–38 µs per merge step, 0.41–0.82 ms per entry for pigeonhole validation with the payload 3^{−K} mod 2^W, 0.47–3.5 ms per range-tested pair; literal certificates cost 3.6–5.6 ms per entry to elaborate. 18 of 36 theorems are evidenced in the log (the rest cut by the workflow's `tail -60`). With these constants the kernel-sorted join is 1.0–2.0× slower than Join3 at N = 845 and 0.5–1.04× its time at N = 1,371 (heuristic, extrapolated 100–300× beyond the measured sizes); no clearly better regime. Also: the "2·10⁵ CPU years" of 5.42 §8 / BLOCKED 7 corrected to 180–370 CPU years; the 5.44 `estimate.py` baseline mislabel documented. Report: `docs/phase5.46-report.md`.
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.
