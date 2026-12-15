@@ -1,0 +1,1893 @@
+=== dev/GridTest.lean
+	Command being timed: "lake env lean dev/GridTest.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.55
+	Maximum resident set size (kbytes): 3836504
+=== dev/SMJ46s_00_imp_base.lean
+attribute application took 0.00211ms
+typeclass inference of OfNat took 0.0647ms
+typeclass inference of OfNat took 0.00568ms
+instantiate metavars took 0.0025ms
+instantiate metavars took 0.000151ms
+typeclass inference of Decidable took 0.148ms
+typeclass inference of Decidable took 0.00324ms
+type checking took 0.0975ms
+tactic execution of Lean.Parser.Tactic.decide took 0.202ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0102ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0157ms
+instantiate metavars took 0.00102ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9.1e-05ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.00854ms
+fix level params took 0.00259ms
+let-to-have transformation took 0.00136ms
+type checking took 0.0277ms
+attribute application took 0.00181ms
+attribute application took 0.000571ms
+process pre-definitions took 0.0447ms
+'SMJ46.imp_base' does not depend on any axioms
+"3671 (lean) S 3594 1858 1858 0 -1 4194304 12096 0 10 0 10 9 0 0 20 0 8 0 19090 8484466688 120755 18446744073709551615 107815687985328 107815687985776 140729960574880 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 107815687994568 107815687994640 107816488472576 140729960579389 140729960579422 140729960579422 140729960591281 0\n"
+cumulative profiling times:
+	attribute application 0.00413ms
+	fix level params 0.00248ms
+	instantiate metavars 0.00353ms
+	let-to-have transformation 0.00114ms
+	process pre-definitions 0.0445ms
+	share common exprs 0.00841ms
+	tactic execution 0.227ms
+	type checking 0.125ms
+	typeclass inference 0.221ms
+	Command being timed: "lake env lean dev/SMJ46s_00_imp_base.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.02
+	Maximum resident set size (kbytes): 846748
+=== dev/SMJ46s_01_gen_100.lean
+attribute application took 0.00225ms
+typeclass inference of OfNat took 0.0596ms
+typeclass inference of OfNat took 0.0232ms
+typeclass inference of OfNat took 0.0153ms
+instantiate metavars took 0.00265ms
+instantiate metavars took 0.00014ms
+typeclass inference of Decidable took 0.134ms
+typeclass inference of Decidable took 0.00362ms
+type checking took 3.16ms
+tactic execution of Lean.Parser.Tactic.decide took 0.198ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0121ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0164ms
+instantiate metavars took 0.00114ms
+instantiate metavars took 0.000191ms
+instantiate metavars took 0.000121ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 0.000101ms
+share common exprs took 0.0104ms
+fix level params took 0.00304ms
+let-to-have transformation took 0.00207ms
+type checking took 0.0544ms
+attribute application took 0.00187ms
+attribute application took 0.000471ms
+process pre-definitions took 0.045ms
+'SMJ46.gen_100' depends on axioms: [propext]
+"3758 (lean) S 3682 1858 1858 0 -1 4194304 12098 0 1 0 12 9 0 0 20 0 7 0 19192 7343611904 121367 18446744073709551615 107354967222448 107354967222896 140729281161488 0 0 0 0 4096 1088 0 0 0 17 3 0 0 0 0 0 107354967231688 107354967231760 107355997868032 140729281163582 140729281163614 140729281163614 140729281175473 0\n"
+cumulative profiling times:
+	attribute application 0.00382ms
+	fix level params 0.00292ms
+	instantiate metavars 0.00399ms
+	let-to-have transformation 0.00186ms
+	process pre-definitions 0.0448ms
+	share common exprs 0.0103ms
+	tactic execution 0.226ms
+	type checking 3.21ms
+	typeclass inference 0.235ms
+	Command being timed: "lake env lean dev/SMJ46s_01_gen_100.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.04
+	Maximum resident set size (kbytes): 846772
+=== dev/SMJ46s_02_gen_1000.lean
+attribute application took 0.00231ms
+typeclass inference of OfNat took 0.0598ms
+typeclass inference of OfNat took 0.0238ms
+typeclass inference of OfNat took 0.0151ms
+instantiate metavars took 0.00256ms
+instantiate metavars took 0.00015ms
+typeclass inference of Decidable took 0.136ms
+typeclass inference of Decidable took 0.00392ms
+type checking took 29.7ms
+tactic execution of Lean.Parser.Tactic.decide took 0.237ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0116ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0168ms
+instantiate metavars took 0.00137ms
+instantiate metavars took 0.00013ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9.1e-05ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0108ms
+fix level params took 0.00341ms
+let-to-have transformation took 0.0021ms
+type checking took 0.0384ms
+attribute application took 0.00201ms
+attribute application took 0.000591ms
+process pre-definitions took 0.0619ms
+'SMJ46.gen_1000' depends on axioms: [propext]
+"3844 (lean) S 3768 1858 1858 0 -1 4194304 12116 0 0 0 15 9 0 0 20 0 7 0 19301 7343603712 123932 18446744073709551615 110429901027504 110429901027952 140736176746400 0 0 0 0 4096 1088 0 0 0 17 0 0 0 0 0 0 110429901036744 110429901036816 110430479745024 140736176750909 140736176750942 140736176750942 140736176762801 0\n"
+cumulative profiling times:
+	attribute application 0.00436ms
+	fix level params 0.00324ms
+	instantiate metavars 0.00405ms
+	let-to-have transformation 0.00184ms
+	process pre-definitions 0.0616ms
+	share common exprs 0.0107ms
+	tactic execution 0.264ms
+	type checking 29.8ms
+	typeclass inference 0.238ms
+	Command being timed: "lake env lean dev/SMJ46s_02_gen_1000.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.09
+	Maximum resident set size (kbytes): 846832
+=== dev/SMJ46s_03_gen_10000.lean
+attribute application took 0.00209ms
+typeclass inference of OfNat took 0.0589ms
+typeclass inference of OfNat took 0.0237ms
+typeclass inference of OfNat took 0.0156ms
+instantiate metavars took 0.00278ms
+instantiate metavars took 0.00012ms
+typeclass inference of Decidable took 0.125ms
+typeclass inference of Decidable took 0.00332ms
+type checking took 466ms
+tactic execution of Lean.Parser.Tactic.decide took 0.262ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0187ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0235ms
+instantiate metavars took 0.00472ms
+instantiate metavars took 0.00023ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.016ms
+fix level params took 0.00756ms
+let-to-have transformation took 0.00487ms
+type checking took 0.0671ms
+attribute application took 0.00363ms
+attribute application took 0.000771ms
+process pre-definitions took 0.0903ms
+'SMJ46.gen_10000' depends on axioms: [propext]
+"3930 (lean) S 3854 1858 1858 0 -1 4194304 12549 0 0 0 59 9 0 0 20 0 7 0 19411 7343611904 141297 18446744073709551615 102303624161456 102303624161904 140720616395248 0 0 0 0 4096 1088 0 0 0 17 0 0 0 0 0 0 102303624170696 102303624170768 102304059301888 140720616403260 140720616403294 140720616403294 140720616415153 0\n"
+cumulative profiling times:
+	attribute application 0.00598ms
+	fix level params 0.00739ms
+	instantiate metavars 0.00766ms
+	let-to-have transformation 0.00404ms
+	process pre-definitions 0.0901ms
+	share common exprs 0.0159ms
+	tactic execution 0.302ms
+	type checking 466ms
+	typeclass inference 0.225ms
+	Command being timed: "lake env lean dev/SMJ46s_03_gen_10000.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.54
+	Maximum resident set size (kbytes): 846880
+=== dev/SMJ46s_04_sort_100.lean
+attribute application took 0.0023ms
+typeclass inference of OfNat took 0.0618ms
+typeclass inference of OfNat took 0.0225ms
+typeclass inference of OfNat took 0.00234ms
+typeclass inference of OfNat took 0.0187ms
+typeclass inference of OfNat took 0.0144ms
+instantiate metavars took 0.00315ms
+instantiate metavars took 0.00013ms
+typeclass inference of Decidable took 0.124ms
+typeclass inference of Decidable took 0.00315ms
+type checking took 23.2ms
+tactic execution of Lean.Parser.Tactic.decide took 0.205ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0135ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0184ms
+instantiate metavars took 0.00166ms
+instantiate metavars took 0.000181ms
+instantiate metavars took 0.000101ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0138ms
+fix level params took 0.00389ms
+let-to-have transformation took 0.00226ms
+type checking took 0.0393ms
+attribute application took 0.00172ms
+attribute application took 0.000551ms
+process pre-definitions took 0.0474ms
+'SMJ46.sort_100' depends on axioms: [propext]
+"4016 (lean) S 3940 1858 1858 0 -1 4194304 12086 0 0 0 14 9 0 0 20 0 8 0 19564 8484466688 124453 18446744073709551615 104207529212080 104207529212528 140726291145616 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 104207529221320 104207529221392 104208387846144 140726291149117 140726291149150 140726291149150 140726291161009 0\n"
+cumulative profiling times:
+	attribute application 0.00405ms
+	fix level params 0.00377ms
+	instantiate metavars 0.00493ms
+	let-to-have transformation 0.00203ms
+	process pre-definitions 0.0471ms
+	share common exprs 0.0136ms
+	tactic execution 0.236ms
+	type checking 23.2ms
+	typeclass inference 0.246ms
+	Command being timed: "lake env lean dev/SMJ46s_04_sort_100.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.07
+	Maximum resident set size (kbytes): 846860
+=== dev/SMJ46s_05_sort_100_neg_hash.lean
+attribute application took 0.00214ms
+typeclass inference of OfNat took 0.0584ms
+typeclass inference of OfNat took 0.0219ms
+typeclass inference of OfNat took 0.00218ms
+typeclass inference of OfNat took 0.0183ms
+typeclass inference of OfNat took 0.0141ms
+instantiate metavars took 0.00332ms
+instantiate metavars took 0.00015ms
+typeclass inference of Decidable took 0.123ms
+typeclass inference of Decidable took 0.00303ms
+type checking took 21.4ms
+tactic execution of Lean.Parser.Tactic.decide took 0.21ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0135ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0202ms
+instantiate metavars took 0.0105ms
+instantiate metavars took 0.00012ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9.1e-05ms
+share common exprs took 0.015ms
+fix level params took 0.00491ms
+let-to-have transformation took 0.00265ms
+type checking took 0.0411ms
+attribute application took 0.0029ms
+attribute application took 0.000571ms
+process pre-definitions took 0.0587ms
+'SMJ46.sort_100_neg_hash' depends on axioms: [propext]
+"4103 (lean) S 4027 1858 1858 0 -1 4194304 12052 0 0 0 14 10 0 0 20 0 7 0 19673 7343611904 124463 18446744073709551615 109904454400176 109904454400624 140737416923776 0 0 0 0 4096 1088 0 0 0 17 1 0 0 0 0 0 109904454409416 109904454409488 109905070891008 140737416929588 140737416929630 140737416929630 140737416941489 0\n"
+cumulative profiling times:
+	attribute application 0.00509ms
+	fix level params 0.0048ms
+	instantiate metavars 0.0138ms
+	let-to-have transformation 0.00243ms
+	process pre-definitions 0.0584ms
+	share common exprs 0.0149ms
+	tactic execution 0.242ms
+	type checking 21.5ms
+	typeclass inference 0.24ms
+	Command being timed: "lake env lean dev/SMJ46s_05_sort_100_neg_hash.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.10
+	Maximum resident set size (kbytes): 846876
+=== dev/SMJ46s_06_sort_100_neg_lev.lean
+attribute application took 0.00214ms
+typeclass inference of OfNat took 0.0614ms
+typeclass inference of OfNat took 0.0224ms
+typeclass inference of OfNat took 0.00279ms
+typeclass inference of OfNat took 0.0214ms
+typeclass inference of OfNat took 0.0147ms
+instantiate metavars took 0.00359ms
+instantiate metavars took 0.00014ms
+typeclass inference of Decidable took 0.123ms
+typeclass inference of Decidable took 0.00323ms
+type checking took 12.5ms
+tactic execution of Lean.Parser.Tactic.decide took 0.208ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0127ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0179ms
+instantiate metavars took 0.00136ms
+instantiate metavars took 0.000131ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 0.0001ms
+share common exprs took 0.0134ms
+fix level params took 0.00353ms
+let-to-have transformation took 0.00227ms
+type checking took 0.0369ms
+attribute application took 0.00171ms
+attribute application took 0.000481ms
+process pre-definitions took 0.0453ms
+'SMJ46.sort_100_neg_lev' depends on axioms: [propext]
+"4189 (lean) S 4113 1858 1858 0 -1 4194304 12095 0 0 0 13 9 0 0 20 0 7 0 19782 7343677440 122896 18446744073709551615 100194637027504 100194637027952 140722119623344 0 0 0 0 4096 1088 0 0 0 17 3 0 0 0 0 0 100194637036744 100194637036816 100195258277888 140722119631157 140722119631198 140722119631198 140722119643057 0\n"
+cumulative profiling times:
+	attribute application 0.00382ms
+	fix level params 0.00338ms
+	instantiate metavars 0.00496ms
+	let-to-have transformation 0.00205ms
+	process pre-definitions 0.0451ms
+	share common exprs 0.0133ms
+	tactic execution 0.238ms
+	type checking 12.5ms
+	typeclass inference 0.248ms
+	Command being timed: "lake env lean dev/SMJ46s_06_sort_100_neg_lev.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.05
+	Maximum resident set size (kbytes): 846852
+=== dev/SMJ46s_07_sort_1000.lean
+attribute application took 0.00221ms
+typeclass inference of OfNat took 0.058ms
+typeclass inference of OfNat took 0.0214ms
+typeclass inference of OfNat took 0.00209ms
+typeclass inference of OfNat took 0.0178ms
+typeclass inference of OfNat took 0.0136ms
+instantiate metavars took 0.00321ms
+instantiate metavars took 0.00014ms
+typeclass inference of Decidable took 0.117ms
+typeclass inference of Decidable took 0.00304ms
+type checking took 435ms
+tactic execution of Lean.Parser.Tactic.decide took 0.256ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0181ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0236ms
+instantiate metavars took 0.00559ms
+instantiate metavars took 0.00013ms
+instantiate metavars took 9.1e-05ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0194ms
+fix level params took 0.00733ms
+let-to-have transformation took 0.00521ms
+type checking took 0.069ms
+attribute application took 0.0034ms
+attribute application took 0.000521ms
+process pre-definitions took 0.0868ms
+'SMJ46.sort_1000' depends on axioms: [propext]
+"4275 (lean) S 4199 1858 1858 0 -1 4194304 12178 0 0 0 56 8 0 0 20 0 8 0 19894 8484466688 152098 18446744073709551615 109563502864560 109563502865008 140734221534800 0 0 0 0 4096 1088 0 0 0 17 3 0 0 0 0 0 109563502873800 109563502873872 109564368699392 140734221537596 140734221537630 140734221537630 140734221549489 0\n"
+cumulative profiling times:
+	attribute application 0.00561ms
+	fix level params 0.0072ms
+	instantiate metavars 0.00887ms
+	let-to-have transformation 0.00477ms
+	process pre-definitions 0.0866ms
+	share common exprs 0.0193ms
+	tactic execution 0.296ms
+	type checking 435ms
+	typeclass inference 0.232ms
+	Command being timed: "lake env lean dev/SMJ46s_07_sort_1000.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.54
+	Maximum resident set size (kbytes): 846900
+=== dev/SMJ46s_08_sort_10000.lean
+attribute application took 0.0023ms
+typeclass inference of OfNat took 0.059ms
+typeclass inference of OfNat took 0.0218ms
+typeclass inference of OfNat took 0.00235ms
+typeclass inference of OfNat took 0.0187ms
+typeclass inference of OfNat took 0.0141ms
+instantiate metavars took 0.00326ms
+instantiate metavars took 0.00014ms
+typeclass inference of Decidable took 0.143ms
+typeclass inference of Decidable took 0.00317ms
+type checking took 9.11s
+tactic execution of Lean.Parser.Tactic.decide took 0.26ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0198ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0249ms
+instantiate metavars took 0.00532ms
+instantiate metavars took 0.000361ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9.1e-05ms
+share common exprs took 0.0235ms
+fix level params took 0.00752ms
+let-to-have transformation took 0.0053ms
+type checking took 0.0823ms
+attribute application took 0.00388ms
+attribute application took 0.000491ms
+process pre-definitions took 0.0931ms
+'SMJ46.sort_10000' depends on axioms: [propext]
+"4362 (lean) S 4286 1858 1858 0 -1 4194304 13418 0 0 0 916 15 0 0 20 0 7 0 20043 8417615872 543139 18446744073709551615 98325899438256 98325899438704 140724483259552 0 0 0 0 4096 1088 0 0 0 17 0 0 0 0 0 0 98325899447496 98325899447568 98326268235776 140724483264827 140724483264862 140724483264862 140724483276721 0\n"
+cumulative profiling times:
+	attribute application 0.00614ms
+	fix level params 0.00731ms
+	instantiate metavars 0.00887ms
+	let-to-have transformation 0.00503ms
+	process pre-definitions 0.0929ms
+	share common exprs 0.0234ms
+	tactic execution 0.302ms
+	type checking 9.11s
+	typeclass inference 0.261ms
+	Command being timed: "lake env lean dev/SMJ46s_08_sort_10000.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:10.17
+	Maximum resident set size (kbytes): 2189416
+=== dev/SMJ46s_09_merge_100.lean
+attribute application took 0.00232ms
+typeclass inference of OfNat took 0.0617ms
+typeclass inference of OfNat took 0.0232ms
+typeclass inference of OfNat took 0.0138ms
+typeclass inference of OfNat took 0.015ms
+typeclass inference of OfNat took 0.00203ms
+typeclass inference of OfNat took 0.0155ms
+typeclass inference of OfNat took 0.0135ms
+instantiate metavars took 0.00404ms
+instantiate metavars took 0.00019ms
+typeclass inference of Decidable took 0.119ms
+typeclass inference of Decidable took 0.00329ms
+type checking took 4.41ms
+tactic execution of Lean.Parser.Tactic.decide took 0.211ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0106ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.017ms
+instantiate metavars took 0.00121ms
+instantiate metavars took 0.00013ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.014ms
+fix level params took 0.00386ms
+let-to-have transformation took 0.00277ms
+type checking took 0.0377ms
+attribute application took 0.00168ms
+attribute application took 0.0005ms
+process pre-definitions took 0.042ms
+'SMJ46.merge_100' does not depend on any axioms
+"4451 (lean) S 4375 1858 1858 0 -1 4194304 12058 0 0 0 11 9 0 0 20 0 7 0 21061 7343611904 120716 18446744073709551615 99885072423088 99885072423536 140731543191072 0 0 0 0 4096 1088 0 0 0 17 0 0 0 0 0 0 99885072432328 99885072432400 99885387202560 140731543200060 140731543200094 140731543200094 140731543211953 0\n"
+cumulative profiling times:
+	attribute application 0.00403ms
+	fix level params 0.00373ms
+	instantiate metavars 0.00532ms
+	let-to-have transformation 0.00249ms
+	process pre-definitions 0.0418ms
+	share common exprs 0.0139ms
+	tactic execution 0.238ms
+	type checking 4.45ms
+	typeclass inference 0.267ms
+	Command being timed: "lake env lean dev/SMJ46s_09_merge_100.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.05
+	Maximum resident set size (kbytes): 846900
+=== dev/SMJ46s_10_merge_100_neg.lean
+attribute application took 0.00236ms
+typeclass inference of OfNat took 0.0612ms
+typeclass inference of OfNat took 0.0232ms
+typeclass inference of OfNat took 0.0139ms
+typeclass inference of OfNat took 0.0144ms
+typeclass inference of OfNat took 0.00197ms
+typeclass inference of OfNat took 0.0149ms
+typeclass inference of OfNat took 0.0132ms
+instantiate metavars took 0.00404ms
+instantiate metavars took 0.000151ms
+typeclass inference of Decidable took 0.119ms
+typeclass inference of Decidable took 0.00332ms
+type checking took 4.71ms
+tactic execution of Lean.Parser.Tactic.decide took 0.194ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0105ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0179ms
+instantiate metavars took 0.00113ms
+instantiate metavars took 0.00013ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0127ms
+fix level params took 0.00363ms
+let-to-have transformation took 0.00242ms
+type checking took 0.0371ms
+attribute application took 0.00161ms
+attribute application took 0.00049ms
+process pre-definitions took 0.0407ms
+'SMJ46.merge_100_neg' does not depend on any axioms
+"4537 (lean) S 4461 1858 1858 0 -1 4194304 12075 0 0 0 12 9 0 0 20 0 7 0 21167 7343611904 121290 18446744073709551615 94176449910960 94176449911408 140727272563408 0 0 0 0 4096 1088 0 0 0 17 3 0 0 0 0 0 94176449920200 94176449920272 94176932249600 140727272571192 140727272571230 140727272571230 140727272583089 0\n"
+cumulative profiling times:
+	attribute application 0.00397ms
+	fix level params 0.00351ms
+	instantiate metavars 0.00523ms
+	let-to-have transformation 0.00218ms
+	process pre-definitions 0.0405ms
+	share common exprs 0.0125ms
+	tactic execution 0.223ms
+	type checking 4.75ms
+	typeclass inference 0.264ms
+	Command being timed: "lake env lean dev/SMJ46s_10_merge_100_neg.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.06
+	Maximum resident set size (kbytes): 846876
+=== dev/SMJ46s_11_merge_1000.lean
+attribute application took 0.00215ms
+typeclass inference of OfNat took 0.0585ms
+typeclass inference of OfNat took 0.023ms
+typeclass inference of OfNat took 0.0142ms
+typeclass inference of OfNat took 0.0149ms
+typeclass inference of OfNat took 0.00193ms
+typeclass inference of OfNat took 0.0155ms
+typeclass inference of OfNat took 0.0138ms
+instantiate metavars took 0.00381ms
+instantiate metavars took 0.00014ms
+typeclass inference of Decidable took 0.118ms
+typeclass inference of Decidable took 0.00359ms
+type checking took 44ms
+tactic execution of Lean.Parser.Tactic.decide took 0.262ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0161ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0233ms
+instantiate metavars took 0.00429ms
+instantiate metavars took 0.00019ms
+instantiate metavars took 0.00012ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0173ms
+fix level params took 0.00765ms
+let-to-have transformation took 0.00444ms
+type checking took 0.0476ms
+attribute application took 0.0032ms
+attribute application took 0.000641ms
+process pre-definitions took 0.081ms
+'SMJ46.merge_1000' does not depend on any axioms
+"4623 (lean) S 4547 1858 1858 0 -1 4194304 12072 0 0 0 16 9 0 0 20 0 7 0 21273 7343611904 121843 18446744073709551615 104607770097840 104607770098288 140735893969744 0 0 0 0 4096 1088 0 0 0 17 1 0 0 0 0 0 104607770107080 104607770107152 104608566472704 140735893975355 140735893975390 140735893975390 140735893987249 0\n"
+cumulative profiling times:
+	attribute application 0.00565ms
+	fix level params 0.00753ms
+	instantiate metavars 0.00815ms
+	let-to-have transformation 0.00411ms
+	process pre-definitions 0.0808ms
+	share common exprs 0.0172ms
+	tactic execution 0.301ms
+	type checking 44ms
+	typeclass inference 0.263ms
+	Command being timed: "lake env lean dev/SMJ46s_11_merge_1000.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.10
+	Maximum resident set size (kbytes): 846708
+=== dev/SMJ46s_12_merge_10000.lean
+attribute application took 0.00215ms
+typeclass inference of OfNat took 0.0581ms
+typeclass inference of OfNat took 0.022ms
+typeclass inference of OfNat took 0.0139ms
+typeclass inference of OfNat took 0.014ms
+typeclass inference of OfNat took 0.00222ms
+typeclass inference of OfNat took 0.0243ms
+typeclass inference of OfNat took 0.014ms
+instantiate metavars took 0.00377ms
+instantiate metavars took 0.00015ms
+typeclass inference of Decidable took 0.117ms
+typeclass inference of Decidable took 0.00296ms
+type checking took 427ms
+tactic execution of Lean.Parser.Tactic.decide took 0.249ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0175ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0226ms
+instantiate metavars took 0.0054ms
+instantiate metavars took 0.00016ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 0.000101ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0188ms
+fix level params took 0.00796ms
+let-to-have transformation took 0.00501ms
+type checking took 0.0605ms
+attribute application took 0.00345ms
+attribute application took 0.000601ms
+process pre-definitions took 0.0854ms
+'SMJ46.merge_10000' does not depend on any axioms
+"4709 (lean) S 4633 1858 1858 0 -1 4194304 12082 0 0 0 54 8 0 0 20 0 7 0 21385 7343611904 128926 18446744073709551615 103177243465904 103177243466352 140725505432096 0 0 0 0 4096 1088 0 0 0 17 1 0 0 0 0 0 103177243475144 103177243475216 103177391054848 140725505433914 140725505433950 140725505433950 140725505445809 0\n"
+cumulative profiling times:
+	attribute application 0.00578ms
+	fix level params 0.00786ms
+	instantiate metavars 0.00926ms
+	let-to-have transformation 0.00481ms
+	process pre-definitions 0.0852ms
+	share common exprs 0.0187ms
+	tactic execution 0.288ms
+	type checking 427ms
+	typeclass inference 0.268ms
+	Command being timed: "lake env lean dev/SMJ46s_12_merge_10000.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.48
+	Maximum resident set size (kbytes): 846708
+=== dev/SMJ46s_13_v0_106_W845.lean
+typeclass inference of OfNat took 0.0138ms
+typeclass inference of OfNat took 0.00109ms
+typeclass inference of OfNat took 0.00102ms
+typeclass inference of OfNat took 0.00104ms
+typeclass inference of OfNat took 0.0134ms
+typeclass inference of OfNat took 0.00112ms
+typeclass inference of OfNat took 0.00107ms
+instantiate metavars took 0.11ms
+instantiate metavars took 0.0002ms
+instantiate metavars took 0.000101ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 0.0001ms
+share common exprs took 0.309ms
+fix level params took 0.0316ms
+let-to-have transformation took 0.00142ms
+let-to-have transformation took 0.633ms
+type checking took 0.314ms
+attribute application took 0.00247ms
+attribute application took 0.000721ms
+process pre-definitions took 0.688ms
+attribute application took 0.00284ms
+typeclass inference of OfNat took 0.0775ms
+typeclass inference of OfNat took 0.0452ms
+typeclass inference of OfNat took 0.023ms
+typeclass inference of OfNat took 0.0229ms
+instantiate metavars took 0.00323ms
+instantiate metavars took 0.0002ms
+typeclass inference of Decidable took 0.143ms
+typeclass inference of Decidable took 0.00385ms
+type checking took 7.43ms
+tactic execution of Lean.Parser.Tactic.decide took 0.232ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0135ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0188ms
+instantiate metavars took 0.00135ms
+instantiate metavars took 0.00015ms
+instantiate metavars took 0.00014ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 0.0001ms
+share common exprs took 0.0117ms
+fix level params took 0.00407ms
+let-to-have transformation took 0.00241ms
+type checking took 0.0369ms
+attribute application took 0.00219ms
+attribute application took 0.000681ms
+process pre-definitions took 0.0569ms
+'SMJ46.v0_106_W845' does not depend on any axioms
+"4795 (lean) S 4719 1858 1858 0 -1 4194304 12099 0 0 0 21 9 0 0 20 0 7 0 21531 7343611904 123354 18446744073709551615 107979973200048 107979973200496 140728766849712 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 107979973209288 107979973209360 107980099526656 140728766857530 140728766857566 140728766857566 140728766869425 0\n"
+cumulative profiling times:
+	attribute application 0.0102ms
+	fix level params 0.0354ms
+	instantiate metavars 0.117ms
+	let-to-have transformation 0.636ms
+	process pre-definitions 0.745ms
+	share common exprs 0.32ms
+	tactic execution 0.264ms
+	type checking 7.78ms
+	typeclass inference 13.5ms
+	Command being timed: "lake env lean dev/SMJ46s_13_v0_106_W845.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.13
+	Maximum resident set size (kbytes): 846928
+=== dev/SMJ46s_14_vP_106_W845.lean
+typeclass inference of OfNat took 0.00113ms
+typeclass inference of OfNat took 0.00108ms
+typeclass inference of OfNat took 0.00104ms
+typeclass inference of OfNat took 0.0138ms
+typeclass inference of OfNat took 0.00116ms
+typeclass inference of OfNat took 0.00112ms
+instantiate metavars took 0.134ms
+instantiate metavars took 0.000241ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 0.000101ms
+share common exprs took 0.337ms
+fix level params took 0.0373ms
+let-to-have transformation took 0.00407ms
+let-to-have transformation took 0.682ms
+type checking took 0.368ms
+attribute application took 0.00363ms
+attribute application took 0.000691ms
+process pre-definitions took 0.812ms
+attribute application took 0.00363ms
+typeclass inference of OfNat took 0.0936ms
+typeclass inference of OfNat took 0.0295ms
+typeclass inference of OfNat took 0.0231ms
+typeclass inference of OfNat took 0.0197ms
+typeclass inference of OfNat took 0.0233ms
+instantiate metavars took 0.0039ms
+instantiate metavars took 0.00017ms
+typeclass inference of Decidable took 0.158ms
+typeclass inference of Decidable took 0.00473ms
+type checking took 34.3ms
+tactic execution of Lean.Parser.Tactic.decide took 0.318ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0194ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0253ms
+instantiate metavars took 0.0037ms
+instantiate metavars took 0.000211ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 0.0001ms
+share common exprs took 0.0164ms
+fix level params took 0.0074ms
+let-to-have transformation took 0.00404ms
+type checking took 0.0605ms
+attribute application took 0.00452ms
+attribute application took 0.000851ms
+process pre-definitions took 0.0943ms
+'SMJ46.vP_106_W845' depends on axioms: [propext]
+"4881 (lean) S 4805 1858 1858 0 -1 4194304 12107 0 0 0 26 8 0 0 20 0 7 0 21649 7343611904 126509 18446744073709551615 97859593345200 97859593345648 140722608678992 0 0 0 0 4096 1088 0 0 0 17 1 0 0 0 0 0 97859593354440 97859593354512 97860644290560 140722608685370 140722608685406 140722608685406 140722608697265 0\n"
+cumulative profiling times:
+	attribute application 0.0147ms
+	fix level params 0.0445ms
+	instantiate metavars 0.144ms
+	let-to-have transformation 0.689ms
+	process pre-definitions 0.906ms
+	share common exprs 0.353ms
+	tactic execution 0.362ms
+	type checking 34.7ms
+	typeclass inference 13.8ms
+	Command being timed: "lake env lean dev/SMJ46s_14_vP_106_W845.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.21
+	Maximum resident set size (kbytes): 846748
+=== dev/SMJ46s_15_vP_106_W845_neg.lean
+typeclass inference of OfNat took 0.00109ms
+typeclass inference of OfNat took 0.00102ms
+typeclass inference of OfNat took 0.000992ms
+typeclass inference of OfNat took 0.013ms
+typeclass inference of OfNat took 0.00112ms
+typeclass inference of OfNat took 0.00108ms
+instantiate metavars took 0.123ms
+instantiate metavars took 0.000211ms
+instantiate metavars took 0.000101ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.325ms
+fix level params took 0.0356ms
+let-to-have transformation took 0.0036ms
+let-to-have transformation took 0.646ms
+type checking took 0.327ms
+attribute application took 0.00345ms
+attribute application took 0.000541ms
+process pre-definitions took 0.718ms
+attribute application took 0.0024ms
+typeclass inference of OfNat took 0.0708ms
+typeclass inference of OfNat took 0.0204ms
+typeclass inference of OfNat took 0.0148ms
+typeclass inference of OfNat took 0.0125ms
+typeclass inference of OfNat took 0.0156ms
+instantiate metavars took 0.00297ms
+instantiate metavars took 0.000151ms
+typeclass inference of Decidable took 0.126ms
+typeclass inference of Decidable took 0.00328ms
+type checking took 15.9ms
+tactic execution of Lean.Parser.Tactic.decide took 0.223ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0157ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0197ms
+instantiate metavars took 0.00296ms
+instantiate metavars took 0.00018ms
+instantiate metavars took 0.00012ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 0.0001ms
+share common exprs took 0.0139ms
+fix level params took 0.00737ms
+let-to-have transformation took 0.0039ms
+type checking took 0.0434ms
+attribute application took 0.00283ms
+attribute application took 0.000511ms
+process pre-definitions took 0.074ms
+'SMJ46.vP_106_W845_neg' depends on axioms: [propext]
+"4967 (lean) S 4891 1858 1858 0 -1 4194304 12117 0 0 0 22 8 0 0 20 0 7 0 21773 7343677440 124463 18446744073709551615 93858439825584 93858439826032 140728932771264 0 0 0 0 4096 1088 0 0 0 17 3 0 0 0 0 0 93858439834824 93858439834896 93859036430336 140728932778294 140728932778334 140728932778334 140728932790193 0\n"
+cumulative profiling times:
+	attribute application 0.0112ms
+	fix level params 0.0427ms
+	instantiate metavars 0.131ms
+	let-to-have transformation 0.653ms
+	process pre-definitions 0.791ms
+	share common exprs 0.339ms
+	tactic execution 0.258ms
+	type checking 16.2ms
+	typeclass inference 12.9ms
+	Command being timed: "lake env lean dev/SMJ46s_15_vP_106_W845_neg.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.20
+	Maximum resident set size (kbytes): 846768
+=== dev/SMJ46s_16_vG_106_W845.lean
+typeclass inference of OfNat took 0.00111ms
+typeclass inference of OfNat took 0.00101ms
+typeclass inference of OfNat took 0.000981ms
+typeclass inference of OfNat took 0.0132ms
+typeclass inference of OfNat took 0.0011ms
+typeclass inference of OfNat took 0.00103ms
+instantiate metavars took 0.137ms
+instantiate metavars took 0.00017ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9.1e-05ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.316ms
+fix level params took 0.0353ms
+let-to-have transformation took 0.0041ms
+let-to-have transformation took 0.642ms
+type checking took 0.326ms
+attribute application took 0.00301ms
+attribute application took 0.000461ms
+process pre-definitions took 0.735ms
+attribute application took 0.00205ms
+typeclass inference of OfNat took 0.0641ms
+typeclass inference of OfNat took 0.0204ms
+typeclass inference of OfNat took 0.0146ms
+typeclass inference of OfNat took 0.0127ms
+typeclass inference of OfNat took 0.015ms
+instantiate metavars took 0.00288ms
+instantiate metavars took 0.000141ms
+typeclass inference of Decidable took 0.125ms
+typeclass inference of Decidable took 0.00305ms
+type checking took 19.6ms
+tactic execution of Lean.Parser.Tactic.decide took 0.248ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.018ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0213ms
+instantiate metavars took 0.00371ms
+instantiate metavars took 0.00014ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0155ms
+fix level params took 0.00734ms
+let-to-have transformation took 0.00459ms
+type checking took 0.0552ms
+attribute application took 0.00314ms
+attribute application took 0.000481ms
+process pre-definitions took 0.0795ms
+'SMJ46.vG_106_W845' does not depend on any axioms
+"5053 (lean) S 4977 1858 1858 0 -1 4194304 12087 0 0 0 23 8 0 0 20 0 7 0 21889 7343611904 124863 18446744073709551615 96445537781936 96445537782384 140724118478864 0 0 0 0 4096 1088 0 0 0 17 1 0 0 0 0 0 96445537791176 96445537791248 96445762187264 140724118483258 140724118483294 140724118483294 140724118495153 0\n"
+cumulative profiling times:
+	attribute application 0.0106ms
+	fix level params 0.0425ms
+	instantiate metavars 0.146ms
+	let-to-have transformation 0.65ms
+	process pre-definitions 0.814ms
+	share common exprs 0.331ms
+	tactic execution 0.287ms
+	type checking 20ms
+	typeclass inference 13.1ms
+	Command being timed: "lake env lean dev/SMJ46s_16_vG_106_W845.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.17
+	Maximum resident set size (kbytes): 846812
+=== dev/SMJ46s_17_v0_1078_W845.lean
+typeclass inference of OfNat took 0.00259ms
+typeclass inference of OfNat took 0.00211ms
+typeclass inference of OfNat took 0.00187ms
+typeclass inference of OfNat took 0.00118ms
+typeclass inference of OfNat took 0.0222ms
+typeclass inference of OfNat took 0.00146ms
+typeclass inference of OfNat took 0.00118ms
+instantiate metavars took 3.95ms
+instantiate metavars took 0.001ms
+instantiate metavars took 0.00012ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9e-05ms
+share common exprs took 4.44ms
+fix level params took 0.279ms
+let-to-have transformation took 0.00513ms
+let-to-have transformation took 7.05ms
+type checking took 2.51ms
+attribute application took 0.00524ms
+attribute application took 0.00059ms
+process pre-definitions took 6.22ms
+attribute application took 0.00602ms
+typeclass inference of OfNat took 0.149ms
+typeclass inference of OfNat took 0.0315ms
+typeclass inference of OfNat took 0.0221ms
+typeclass inference of OfNat took 0.0216ms
+instantiate metavars took 0.00413ms
+instantiate metavars took 0.000131ms
+typeclass inference of Decidable took 0.174ms
+typeclass inference of Decidable took 0.00496ms
+type checking took 90ms
+tactic execution of Lean.Parser.Tactic.decide took 0.267ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0203ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0257ms
+instantiate metavars took 0.00494ms
+instantiate metavars took 0.00029ms
+instantiate metavars took 0.000151ms
+instantiate metavars took 0.00022ms
+instantiate metavars took 0.0002ms
+share common exprs took 0.0208ms
+fix level params took 0.00816ms
+let-to-have transformation took 0.00469ms
+type checking took 0.0699ms
+attribute application took 0.00345ms
+attribute application took 0.000651ms
+process pre-definitions took 0.0844ms
+'SMJ46.v0_1078_W845' does not depend on any axioms
+"5144 (lean) S 5068 1858 1858 0 -1 4194304 12666 0 0 0 130 10 0 0 20 0 7 0 22006 7343677440 144219 18446744073709551615 111317939710128 111317939710576 140728606956816 0 0 0 0 4096 1088 0 0 0 17 1 0 0 0 0 0 111317939719368 111317939719440 111318744641536 140728606961977 140728606962014 140728606962014 140728606973873 0\n"
+cumulative profiling times:
+	attribute application 0.0171ms
+	fix level params 0.287ms
+	instantiate metavars 3.96ms
+	let-to-have transformation 7.06ms
+	process pre-definitions 6.3ms
+	share common exprs 4.46ms
+	tactic execution 0.312ms
+	type checking 92.6ms
+	typeclass inference 160ms
+	Command being timed: "lake env lean dev/SMJ46s_17_v0_1078_W845.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.31
+	Maximum resident set size (kbytes): 846836
+=== dev/SMJ46s_18_vP_1078_W845.lean
+typeclass inference of OfNat took 0.00213ms
+typeclass inference of OfNat took 0.00196ms
+typeclass inference of OfNat took 0.00125ms
+typeclass inference of OfNat took 0.0215ms
+typeclass inference of OfNat took 0.00142ms
+typeclass inference of OfNat took 0.00121ms
+instantiate metavars took 3.07ms
+instantiate metavars took 0.00117ms
+instantiate metavars took 0.000101ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 0.0001ms
+share common exprs took 3.56ms
+fix level params took 0.236ms
+let-to-have transformation took 0.00458ms
+let-to-have transformation took 6.77ms
+type checking took 2.62ms
+attribute application took 0.00711ms
+attribute application took 0.000621ms
+process pre-definitions took 6.28ms
+attribute application took 0.00779ms
+typeclass inference of OfNat took 0.171ms
+typeclass inference of OfNat took 0.0305ms
+typeclass inference of OfNat took 0.0242ms
+typeclass inference of OfNat took 0.023ms
+typeclass inference of OfNat took 0.0341ms
+instantiate metavars took 0.00467ms
+instantiate metavars took 0.00018ms
+typeclass inference of Decidable took 0.18ms
+typeclass inference of Decidable took 0.0044ms
+type checking took 457ms
+tactic execution of Lean.Parser.Tactic.decide took 0.311ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0234ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0268ms
+instantiate metavars took 0.00512ms
+instantiate metavars took 0.000131ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0199ms
+fix level params took 0.00799ms
+let-to-have transformation took 0.005ms
+type checking took 0.076ms
+attribute application took 0.00349ms
+attribute application took 0.000851ms
+process pre-definitions took 0.0915ms
+'SMJ46.vP_1078_W845' depends on axioms: [propext]
+"5231 (lean) S 5155 1858 1858 0 -1 4194304 13006 0 0 0 185 10 0 0 20 0 7 0 22242 7343611904 166232 18446744073709551615 95017638672560 95017638673008 140730008012032 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 95017638681800 95017638681872 95018018234368 140730008015161 140730008015198 140730008015198 140730008027057 0\n"
+cumulative profiling times:
+	attribute application 0.0212ms
+	fix level params 0.243ms
+	instantiate metavars 3.08ms
+	let-to-have transformation 6.78ms
+	process pre-definitions 6.37ms
+	share common exprs 3.58ms
+	tactic execution 0.359ms
+	type checking 459ms
+	typeclass inference 147ms
+	Command being timed: "lake env lean dev/SMJ46s_18_vP_1078_W845.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.42
+	Maximum resident set size (kbytes): 846660
+=== dev/SMJ46s_19_vG_1078_W845.lean
+typeclass inference of OfNat took 0.0021ms
+typeclass inference of OfNat took 0.00172ms
+typeclass inference of OfNat took 0.00107ms
+typeclass inference of OfNat took 0.0214ms
+typeclass inference of OfNat took 0.0013ms
+typeclass inference of OfNat took 0.00112ms
+instantiate metavars took 2.42ms
+instantiate metavars took 0.00128ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 0.000101ms
+share common exprs took 3.1ms
+fix level params took 0.244ms
+let-to-have transformation took 0.00524ms
+let-to-have transformation took 8.58ms
+type checking took 2.65ms
+attribute application took 0.00684ms
+attribute application took 0.000781ms
+process pre-definitions took 6.43ms
+attribute application took 0.00749ms
+typeclass inference of OfNat took 0.171ms
+typeclass inference of OfNat took 0.0493ms
+typeclass inference of OfNat took 0.0311ms
+typeclass inference of OfNat took 0.0528ms
+typeclass inference of OfNat took 0.0288ms
+instantiate metavars took 0.00505ms
+instantiate metavars took 0.00031ms
+typeclass inference of Decidable took 0.185ms
+typeclass inference of Decidable took 0.00444ms
+type checking took 317ms
+tactic execution of Lean.Parser.Tactic.decide took 0.297ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0414ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0272ms
+instantiate metavars took 0.00609ms
+instantiate metavars took 0.000221ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 0.0002ms
+instantiate metavars took 0.0002ms
+share common exprs took 0.022ms
+fix level params took 0.0073ms
+let-to-have transformation took 0.00502ms
+type checking took 0.0769ms
+attribute application took 0.00379ms
+attribute application took 0.000831ms
+process pre-definitions took 0.0874ms
+'SMJ46.vG_1078_W845' does not depend on any axioms
+"5317 (lean) S 5241 1858 1858 0 -1 4194304 13541 0 1 0 171 10 0 0 20 0 8 0 22483 8484532224 157048 18446744073709551615 99767697393840 99767697394288 140730563913408 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 99767697403080 99767697403152 99767835222016 140730563920185 140730563920222 140730563920222 140730563932081 0\n"
+cumulative profiling times:
+	attribute application 0.0244ms
+	fix level params 0.251ms
+	instantiate metavars 2.44ms
+	let-to-have transformation 8.59ms
+	process pre-definitions 6.51ms
+	share common exprs 3.12ms
+	tactic execution 0.364ms
+	type checking 320ms
+	typeclass inference 150ms
+	Command being timed: "lake env lean dev/SMJ46s_19_vG_1078_W845.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.29
+	Maximum resident set size (kbytes): 846688
+=== dev/SMJ46s_20_vP_1078_W325.lean
+typeclass inference of OfNat took 0.00218ms
+typeclass inference of OfNat took 0.00217ms
+typeclass inference of OfNat took 0.00119ms
+typeclass inference of OfNat took 0.0215ms
+typeclass inference of OfNat took 0.00143ms
+typeclass inference of OfNat took 0.00113ms
+instantiate metavars took 3.66ms
+instantiate metavars took 0.00146ms
+instantiate metavars took 0.00012ms
+instantiate metavars took 9.1e-05ms
+instantiate metavars took 9e-05ms
+share common exprs took 4.67ms
+fix level params took 0.264ms
+let-to-have transformation took 0.0052ms
+let-to-have transformation took 8.41ms
+type checking took 2.77ms
+attribute application took 0.00729ms
+attribute application took 0.000831ms
+process pre-definitions took 6.72ms
+attribute application took 0.00815ms
+typeclass inference of OfNat took 0.198ms
+typeclass inference of OfNat took 0.0643ms
+typeclass inference of OfNat took 0.0313ms
+typeclass inference of OfNat took 0.0269ms
+typeclass inference of OfNat took 0.0331ms
+instantiate metavars took 0.00542ms
+instantiate metavars took 0.00016ms
+typeclass inference of Decidable took 0.186ms
+typeclass inference of Decidable took 0.00484ms
+type checking took 551ms
+tactic execution of Lean.Parser.Tactic.decide took 0.364ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0247ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.03ms
+instantiate metavars took 0.00529ms
+instantiate metavars took 0.00025ms
+instantiate metavars took 0.00029ms
+instantiate metavars took 9.1e-05ms
+instantiate metavars took 0.00022ms
+share common exprs took 0.0221ms
+fix level params took 0.00874ms
+let-to-have transformation took 0.00466ms
+type checking took 0.0815ms
+attribute application took 0.00367ms
+attribute application took 0.000982ms
+process pre-definitions took 0.0962ms
+'SMJ46.vP_1078_W325' depends on axioms: [propext]
+"5404 (lean) S 5328 1858 1858 0 -1 4194304 12574 0 0 0 213 10 0 0 20 0 7 0 22717 7343677440 164393 18446744073709551615 108665540769968 108665540770416 140733007924528 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 108665540779208 108665540779280 108666061189120 140733007929657 140733007929694 140733007929694 140733007941553 0\n"
+cumulative profiling times:
+	attribute application 0.0263ms
+	fix level params 0.272ms
+	instantiate metavars 3.67ms
+	let-to-have transformation 8.42ms
+	process pre-definitions 6.81ms
+	share common exprs 4.69ms
+	tactic execution 0.417ms
+	type checking 554ms
+	typeclass inference 169ms
+	Command being timed: "lake env lean dev/SMJ46s_20_vP_1078_W325.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.73
+	Maximum resident set size (kbytes): 846660
+=== dev/SMJ46s_21_vG_1078_W325.lean
+typeclass inference of OfNat took 0.00192ms
+typeclass inference of OfNat took 0.00185ms
+typeclass inference of OfNat took 0.00126ms
+typeclass inference of OfNat took 0.0204ms
+typeclass inference of OfNat took 0.00147ms
+typeclass inference of OfNat took 0.0011ms
+instantiate metavars took 3.67ms
+instantiate metavars took 0.000681ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9e-05ms
+share common exprs took 4.04ms
+fix level params took 0.235ms
+let-to-have transformation took 0.00544ms
+let-to-have transformation took 6.73ms
+type checking took 2.5ms
+attribute application took 0.00659ms
+attribute application took 0.000661ms
+process pre-definitions took 6.16ms
+attribute application took 0.008ms
+typeclass inference of OfNat took 0.177ms
+typeclass inference of OfNat took 0.0357ms
+typeclass inference of OfNat took 0.0293ms
+typeclass inference of OfNat took 0.0273ms
+typeclass inference of OfNat took 0.0274ms
+instantiate metavars took 0.00546ms
+instantiate metavars took 0.00017ms
+typeclass inference of Decidable took 0.164ms
+typeclass inference of Decidable took 0.00427ms
+type checking took 340ms
+tactic execution of Lean.Parser.Tactic.decide took 0.306ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0214ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0272ms
+instantiate metavars took 0.00539ms
+instantiate metavars took 0.00016ms
+instantiate metavars took 0.00024ms
+instantiate metavars took 0.000211ms
+instantiate metavars took 0.00019ms
+share common exprs took 0.02ms
+fix level params took 0.00832ms
+let-to-have transformation took 0.0048ms
+type checking took 0.0772ms
+attribute application took 0.00332ms
+attribute application took 0.00151ms
+process pre-definitions took 0.12ms
+'SMJ46.vG_1078_W325' does not depend on any axioms
+"5491 (lean) S 5414 1858 1858 0 -1 4194304 13095 0 0 0 184 10 0 0 20 0 7 0 22988 7343611904 158333 18446744073709551615 103855397714096 103855397714544 140737118864064 0 0 0 0 4096 1088 0 0 0 17 3 0 0 0 0 0 103855397723336 103855397723408 103856436936704 140737118871865 140737118871902 140737118871902 140737118883761 0\n"
+cumulative profiling times:
+	attribute application 0.0248ms
+	fix level params 0.243ms
+	instantiate metavars 3.68ms
+	let-to-have transformation 6.74ms
+	process pre-definitions 6.28ms
+	share common exprs 4.06ms
+	tactic execution 0.354ms
+	type checking 342ms
+	typeclass inference 162ms
+	Command being timed: "lake env lean dev/SMJ46s_21_vG_1078_W325.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.41
+	Maximum resident set size (kbytes): 846844
+=== dev/SMJ46s_22_vP_1078_W1371.lean
+typeclass inference of OfNat took 0.00145ms
+typeclass inference of OfNat took 0.00118ms
+typeclass inference of OfNat took 0.00116ms
+typeclass inference of OfNat took 0.0203ms
+typeclass inference of OfNat took 0.00132ms
+typeclass inference of OfNat took 0.00113ms
+instantiate metavars took 2.49ms
+instantiate metavars took 0.00101ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9e-05ms
+share common exprs took 3.2ms
+fix level params took 0.231ms
+let-to-have transformation took 0.00485ms
+let-to-have transformation took 5.97ms
+type checking took 2.4ms
+attribute application took 0.00574ms
+attribute application took 0.000511ms
+process pre-definitions took 5.79ms
+attribute application took 0.00615ms
+typeclass inference of OfNat took 0.152ms
+typeclass inference of OfNat took 0.0263ms
+typeclass inference of OfNat took 0.0199ms
+typeclass inference of OfNat took 0.0176ms
+typeclass inference of OfNat took 0.0195ms
+instantiate metavars took 0.0043ms
+instantiate metavars took 0.00014ms
+typeclass inference of Decidable took 0.167ms
+typeclass inference of Decidable took 0.00488ms
+type checking took 443ms
+tactic execution of Lean.Parser.Tactic.decide took 0.316ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0231ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0267ms
+instantiate metavars took 0.00525ms
+instantiate metavars took 0.000241ms
+instantiate metavars took 0.0002ms
+instantiate metavars took 0.0002ms
+instantiate metavars took 0.000201ms
+share common exprs took 0.0197ms
+fix level params took 0.00713ms
+let-to-have transformation took 0.00514ms
+type checking took 0.0766ms
+attribute application took 0.00356ms
+attribute application took 0.000881ms
+process pre-definitions took 0.092ms
+'SMJ46.vP_1078_W1371' depends on axioms: [propext]
+"5577 (lean) S 5501 1858 1858 0 -1 4194304 13115 0 0 0 176 10 0 0 20 0 7 0 23225 7343677440 168426 18446744073709551615 103586092660912 103586092661360 140725802215088 0 0 0 0 4096 1088 0 0 0 17 1 0 0 0 0 0 103586092670152 103586092670224 103587163381760 140725802221880 140725802221918 140725802221918 140725802233777 0\n"
+cumulative profiling times:
+	attribute application 0.0179ms
+	fix level params 0.238ms
+	instantiate metavars 2.51ms
+	let-to-have transformation 5.97ms
+	process pre-definitions 5.88ms
+	share common exprs 3.22ms
+	tactic execution 0.365ms
+	type checking 446ms
+	typeclass inference 143ms
+	Command being timed: "lake env lean dev/SMJ46s_22_vP_1078_W1371.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.31
+	Maximum resident set size (kbytes): 846508
+=== dev/SMJ46s_23_vG_1078_W1371.lean
+typeclass inference of OfNat took 0.00136ms
+typeclass inference of OfNat took 0.00123ms
+typeclass inference of OfNat took 0.00111ms
+typeclass inference of OfNat took 0.0214ms
+typeclass inference of OfNat took 0.00129ms
+typeclass inference of OfNat took 0.00119ms
+instantiate metavars took 1.95ms
+instantiate metavars took 0.000611ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 0.000101ms
+instantiate metavars took 0.0001ms
+share common exprs took 3.04ms
+fix level params took 0.238ms
+let-to-have transformation took 0.00511ms
+let-to-have transformation took 6.14ms
+type checking took 2.53ms
+attribute application took 0.00453ms
+attribute application took 0.000641ms
+process pre-definitions took 6.11ms
+attribute application took 0.00747ms
+typeclass inference of OfNat took 0.172ms
+typeclass inference of OfNat took 0.0554ms
+typeclass inference of OfNat took 0.0261ms
+typeclass inference of OfNat took 0.0268ms
+typeclass inference of OfNat took 0.029ms
+instantiate metavars took 0.00514ms
+instantiate metavars took 0.00017ms
+typeclass inference of Decidable took 0.165ms
+typeclass inference of Decidable took 0.00495ms
+type checking took 286ms
+tactic execution of Lean.Parser.Tactic.decide took 0.307ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0368ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0278ms
+instantiate metavars took 0.00597ms
+instantiate metavars took 0.000451ms
+instantiate metavars took 0.000221ms
+instantiate metavars took 0.000371ms
+instantiate metavars took 0.0001ms
+share common exprs took 0.0201ms
+fix level params took 0.00837ms
+let-to-have transformation took 0.00558ms
+type checking took 0.0772ms
+attribute application took 0.00389ms
+attribute application took 0.000862ms
+process pre-definitions took 0.0984ms
+'SMJ46.vG_1078_W1371' does not depend on any axioms
+"5663 (lean) S 5587 1858 1858 0 -1 4194304 13536 0 0 0 158 9 0 0 20 0 7 0 23457 7343677440 157027 18446744073709551615 98782226704560 98782226705008 140724501545760 0 0 0 0 4096 1088 0 0 0 17 3 0 0 0 0 0 98782226713800 98782226713872 98782828642304 140724501553464 140724501553502 140724501553502 140724501565361 0\n"
+cumulative profiling times:
+	attribute application 0.0184ms
+	fix level params 0.246ms
+	instantiate metavars 1.96ms
+	let-to-have transformation 6.15ms
+	process pre-definitions 6.21ms
+	share common exprs 3.05ms
+	tactic execution 0.371ms
+	type checking 288ms
+	typeclass inference 145ms
+	Command being timed: "lake env lean dev/SMJ46s_23_vG_1078_W1371.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.21
+	Maximum resident set size (kbytes): 846716
+=== dev/SMJ46s_24_v0_9016_W845.lean
+typeclass inference of OfNat took 0.0331ms
+typeclass inference of OfNat took 0.0023ms
+typeclass inference of OfNat took 0.00181ms
+typeclass inference of OfNat took 0.0014ms
+typeclass inference of OfNat took 0.0228ms
+typeclass inference of OfNat took 0.00209ms
+typeclass inference of OfNat took 0.00149ms
+instantiate metavars took 36ms
+instantiate metavars took 0.00195ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 0.00014ms
+instantiate metavars took 0.00012ms
+share common exprs took 51.8ms
+fix level params took 2.23ms
+let-to-have transformation took 0.00641ms
+let-to-have transformation took 75.9ms
+type checking took 26.8ms
+attribute application took 0.00734ms
+attribute application took 0.000771ms
+process pre-definitions took 56.3ms
+attribute application took 0.00697ms
+typeclass inference of OfNat took 0.349ms
+typeclass inference of OfNat took 0.0313ms
+typeclass inference of OfNat took 0.0248ms
+typeclass inference of OfNat took 0.0244ms
+instantiate metavars took 0.00452ms
+instantiate metavars took 0.00013ms
+typeclass inference of Decidable took 0.138ms
+typeclass inference of Decidable took 0.00389ms
+type checking took 1.43s
+tactic execution of Lean.Parser.Tactic.decide took 0.299ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0221ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0268ms
+instantiate metavars took 0.00495ms
+instantiate metavars took 0.00025ms
+instantiate metavars took 0.00027ms
+instantiate metavars took 0.00022ms
+instantiate metavars took 0.0001ms
+share common exprs took 0.0203ms
+fix level params took 0.00753ms
+let-to-have transformation took 0.00533ms
+type checking took 0.0829ms
+attribute application took 0.00366ms
+attribute application took 0.00105ms
+process pre-definitions took 0.0947ms
+'SMJ46.v0_9016_W845' does not depend on any axioms
+"5750 (lean) S 5673 1858 1858 0 -1 4194304 17094 0 0 0 1429 13 0 0 20 0 8 0 23679 8484597760 321748 18446744073709551615 94142025124016 94142025124464 140737218636656 0 0 0 0 4096 1088 0 0 0 17 0 0 0 0 0 0 94142025133256 94142025133328 94143056687104 140737218642233 140737218642270 140737218642270 140737218654129 0\n"
+cumulative profiling times:
+	attribute application 0.025ms
+	fix level params 2.24ms
+	instantiate metavars 36.1ms
+	let-to-have transformation 75.9ms
+	process pre-definitions 56.4ms
+	share common exprs 51.8ms
+	tactic execution 0.347ms
+	type checking 1.46s
+	typeclass inference 1.59s
+	Command being timed: "lake env lean dev/SMJ46s_24_v0_9016_W845.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:39.68
+	Maximum resident set size (kbytes): 1297040
+=== dev/SMJ46s_25_vP_9016_W845.lean
+typeclass inference of OfNat took 0.0122ms
+typeclass inference of OfNat took 0.00213ms
+typeclass inference of OfNat took 0.00141ms
+typeclass inference of OfNat took 0.0247ms
+typeclass inference of OfNat took 0.00336ms
+typeclass inference of OfNat took 0.00156ms
+instantiate metavars took 38.6ms
+instantiate metavars took 0.00247ms
+instantiate metavars took 0.00015ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 0.0002ms
+share common exprs took 61.6ms
+fix level params took 2.6ms
+let-to-have transformation took 0.00582ms
+let-to-have transformation took 79.4ms
+type checking took 27.2ms
+attribute application took 0.00904ms
+attribute application took 0.000641ms
+process pre-definitions took 60.6ms
+attribute application took 0.00772ms
+typeclass inference of OfNat took 0.188ms
+typeclass inference of OfNat took 0.054ms
+typeclass inference of OfNat took 0.0353ms
+typeclass inference of OfNat took 0.0261ms
+typeclass inference of OfNat took 0.032ms
+instantiate metavars took 0.00786ms
+instantiate metavars took 0.000171ms
+typeclass inference of Decidable took 0.231ms
+typeclass inference of Decidable took 0.00512ms
+type checking took 6.46s
+tactic execution of Lean.Parser.Tactic.decide took 0.371ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0313ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0322ms
+instantiate metavars took 0.00525ms
+instantiate metavars took 0.000421ms
+instantiate metavars took 0.0002ms
+instantiate metavars took 0.00022ms
+instantiate metavars took 0.00021ms
+share common exprs took 0.0278ms
+fix level params took 0.00889ms
+let-to-have transformation took 0.00491ms
+type checking took 0.0884ms
+attribute application took 0.00428ms
+attribute application took 0.001ms
+process pre-definitions took 0.0904ms
+'SMJ46.vP_9016_W845' depends on axioms: [propext]
+"5845 (lean) S 5769 1858 1858 0 -1 4194304 26238 0 0 0 2459 18 0 0 20 0 7 0 27650 8417550336 497625 18446744073709551615 102510649817264 102510649817712 140726337077056 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 102510649826504 102510649826576 102511047659520 140726337081657 140726337081694 140726337081694 140726337093553 0\n"
+cumulative profiling times:
+	attribute application 0.0281ms
+	fix level params 2.61ms
+	instantiate metavars 38.6ms
+	let-to-have transformation 79.4ms
+	process pre-definitions 60.7ms
+	share common exprs 61.7ms
+	tactic execution 0.434ms
+	type checking 6.48s
+	typeclass inference 1.63s
+	Command being timed: "lake env lean dev/SMJ46s_25_vP_9016_W845.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:40.09
+	Maximum resident set size (kbytes): 2028688
+=== dev/SMJ46s_26_vG_9016_W845.lean
+typeclass inference of OfNat took 0.00256ms
+typeclass inference of OfNat took 0.00175ms
+typeclass inference of OfNat took 0.00139ms
+typeclass inference of OfNat took 0.0246ms
+typeclass inference of OfNat took 0.0029ms
+typeclass inference of OfNat took 0.00124ms
+instantiate metavars took 36.8ms
+instantiate metavars took 0.00218ms
+instantiate metavars took 0.00012ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9e-05ms
+share common exprs took 50.9ms
+fix level params took 2.29ms
+let-to-have transformation took 0.00614ms
+let-to-have transformation took 80.6ms
+type checking took 26.5ms
+attribute application took 0.00795ms
+attribute application took 0.000651ms
+process pre-definitions took 56ms
+attribute application took 0.00666ms
+typeclass inference of OfNat took 0.161ms
+typeclass inference of OfNat took 0.0372ms
+typeclass inference of OfNat took 0.0243ms
+typeclass inference of OfNat took 0.0201ms
+typeclass inference of OfNat took 0.0257ms
+instantiate metavars took 0.0047ms
+instantiate metavars took 0.000111ms
+typeclass inference of Decidable took 0.158ms
+typeclass inference of Decidable took 0.00418ms
+type checking took 4.01s
+tactic execution of Lean.Parser.Tactic.decide took 0.309ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0528ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.03ms
+instantiate metavars took 0.00488ms
+instantiate metavars took 0.000261ms
+instantiate metavars took 0.0003ms
+instantiate metavars took 0.00021ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0274ms
+fix level params took 0.00812ms
+let-to-have transformation took 0.00515ms
+type checking took 0.0831ms
+attribute application took 0.00362ms
+attribute application took 0.000821ms
+process pre-definitions took 0.0928ms
+'SMJ46.vG_9016_W845' does not depend on any axioms
+"5971 (lean) S 5895 1858 1858 0 -1 4194304 29270 0 2 0 1895 18 0 0 20 0 7 0 31655 8417484800 427903 18446744073709551615 110745325717680 110745325718128 140734139379152 0 0 0 0 4096 1088 0 0 0 17 3 0 0 0 0 0 110745325726920 110745325726992 110746121592832 140734139384121 140734139384158 140734139384158 140734139396017 0\n"
+cumulative profiling times:
+	attribute application 0.0253ms
+	fix level params 2.3ms
+	instantiate metavars 36.8ms
+	let-to-have transformation 80.6ms
+	process pre-definitions 56.1ms
+	share common exprs 50.9ms
+	tactic execution 0.39ms
+	type checking 4.04s
+	typeclass inference 1.53s
+	Command being timed: "lake env lean dev/SMJ46s_26_vG_9016_W845.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:38.67
+	Maximum resident set size (kbytes): 1719676
+=== dev/SMJ46s_27_tbl_325.lean
+attribute application took 0.00213ms
+typeclass inference of OfNat took 0.0565ms
+typeclass inference of OfNat took 0.0193ms
+typeclass inference of OfNat took 0.0141ms
+instantiate metavars took 0.00234ms
+instantiate metavars took 0.00011ms
+typeclass inference of Decidable took 0.119ms
+typeclass inference of Decidable took 0.00295ms
+type checking took 20.7ms
+tactic execution of Lean.Parser.Tactic.decide took 0.204ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0148ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0197ms
+instantiate metavars took 0.00203ms
+instantiate metavars took 0.000181ms
+instantiate metavars took 0.000111ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0103ms
+fix level params took 0.00367ms
+let-to-have transformation took 0.00264ms
+type checking took 0.0351ms
+attribute application took 0.00186ms
+attribute application took 0.000491ms
+process pre-definitions took 0.051ms
+'SMJ46.tbl_325' does not depend on any axioms
+"6064 (lean) S 5988 1858 1858 0 -1 4194304 19334 0 0 0 13 10 0 0 20 0 7 0 35530 7343611904 121457 18446744073709551615 102902174394544 102902174394992 140720473016208 0 0 0 0 4096 1088 0 0 0 17 0 0 0 0 0 0 102902174403784 102902174403856 102902979813376 140720473018686 140720473018718 140720473018718 140720473030577 0\n"
+cumulative profiling times:
+	attribute application 0.00401ms
+	fix level params 0.00352ms
+	instantiate metavars 0.00451ms
+	let-to-have transformation 0.00221ms
+	process pre-definitions 0.0508ms
+	share common exprs 0.0101ms
+	tactic execution 0.237ms
+	type checking 20.7ms
+	typeclass inference 0.211ms
+	Command being timed: "lake env lean dev/SMJ46s_27_tbl_325.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.11
+	Maximum resident set size (kbytes): 846840
+=== dev/SMJ46s_28_range_325_100.lean
+typeclass inference of OfNat took 0.00119ms
+typeclass inference of OfNat took 0.00109ms
+typeclass inference of OfNat took 0.00111ms
+typeclass inference of OfNat took 0.00107ms
+typeclass inference of OfNat took 0.00114ms
+instantiate metavars took 0.122ms
+instantiate metavars took 0.00021ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 0.0001ms
+share common exprs took 0.316ms
+fix level params took 0.0441ms
+let-to-have transformation took 0.00276ms
+let-to-have transformation took 0.7ms
+type checking took 0.377ms
+attribute application took 0.00372ms
+attribute application took 0.000611ms
+process pre-definitions took 0.851ms
+attribute application took 0.00224ms
+typeclass inference of OfNat took 0.0749ms
+typeclass inference of OfNat took 0.0296ms
+typeclass inference of OfNat took 0.00287ms
+typeclass inference of OfNat took 0.0202ms
+typeclass inference of OfNat took 0.0213ms
+typeclass inference of OfNat took 0.0193ms
+instantiate metavars took 0.004ms
+instantiate metavars took 0.000191ms
+typeclass inference of Decidable took 0.169ms
+typeclass inference of Decidable took 0.00401ms
+type checking took 34.8ms
+tactic execution of Lean.Parser.Tactic.decide took 0.296ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0197ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.025ms
+instantiate metavars took 0.00486ms
+instantiate metavars took 0.000141ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9.1e-05ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0178ms
+fix level params took 0.00732ms
+let-to-have transformation took 0.00417ms
+type checking took 0.0523ms
+attribute application took 0.00406ms
+attribute application took 0.000691ms
+process pre-definitions took 0.0934ms
+'SMJ46.range_325_100' does not depend on any axioms
+"6151 (lean) S 6075 1858 1858 0 -1 4194304 20077 0 0 0 22 10 0 0 20 0 8 0 35640 8484466688 131887 18446744073709551615 107769178781872 107769178782320 140731236165888 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 107769178791112 107769178791184 107769805697024 140731236172088 140731236172126 140731236172126 140731236183985 0\n"
+cumulative profiling times:
+	attribute application 0.0127ms
+	fix level params 0.0512ms
+	instantiate metavars 0.133ms
+	let-to-have transformation 0.707ms
+	process pre-definitions 0.944ms
+	share common exprs 0.333ms
+	tactic execution 0.34ms
+	type checking 35.2ms
+	typeclass inference 13.4ms
+	Command being timed: "lake env lean dev/SMJ46s_28_range_325_100.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.19
+	Maximum resident set size (kbytes): 846844
+=== dev/SMJ46s_29_range_325_100_neg.lean
+typeclass inference of OfNat took 0.00125ms
+typeclass inference of OfNat took 0.00119ms
+typeclass inference of OfNat took 0.00113ms
+typeclass inference of OfNat took 0.00107ms
+typeclass inference of OfNat took 0.00114ms
+instantiate metavars took 0.125ms
+instantiate metavars took 0.000221ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9.1e-05ms
+share common exprs took 0.328ms
+fix level params took 0.0462ms
+let-to-have transformation took 0.00325ms
+let-to-have transformation took 0.721ms
+type checking took 0.412ms
+attribute application took 0.00346ms
+attribute application took 0.000571ms
+process pre-definitions took 0.833ms
+attribute application took 0.00202ms
+typeclass inference of OfNat took 0.0645ms
+typeclass inference of OfNat took 0.0206ms
+typeclass inference of OfNat took 0.00234ms
+typeclass inference of OfNat took 0.0143ms
+typeclass inference of OfNat took 0.0149ms
+typeclass inference of OfNat took 0.0136ms
+instantiate metavars took 0.0034ms
+instantiate metavars took 0.00012ms
+typeclass inference of Decidable took 0.137ms
+typeclass inference of Decidable took 0.00325ms
+type checking took 34.5ms
+tactic execution of Lean.Parser.Tactic.decide took 0.246ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0184ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0252ms
+instantiate metavars took 0.00342ms
+instantiate metavars took 0.00015ms
+instantiate metavars took 0.0001ms
+instantiate metavars took 9.1e-05ms
+instantiate metavars took 0.0001ms
+share common exprs took 0.0178ms
+fix level params took 0.00728ms
+let-to-have transformation took 0.00459ms
+type checking took 0.0629ms
+attribute application took 0.00364ms
+attribute application took 0.000811ms
+process pre-definitions took 0.0888ms
+'SMJ46.range_325_100_neg' does not depend on any axioms
+"6239 (lean) S 6162 1858 1858 0 -1 4194304 20069 0 0 0 23 10 0 0 20 0 8 0 35759 8484466688 131831 18446744073709551615 105331820824752 105331820825200 140721664270144 0 0 0 0 4096 1088 0 0 0 17 3 0 0 0 0 0 105331820833992 105331820834064 105332524699648 140721664278836 140721664278878 140721664278878 140721664290737 0\n"
+cumulative profiling times:
+	attribute application 0.0119ms
+	fix level params 0.0532ms
+	instantiate metavars 0.134ms
+	let-to-have transformation 0.727ms
+	process pre-definitions 0.922ms
+	share common exprs 0.346ms
+	tactic execution 0.289ms
+	type checking 34.9ms
+	typeclass inference 13.4ms
+	Command being timed: "lake env lean dev/SMJ46s_29_range_325_100_neg.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.20
+	Maximum resident set size (kbytes): 846816
+=== dev/SMJ46s_30_range_325_1000.lean
+typeclass inference of OfNat took 0.00115ms
+typeclass inference of OfNat took 0.0011ms
+typeclass inference of OfNat took 0.00108ms
+typeclass inference of OfNat took 0.00104ms
+typeclass inference of OfNat took 0.00118ms
+instantiate metavars took 2.64ms
+instantiate metavars took 0.00107ms
+instantiate metavars took 0.000101ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 9e-05ms
+share common exprs took 2.74ms
+fix level params took 0.207ms
+let-to-have transformation took 0.00413ms
+let-to-have transformation took 4.1ms
+type checking took 1.64ms
+attribute application took 0.00644ms
+attribute application took 0.000541ms
+process pre-definitions took 4.25ms
+attribute application took 0.00654ms
+typeclass inference of OfNat took 0.152ms
+typeclass inference of OfNat took 0.0292ms
+typeclass inference of OfNat took 0.00391ms
+typeclass inference of OfNat took 0.0233ms
+typeclass inference of OfNat took 0.0196ms
+typeclass inference of OfNat took 0.0209ms
+instantiate metavars took 0.00437ms
+instantiate metavars took 0.0001ms
+typeclass inference of Decidable took 0.196ms
+typeclass inference of Decidable took 0.00421ms
+type checking took 335ms
+tactic execution of Lean.Parser.Tactic.decide took 0.31ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0224ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0269ms
+instantiate metavars took 0.00495ms
+instantiate metavars took 0.00023ms
+instantiate metavars took 0.00022ms
+instantiate metavars took 0.000251ms
+instantiate metavars took 0.000211ms
+share common exprs took 0.0272ms
+fix level params took 0.00844ms
+let-to-have transformation took 0.00508ms
+type checking took 0.0859ms
+attribute application took 0.00403ms
+attribute application took 0.000811ms
+process pre-definitions took 0.107ms
+'SMJ46.range_325_1000' does not depend on any axioms
+"6327 (lean) S 6251 1858 1858 0 -1 4194304 30986 0 0 0 161 13 0 0 20 0 7 0 35881 7410720768 163142 18446744073709551615 108945586215088 108945586215536 140737417548560 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 108945586224328 108945586224400 108946656890880 140737417556279 140737417556318 140737417556318 140737417568177 0\n"
+cumulative profiling times:
+	attribute application 0.0228ms
+	fix level params 0.215ms
+	instantiate metavars 2.65ms
+	let-to-have transformation 4.11ms
+	process pre-definitions 4.36ms
+	share common exprs 2.76ms
+	tactic execution 0.358ms
+	type checking 337ms
+	typeclass inference 129ms
+	Command being timed: "lake env lean dev/SMJ46s_30_range_325_1000.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.27
+	Maximum resident set size (kbytes): 846832
+=== dev/SMJ46s_31_range_325_9000.lean
+typeclass inference of OfNat took 0.00416ms
+typeclass inference of OfNat took 0.00182ms
+typeclass inference of OfNat took 0.00168ms
+typeclass inference of OfNat took 0.00171ms
+typeclass inference of OfNat took 0.00382ms
+instantiate metavars took 46.2ms
+instantiate metavars took 0.00282ms
+instantiate metavars took 0.00025ms
+instantiate metavars took 0.00021ms
+instantiate metavars took 0.0002ms
+share common exprs took 56.3ms
+fix level params took 1.37ms
+let-to-have transformation took 0.0066ms
+let-to-have transformation took 43.6ms
+type checking took 12.7ms
+attribute application took 0.00674ms
+attribute application took 0.000791ms
+process pre-definitions took 34.1ms
+attribute application took 0.00787ms
+typeclass inference of OfNat took 0.154ms
+typeclass inference of OfNat took 0.029ms
+typeclass inference of OfNat took 0.00352ms
+typeclass inference of OfNat took 0.0226ms
+typeclass inference of OfNat took 0.0207ms
+typeclass inference of OfNat took 0.0153ms
+instantiate metavars took 0.00452ms
+instantiate metavars took 0.00013ms
+typeclass inference of Decidable took 0.192ms
+typeclass inference of Decidable took 0.00377ms
+type checking took 17.3s
+tactic execution of Lean.Parser.Tactic.decide took 0.292ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0242ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0305ms
+instantiate metavars took 0.00601ms
+instantiate metavars took 0.000351ms
+instantiate metavars took 0.00018ms
+instantiate metavars took 0.000271ms
+instantiate metavars took 0.00013ms
+share common exprs took 0.0256ms
+fix level params took 0.00918ms
+let-to-have transformation took 0.00585ms
+type checking took 0.103ms
+attribute application took 0.00537ms
+attribute application took 0.00135ms
+process pre-definitions took 0.14ms
+'SMJ46.range_325_9000' does not depend on any axioms
+"6413 (lean) S 6337 1858 1858 0 -1 4194304 150571 0 0 0 4581 33 0 0 20 0 7 0 36108 7813439488 455822 18446744073709551615 107332664346800 107332664347248 140734347749568 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 107332664356040 107332664356112 107333571805184 140734347751735 140734347751774 140734347751774 140734347763633 0\n"
+cumulative profiling times:
+	attribute application 0.0275ms
+	fix level params 1.38ms
+	instantiate metavars 46.2ms
+	let-to-have transformation 43.6ms
+	process pre-definitions 34.2ms
+	share common exprs 56.3ms
+	tactic execution 0.345ms
+	type checking 17.4s
+	typeclass inference 1.4s
+	Command being timed: "lake env lean dev/SMJ46s_31_range_325_9000.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:39.61
+	Maximum resident set size (kbytes): 1823288
+=== dev/SMJ46s_32_tbl_845.lean
+attribute application took 0.00205ms
+typeclass inference of OfNat took 0.0539ms
+typeclass inference of OfNat took 0.0193ms
+typeclass inference of OfNat took 0.0138ms
+instantiate metavars took 0.00239ms
+instantiate metavars took 0.00013ms
+typeclass inference of Decidable took 0.127ms
+typeclass inference of Decidable took 0.00344ms
+type checking took 189ms
+tactic execution of Lean.Parser.Tactic.decide took 0.254ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0182ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0221ms
+instantiate metavars took 0.00463ms
+instantiate metavars took 0.000141ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 8e-05ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0146ms
+fix level params took 0.00699ms
+let-to-have transformation took 0.00426ms
+type checking took 0.0475ms
+attribute application took 0.00427ms
+attribute application took 0.000561ms
+process pre-definitions took 0.092ms
+'SMJ46.tbl_845' does not depend on any axioms
+"6507 (lean) S 6430 1858 1858 0 -1 4194304 130103 0 0 0 18 21 0 0 20 0 7 0 40065 7813373952 238122 18446744073709551615 100050079549616 100050079550064 140721778815488 0 0 0 0 4096 1088 0 0 0 17 1 0 0 0 0 0 100050079558856 100050079558928 100050267443200 140721778823486 140721778823518 140721778823518 140721778835377 0\n"
+cumulative profiling times:
+	attribute application 0.00649ms
+	fix level params 0.00688ms
+	instantiate metavars 0.00707ms
+	let-to-have transformation 0.00405ms
+	process pre-definitions 0.0917ms
+	share common exprs 0.0145ms
+	tactic execution 0.292ms
+	type checking 189ms
+	typeclass inference 0.217ms
+	Command being timed: "lake env lean dev/SMJ46s_32_tbl_845.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.24
+	Maximum resident set size (kbytes): 959456
+=== dev/SMJ46s_33_range_845_1000.lean
+typeclass inference of OfNat took 0.00121ms
+typeclass inference of OfNat took 0.00108ms
+typeclass inference of OfNat took 0.00137ms
+typeclass inference of OfNat took 0.00105ms
+typeclass inference of OfNat took 0.00117ms
+instantiate metavars took 1.78ms
+instantiate metavars took 0.000791ms
+instantiate metavars took 0.00012ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 9.1e-05ms
+share common exprs took 2.64ms
+fix level params took 0.243ms
+let-to-have transformation took 0.00486ms
+let-to-have transformation took 4.85ms
+type checking took 2.01ms
+attribute application took 0.0157ms
+attribute application took 0.000621ms
+process pre-definitions took 4.71ms
+attribute application took 0.00659ms
+typeclass inference of OfNat took 0.149ms
+typeclass inference of OfNat took 0.0267ms
+typeclass inference of OfNat took 0.00341ms
+typeclass inference of OfNat took 0.0215ms
+typeclass inference of OfNat took 0.0187ms
+typeclass inference of OfNat took 0.0206ms
+instantiate metavars took 0.0046ms
+instantiate metavars took 0.00012ms
+typeclass inference of Decidable took 0.157ms
+typeclass inference of Decidable took 0.00344ms
+type checking took 866ms
+tactic execution of Lean.Parser.Tactic.decide took 0.27ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0211ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0259ms
+instantiate metavars took 0.00519ms
+instantiate metavars took 0.00013ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 0.00021ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.0229ms
+fix level params took 0.00778ms
+let-to-have transformation took 0.00538ms
+type checking took 0.0631ms
+attribute application took 0.00357ms
+attribute application took 0.000521ms
+process pre-definitions took 0.0988ms
+'SMJ46.range_845_1000' does not depend on any axioms
+"6593 (lean) S 6517 1858 1858 0 -1 4194304 217040 0 0 0 187 30 0 0 20 0 7 0 40190 8148983808 350507 18446744073709551615 100907868100784 100907868101232 140734816022016 0 0 0 0 4096 1088 0 0 0 17 1 0 0 0 0 0 100907868110024 100907868110096 100908260667392 140734816031031 140734816031070 140734816031070 140734816042929 0\n"
+cumulative profiling times:
+	attribute application 0.0181ms
+	fix level params 0.251ms
+	instantiate metavars 1.79ms
+	let-to-have transformation 4.86ms
+	process pre-definitions 4.81ms
+	share common exprs 2.66ms
+	tactic execution 0.316ms
+	type checking 868ms
+	typeclass inference 133ms
+	Command being timed: "lake env lean dev/SMJ46s_33_range_845_1000.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.70
+	Maximum resident set size (kbytes): 1402028
+=== dev/SMJ46s_34_tbl_1371.lean
+attribute application took 0.00187ms
+typeclass inference of OfNat took 0.0561ms
+typeclass inference of OfNat took 0.0188ms
+typeclass inference of OfNat took 0.0138ms
+instantiate metavars took 0.00238ms
+instantiate metavars took 0.00013ms
+typeclass inference of Decidable took 0.128ms
+typeclass inference of Decidable took 0.003ms
+type checking took 863ms
+tactic execution of Lean.Parser.Tactic.decide took 0.248ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0185ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0235ms
+instantiate metavars took 0.00506ms
+instantiate metavars took 0.00016ms
+instantiate metavars took 0.00015ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 9e-05ms
+share common exprs took 0.017ms
+fix level params took 0.00712ms
+let-to-have transformation took 0.00462ms
+type checking took 0.0576ms
+attribute application took 0.00367ms
+attribute application took 0.000641ms
+process pre-definitions took 0.088ms
+'SMJ46.tbl_1371' does not depend on any axioms
+"6680 (lean) S 6604 1858 1858 0 -1 4194304 498356 0 0 0 31 75 0 0 20 0 7 0 40460 7343611904 125025 18446744073709551615 102538582853808 102538582854256 140728576274304 0 0 0 0 4096 1088 0 0 0 17 1 0 0 0 0 0 102538582863048 102538582863120 102539609075712 140728576282941 140728576282974 140728576282974 140728576294833 0\n"
+cumulative profiling times:
+	attribute application 0.00583ms
+	fix level params 0.00699ms
+	instantiate metavars 0.00759ms
+	let-to-have transformation 0.00436ms
+	process pre-definitions 0.0877ms
+	share common exprs 0.0169ms
+	tactic execution 0.289ms
+	type checking 863ms
+	typeclass inference 0.219ms
+	Command being timed: "lake env lean dev/SMJ46s_34_tbl_1371.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.88
+	Maximum resident set size (kbytes): 2436616
+=== dev/SMJ46s_35_range_1371_1000.lean
+typeclass inference of OfNat took 0.0013ms
+typeclass inference of OfNat took 0.00112ms
+typeclass inference of OfNat took 0.00138ms
+typeclass inference of OfNat took 0.00118ms
+typeclass inference of OfNat took 0.00126ms
+instantiate metavars took 2.08ms
+instantiate metavars took 0.000791ms
+instantiate metavars took 0.00011ms
+instantiate metavars took 9e-05ms
+instantiate metavars took 0.000211ms
+share common exprs took 3.55ms
+fix level params took 0.333ms
+let-to-have transformation took 0.00475ms
+let-to-have transformation took 6.27ms
+type checking took 2.59ms
+attribute application took 0.00438ms
+attribute application took 0.000641ms
+process pre-definitions took 5.91ms
+attribute application took 0.00763ms
+typeclass inference of OfNat took 0.171ms
+typeclass inference of OfNat took 0.0572ms
+typeclass inference of OfNat took 0.00437ms
+typeclass inference of OfNat took 0.0295ms
+typeclass inference of OfNat took 0.0277ms
+typeclass inference of OfNat took 0.0209ms
+instantiate metavars took 0.00539ms
+instantiate metavars took 0.00017ms
+typeclass inference of Decidable took 0.164ms
+typeclass inference of Decidable took 0.00444ms
+type checking took 1.58s
+tactic execution of Lean.Parser.Tactic.decide took 0.302ms
+tactic execution of Lean.Parser.Tactic.tacticSeq1Indented took 0.0218ms
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.026ms
+instantiate metavars took 0.00527ms
+instantiate metavars took 0.00035ms
+instantiate metavars took 0.00032ms
+instantiate metavars took 0.000231ms
+instantiate metavars took 0.000191ms
+share common exprs took 0.0221ms
+fix level params took 0.00759ms
+let-to-have transformation took 0.00481ms
+type checking took 0.0793ms
+attribute application took 0.00346ms
+attribute application took 0.000951ms
+process pre-definitions took 0.127ms
+'SMJ46.range_1371_1000' does not depend on any axioms
+"6766 (lean) S 6690 1858 1858 0 -1 4194304 629174 0 0 0 220 76 0 0 20 0 8 0 40649 10900385792 748735 18446744073709551615 103639390402736 103639390403184 140736768522624 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 103639390411976 103639390412048 103639731326976 140736768524598 140736768524638 140736768524638 140736768536497 0\n"
+cumulative profiling times:
+	attribute application 0.0212ms
+	fix level params 0.341ms
+	instantiate metavars 2.09ms
+	let-to-have transformation 6.28ms
+	process pre-definitions 6.04ms
+	share common exprs 3.57ms
+	tactic execution 0.349ms
+	type checking 1.59s
+	typeclass inference 143ms
+	Command being timed: "lake env lean dev/SMJ46s_35_range_1371_1000.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.59
+	Maximum resident set size (kbytes): 3037964
+=== dev/ShapesSplit.lean
+	Command being timed: "lake env lean dev/ShapesSplit.lean"
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.62
+	Maximum resident set size (kbytes): 1743888

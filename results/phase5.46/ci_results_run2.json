@@ -1,0 +1,893 @@
+{
+ "log": "ci_run_49542716006_dev.log",
+ "layout": "run2",
+ "allowed_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "files": {
+  "GridTest.lean": {
+   "wall": 2.55,
+   "rss_kb": 3836504,
+   "cum_tc": null,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 3
+  },
+  "SMJ46s_00_imp_base.lean": {
+   "wall": 1.02,
+   "rss_kb": 846748,
+   "cum_tc": 0.000125,
+   "cpu": {
+    "user_s": 0.1,
+    "sys_s": 0.09,
+    "cpu_s": 0.19
+   },
+   "errors": [],
+   "n_lines": 38
+  },
+  "SMJ46s_01_gen_100.lean": {
+   "wall": 1.04,
+   "rss_kb": 846772,
+   "cum_tc": 0.00321,
+   "cpu": {
+    "user_s": 0.12,
+    "sys_s": 0.09,
+    "cpu_s": 0.21
+   },
+   "errors": [],
+   "n_lines": 39
+  },
+  "SMJ46s_02_gen_1000.lean": {
+   "wall": 1.09,
+   "rss_kb": 846832,
+   "cum_tc": 0.0298,
+   "cpu": {
+    "user_s": 0.15,
+    "sys_s": 0.09,
+    "cpu_s": 0.24
+   },
+   "errors": [],
+   "n_lines": 39
+  },
+  "SMJ46s_03_gen_10000.lean": {
+   "wall": 1.54,
+   "rss_kb": 846880,
+   "cum_tc": 0.466,
+   "cpu": {
+    "user_s": 0.59,
+    "sys_s": 0.09,
+    "cpu_s": 0.68
+   },
+   "errors": [],
+   "n_lines": 39
+  },
+  "SMJ46s_04_sort_100.lean": {
+   "wall": 1.07,
+   "rss_kb": 846860,
+   "cum_tc": 0.0232,
+   "cpu": {
+    "user_s": 0.14,
+    "sys_s": 0.09,
+    "cpu_s": 0.23
+   },
+   "errors": [],
+   "n_lines": 41
+  },
+  "SMJ46s_05_sort_100_neg_hash.lean": {
+   "wall": 1.1,
+   "rss_kb": 846876,
+   "cum_tc": 0.0215,
+   "cpu": {
+    "user_s": 0.14,
+    "sys_s": 0.1,
+    "cpu_s": 0.24
+   },
+   "errors": [],
+   "n_lines": 41
+  },
+  "SMJ46s_06_sort_100_neg_lev.lean": {
+   "wall": 1.05,
+   "rss_kb": 846852,
+   "cum_tc": 0.0125,
+   "cpu": {
+    "user_s": 0.13,
+    "sys_s": 0.09,
+    "cpu_s": 0.22
+   },
+   "errors": [],
+   "n_lines": 41
+  },
+  "SMJ46s_07_sort_1000.lean": {
+   "wall": 1.54,
+   "rss_kb": 846900,
+   "cum_tc": 0.435,
+   "cpu": {
+    "user_s": 0.56,
+    "sys_s": 0.08,
+    "cpu_s": 0.64
+   },
+   "errors": [],
+   "n_lines": 41
+  },
+  "SMJ46s_08_sort_10000.lean": {
+   "wall": 10.17,
+   "rss_kb": 2189416,
+   "cum_tc": 9.11,
+   "cpu": {
+    "user_s": 9.16,
+    "sys_s": 0.15,
+    "cpu_s": 9.31
+   },
+   "errors": [],
+   "n_lines": 41
+  },
+  "SMJ46s_09_merge_100.lean": {
+   "wall": 1.05,
+   "rss_kb": 846900,
+   "cum_tc": 0.00445,
+   "cpu": {
+    "user_s": 0.11,
+    "sys_s": 0.09,
+    "cpu_s": 0.2
+   },
+   "errors": [],
+   "n_lines": 43
+  },
+  "SMJ46s_10_merge_100_neg.lean": {
+   "wall": 1.06,
+   "rss_kb": 846876,
+   "cum_tc": 0.00475,
+   "cpu": {
+    "user_s": 0.12,
+    "sys_s": 0.09,
+    "cpu_s": 0.21
+   },
+   "errors": [],
+   "n_lines": 43
+  },
+  "SMJ46s_11_merge_1000.lean": {
+   "wall": 1.1,
+   "rss_kb": 846708,
+   "cum_tc": 0.044,
+   "cpu": {
+    "user_s": 0.16,
+    "sys_s": 0.09,
+    "cpu_s": 0.25
+   },
+   "errors": [],
+   "n_lines": 43
+  },
+  "SMJ46s_12_merge_10000.lean": {
+   "wall": 1.48,
+   "rss_kb": 846708,
+   "cum_tc": 0.427,
+   "cpu": {
+    "user_s": 0.54,
+    "sys_s": 0.08,
+    "cpu_s": 0.62
+   },
+   "errors": [],
+   "n_lines": 43
+  },
+  "SMJ46s_13_v0_106_W845.lean": {
+   "wall": 1.13,
+   "rss_kb": 846928,
+   "cum_tc": 0.0077800000000000005,
+   "cpu": {
+    "user_s": 0.21,
+    "sys_s": 0.09,
+    "cpu_s": 0.3
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_14_vP_106_W845.lean": {
+   "wall": 1.21,
+   "rss_kb": 846748,
+   "cum_tc": 0.0347,
+   "cpu": {
+    "user_s": 0.26,
+    "sys_s": 0.08,
+    "cpu_s": 0.34
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_15_vP_106_W845_neg.lean": {
+   "wall": 1.2,
+   "rss_kb": 846768,
+   "cum_tc": 0.0162,
+   "cpu": {
+    "user_s": 0.22,
+    "sys_s": 0.08,
+    "cpu_s": 0.3
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_16_vG_106_W845.lean": {
+   "wall": 1.17,
+   "rss_kb": 846812,
+   "cum_tc": 0.02,
+   "cpu": {
+    "user_s": 0.23,
+    "sys_s": 0.08,
+    "cpu_s": 0.31
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_17_v0_1078_W845.lean": {
+   "wall": 2.31,
+   "rss_kb": 846836,
+   "cum_tc": 0.09259999999999999,
+   "cpu": {
+    "user_s": 1.3,
+    "sys_s": 0.1,
+    "cpu_s": 1.4
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_18_vP_1078_W845.lean": {
+   "wall": 2.42,
+   "rss_kb": 846660,
+   "cum_tc": 0.459,
+   "cpu": {
+    "user_s": 1.85,
+    "sys_s": 0.1,
+    "cpu_s": 1.95
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_19_vG_1078_W845.lean": {
+   "wall": 2.29,
+   "rss_kb": 846688,
+   "cum_tc": 0.32,
+   "cpu": {
+    "user_s": 1.71,
+    "sys_s": 0.1,
+    "cpu_s": 1.81
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_20_vP_1078_W325.lean": {
+   "wall": 2.73,
+   "rss_kb": 846660,
+   "cum_tc": 0.554,
+   "cpu": {
+    "user_s": 2.13,
+    "sys_s": 0.1,
+    "cpu_s": 2.23
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_21_vG_1078_W325.lean": {
+   "wall": 2.41,
+   "rss_kb": 846844,
+   "cum_tc": 0.342,
+   "cpu": {
+    "user_s": 1.84,
+    "sys_s": 0.1,
+    "cpu_s": 1.94
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_22_vP_1078_W1371.lean": {
+   "wall": 2.31,
+   "rss_kb": 846508,
+   "cum_tc": 0.446,
+   "cpu": {
+    "user_s": 1.76,
+    "sys_s": 0.1,
+    "cpu_s": 1.86
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_23_vG_1078_W1371.lean": {
+   "wall": 2.21,
+   "rss_kb": 846716,
+   "cum_tc": 0.288,
+   "cpu": {
+    "user_s": 1.58,
+    "sys_s": 0.09,
+    "cpu_s": 1.67
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_24_v0_9016_W845.lean": {
+   "wall": 39.68,
+   "rss_kb": 1297040,
+   "cum_tc": 1.46,
+   "cpu": {
+    "user_s": 14.29,
+    "sys_s": 0.13,
+    "cpu_s": 14.42
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_25_vP_9016_W845.lean": {
+   "wall": 40.09,
+   "rss_kb": 2028688,
+   "cum_tc": 6.48,
+   "cpu": {
+    "user_s": 24.59,
+    "sys_s": 0.18,
+    "cpu_s": 24.77
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_26_vG_9016_W845.lean": {
+   "wall": 38.67,
+   "rss_kb": 1719676,
+   "cum_tc": 4.04,
+   "cpu": {
+    "user_s": 18.95,
+    "sys_s": 0.18,
+    "cpu_s": 19.13
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_27_tbl_325.lean": {
+   "wall": 1.11,
+   "rss_kb": 846840,
+   "cum_tc": 0.0207,
+   "cpu": {
+    "user_s": 0.13,
+    "sys_s": 0.1,
+    "cpu_s": 0.23
+   },
+   "errors": [],
+   "n_lines": 39
+  },
+  "SMJ46s_28_range_325_100.lean": {
+   "wall": 1.19,
+   "rss_kb": 846844,
+   "cum_tc": 0.0352,
+   "cpu": {
+    "user_s": 0.22,
+    "sys_s": 0.1,
+    "cpu_s": 0.32
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_29_range_325_100_neg.lean": {
+   "wall": 1.2,
+   "rss_kb": 846816,
+   "cum_tc": 0.0349,
+   "cpu": {
+    "user_s": 0.23,
+    "sys_s": 0.1,
+    "cpu_s": 0.33
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_30_range_325_1000.lean": {
+   "wall": 2.27,
+   "rss_kb": 846832,
+   "cum_tc": 0.337,
+   "cpu": {
+    "user_s": 1.61,
+    "sys_s": 0.13,
+    "cpu_s": 1.74
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_31_range_325_9000.lean": {
+   "wall": 39.61,
+   "rss_kb": 1823288,
+   "cum_tc": 17.4,
+   "cpu": {
+    "user_s": 45.81,
+    "sys_s": 0.33,
+    "cpu_s": 46.14
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_32_tbl_845.lean": {
+   "wall": 1.24,
+   "rss_kb": 959456,
+   "cum_tc": 0.189,
+   "cpu": {
+    "user_s": 0.18,
+    "sys_s": 0.21,
+    "cpu_s": 0.39
+   },
+   "errors": [],
+   "n_lines": 39
+  },
+  "SMJ46s_33_range_845_1000.lean": {
+   "wall": 2.7,
+   "rss_kb": 1402028,
+   "cum_tc": 0.868,
+   "cpu": {
+    "user_s": 1.87,
+    "sys_s": 0.3,
+    "cpu_s": 2.17
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46s_34_tbl_1371.lean": {
+   "wall": 1.88,
+   "rss_kb": 2436616,
+   "cum_tc": 0.863,
+   "cpu": {
+    "user_s": 0.31,
+    "sys_s": 0.75,
+    "cpu_s": 1.06
+   },
+   "errors": [],
+   "n_lines": 39
+  },
+  "SMJ46s_35_range_1371_1000.lean": {
+   "wall": 3.59,
+   "rss_kb": 3037964,
+   "cum_tc": 1.59,
+   "cpu": {
+    "user_s": 2.2,
+    "sys_s": 0.76,
+    "cpu_s": 2.96
+   },
+   "errors": [],
+   "n_lines": 60
+  },
+  "ShapesSplit.lean": {
+   "wall": 16.62,
+   "rss_kb": 1743888,
+   "cum_tc": null,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 3
+  }
+ },
+ "theorems": [
+  {
+   "name": "imp_base",
+   "file": "SMJ46s_00_imp_base.lean",
+   "kind": "baseline: start-up, Init only",
+   "n": null,
+   "W": null,
+   "N": null,
+   "kernel_s": 9.75e-05,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "gen_100",
+   "file": "SMJ46s_01_gen_100.lean",
+   "kind": "baseline: generate n entries + checksum",
+   "n": 100,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.00316,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "sort_100",
+   "file": "SMJ46s_04_sort_100.lean",
+   "kind": "sort: generate + merge sort + checksum of sorted list",
+   "n": 100,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.0232,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "sort_100_neg_hash",
+   "file": "SMJ46s_05_sort_100_neg_hash.lean",
+   "kind": "negative control: wrong checksum",
+   "n": 100,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.0214,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "sort_100_neg_lev",
+   "file": "SMJ46s_06_sort_100_neg_lev.lean",
+   "kind": "negative control: one merge level too few (list not sorted)",
+   "n": 100,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.0125,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "gen_1000",
+   "file": "SMJ46s_02_gen_1000.lean",
+   "kind": "baseline: generate n entries + checksum",
+   "n": 1000,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.0297,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "sort_1000",
+   "file": "SMJ46s_07_sort_1000.lean",
+   "kind": "sort: generate + merge sort + checksum of sorted list",
+   "n": 1000,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.435,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "gen_10000",
+   "file": "SMJ46s_03_gen_10000.lean",
+   "kind": "baseline: generate n entries + checksum",
+   "n": 10000,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.466,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "sort_10000",
+   "file": "SMJ46s_08_sort_10000.lean",
+   "kind": "sort: generate + merge sort + checksum of sorted list",
+   "n": 10000,
+   "W": null,
+   "N": null,
+   "kernel_s": 9.11,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "merge_100",
+   "file": "SMJ46s_09_merge_100.lean",
+   "kind": "merge: two-pointer join step over 2 x n keys",
+   "n": 100,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.00441,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "merge_100_neg",
+   "file": "SMJ46s_10_merge_100_neg.lean",
+   "kind": "negative control: wrong count",
+   "n": 100,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.00471,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "merge_1000",
+   "file": "SMJ46s_11_merge_1000.lean",
+   "kind": "merge: two-pointer join step over 2 x n keys",
+   "n": 1000,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.044,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "merge_10000",
+   "file": "SMJ46s_12_merge_10000.lean",
+   "kind": "merge: two-pointer join step over 2 x n keys",
+   "n": 10000,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.427,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "v0_106_W845",
+   "file": "SMJ46s_13_v0_106_W845.lean",
+   "kind": "validation v0",
+   "n": 106,
+   "W": 845,
+   "N": 6,
+   "kernel_s": 0.00743,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vP_106_W845",
+   "file": "SMJ46s_14_vP_106_W845.lean",
+   "kind": "validation vP",
+   "n": 106,
+   "W": 845,
+   "N": 6,
+   "kernel_s": 0.0343,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vP_106_W845_neg",
+   "file": "SMJ46s_15_vP_106_W845_neg.lean",
+   "kind": "negative control: one wrong field value",
+   "n": 106,
+   "W": 845,
+   "N": null,
+   "kernel_s": 0.0159,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vG_106_W845",
+   "file": "SMJ46s_16_vG_106_W845.lean",
+   "kind": "validation vG",
+   "n": 106,
+   "W": 845,
+   "N": 6,
+   "kernel_s": 0.019600000000000003,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "v0_1078_W845",
+   "file": "SMJ46s_17_v0_1078_W845.lean",
+   "kind": "validation v0",
+   "n": 1078,
+   "W": 845,
+   "N": 30,
+   "kernel_s": 0.09,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vP_1078_W845",
+   "file": "SMJ46s_18_vP_1078_W845.lean",
+   "kind": "validation vP",
+   "n": 1078,
+   "W": 845,
+   "N": 30,
+   "kernel_s": 0.457,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vG_1078_W845",
+   "file": "SMJ46s_19_vG_1078_W845.lean",
+   "kind": "validation vG",
+   "n": 1078,
+   "W": 845,
+   "N": 30,
+   "kernel_s": 0.317,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vP_1078_W325",
+   "file": "SMJ46s_20_vP_1078_W325.lean",
+   "kind": "validation vP",
+   "n": 1078,
+   "W": 325,
+   "N": 30,
+   "kernel_s": 0.551,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vG_1078_W325",
+   "file": "SMJ46s_21_vG_1078_W325.lean",
+   "kind": "validation vG",
+   "n": 1078,
+   "W": 325,
+   "N": 30,
+   "kernel_s": 0.34,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vP_1078_W1371",
+   "file": "SMJ46s_22_vP_1078_W1371.lean",
+   "kind": "validation vP",
+   "n": 1078,
+   "W": 1371,
+   "N": 30,
+   "kernel_s": 0.443,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vG_1078_W1371",
+   "file": "SMJ46s_23_vG_1078_W1371.lean",
+   "kind": "validation vG",
+   "n": 1078,
+   "W": 1371,
+   "N": 30,
+   "kernel_s": 0.286,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "v0_9016_W845",
+   "file": "SMJ46s_24_v0_9016_W845.lean",
+   "kind": "validation v0",
+   "n": 9016,
+   "W": 845,
+   "N": 114,
+   "kernel_s": 1.43,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vP_9016_W845",
+   "file": "SMJ46s_25_vP_9016_W845.lean",
+   "kind": "validation vP",
+   "n": 9016,
+   "W": 845,
+   "N": 114,
+   "kernel_s": 6.46,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vG_9016_W845",
+   "file": "SMJ46s_26_vG_9016_W845.lean",
+   "kind": "validation vG",
+   "n": 9016,
+   "W": 845,
+   "N": 114,
+   "kernel_s": 4.01,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "tbl_325",
+   "file": "SMJ46s_27_tbl_325.lean",
+   "kind": "setup: packed table of c_k, k < N",
+   "n": null,
+   "W": 750,
+   "N": 325,
+   "kernel_s": 0.0207,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "range_325_100",
+   "file": "SMJ46s_28_range_325_100.lean",
+   "kind": "range test over n pairs (incl. table setup)",
+   "n": 100,
+   "W": 750,
+   "N": 325,
+   "kernel_s": 0.0348,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "range_325_100_neg",
+   "file": "SMJ46s_29_range_325_100_neg.lean",
+   "kind": "negative control: wrong checksum",
+   "n": 100,
+   "W": null,
+   "N": 325,
+   "kernel_s": 0.0345,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "range_325_1000",
+   "file": "SMJ46s_30_range_325_1000.lean",
+   "kind": "range test over n pairs (incl. table setup)",
+   "n": 1000,
+   "W": 750,
+   "N": 325,
+   "kernel_s": 0.335,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "range_325_9000",
+   "file": "SMJ46s_31_range_325_9000.lean",
+   "kind": "range test over n pairs (incl. table setup)",
+   "n": 9000,
+   "W": 750,
+   "N": 325,
+   "kernel_s": 17.3,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "tbl_845",
+   "file": "SMJ46s_32_tbl_845.lean",
+   "kind": "setup: packed table of c_k, k < N",
+   "n": null,
+   "W": 1802,
+   "N": 845,
+   "kernel_s": 0.189,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "range_845_1000",
+   "file": "SMJ46s_33_range_845_1000.lean",
+   "kind": "range test over n pairs (incl. table setup)",
+   "n": 1000,
+   "W": 1802,
+   "N": 845,
+   "kernel_s": 0.866,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "tbl_1371",
+   "file": "SMJ46s_34_tbl_1371.lean",
+   "kind": "setup: packed table of c_k, k < N",
+   "n": null,
+   "W": 2850,
+   "N": 1371,
+   "kernel_s": 0.863,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "range_1371_1000",
+   "file": "SMJ46s_35_range_1371_1000.lean",
+   "kind": "range test over n pairs (incl. table setup)",
+   "n": 1000,
+   "W": 2850,
+   "N": 1371,
+   "kernel_s": 1.58,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  }
+ ],
+ "unexpected": [],
+ "summary": {
+  "expected": 36,
+  "checked": 36,
+  "by_status": {
+   "kernel-checked (log)": 36
+  }
+ }
+}

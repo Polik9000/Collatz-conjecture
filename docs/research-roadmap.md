@@ -303,6 +303,10 @@ estimate), which was outside the task of that phase. If it is ever merged, it is
 `results/phase5.43/verify.py` and its `docs/research-roadmap.md` entry, and the phase loop in `.github/workflows/tests.yml`.
 That branch was only read in Phase 5.44; it is neither changed nor deleted.
 
+## Phase 5.46 — Kernel micro-benchmark of the sort-merge join
+
+**Outcome B (partial).** The three building blocks of the Phase 5.45 sort-merge join were benchmarked in the Lean kernel (36 theorems, `decide +kernel`, two normal `lean-dev` runs: 49535065544 evidences 18 of 36 in its log, the rest cut by the workflow's `tail -60`; 49542716006, one theorem per file, evidences 36 of 36). Intervals over both runs (runners differ by up to 1.8×): 41–75 µs per entry per merge-sort level, 26–46 µs per merge iteration (21–38 µs per consumed element; the first version's divisor 2n − 1 was wrong, the exact counts are 1,666 / 16,666 iterations), 0.29–0.82 ms per entry for pigeonhole validation with the payload 3^{−K} mod 2^W, 0.34–3.5 ms per range-tested pair; literal certificates cost 2.4–5.7 ms per entry of wall clock beyond the kernel time. CPU: run 1 not recorded (2 min 51 s is wall time), run 2 141 s for the new files. With these constants the Join3 / kernel-sorted-join ratio is 0.51–1.61 at N = 845 and 0.96–3.17 at N = 1,371 (heuristic, extrapolated 100–300×, Join3 baselines are whole-file times from other runners): no clear gain or loss, no crossover can be placed. Also: the "2·10⁵ CPU years" of 5.42 §8 / BLOCKED 7 corrected to 180–370 CPU years; the 5.44 `estimate.py` baseline mislabel documented. Report: `docs/phase5.46-report.md`.
+
 ## Stop conditions and honesty rules
 
 - A finite scan, however large, cannot prove that no larger paradoxical prefix exists.

@@ -1,0 +1,538 @@
+{
+ "log": "ci_run_49535065544_dev.log",
+ "layout": "run1",
+ "allowed_axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "files": {
+  "GridTest.lean": {
+   "wall": 2.58,
+   "rss_kb": 3836352,
+   "cum_tc": null,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 3
+  },
+  "SMJ46_0Import.lean": {
+   "wall": 0.96,
+   "rss_kb": 846996,
+   "cum_tc": 0.00023300000000000003,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 37
+  },
+  "SMJ46_1Gen.lean": {
+   "wall": 1.75,
+   "rss_kb": 846904,
+   "cum_tc": 0.782,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46_2Sort.lean": {
+   "wall": 13.02,
+   "rss_kb": 2190408,
+   "cum_tc": 12.0,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46_3Merge.lean": {
+   "wall": 1.82,
+   "rss_kb": 846752,
+   "cum_tc": 0.855,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46_4Valid106.lean": {
+   "wall": 1.37,
+   "rss_kb": 846688,
+   "cum_tc": 0.123,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46_5Valid1078a.lean": {
+   "wall": 3.87,
+   "rss_kb": 847164,
+   "cum_tc": 1.32,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46_5Valid1078b.lean": {
+   "wall": 4.95,
+   "rss_kb": 846712,
+   "cum_tc": 2.4,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46_6Valid9016.lean": {
+   "wall": 66.18,
+   "rss_kb": 2028780,
+   "cum_tc": 14.0,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46_7Range325a.lean": {
+   "wall": 3.03,
+   "rss_kb": 846972,
+   "cum_tc": 0.58,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46_7Range325b.lean": {
+   "wall": 65.44,
+   "rss_kb": 1818456,
+   "cum_tc": 31.6,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 60
+  },
+  "SMJ46_8Range845_1371.lean": {
+   "wall": 8.51,
+   "rss_kb": 3064860,
+   "cum_tc": 4.58,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 60
+  },
+  "ShapesSplit.lean": {
+   "wall": 24.2,
+   "rss_kb": 1742404,
+   "cum_tc": null,
+   "cpu": null,
+   "errors": [],
+   "n_lines": 3
+  }
+ },
+ "theorems": [
+  {
+   "name": "imp_base",
+   "file": "SMJ46_0Import.lean",
+   "kind": "baseline: start-up, Init only",
+   "n": null,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.000154,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "gen_100",
+   "file": "SMJ46_1Gen.lean",
+   "kind": "baseline: generate n entries + checksum",
+   "n": 100,
+   "W": null,
+   "N": null,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "sort_100",
+   "file": "SMJ46_2Sort.lean",
+   "kind": "sort: generate + merge sort + checksum of sorted list",
+   "n": 100,
+   "W": null,
+   "N": null,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "sort_100_neg_hash",
+   "file": "SMJ46_2Sort.lean",
+   "kind": "negative control: wrong checksum",
+   "n": 100,
+   "W": null,
+   "N": null,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "sort_100_neg_lev",
+   "file": "SMJ46_2Sort.lean",
+   "kind": "negative control: one merge level too few (list not sorted)",
+   "n": 100,
+   "W": null,
+   "N": null,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "gen_1000",
+   "file": "SMJ46_1Gen.lean",
+   "kind": "baseline: generate n entries + checksum",
+   "n": 1000,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.054299999999999994,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "sort_1000",
+   "file": "SMJ46_2Sort.lean",
+   "kind": "sort: generate + merge sort + checksum of sorted list",
+   "n": 1000,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.718,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "gen_10000",
+   "file": "SMJ46_1Gen.lean",
+   "kind": "baseline: generate n entries + checksum",
+   "n": 10000,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.722,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "sort_10000",
+   "file": "SMJ46_2Sort.lean",
+   "kind": "sort: generate + merge sort + checksum of sorted list",
+   "n": 10000,
+   "W": null,
+   "N": null,
+   "kernel_s": 11.2,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "merge_100",
+   "file": "SMJ46_3Merge.lean",
+   "kind": "merge: two-pointer join step over 2 x n keys",
+   "n": 100,
+   "W": null,
+   "N": null,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "merge_100_neg",
+   "file": "SMJ46_3Merge.lean",
+   "kind": "negative control: wrong count",
+   "n": 100,
+   "W": null,
+   "N": null,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "merge_1000",
+   "file": "SMJ46_3Merge.lean",
+   "kind": "merge: two-pointer join step over 2 x n keys",
+   "n": 1000,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.0714,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "merge_10000",
+   "file": "SMJ46_3Merge.lean",
+   "kind": "merge: two-pointer join step over 2 x n keys",
+   "n": 10000,
+   "W": null,
+   "N": null,
+   "kernel_s": 0.767,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "v0_106_W845",
+   "file": "SMJ46_4Valid106.lean",
+   "kind": "validation v0",
+   "n": 106,
+   "W": 845,
+   "N": 6,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "vP_106_W845",
+   "file": "SMJ46_4Valid106.lean",
+   "kind": "validation vP",
+   "n": 106,
+   "W": 845,
+   "N": 6,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "vP_106_W845_neg",
+   "file": "SMJ46_4Valid106.lean",
+   "kind": "negative control: one wrong field value",
+   "n": 106,
+   "W": 845,
+   "N": null,
+   "kernel_s": 0.0245,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vG_106_W845",
+   "file": "SMJ46_4Valid106.lean",
+   "kind": "validation vG",
+   "n": 106,
+   "W": 845,
+   "N": 6,
+   "kernel_s": 0.032,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "v0_1078_W845",
+   "file": "SMJ46_5Valid1078a.lean",
+   "kind": "validation v0",
+   "n": 1078,
+   "W": 845,
+   "N": 30,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "vP_1078_W845",
+   "file": "SMJ46_5Valid1078a.lean",
+   "kind": "validation vP",
+   "n": 1078,
+   "W": 845,
+   "N": 30,
+   "kernel_s": 0.728,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vG_1078_W845",
+   "file": "SMJ46_5Valid1078a.lean",
+   "kind": "validation vG",
+   "n": 1078,
+   "W": 845,
+   "N": 30,
+   "kernel_s": 0.445,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vP_1078_W325",
+   "file": "SMJ46_5Valid1078b.lean",
+   "kind": "validation vP",
+   "n": 1078,
+   "W": 325,
+   "N": 30,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "vG_1078_W325",
+   "file": "SMJ46_5Valid1078b.lean",
+   "kind": "validation vG",
+   "n": 1078,
+   "W": 325,
+   "N": 30,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "vP_1078_W1371",
+   "file": "SMJ46_5Valid1078b.lean",
+   "kind": "validation vP",
+   "n": 1078,
+   "W": 1371,
+   "N": 30,
+   "kernel_s": 0.74,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vG_1078_W1371",
+   "file": "SMJ46_5Valid1078b.lean",
+   "kind": "validation vG",
+   "n": 1078,
+   "W": 1371,
+   "N": 30,
+   "kernel_s": 0.465,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "v0_9016_W845",
+   "file": "SMJ46_6Valid9016.lean",
+   "kind": "validation v0",
+   "n": 9016,
+   "W": 845,
+   "N": 114,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "vP_9016_W845",
+   "file": "SMJ46_6Valid9016.lean",
+   "kind": "validation vP",
+   "n": 9016,
+   "W": 845,
+   "N": 114,
+   "kernel_s": 7.41,
+   "axioms": [
+    "propext"
+   ],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "vG_9016_W845",
+   "file": "SMJ46_6Valid9016.lean",
+   "kind": "validation vG",
+   "n": 9016,
+   "W": 845,
+   "N": 114,
+   "kernel_s": 5.05,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "tbl_325",
+   "file": "SMJ46_7Range325a.lean",
+   "kind": "setup: packed table of c_k, k < N",
+   "n": null,
+   "W": 750,
+   "N": 325,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "range_325_100",
+   "file": "SMJ46_7Range325a.lean",
+   "kind": "range test over n pairs (incl. table setup)",
+   "n": 100,
+   "W": 750,
+   "N": 325,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "range_325_100_neg",
+   "file": "SMJ46_7Range325a.lean",
+   "kind": "negative control: wrong checksum",
+   "n": 100,
+   "W": null,
+   "N": 325,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "range_325_1000",
+   "file": "SMJ46_7Range325a.lean",
+   "kind": "range test over n pairs (incl. table setup)",
+   "n": 1000,
+   "W": 750,
+   "N": 325,
+   "kernel_s": 0.465,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "range_325_9000",
+   "file": "SMJ46_7Range325b.lean",
+   "kind": "range test over n pairs (incl. table setup)",
+   "n": 9000,
+   "W": 750,
+   "N": 325,
+   "kernel_s": 31.6,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  },
+  {
+   "name": "tbl_845",
+   "file": "SMJ46_8Range845_1371.lean",
+   "kind": "setup: packed table of c_k, k < N",
+   "n": null,
+   "W": 1802,
+   "N": 845,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "range_845_1000",
+   "file": "SMJ46_8Range845_1371.lean",
+   "kind": "range test over n pairs (incl. table setup)",
+   "n": 1000,
+   "W": 1802,
+   "N": 845,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "tbl_1371",
+   "file": "SMJ46_8Range845_1371.lean",
+   "kind": "setup: packed table of c_k, k < N",
+   "n": null,
+   "W": 2850,
+   "N": 1371,
+   "kernel_s": null,
+   "axioms": null,
+   "status": "not in log"
+  },
+  {
+   "name": "range_1371_1000",
+   "file": "SMJ46_8Range845_1371.lean",
+   "kind": "range test over n pairs (incl. table setup)",
+   "n": 1000,
+   "W": 2850,
+   "N": 1371,
+   "kernel_s": 2.27,
+   "axioms": [],
+   "status": "kernel-checked (log)"
+  }
+ ],
+ "unexpected": [],
+ "summary": {
+  "expected": 36,
+  "checked": 18,
+  "by_status": {
+   "kernel-checked (log)": 18,
+   "not in log": 18
+  }
+ }
+}

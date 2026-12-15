@@ -21,6 +21,19 @@ Model (every line is an assumption, the result is an order of magnitude):
  4. Walk and certificates: proportional to the number of listed shapes (m = 114: 14,785 listed for 13,309 survivors,
     ratio 1.111) at 83 CPU h per 14,785 shapes (the Phase 5.43 estimate, 52 CPU h for 9,290 shapes scaled).
 This is a heuristic (category "heuristic"): none of it was run.
+
+Note added in Phase 5.46 (documentation only; no number of this file was changed, the output is identical):
+ * The baseline 9,297 s called "Join3 generation at N = 1371" above is not a generation time.  In the Phase 5.42
+   report (section 2, table "Module times by part") it is the sum of the 100 `J1371` Lean module times printed by
+   `lake`, i.e. the elaboration + kernel check of the J1371 certificates.  The untrusted Python generator
+   (`genjoin.py`) is a separate, much smaller cost that this model does not contain.
+ * Hence "Lean check = 2.06 x generation" (LEAN_OVER_GEN) is the ratio of two Lean module times: the rough J2141
+   figure (380 modules x about 300 s, Phase 5.43) over the N^4 prediction from the J1371 module time.  The column
+   "Join3 CPU h" (`gen` in `point_cpu_h`) is therefore already a kernel-time prediction, and the totals add kernel time
+   (1 + 2.06) times the N^4 prediction.  Read as kernel time alone, the J2141-calibrated figure is the "Lean check"
+   column (2.06 x N^4 prediction); the "Join3 CPU h" column then double-counts unless a real generation cost of that
+   size exists.  This was found in the Phase 5.45 review (docs/phase5.45-report.md section 5.2) and is recorded in the
+   Phase 5.46 report; the estimates were not recomputed, because no new measurement of either cost was made.
 """
 import math
 
@@ -33,7 +46,7 @@ SURVIVORS = {114: 13309, 116: 33420, 117: 52953, 118: 83904, 119: 132992, 120: 2
 SURVIVORS[115] = round(math.sqrt(SURVIVORS[114] * SURVIVORS[116]))      # not in Marshall's log: interpolated
 LISTED_PER_SURVIVOR = 14785 / 13309
 CPU_H_PER_SHAPE = 83 / 14785
-JOIN_S_1371 = 9297.0
+JOIN_S_1371 = 9297.0          # Lean module time of J1371 (kernel check), not generation: see the note above
 LEAN_OVER_GEN = (380 * 300 / 3600) / (JOIN_S_1371 * (2141 / 1371) ** 4 / 3600)    # about 2.06
 HIGH_FACTOR = 1 + 1.2 ** -4 + 1.44 ** -4
 
