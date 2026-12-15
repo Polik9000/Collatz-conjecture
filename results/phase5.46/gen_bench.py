@@ -2,8 +2,14 @@
 
 Standard library only (plus `results/phase5.45/smj.py` for the real certificate and pair data).
 
-    python3 results/phase5.46/gen_bench.py            # writes lean/dev/SMJ46_*.lean and results/phase5.46/expected.json
+    python3 results/phase5.46/gen_bench.py            # writes lean/dev/SMJ46s_*.lean and results/phase5.46/expected.json
     python3 results/phase5.46/gen_bench.py --check    # only recompute and compare (no files written)
+
+Two layouts of the same 36 theorems.  Run-1 layout (11 files `SMJ46_*.lean`, several theorems per file) = what
+lean-dev run 49535065544 checked at revision 95cb2e5; it is regenerated in memory and compared by sha256 with the
+files of that revision (RUN1_SHA256), and is no longer in lean/dev.  Run-2 layout (36 files `SMJ46s_NN_<name>.lean`)
+= one theorem per file with the unchanged definitions, the literal(s) it uses and the unchanged theorem text, plus
+one `#eval` that prints /proc/self/stat (CPU ticks) after the theorem; this is what lean/dev holds now.
 
 What it does
 ------------
@@ -14,7 +20,9 @@ What it does
    (same fuel, same fold order: `mirror_*`) and by independent reference code (`sorted`, `pow`, `smj.validate_S`,
    `smj.range_test`).  The two must agree, otherwise the script stops.
 3. Writes the Lean files.  Each theorem is `... = true` (or a negative control `... = false`) proved by
-   `decide +kernel`, i.e. checked by the Lean kernel.  No `native_decide`, no `#eval`.
+   `decide +kernel`, i.e. checked by the Lean kernel.  No `native_decide`; the only `#eval` (run-2 layout) reads
+   /proc/self/stat after the theorem and takes no part in any proof.
+4. Records the exact operation counts of the merge step `mcnt` (mcnt_trace, checked against mcnt_closed_form).
 
 The Lean files are not run here (no Lean in this environment); they run in `.github/workflows/lean-dev.yml`.
 """
@@ -116,6 +124,54 @@ def mirror_mcnt(fuel, xs, ys):
         else:
             j += 1
     return None
+
+
+def mcnt_trace(fuel, xs, ys):
+    """Exact operation counts of one evaluation of the Lean `mcnt fuel xs ys 0 t` (same branch order).
+
+    Returns a dict with
+      iterations   recursive calls in which both lists are non-empty (each does at least one key comparison),
+      cmp_beq      `Nat.beq x y` key comparisons (one per iteration),
+      cmp_blt      `Nat.blt y x` key comparisons (only in iterations with x != y),
+      comparisons  cmp_beq + cmp_blt,
+      acc_checks   `Nat.blt acc a` accumulator checks (one per equal pair),
+      equal        iterations with x == y (they consume two elements, the others one),
+      consumed     list elements consumed (= iterations + equal),
+      terminal     calls that stop on an empty list (0 or 1; no key comparison),
+      fuel_used    iterations + terminal (calls of the fuel recursion that do work),
+      count        the result (number of equal keys), or None if the fuel ran out."""
+    i = j = acc = 0
+    c = dict(iterations=0, cmp_beq=0, cmp_blt=0, acc_checks=0, equal=0, consumed=0, terminal=0)
+    for _ in range(fuel):
+        if i == len(xs) or j == len(ys):
+            c["terminal"] = 1
+            break
+        c["iterations"] += 1
+        c["cmp_beq"] += 1
+        x, y = xs[i], ys[j]
+        if x == y:
+            acc += 1; i += 1; j += 1
+            c["acc_checks"] += 1; c["equal"] += 1; c["consumed"] += 2
+        else:
+            c["cmp_blt"] += 1; c["consumed"] += 1
+            if y < x:
+                i += 1
+            else:
+                j += 1
+    c["comparisons"] = c["cmp_beq"] + c["cmp_blt"]
+    c["fuel_used"] = c["iterations"] + c["terminal"]
+    c["count"] = acc if c["terminal"] else None
+    return c
+
+
+def mcnt_closed_form(n):
+    """Closed form of mcnt_trace(2n, genD 2 n, genD 3 n) for n >= 1.  Both lists end in 0, so both are used up
+    together and every element is consumed: iterations = |A u B| = 2n - |A n B|, |A n B| = floor(2(n-1)/6) + 1
+    (the multiples of 6 up to 2(n-1)); comparisons = 2 * iterations - equal; one terminal call."""
+    eq = (2 * (n - 1)) // 6 + 1
+    it = 2 * n - eq
+    return dict(iterations=it, cmp_beq=it, cmp_blt=it - eq, acc_checks=eq, equal=eq, consumed=2 * n, terminal=1,
+                comparisons=2 * it - eq, fuel_used=it + 1, count=eq)
 
 
 def gen_d(f, n):
@@ -519,11 +575,13 @@ def build():
         xs, ys = gen_d(2, n), gen_d(3, n)
         cnt = mirror_mcnt(2 * n, xs, ys)
         assert cnt == len(set(xs) & set(ys)) == (2 * (n - 1)) // 6 + 1
+        ops = mcnt_trace(2 * n, xs, ys)
+        assert ops == mcnt_closed_form(n) and ops["count"] == cnt
         mb.append(add("SMJ46_3Merge.lean", "merge_%d" % n, "mcnt %d (genD 2 %d) (genD 3 %d) 0 %d = true" % (2 * n, n, n, cnt),
-                      "merge: two-pointer join step over 2 x n keys", n=n, expected=cnt))
+                      "merge: two-pointer join step over 2 x n keys", n=n, expected=cnt, ops=ops))
         if n == 100:
             mb.append(add("SMJ46_3Merge.lean", "merge_100_neg", "mcnt 200 (genD 2 100) (genD 3 100) 0 %d = false" % (cnt + 1),
-                          "negative control: wrong count", n=n))
+                          "negative control: wrong count", n=n, ops=ops))
     files["SMJ46_3Merge.lean"] = (HEADER.format(part=3, desc="(c) Two-pointer merge step of the join on two sorted "
                                   "key lists of length n (keys 2i and 3j, generated in the kernel).") + PRELUDE +
                                   MERGE_DEFS + "\n" + "\n".join(mb) + "\nend SMJ46\n")
@@ -635,13 +693,99 @@ def build():
     return files, exp
 
 
+# sha256 of the run-1 layout (11 files) as committed in 95cb2e5f32dcd8eadb5859bff21a784b2fca1980, the revision
+# that lean-dev run 49535065544 (job 152509089872) checked out.  `--check` regenerates that layout and compares.
+RUN1_SHA = "95cb2e5f32dcd8eadb5859bff21a784b2fca1980"
+RUN1_SHA256 = {
+    "SMJ46_0Import.lean": "0481137ebd6dd5ef5d2547d6563f8c214408c2f5b4da2af8bd6834aaae628b6f",
+    "SMJ46_1Gen.lean": "da7f5e06c69c5522916e1210bcb233569cff25929b41448cc871aed404bb9f2e",
+    "SMJ46_2Sort.lean": "f15302d2066771df87027c4983817c30d541bdefda78deee2c4f2b52c4c7748d",
+    "SMJ46_3Merge.lean": "614f56835605b70cb8fb1b4174bca5f9fc02640fd59eda87347460b661e9d0db",
+    "SMJ46_4Valid106.lean": "352ab19e5b568a15ad8f277ceee5e2dde90586724003d5477781527350d48891",
+    "SMJ46_5Valid1078a.lean": "adea247d3732b16456e3eba84fbdeff9b32bd6c6e0b66802ac33637fb6bb1373",
+    "SMJ46_5Valid1078b.lean": "21041a354fd059c585e948dc06a8dfd5dc48aa1f3b1d3e7442b9f1961253588e",
+    "SMJ46_6Valid9016.lean": "0e9e3586ea947eb25e63f75ea0874423e01c95bf82be76860d17afb526257997",
+    "SMJ46_7Range325a.lean": "0be83b8d7a4166c35867f9d0acc06dbfbf6c0be869288e8cb6e6d11eb7503fd8",
+    "SMJ46_7Range325b.lean": "872d111ff1bf98eaac994b4695a58e51182481cdbfaba5d582ee3bbb5ea94e55",
+    "SMJ46_8Range845_1371.lean": "d7595ecfaf4a6bae85ad83549c56e4d2800cd8c130228c75d4e065ec53ab76ce",
+}
+
+SPLIT_HEADER = '''/-! Phase 5.46 kernel micro-benchmark, run-2 layout: theorem {idx} of 36, `{name}`
+(generated by `results/phase5.46/gen_bench.py`; do not edit).
+
+One theorem per file, so that `lean-dev.yml`, which keeps only the last 60 lines of each file's output, shows
+the profiler lines, the `#print axioms` line and the wall clock of every theorem.  The definitions, the
+literal(s) the theorem uses and the theorem itself are copied unchanged from `{run1}` of the run-1 layout
+(lean-dev run 49535065544, revision 95cb2e5); only the literals this theorem does not use are left out.
+
+{desc}
+
+The last command reads `/proc/self/stat` of this Lean process (fields 14 and 15 = user and system CPU time in
+clock ticks of 1/100 s), because `lean-dev.yml` filters the `User time` line of `/usr/bin/time`.  It runs after
+the theorem and changes nothing in it. -/
+'''
+
+CPU_EVAL = '''
+-- CPU time of this process so far (user and system ticks are fields 14 and 15)
+#eval IO.FS.readFile ⟨"/proc/self/stat"⟩
+'''
+
+
+def split_layout(files, exp):
+    """Run-2 layout: one file per theorem (same definitions, same literals, same theorem text as run 1)."""
+    import re
+    out = {}
+    idx = 0
+    for fname in sorted(files):
+        txt = files[fname]
+        hdr_end = txt.index("-/\n") + 3
+        m = re.search(r"(?m)^set_option profiler true in\n", txt)
+        prefix = txt[hdr_end:m.start()]
+        body = txt[m.start():]
+        assert body.endswith("\nend SMJ46\n")
+        body = body[:-len("\nend SMJ46\n")]
+        chunks = [c.strip("\n") + "\n" for c in re.split(r"(?m)^(?=set_option profiler true in\n)", body) if c.strip()]
+        lits, thms = {}, []
+        for c in chunks:
+            d = re.match(r"set_option profiler true in\nnoncomputable def (\w+) : List E :=", c)
+            t = re.match(r"set_option profiler true in\ntheorem (\w+) : ", c)
+            assert bool(d) != bool(t), c[:80]
+            if d:
+                lits[d.group(1)] = c
+            else:
+                thms.append((t.group(1), c))
+        desc = txt[txt.index("\n\n") + 2:]
+        desc = desc[:desc.index("\n\nEvery theorem below")]
+        for name, c in thms:
+            stmt = c.split(":= by")[0]
+            used = [l for l in lits if re.search(r"\b%s\b" % l, stmt)]
+            new = "SMJ46s_%02d_%s.lean" % (idx, name)
+            out[new] = (SPLIT_HEADER.format(idx=idx + 1, name=name, run1=fname, desc=desc) + prefix +
+                        "".join(lits[l] + "\n" for l in used) + c + CPU_EVAL + "\nend SMJ46\n")
+            for t in exp["theorems"]:
+                if t["name"] == name:
+                    assert t["file"] == fname
+                    t["file_split"] = new
+            idx += 1
+    assert idx == len(exp["theorems"]) == 36
+    assert all("file_split" in t for t in exp["theorems"])
+    exp["split_files"] = {k: dict(bytes=len(v.encode())) for k, v in out.items()}
+    return out
+
+
 FORBIDDEN = ["sorry", "native_decide", "ofReduceBool", "implemented_by", "unsafe", "extern", "skipKernelTC",
              "run_cmd", "addDecl"]
 
 
 def main():
-    files, exp = build()
+    import hashlib
     import re
+    files, exp = build()
+    for fname, txt in files.items():
+        assert hashlib.sha256(txt.encode()).hexdigest() == RUN1_SHA256[fname], fname + " differs from run 1 (" + RUN1_SHA + ")"
+    exp["run1"] = dict(revision=RUN1_SHA, sha256=RUN1_SHA256)
+    run1 = files
+    files = split_layout(run1, exp)
     pat = re.compile(r"\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|"
                      r"\bunsafe\b|\bextern\b|skipKernelTC|\brun_cmd\b|\baddDecl", re.M)
     for fname, txt in files.items():
@@ -651,8 +795,14 @@ def main():
         assert old["theorems"] == exp["theorems"], "expected.json is out of date"
         for fname, txt in files.items():
             assert open(os.path.join(ROOT, "lean", "dev", fname)).read() == txt, fname + " is out of date"
-        print("gen_bench --check: %d files, %d theorems reproduced" % (len(files), len(exp["theorems"])))
+        stale = [f for f in os.listdir(os.path.join(ROOT, "lean", "dev")) if f.startswith("SMJ46") and f not in files]
+        assert not stale, "stale benchmark files in lean/dev: %s" % stale
+        print("gen_bench --check: run-1 layout = %s (%d files, sha256); run-2 layout: %d files, %d theorems reproduced"
+              % (RUN1_SHA[:7], len(run1), len(files), len(exp["theorems"])))
         return
+    for f in os.listdir(os.path.join(ROOT, "lean", "dev")):
+        if f.startswith("SMJ46") and f not in files:
+            os.remove(os.path.join(ROOT, "lean", "dev", f))
     for fname, txt in files.items():
         with open(os.path.join(ROOT, "lean", "dev", fname), "w") as fh:
             fh.write(txt)

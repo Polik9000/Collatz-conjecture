@@ -39,7 +39,8 @@
    "file": "SMJ46_0Import.lean",
    "name": "imp_base",
    "kind": "baseline: start-up, Init only",
-   "prop": "Nat.beq 1 1 = true"
+   "prop": "Nat.beq 1 1 = true",
+   "file_split": "SMJ46s_00_imp_base.lean"
   },
   {
    "file": "SMJ46_1Gen.lean",
@@ -47,7 +48,8 @@
    "kind": "baseline: generate n entries + checksum",
    "prop": "hchk (gen 100) 0 1986455572947786397 = true",
    "n": 100,
-   "expected": 1986455572947786397
+   "expected": 1986455572947786397,
+   "file_split": "SMJ46s_01_gen_100.lean"
   },
   {
    "file": "SMJ46_2Sort.lean",
@@ -56,21 +58,24 @@
    "prop": "hchk (msort 100 7 (gen 100)) 0 2300534988401520576 = true",
    "n": 100,
    "lev": 7,
-   "expected": 2300534988401520576
+   "expected": 2300534988401520576,
+   "file_split": "SMJ46s_04_sort_100.lean"
   },
   {
    "file": "SMJ46_2Sort.lean",
    "name": "sort_100_neg_hash",
    "kind": "negative control: wrong checksum",
    "prop": "hchk (msort 100 7 (gen 100)) 0 2300534988401520577 = false",
-   "n": 100
+   "n": 100,
+   "file_split": "SMJ46s_05_sort_100_neg_hash.lean"
   },
   {
    "file": "SMJ46_2Sort.lean",
    "name": "sort_100_neg_lev",
    "kind": "negative control: one merge level too few (list not sorted)",
    "prop": "hchk (msort 100 6 (gen 100)) 0 2300534988401520576 = false",
-   "n": 100
+   "n": 100,
+   "file_split": "SMJ46s_06_sort_100_neg_lev.lean"
   },
   {
    "file": "SMJ46_1Gen.lean",
@@ -78,7 +83,8 @@
    "kind": "baseline: generate n entries + checksum",
    "prop": "hchk (gen 1000) 0 1468694932290712559 = true",
    "n": 1000,
-   "expected": 1468694932290712559
+   "expected": 1468694932290712559,
+   "file_split": "SMJ46s_02_gen_1000.lean"
   },
   {
    "file": "SMJ46_2Sort.lean",
@@ -87,7 +93,8 @@
    "prop": "hchk (msort 1000 10 (gen 1000)) 0 718658883624657793 = true",
    "n": 1000,
    "lev": 10,
-   "expected": 718658883624657793
+   "expected": 718658883624657793,
+   "file_split": "SMJ46s_07_sort_1000.lean"
   },
   {
    "file": "SMJ46_1Gen.lean",
@@ -95,7 +102,8 @@
    "kind": "baseline: generate n entries + checksum",
    "prop": "hchk (gen 10000) 0 2132672552837173621 = true",
    "n": 10000,
-   "expected": 2132672552837173621
+   "expected": 2132672552837173621,
+   "file_split": "SMJ46s_03_gen_10000.lean"
   },
   {
    "file": "SMJ46_2Sort.lean",
@@ -104,7 +112,8 @@
    "prop": "hchk (msort 10000 14 (gen 10000)) 0 1205358352017549862 = true",
    "n": 10000,
    "lev": 14,
-   "expected": 1205358352017549862
+   "expected": 1205358352017549862,
+   "file_split": "SMJ46s_08_sort_10000.lean"
   },
   {
    "file": "SMJ46_3Merge.lean",
@@ -112,14 +121,40 @@
    "kind": "merge: two-pointer join step over 2 x n keys",
    "prop": "mcnt 200 (genD 2 100) (genD 3 100) 0 34 = true",
    "n": 100,
-   "expected": 34
+   "expected": 34,
+   "ops": {
+    "iterations": 166,
+    "cmp_beq": 166,
+    "cmp_blt": 132,
+    "acc_checks": 34,
+    "equal": 34,
+    "consumed": 200,
+    "terminal": 1,
+    "comparisons": 298,
+    "fuel_used": 167,
+    "count": 34
+   },
+   "file_split": "SMJ46s_09_merge_100.lean"
   },
   {
    "file": "SMJ46_3Merge.lean",
    "name": "merge_100_neg",
    "kind": "negative control: wrong count",
    "prop": "mcnt 200 (genD 2 100) (genD 3 100) 0 35 = false",
-   "n": 100
+   "n": 100,
+   "ops": {
+    "iterations": 166,
+    "cmp_beq": 166,
+    "cmp_blt": 132,
+    "acc_checks": 34,
+    "equal": 34,
+    "consumed": 200,
+    "terminal": 1,
+    "comparisons": 298,
+    "fuel_used": 167,
+    "count": 34
+   },
+   "file_split": "SMJ46s_10_merge_100_neg.lean"
   },
   {
    "file": "SMJ46_3Merge.lean",
@@ -127,7 +162,20 @@
    "kind": "merge: two-pointer join step over 2 x n keys",
    "prop": "mcnt 2000 (genD 2 1000) (genD 3 1000) 0 334 = true",
    "n": 1000,
-   "expected": 334
+   "expected": 334,
+   "ops": {
+    "iterations": 1666,
+    "cmp_beq": 1666,
+    "cmp_blt": 1332,
+    "acc_checks": 334,
+    "equal": 334,
+    "consumed": 2000,
+    "terminal": 1,
+    "comparisons": 2998,
+    "fuel_used": 1667,
+    "count": 334
+   },
+   "file_split": "SMJ46s_11_merge_1000.lean"
   },
   {
    "file": "SMJ46_3Merge.lean",
@@ -135,7 +183,20 @@
    "kind": "merge: two-pointer join step over 2 x n keys",
    "prop": "mcnt 20000 (genD 2 10000) (genD 3 10000) 0 3334 = true",
    "n": 10000,
-   "expected": 3334
+   "expected": 3334,
+   "ops": {
+    "iterations": 16666,
+    "cmp_beq": 16666,
+    "cmp_blt": 13332,
+    "acc_checks": 3334,
+    "equal": 3334,
+    "consumed": 20000,
+    "terminal": 1,
+    "comparisons": 29998,
+    "fuel_used": 16667,
+    "count": 3334
+   },
+   "file_split": "SMJ46s_12_merge_10000.lean"
   },
   {
    "file": "SMJ46_4Valid106.lean",
@@ -147,7 +208,8 @@
    "w0": 20,
    "wext": 5,
    "W": 845,
-   "expected": 1487063053904747256
+   "expected": 1487063053904747256,
+   "file_split": "SMJ46s_13_v0_106_W845.lean"
   },
   {
    "file": "SMJ46_4Valid106.lean",
@@ -159,7 +221,8 @@
    "w0": 20,
    "wext": 5,
    "W": 845,
-   "expected": 574157785315461105
+   "expected": 574157785315461105,
+   "file_split": "SMJ46s_14_vP_106_W845.lean"
   },
   {
    "file": "SMJ46_4Valid106.lean",
@@ -167,7 +230,8 @@
    "kind": "negative control: one wrong field value",
    "prop": "vP 6 20 25 845 certBad 574157785315461105 = false",
    "n": 106,
-   "W": 845
+   "W": 845,
+   "file_split": "SMJ46s_15_vP_106_W845_neg.lean"
   },
   {
    "file": "SMJ46_4Valid106.lean",
@@ -179,7 +243,8 @@
    "w0": 20,
    "wext": 5,
    "W": 845,
-   "expected": 574157785315461105
+   "expected": 574157785315461105,
+   "file_split": "SMJ46s_16_vG_106_W845.lean"
   },
   {
    "file": "SMJ46_5Valid1078a.lean",
@@ -191,7 +256,8 @@
    "w0": 20,
    "wext": 5,
    "W": 845,
-   "expected": 764374764654988519
+   "expected": 764374764654988519,
+   "file_split": "SMJ46s_17_v0_1078_W845.lean"
   },
   {
    "file": "SMJ46_5Valid1078a.lean",
@@ -203,7 +269,8 @@
    "w0": 20,
    "wext": 5,
    "W": 845,
-   "expected": 2186786661974419031
+   "expected": 2186786661974419031,
+   "file_split": "SMJ46s_18_vP_1078_W845.lean"
   },
   {
    "file": "SMJ46_5Valid1078a.lean",
@@ -215,7 +282,8 @@
    "w0": 20,
    "wext": 5,
    "W": 845,
-   "expected": 2186786661974419031
+   "expected": 2186786661974419031,
+   "file_split": "SMJ46s_19_vG_1078_W845.lean"
   },
   {
    "file": "SMJ46_5Valid1078b.lean",
@@ -227,7 +295,8 @@
    "w0": 20,
    "wext": 5,
    "W": 325,
-   "expected": 650607802337993023
+   "expected": 650607802337993023,
+   "file_split": "SMJ46s_20_vP_1078_W325.lean"
   },
   {
    "file": "SMJ46_5Valid1078b.lean",
@@ -239,7 +308,8 @@
    "w0": 20,
    "wext": 5,
    "W": 325,
-   "expected": 650607802337993023
+   "expected": 650607802337993023,
+   "file_split": "SMJ46s_21_vG_1078_W325.lean"
   },
   {
    "file": "SMJ46_5Valid1078b.lean",
@@ -251,7 +321,8 @@
    "w0": 20,
    "wext": 5,
    "W": 1371,
-   "expected": 479546600799783109
+   "expected": 479546600799783109,
+   "file_split": "SMJ46s_22_vP_1078_W1371.lean"
   },
   {
    "file": "SMJ46_5Valid1078b.lean",
@@ -263,7 +334,8 @@
    "w0": 20,
    "wext": 5,
    "W": 1371,
-   "expected": 479546600799783109
+   "expected": 479546600799783109,
+   "file_split": "SMJ46s_23_vG_1078_W1371.lean"
   },
   {
    "file": "SMJ46_6Valid9016.lean",
@@ -275,7 +347,8 @@
    "w0": 20,
    "wext": 5,
    "W": 845,
-   "expected": 1786047144313466326
+   "expected": 1786047144313466326,
+   "file_split": "SMJ46s_24_v0_9016_W845.lean"
   },
   {
    "file": "SMJ46_6Valid9016.lean",
@@ -287,7 +360,8 @@
    "w0": 20,
    "wext": 5,
    "W": 845,
-   "expected": 1579223541112764640
+   "expected": 1579223541112764640,
+   "file_split": "SMJ46s_25_vP_9016_W845.lean"
   },
   {
    "file": "SMJ46_6Valid9016.lean",
@@ -299,7 +373,8 @@
    "w0": 20,
    "wext": 5,
    "W": 845,
-   "expected": 1579223541112764640
+   "expected": 1579223541112764640,
+   "file_split": "SMJ46s_26_vG_9016_W845.lean"
   },
   {
    "file": "SMJ46_7Range325a.lean",
@@ -308,7 +383,8 @@
    "prop": "tset 325 750 1098041640595256331 = true",
    "N": 325,
    "W": 750,
-   "expected": 1098041640595256331
+   "expected": 1098041640595256331,
+   "file_split": "SMJ46s_27_tbl_325.lean"
   },
   {
    "file": "SMJ46_7Range325a.lean",
@@ -319,7 +395,8 @@
    "W": 750,
    "n": 100,
    "passing": 20,
-   "expected": 1427491823847390794
+   "expected": 1427491823847390794,
+   "file_split": "SMJ46s_28_range_325_100.lean"
   },
   {
    "file": "SMJ46_7Range325a.lean",
@@ -327,7 +404,8 @@
    "kind": "negative control: wrong checksum",
    "prop": "rrun 325 18 18 750 pairs325_100 100 1427491823847390795 = false",
    "N": 325,
-   "n": 100
+   "n": 100,
+   "file_split": "SMJ46s_29_range_325_100_neg.lean"
   },
   {
    "file": "SMJ46_7Range325a.lean",
@@ -338,7 +416,8 @@
    "W": 750,
    "n": 1000,
    "passing": 20,
-   "expected": 1427491823847390794
+   "expected": 1427491823847390794,
+   "file_split": "SMJ46s_30_range_325_1000.lean"
   },
   {
    "file": "SMJ46_7Range325b.lean",
@@ -349,7 +428,8 @@
    "W": 750,
    "n": 9000,
    "passing": 20,
-   "expected": 1427491823847390794
+   "expected": 1427491823847390794,
+   "file_split": "SMJ46s_31_range_325_9000.lean"
   },
   {
    "file": "SMJ46_8Range845_1371.lean",
@@ -358,7 +438,8 @@
    "prop": "tset 845 1802 2133492447605251361 = true",
    "N": 845,
    "W": 1802,
-   "expected": 2133492447605251361
+   "expected": 2133492447605251361,
+   "file_split": "SMJ46s_32_tbl_845.lean"
   },
   {
    "file": "SMJ46_8Range845_1371.lean",
@@ -369,7 +450,8 @@
    "W": 1802,
    "n": 1000,
    "passing": 11,
-   "expected": 795771674185123526
+   "expected": 795771674185123526,
+   "file_split": "SMJ46s_33_range_845_1000.lean"
   },
   {
    "file": "SMJ46_8Range845_1371.lean",
@@ -378,7 +460,8 @@
    "prop": "tset 1371 2850 477100082959602074 = true",
    "N": 1371,
    "W": 2850,
-   "expected": 477100082959602074
+   "expected": 477100082959602074,
+   "file_split": "SMJ46s_34_tbl_1371.lean"
   },
   {
    "file": "SMJ46_8Range845_1371.lean",
@@ -389,7 +472,8 @@
    "W": 2850,
    "n": 1000,
    "passing": 184,
-   "expected": 644519671351662664
+   "expected": 644519671351662664,
+   "file_split": "SMJ46s_35_range_1371_1000.lean"
   }
  ],
  "range_points": {
@@ -410,6 +494,132 @@
    "W": 2850,
    "pairs": 657501,
    "passing": 184
+  }
+ },
+ "run1": {
+  "revision": "95cb2e5f32dcd8eadb5859bff21a784b2fca1980",
+  "sha256": {
+   "SMJ46_0Import.lean": "0481137ebd6dd5ef5d2547d6563f8c214408c2f5b4da2af8bd6834aaae628b6f",
+   "SMJ46_1Gen.lean": "da7f5e06c69c5522916e1210bcb233569cff25929b41448cc871aed404bb9f2e",
+   "SMJ46_2Sort.lean": "f15302d2066771df87027c4983817c30d541bdefda78deee2c4f2b52c4c7748d",
+   "SMJ46_3Merge.lean": "614f56835605b70cb8fb1b4174bca5f9fc02640fd59eda87347460b661e9d0db",
+   "SMJ46_4Valid106.lean": "352ab19e5b568a15ad8f277ceee5e2dde90586724003d5477781527350d48891",
+   "SMJ46_5Valid1078a.lean": "adea247d3732b16456e3eba84fbdeff9b32bd6c6e0b66802ac33637fb6bb1373",
+   "SMJ46_5Valid1078b.lean": "21041a354fd059c585e948dc06a8dfd5dc48aa1f3b1d3e7442b9f1961253588e",
+   "SMJ46_6Valid9016.lean": "0e9e3586ea947eb25e63f75ea0874423e01c95bf82be76860d17afb526257997",
+   "SMJ46_7Range325a.lean": "0be83b8d7a4166c35867f9d0acc06dbfbf6c0be869288e8cb6e6d11eb7503fd8",
+   "SMJ46_7Range325b.lean": "872d111ff1bf98eaac994b4695a58e51182481cdbfaba5d582ee3bbb5ea94e55",
+   "SMJ46_8Range845_1371.lean": "d7595ecfaf4a6bae85ad83549c56e4d2800cd8c130228c75d4e065ec53ab76ce"
+  }
+ },
+ "split_files": {
+  "SMJ46s_00_imp_base.lean": {
+   "bytes": 2512
+  },
+  "SMJ46s_01_gen_100.lean": {
+   "bytes": 5075
+  },
+  "SMJ46s_02_gen_1000.lean": {
+   "bytes": 5079
+  },
+  "SMJ46s_03_gen_10000.lean": {
+   "bytes": 5083
+  },
+  "SMJ46s_04_sort_100.lean": {
+   "bytes": 5135
+  },
+  "SMJ46s_05_sort_100_neg_hash.lean": {
+   "bytes": 5163
+  },
+  "SMJ46s_06_sort_100_neg_lev.lean": {
+   "bytes": 5160
+  },
+  "SMJ46s_07_sort_1000.lean": {
+   "bytes": 5140
+  },
+  "SMJ46s_08_sort_10000.lean": {
+   "bytes": 5146
+  },
+  "SMJ46s_09_merge_100.lean": {
+   "bytes": 3519
+  },
+  "SMJ46s_10_merge_100_neg.lean": {
+   "bytes": 3532
+  },
+  "SMJ46s_11_merge_1000.lean": {
+   "bytes": 3526
+  },
+  "SMJ46s_12_merge_10000.lean": {
+   "bytes": 3533
+  },
+  "SMJ46s_13_v0_106_W845.lean": {
+   "bytes": 9270
+  },
+  "SMJ46s_14_vP_106_W845.lean": {
+   "bytes": 9273
+  },
+  "SMJ46s_15_vP_106_W845_neg.lean": {
+   "bytes": 9292
+  },
+  "SMJ46s_16_vG_106_W845.lean": {
+   "bytes": 9273
+  },
+  "SMJ46s_17_v0_1078_W845.lean": {
+   "bytes": 31122
+  },
+  "SMJ46s_18_vP_1078_W845.lean": {
+   "bytes": 31127
+  },
+  "SMJ46s_19_vG_1078_W845.lean": {
+   "bytes": 31127
+  },
+  "SMJ46s_20_vP_1078_W325.lean": {
+   "bytes": 31126
+  },
+  "SMJ46s_21_vG_1078_W325.lean": {
+   "bytes": 31126
+  },
+  "SMJ46s_22_vP_1078_W1371.lean": {
+   "bytes": 31130
+  },
+  "SMJ46s_23_vG_1078_W1371.lean": {
+   "bytes": 31130
+  },
+  "SMJ46s_24_v0_9016_W845.lean": {
+   "bytes": 212708
+  },
+  "SMJ46s_25_vP_9016_W845.lean": {
+   "bytes": 212712
+  },
+  "SMJ46s_26_vG_9016_W845.lean": {
+   "bytes": 212712
+  },
+  "SMJ46s_27_tbl_325.lean": {
+   "bytes": 5432
+  },
+  "SMJ46s_28_range_325_100.lean": {
+   "bytes": 7400
+  },
+  "SMJ46s_29_range_325_100_neg.lean": {
+   "bytes": 7413
+  },
+  "SMJ46s_30_range_325_1000.lean": {
+   "bytes": 24039
+  },
+  "SMJ46s_31_range_325_9000.lean": {
+   "bytes": 171738
+  },
+  "SMJ46s_32_tbl_845.lean": {
+   "bytes": 5535
+  },
+  "SMJ46s_33_range_845_1000.lean": {
+   "bytes": 23895
+  },
+  "SMJ46s_34_tbl_1371.lean": {
+   "bytes": 5538
+  },
+  "SMJ46s_35_range_1371_1000.lean": {
+   "bytes": 25541
   }
  }
 }
