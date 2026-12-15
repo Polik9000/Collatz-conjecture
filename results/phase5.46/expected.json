@@ -1,0 +1,415 @@
+{
+ "files": {
+  "SMJ46_0Import.lean": {
+   "bytes": 2221
+  },
+  "SMJ46_1Gen.lean": {
+   "bytes": 5071
+  },
+  "SMJ46_2Sort.lean": {
+   "bytes": 5507
+  },
+  "SMJ46_3Merge.lean": {
+   "bytes": 3686
+  },
+  "SMJ46_4Valid106.lean": {
+   "bytes": 11783
+  },
+  "SMJ46_5Valid1078a.lean": {
+   "bytes": 31134
+  },
+  "SMJ46_5Valid1078b.lean": {
+   "bytes": 31292
+  },
+  "SMJ46_6Valid9016.lean": {
+   "bytes": 212722
+  },
+  "SMJ46_7Range325a.lean": {
+   "bytes": 26152
+  },
+  "SMJ46_7Range325b.lean": {
+   "bytes": 171446
+  },
+  "SMJ46_8Range845_1371.lean": {
+   "bytes": 44005
+  }
+ },
+ "theorems": [
+  {
+   "file": "SMJ46_0Import.lean",
+   "name": "imp_base",
+   "kind": "baseline: start-up, Init only",
+   "prop": "Nat.beq 1 1 = true"
+  },
+  {
+   "file": "SMJ46_1Gen.lean",
+   "name": "gen_100",
+   "kind": "baseline: generate n entries + checksum",
+   "prop": "hchk (gen 100) 0 1986455572947786397 = true",
+   "n": 100,
+   "expected": 1986455572947786397
+  },
+  {
+   "file": "SMJ46_2Sort.lean",
+   "name": "sort_100",
+   "kind": "sort: generate + merge sort + checksum of sorted list",
+   "prop": "hchk (msort 100 7 (gen 100)) 0 2300534988401520576 = true",
+   "n": 100,
+   "lev": 7,
+   "expected": 2300534988401520576
+  },
+  {
+   "file": "SMJ46_2Sort.lean",
+   "name": "sort_100_neg_hash",
+   "kind": "negative control: wrong checksum",
+   "prop": "hchk (msort 100 7 (gen 100)) 0 2300534988401520577 = false",
+   "n": 100
+  },
+  {
+   "file": "SMJ46_2Sort.lean",
+   "name": "sort_100_neg_lev",
+   "kind": "negative control: one merge level too few (list not sorted)",
+   "prop": "hchk (msort 100 6 (gen 100)) 0 2300534988401520576 = false",
+   "n": 100
+  },
+  {
+   "file": "SMJ46_1Gen.lean",
+   "name": "gen_1000",
+   "kind": "baseline: generate n entries + checksum",
+   "prop": "hchk (gen 1000) 0 1468694932290712559 = true",
+   "n": 1000,
+   "expected": 1468694932290712559
+  },
+  {
+   "file": "SMJ46_2Sort.lean",
+   "name": "sort_1000",
+   "kind": "sort: generate + merge sort + checksum of sorted list",
+   "prop": "hchk (msort 1000 10 (gen 1000)) 0 718658883624657793 = true",
+   "n": 1000,
+   "lev": 10,
+   "expected": 718658883624657793
+  },
+  {
+   "file": "SMJ46_1Gen.lean",
+   "name": "gen_10000",
+   "kind": "baseline: generate n entries + checksum",
+   "prop": "hchk (gen 10000) 0 2132672552837173621 = true",
+   "n": 10000,
+   "expected": 2132672552837173621
+  },
+  {
+   "file": "SMJ46_2Sort.lean",
+   "name": "sort_10000",
+   "kind": "sort: generate + merge sort + checksum of sorted list",
+   "prop": "hchk (msort 10000 14 (gen 10000)) 0 1205358352017549862 = true",
+   "n": 10000,
+   "lev": 14,
+   "expected": 1205358352017549862
+  },
+  {
+   "file": "SMJ46_3Merge.lean",
+   "name": "merge_100",
+   "kind": "merge: two-pointer join step over 2 x n keys",
+   "prop": "mcnt 200 (genD 2 100) (genD 3 100) 0 34 = true",
+   "n": 100,
+   "expected": 34
+  },
+  {
+   "file": "SMJ46_3Merge.lean",
+   "name": "merge_100_neg",
+   "kind": "negative control: wrong count",
+   "prop": "mcnt 200 (genD 2 100) (genD 3 100) 0 35 = false",
+   "n": 100
+  },
+  {
+   "file": "SMJ46_3Merge.lean",
+   "name": "merge_1000",
+   "kind": "merge: two-pointer join step over 2 x n keys",
+   "prop": "mcnt 2000 (genD 2 1000) (genD 3 1000) 0 334 = true",
+   "n": 1000,
+   "expected": 334
+  },
+  {
+   "file": "SMJ46_3Merge.lean",
+   "name": "merge_10000",
+   "kind": "merge: two-pointer join step over 2 x n keys",
+   "prop": "mcnt 20000 (genD 2 10000) (genD 3 10000) 0 3334 = true",
+   "n": 10000,
+   "expected": 3334
+  },
+  {
+   "file": "SMJ46_4Valid106.lean",
+   "name": "v0_106_W845",
+   "kind": "validation v0",
+   "prop": "v0 6 20 25 cert 1487063053904747256 = true",
+   "n": 106,
+   "N": 6,
+   "w0": 20,
+   "wext": 5,
+   "W": 845,
+   "expected": 1487063053904747256
+  },
+  {
+   "file": "SMJ46_4Valid106.lean",
+   "name": "vP_106_W845",
+   "kind": "validation vP",
+   "prop": "vP 6 20 25 845 cert 574157785315461105 = true",
+   "n": 106,
+   "N": 6,
+   "w0": 20,
+   "wext": 5,
+   "W": 845,
+   "expected": 574157785315461105
+  },
+  {
+   "file": "SMJ46_4Valid106.lean",
+   "name": "vP_106_W845_neg",
+   "kind": "negative control: one wrong field value",
+   "prop": "vP 6 20 25 845 certBad 574157785315461105 = false",
+   "n": 106,
+   "W": 845
+  },
+  {
+   "file": "SMJ46_4Valid106.lean",
+   "name": "vG_106_W845",
+   "kind": "validation vG",
+   "prop": "vG 6 20 25 845 cert 574157785315461105 = true",
+   "n": 106,
+   "N": 6,
+   "w0": 20,
+   "wext": 5,
+   "W": 845,
+   "expected": 574157785315461105
+  },
+  {
+   "file": "SMJ46_5Valid1078a.lean",
+   "name": "v0_1078_W845",
+   "kind": "validation v0",
+   "prop": "v0 30 20 25 cert 764374764654988519 = true",
+   "n": 1078,
+   "N": 30,
+   "w0": 20,
+   "wext": 5,
+   "W": 845,
+   "expected": 764374764654988519
+  },
+  {
+   "file": "SMJ46_5Valid1078a.lean",
+   "name": "vP_1078_W845",
+   "kind": "validation vP",
+   "prop": "vP 30 20 25 845 cert 2186786661974419031 = true",
+   "n": 1078,
+   "N": 30,
+   "w0": 20,
+   "wext": 5,
+   "W": 845,
+   "expected": 2186786661974419031
+  },
+  {
+   "file": "SMJ46_5Valid1078a.lean",
+   "name": "vG_1078_W845",
+   "kind": "validation vG",
+   "prop": "vG 30 20 25 845 cert 2186786661974419031 = true",
+   "n": 1078,
+   "N": 30,
+   "w0": 20,
+   "wext": 5,
+   "W": 845,
+   "expected": 2186786661974419031
+  },
+  {
+   "file": "SMJ46_5Valid1078b.lean",
+   "name": "vP_1078_W325",
+   "kind": "validation vP",
+   "prop": "vP 30 20 25 325 cert 650607802337993023 = true",
+   "n": 1078,
+   "N": 30,
+   "w0": 20,
+   "wext": 5,
+   "W": 325,
+   "expected": 650607802337993023
+  },
+  {
+   "file": "SMJ46_5Valid1078b.lean",
+   "name": "vG_1078_W325",
+   "kind": "validation vG",
+   "prop": "vG 30 20 25 325 cert 650607802337993023 = true",
+   "n": 1078,
+   "N": 30,
+   "w0": 20,
+   "wext": 5,
+   "W": 325,
+   "expected": 650607802337993023
+  },
+  {
+   "file": "SMJ46_5Valid1078b.lean",
+   "name": "vP_1078_W1371",
+   "kind": "validation vP",
+   "prop": "vP 30 20 25 1371 cert 479546600799783109 = true",
+   "n": 1078,
+   "N": 30,
+   "w0": 20,
+   "wext": 5,
+   "W": 1371,
+   "expected": 479546600799783109
+  },
+  {
+   "file": "SMJ46_5Valid1078b.lean",
+   "name": "vG_1078_W1371",
+   "kind": "validation vG",
+   "prop": "vG 30 20 25 1371 cert 479546600799783109 = true",
+   "n": 1078,
+   "N": 30,
+   "w0": 20,
+   "wext": 5,
+   "W": 1371,
+   "expected": 479546600799783109
+  },
+  {
+   "file": "SMJ46_6Valid9016.lean",
+   "name": "v0_9016_W845",
+   "kind": "validation v0",
+   "prop": "v0 114 20 25 cert 1786047144313466326 = true",
+   "n": 9016,
+   "N": 114,
+   "w0": 20,
+   "wext": 5,
+   "W": 845,
+   "expected": 1786047144313466326
+  },
+  {
+   "file": "SMJ46_6Valid9016.lean",
+   "name": "vP_9016_W845",
+   "kind": "validation vP",
+   "prop": "vP 114 20 25 845 cert 1579223541112764640 = true",
+   "n": 9016,
+   "N": 114,
+   "w0": 20,
+   "wext": 5,
+   "W": 845,
+   "expected": 1579223541112764640
+  },
+  {
+   "file": "SMJ46_6Valid9016.lean",
+   "name": "vG_9016_W845",
+   "kind": "validation vG",
+   "prop": "vG 114 20 25 845 cert 1579223541112764640 = true",
+   "n": 9016,
+   "N": 114,
+   "w0": 20,
+   "wext": 5,
+   "W": 845,
+   "expected": 1579223541112764640
+  },
+  {
+   "file": "SMJ46_7Range325a.lean",
+   "name": "tbl_325",
+   "kind": "setup: packed table of c_k, k < N",
+   "prop": "tset 325 750 1098041640595256331 = true",
+   "N": 325,
+   "W": 750,
+   "expected": 1098041640595256331
+  },
+  {
+   "file": "SMJ46_7Range325a.lean",
+   "name": "range_325_100",
+   "kind": "range test over n pairs (incl. table setup)",
+   "prop": "rrun 325 18 18 750 pairs325_100 100 1427491823847390794 = true",
+   "N": 325,
+   "W": 750,
+   "n": 100,
+   "passing": 20,
+   "expected": 1427491823847390794
+  },
+  {
+   "file": "SMJ46_7Range325a.lean",
+   "name": "range_325_100_neg",
+   "kind": "negative control: wrong checksum",
+   "prop": "rrun 325 18 18 750 pairs325_100 100 1427491823847390795 = false",
+   "N": 325,
+   "n": 100
+  },
+  {
+   "file": "SMJ46_7Range325a.lean",
+   "name": "range_325_1000",
+   "kind": "range test over n pairs (incl. table setup)",
+   "prop": "rrun 325 18 18 750 pairs325_1000 1000 1427491823847390794 = true",
+   "N": 325,
+   "W": 750,
+   "n": 1000,
+   "passing": 20,
+   "expected": 1427491823847390794
+  },
+  {
+   "file": "SMJ46_7Range325b.lean",
+   "name": "range_325_9000",
+   "kind": "range test over n pairs (incl. table setup)",
+   "prop": "rrun 325 18 18 750 pairs325_9000 9000 1427491823847390794 = true",
+   "N": 325,
+   "W": 750,
+   "n": 9000,
+   "passing": 20,
+   "expected": 1427491823847390794
+  },
+  {
+   "file": "SMJ46_8Range845_1371.lean",
+   "name": "tbl_845",
+   "kind": "setup: packed table of c_k, k < N",
+   "prop": "tset 845 1802 2133492447605251361 = true",
+   "N": 845,
+   "W": 1802,
+   "expected": 2133492447605251361
+  },
+  {
+   "file": "SMJ46_8Range845_1371.lean",
+   "name": "range_845_1000",
+   "kind": "range test over n pairs (incl. table setup)",
+   "prop": "rrun 845 24 24 1802 pairs845_1000 1000 795771674185123526 = true",
+   "N": 845,
+   "W": 1802,
+   "n": 1000,
+   "passing": 11,
+   "expected": 795771674185123526
+  },
+  {
+   "file": "SMJ46_8Range845_1371.lean",
+   "name": "tbl_1371",
+   "kind": "setup: packed table of c_k, k < N",
+   "prop": "tset 1371 2850 477100082959602074 = true",
+   "N": 1371,
+   "W": 2850,
+   "expected": 477100082959602074
+  },
+  {
+   "file": "SMJ46_8Range845_1371.lean",
+   "name": "range_1371_1000",
+   "kind": "range test over n pairs (incl. table setup)",
+   "prop": "rrun 1371 22 22 2850 pairs1371_1000 1000 644519671351662664 = true",
+   "N": 1371,
+   "W": 2850,
+   "n": 1000,
+   "passing": 184,
+   "expected": 644519671351662664
+  }
+ ],
+ "range_points": {
+  "325": {
+   "B": 340,
+   "W": 750,
+   "pairs": 36241,
+   "passing": 20
+  },
+  "845": {
+   "B": 866,
+   "W": 1802,
+   "pairs": 174768,
+   "passing": 11
+  },
+  "1371": {
+   "B": 1390,
+   "W": 2850,
+   "pairs": 657501,
+   "passing": 184
+  }
+ }
+}
