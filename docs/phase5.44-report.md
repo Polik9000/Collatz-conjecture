@@ -131,7 +131,7 @@ the budget of any phase so far; m ≥ 117 is out of reach for this method. These
 
 ## 6. Preprint (task 6, Part C)
 
-`docs/preprint/main.tex` (about 9 pages) and `refs.bib`: statement of `no_114_cycle_barina_only` exactly as in Lean (definitions of T,
+`docs/preprint/main.tex` (7 pages in the PDF built by Actions) and `refs.bib`: statement of `no_114_cycle_barina_only` exactly as in Lean (definitions of T,
 numLocalMin, hypothesis hX, meaning of "modulo hX"); method (what is taken from Marshall, commit `4c5dfaf`, and Alick's repository, commit
 `d189594`, Apache-2.0, and what is new: the Join3 checker, the removal of RhinBound by two `ceilOK` checks, the point B3(2141) = 2159);
 sharpness of 2141 (2159 passes, 2158 fails, witness 1240 + 707 + 212); the import cycle in Marshall's commit `4c5dfaf` (factual, with the
