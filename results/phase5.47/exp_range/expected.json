@@ -1,0 +1,65 @@
+{
+ "base_head_1000": {
+  "variant": "base",
+  "sel": "head",
+  "n": 1000,
+  "checksum": 0,
+  "npass": 0
+ },
+ "base_tail_1000": {
+  "variant": "base",
+  "sel": "tail",
+  "n": 1000,
+  "checksum": 54437260358468699,
+  "npass": 11
+ },
+ "base_spaced_1000": {
+  "variant": "base",
+  "sel": "spaced",
+  "n": 1000,
+  "checksum": 1290579363216595709,
+  "npass": 5
+ },
+ "base_spaced_2000": {
+  "variant": "base",
+  "sel": "spaced",
+  "n": 2000,
+  "checksum": 266840157179763458,
+  "npass": 7
+ },
+ "base_spaced_4000": {
+  "variant": "base",
+  "sel": "spaced",
+  "n": 4000,
+  "checksum": 626942576353684714,
+  "npass": 12
+ },
+ "tlit_spaced_4000": {
+  "variant": "tlit",
+  "sel": "spaced",
+  "n": 4000,
+  "checksum": 626942576353684714,
+  "npass": 12
+ },
+ "cheap_spaced_4000": {
+  "variant": "cheap",
+  "sel": "spaced",
+  "n": 4000,
+  "checksum": 1325079699712569851,
+  "npass": 535
+ },
+ "tabs_spaced_4000": {
+  "variant": "tabs",
+  "sel": "spaced",
+  "n": 4000,
+  "checksum": 1211115831065097852,
+  "npass": 4000
+ },
+ "tabslit_spaced_4000": {
+  "variant": "tabslit",
+  "sel": "spaced",
+  "n": 4000,
+  "checksum": 1211115831065097852,
+  "npass": 4000
+ }
+}

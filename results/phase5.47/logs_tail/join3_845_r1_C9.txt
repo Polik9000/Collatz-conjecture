@@ -1,0 +1,40 @@
+type checking took 649ms
+type checking took 564ms
+type checking took 659ms
+type checking took 653ms
+type checking took 662ms
+elaboration took 53.1ms
+type checking took 672ms
+type checking took 588ms
+type checking took 688ms
+type checking took 720ms
+type checking took 700ms
+elaboration took 55.1ms
+type checking took 715ms
+elaboration took 57.4ms
+type checking took 541ms
+type checking took 704ms
+type checking took 709ms
+type checking took 769ms
+elaboration took 74.5ms
+type checking took 682ms
+cumulative profiling times:
+	.olean serialization 27.2ms
+	attribute application 0.734ms
+	elaboration 2.42s
+	fix level params 1.97ms
+	import 891ms
+	initialization 44.1ms
+	instantiate metavars 4.35ms
+	interpretation 716ms
+	let-to-have transformation 18.2ms
+	linting 90.6ms
+	module linting 0.00598ms
+	overlappingInstancesLinter 28.6ms
+	parsing 113ms
+	process pre-definitions 19.1ms
+	share common exprs 13.6ms
+	tactic execution 39.9ms
+	tacticAnalysis 354ms
+	type checking 29.8s
+	typeclass inference 1.01s

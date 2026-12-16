@@ -66,7 +66,7 @@
 \title{No Collatz cycle with at most 114 local minima,\\ modulo Ba\v{r}ina's verification to $2^{71}$:\\
 a machine-checked extension in Lean~4}
 \author{TODO(owner): author name(s)\\ TODO(owner): affiliation\\ TODO(owner): contact e-mail}
-\date{Draft of 13 December 2026 (Phase 5.44); not submitted anywhere}
+\date{Draft of 13 December 2026 (Phase 5.44), factual revision of 16 December 2026 (Phase 5.47); not submitted anywhere}
 
 \begin{document}
 \maketitle
@@ -233,14 +233,14 @@ Since \texttt{Gelfond.effMeasure100} is a theorem of Marshall's repository whose
 the same mathematics; what changes is only the dependency graph. We do not claim it as our result.
 
 \section{Reproducibility and cost}\label{sec:repro}
-\paragraph{Where it runs.} A cloud agent session cannot install the Lean toolchain, so every Lean build is run by GitHub
+\paragraph{Where it runs.} Every Lean build reported here was run by GitHub
 Actions (workflow \texttt{lean-m-cycles.yml}): runners with 4 cores and 16\,GB, jobs of at most six hours. The build is
 chained in stages of 170 minutes; between stages the directory \texttt{.lake/build} is kept in the Actions cache, and a stage that finds an error in \texttt{lake}
 stops the whole run. The final job runs \texttt{lake build --no-build MCycles114}, prints the commit of the
 dependency, \texttt{grep}s for forbidden constructs, and prints \texttt{\#print axioms}. A kernel numeral limit has to be raised,
 \texttt{LEAN\_NAT\_MAX\_SIZE=2147483648}: the packed certificates of the modules \texttt{J2141.C*} contain numbers with tens
 of millions of bits, and the default limit makes the kernel refuse \texttt{Nat.pow}. This is a resource limit of the kernel;
-it adds no axiom and accepts no new term. Likewise $\vHeartbeatFiles$ of the generated files set
+it adds no axiom and accepts no new term. (A cloud agent session whose network policy allows it can install the toolchain and the Mathlib cache; Phase~5.47 did so for small benchmarks. A clean build is far beyond the budget of such a session.) Likewise $\vHeartbeatFiles$ of the generated files set
 \texttt{maxHeartbeats 2000000} (a limit of the elaborator). The generators now write these option lines themselves
 (rule in \texttt{lean/scripts/gen\_m.py} and \texttt{lean/README.md}).
 
@@ -269,7 +269,7 @@ work checks, or could check in reasonable time, a verification up to $2^{71}$.
 kernel. We do not use or endorse them; our theorem is the machine-checked part only.
 \item \textbf{The build is not cheap.} See above. We did not try to make it cheaper than what the generators give.
 \item \textbf{$m\le121$ is out of reach by this method} (heuristic, nothing was built). The needed points grow roughly like a
-geometric sequence: $522$, $845$, $1371$, $\vNnew$ for $m=111,\dots,114$, ratio about $1.6$ per step. Join3 costs about $N^4$, and
+geometric sequence: $522$, $845$, $1371$, $\vNnew$ for $m=111,\dots,114$, ratio about $1.6$ per step. Join3 costs about $N^4$ asymptotically (the growth measured between $N=325$ and $N=845$ is closer to $N^{3.4}$, because fixed costs and the linear parts still matter at those sizes), and
 the Lean check about twice the generation. Table~\ref{tab:future} extrapolates under the assumptions in
 \texttt{results/phase5.44/estimate.py}: one new point per $m$ in the ``low'' column and about three in the ``high'' column,
 walk and certificates in proportion to the number of shapes (survivor counts from Marshall's log), CPU hours on one core.
@@ -277,6 +277,7 @@ For $m=115$ we get $N\approx\vNeedCXV$ and roughly $\vCostCXVlow$ to $\vCostCXVh
 what the new modules of $m=114$ cost; for $m=121$ a point at $N=\vNeedCXXI$ (the top of Marshall's computed grid, which is a lower
 bound for the needed point) alone costs about $10^{6}$ CPU hours. These are order-of-magnitude figures, \emph{heuristic}.
 A new idea (a faster checker with a lower power of $N$, or a different bound than $B_3$) is needed beyond $m\approx116$.
+A sort-merge join with a lower power of $N$ was designed and benchmarked in Phases 5.45--5.47 (reports in~\cite{thisrepo}): measured against the complete Join3 check on one machine, kernel-side sorting was excluded (cost and memory) and the best variant, with an untrusted sorted certificate, showed no practical speed-up at $N=845$ in the variants measured (a modelled ratio, not a built checker); this does not exclude a different implementation outperforming Join3.
 \end{itemize}
 \begin{table}[ht]
 \centering
