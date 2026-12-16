@@ -319,10 +319,9 @@ That branch was only read in Phase 5.44; it is neither changed nor deleted.
 
 **Outcome C (NO-GO) for the sort-merge join in its current form; the kernel-sorting variant is excluded outright.** Join3 and the SMJ blocks were run on one machine
 (cloud container, 4 cores, Lean 4.35.0-rc3), pinned and sequential; no GitHub Actions run. Join3 was measured completely at N = 325 (107.5 CPU s) and N = 845
-(**1,360 CPU s, kernel 1,071 s**, 44 modules). The kernel sort alone costs 2.2–3.1× the whole Join3 check at N = 325 and ≈ 176 KB of RSS per element (29 GB). With an
+(**1,360 CPU s, kernel 1,071 s**, 44 modules). Kernel sorting was measured up to n = 3·10⁴ (44.7 s, 6.0 GB, ≈ 176 KB per element); extrapolated to full size the sort alone is ≈ 2.2–3.1× the whole Join3 check at N = 325 and ≈ 29 GB (extrapolated, not run). With an
 untrusted sorted certificate (C′: packed numeral in 16 kbit pieces decoded in the kernel, payload from a table, butterfly bit reversal, chunked lists) the measured
-overheads fall (9,016-entry check 72.6 → 5.2 CPU s; validation 1.3 → 0.5 ms per entry; 9,000-pair range test 114–126 → 7.0 s; the Phase 5.46 growth with n is an
-artefact of one long list), but the like-for-like model gives **Join3 / C′ = 0.85–1.32 (CPU) and 0.75–1.23 (kernel) at N = 845**, below the 1.5 threshold and the 2× target;
-1.4–2.2 at N = 1,371 is an extrapolation with a scaled, unmeasured Join3 figure. Recommendation: close the SMJ branch in its current form; keep the packed-certificate,
+overheads fall (9,016-entry check 72.6 → 5.2 CPU s; validation 1.3 → 0.5 ms per entry; 9,000-pair range test 114–126 → 7.0 s; chunking the pair list removed the Phase 5.46 growth with n, the kernel mechanism is unidentified), but the like-for-like model gives **Join3 / C′ = 0.85–1.33 (CPU) and 0.75–1.25 (kernel) at N = 845** (after correcting the merge term to consumed elements; Outcome unchanged), below the 1.5 threshold and the 2× target;
+1.4–2.2 at N = 1,371 is an extrapolation (≈ 316 certificate chunks, assumptions in the report §6) with a scaled, unmeasured Join3 figure. The conclusion concerns the variants measured here on one machine; it does not show that a sort-merge join is impossible or that no implementation could beat Join3. Recommendation: close the SMJ branch in its current form; keep the packed-certificate,
 chunking and table-payload findings. An earlier draft (Outcome B, 1.15–1.82) mixed CPU and kernel times and is superseded. External-review summary:
 `docs/external-review-readiness.md`. Report: `docs/phase5.47-report.md`.

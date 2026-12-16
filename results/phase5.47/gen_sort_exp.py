@@ -12,6 +12,7 @@ for n, lev in ((3000, 12), (30000, 15)):
                f'theorem sort_{n} : hchk (msort {n} {lev} (gen {n})) 0 {h} = true', sortsrc)
     s = s.replace('#print axioms sort_10000', f'#print axioms sort_{n}'); assert f'sort_{n}' in s
     open(os.path.join(out, f'S_sort_{n}.lean'), 'w').write(s)
+    if n != 30000: continue          # gen_3000 was never run; only gen_30000 is used (subtracted from sort_30000)
     h2 = G.mirror_hash(G.gen(n))
     g = re.sub(r'theorem gen_10000 : hchk \(gen 10000\) 0 \d+ = true', f'theorem gen_{n} : hchk (gen {n}) 0 {h2} = true', gensrc)
     g = g.replace('#print axioms gen_10000', f'#print axioms gen_{n}'); assert f'gen_{n}' in g

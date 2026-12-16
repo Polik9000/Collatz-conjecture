@@ -1,4 +1,4 @@
-{"label":"lake_exe_cache_get","wall_s":84.9,"user_s":100.8,"sys_s":56.5,"note":"measured with bash time"}
+{"label": "lake_exe_cache_get", "wall_s": 84.9, "user_s": 100.8, "sys_s": 56.5, "note": "measured with bash time (tm.py did not exist yet)", "rc": 0, "cmd": "lake exe cache get"}
 {"label": "build_Join3", "cmd": "lake build MCycles.Join3", "rc": 0, "wall_s": 20.55, "user_s": 29.775, "sys_s": 5.077, "maxrss_kb": 2132372, "ts": "2026-12-16T07:07:52Z"}
 {"label": "gen_J325", "cmd": "python3 lean/scripts/genmods.py 325 340 50000000 0 4 /tmp/claude-0/s/538644276498/scratchpad/gen", "rc": 0, "wall_s": 1.959, "user_s": 1.807, "sys_s": 0.024, "maxrss_kb": 33584, "ts": "2026-12-16T07:08:08Z"}
 {"label": "join3_325_r1_Data", "cmd": "taskset -c 1 lean --root=/tmp/claude-0/s/538644276498/scratchpad/gen -Dprofiler=true -Dprofiler.threshold=50 -o /home/user/Collatz-conjecture/lean/.lake/build/lib/lean/MCycles/J325/Data.olean /tmp/claude-0/s/538644276498/scratchpad/gen/MCycles/J325/Data.lean", "rc": 0, "wall_s": 2.292, "user_s": 1.93, "sys_s": 0.268, "maxrss_kb": 1748860, "ts": "2026-12-16T07:09:21Z"}

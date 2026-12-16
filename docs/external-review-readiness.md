@@ -49,7 +49,7 @@ whose statement and proof are copied verbatim from Marshall's repository (`Gelfo
 | Bařina's 2⁷¹ verification | **external computation, assumed** (`hX`) |
 | Marshall's computed tables beyond m = 111 | not used, not endorsed |
 | Cost estimates for m ≥ 115 (470–710 CPU h for m = 115; m ≥ 117 out of reach) | **heuristic** |
-| SMJ speed-up | **none found** (Phase 5.47, Outcome C); no checker exists |
+| SMJ speed-up | **none found in the variants measured** (Phase 5.47, Outcome C: modelled Join3 / C′ = 0.85–1.33 at N = 845, one machine); no checker exists; this does not show that an SMJ is impossible or that no other implementation could beat Join3 |
 | Literature comparison | informal, 13 Dec 2026, unrefereed repositories among the sources |
 
 ## Unresolved

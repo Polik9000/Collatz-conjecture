@@ -8,13 +8,13 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); sys.path.
 quick = '--quick' in sys.argv; bad = []
 def check(c, msg):
     print(('ok   ' if c else 'FAIL ') + msg); (not c) and bad.append(msg)
+import evidence
 M = json.load(open(os.path.join(H, 'measurements.json'))); by = {r['label']: r for r in M}
-check(all(r.get('rc', 0) == 0 for r in M), 'all %d recorded runs have rc 0' % len(M))
-check(all(r.get('error_lines', 0) == 0 for r in M), 'no error lines in any log')
-ax = [a for r in M for a in r.get('axioms', [])]
-check(all(a == 'does not depend on any axioms' or re.fullmatch(r'depends on axioms: \[(propext)?\]', a) for a in ax), 'axioms: none or propext only (%d lines)' % len(ax))
-for lab in ('exp_pack9_neg_spaced_9000_a', 'exp_pk2neg_9016_a', 'exp_vT2neg_1078_a', 'exp_vT2neg_9016_a', 'exp_pack9pneg_spaced_9000_a', 'exp_pk2pneg_9016_a'):
-    src = {'exp_pack9_neg_spaced_9000_a': 'R_pack9_neg_spaced_9000', 'exp_pk2neg_9016_a': 'V_pk2neg_9016', 'exp_vT2neg_1078_a': 'V_vT2neg_1078', 'exp_vT2neg_9016_a': 'V_vT2neg_9016', 'exp_pack9pneg_spaced_9000_a': 'R_pack9pneg_spaced_9000', 'exp_pk2pneg_9016_a': 'V_pk2pneg_9016'}[lab]
+probs = evidence.check(M, os.path.join(H, 'exp_range'))
+check(not probs, 'evidence complete: %d records (%d setup), all expected modules/runs present, rc, profiler summary, kernel time, no error lines, axioms line for every benchmark theorem%s' % (
+    len(M), sum(1 for r in M if r.get('kind') == 'setup'), '' if not probs else ' -- PROBLEMS: ' + '; '.join(probs[:5])))
+for lab, src in (('exp_pack9_neg_spaced_9000_a', 'R_pack9_neg_spaced_9000'), ('exp_pk2neg_9016_a', 'V_pk2neg_9016'), ('exp_vT2neg_1078_a', 'V_vT2neg_1078'),
+                 ('exp_vT2neg_9016_a', 'V_vT2neg_9016'), ('exp_pack9pneg_spaced_9000_a', 'R_pack9pneg_spaced_9000'), ('exp_pk2pneg_9016_a', 'V_pk2pneg_9016')):
     t = open(os.path.join(H, 'exp_range', src + '.lean')).read()
     check(lab in by and re.search(r'theorem \w+ : .* = false := by', t) is not None, 'negative control %s: theorem is `= false` and the run compiled (rc 0)' % lab)
 # forbidden constructs (same list as lean-dev.yml)

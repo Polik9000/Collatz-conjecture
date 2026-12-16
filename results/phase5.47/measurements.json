@@ -4,7 +4,10 @@
   "wall_s": 84.9,
   "user_s": 100.8,
   "sys_s": 56.5,
-  "note": "measured with bash time"
+  "note": "measured with bash time (tm.py did not exist yet)",
+  "rc": 0,
+  "cmd": "lake exe cache get",
+  "kind": "setup"
  },
  {
   "label": "build_Join3",
@@ -15,6 +18,7 @@
   "sys_s": 5.077,
   "maxrss_kb": 2132372,
   "ts": "2026-12-16T07:07:52Z",
+  "kind": "setup",
   "profile_s": {},
   "kernel_s": null,
   "axioms": [],
@@ -29,6 +33,7 @@
   "sys_s": 0.024,
   "maxrss_kb": 33584,
   "ts": "2026-12-16T07:08:08Z",
+  "kind": "setup",
   "profile_s": {},
   "kernel_s": null,
   "axioms": [],
@@ -43,6 +48,7 @@
   "sys_s": 0.268,
   "maxrss_kb": 1748860,
   "ts": "2026-12-16T07:09:21Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.00766,
    "attribute application": 8.23e-05,
@@ -76,6 +82,7 @@
   "sys_s": 0.309,
   "maxrss_kb": 1942744,
   "ts": "2026-12-16T07:09:24Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.00197,
    "attribute application": 9.87e-06,
@@ -110,6 +117,7 @@
   "sys_s": 0.248,
   "maxrss_kb": 1740460,
   "ts": "2026-12-16T07:09:25Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0024,
    "attribute application": 9.820000000000001e-06,
@@ -143,6 +151,7 @@
   "sys_s": 0.765,
   "maxrss_kb": 2314128,
   "ts": "2026-12-16T07:09:47Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.049,
    "attribute application": 0.000526,
@@ -177,6 +186,7 @@
   "sys_s": 0.78,
   "maxrss_kb": 2195656,
   "ts": "2026-12-16T07:10:04Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0665,
    "attribute application": 0.0008309999999999999,
@@ -211,6 +221,7 @@
   "sys_s": 0.703,
   "maxrss_kb": 2148772,
   "ts": "2026-12-16T07:10:25Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0691,
    "attribute application": 0.000983,
@@ -245,6 +256,7 @@
   "sys_s": 0.8,
   "maxrss_kb": 2202784,
   "ts": "2026-12-16T07:11:04Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.241,
    "attribute application": 0.00463,
@@ -279,6 +291,7 @@
   "sys_s": 0.426,
   "maxrss_kb": 1814076,
   "ts": "2026-12-16T07:11:13Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.123,
    "attribute application": 0.00429,
@@ -313,6 +326,7 @@
   "sys_s": 0.078,
   "maxrss_kb": 606196,
   "ts": "2026-12-16T07:11:25Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000135,
    "elaboration": 0.0213,
@@ -346,6 +360,7 @@
   "sys_s": 1.961,
   "maxrss_kb": 2188924,
   "ts": "2026-12-16T07:11:41Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000128,
    "elaboration": 0.0217,
@@ -379,6 +394,7 @@
   "sys_s": 0.075,
   "maxrss_kb": 514812,
   "ts": "2026-12-16T07:11:43Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 9.87e-05,
    "elaboration": 0.0176,
@@ -412,6 +428,7 @@
   "sys_s": 0.159,
   "maxrss_kb": 653228,
   "ts": "2026-12-16T07:11:47Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000223,
    "elaboration": 1.52,
@@ -445,6 +462,7 @@
   "sys_s": 0.159,
   "maxrss_kb": 654076,
   "ts": "2026-12-16T07:11:50Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000151,
    "elaboration": 1.41,
@@ -478,6 +496,7 @@
   "sys_s": 0.924,
   "maxrss_kb": 1808960,
   "ts": "2026-12-16T07:14:05Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.00017199999999999998,
    "elaboration": 14.2,
@@ -511,6 +530,7 @@
   "sys_s": 0.07,
   "maxrss_kb": 606132,
   "ts": "2026-12-16T07:14:06Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000146,
    "elaboration": 0.027600000000000003,
@@ -544,6 +564,7 @@
   "sys_s": 0.525,
   "maxrss_kb": 2188880,
   "ts": "2026-12-16T07:14:19Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000145,
    "elaboration": 0.0259,
@@ -577,6 +598,7 @@
   "sys_s": 0.099,
   "maxrss_kb": 518532,
   "ts": "2026-12-16T07:14:20Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 9.49e-05,
    "elaboration": 0.0135,
@@ -610,6 +632,7 @@
   "sys_s": 0.114,
   "maxrss_kb": 657724,
   "ts": "2026-12-16T07:14:24Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000231,
    "elaboration": 1.42,
@@ -643,6 +666,7 @@
   "sys_s": 0.244,
   "maxrss_kb": 651676,
   "ts": "2026-12-16T07:14:27Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000173,
    "elaboration": 1.43,
@@ -676,6 +700,7 @@
   "sys_s": 1.664,
   "maxrss_kb": 1808992,
   "ts": "2026-12-16T07:16:55Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000158,
    "elaboration": 14.6,
@@ -709,6 +734,7 @@
   "sys_s": 0.136,
   "maxrss_kb": 657912,
   "ts": "2026-12-16T07:18:14Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000154,
    "elaboration": 1.25,
@@ -742,6 +768,7 @@
   "sys_s": 0.127,
   "maxrss_kb": 631860,
   "ts": "2026-12-16T07:18:17Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.00017,
    "elaboration": 1.28,
@@ -775,6 +802,7 @@
   "sys_s": 0.163,
   "maxrss_kb": 643444,
   "ts": "2026-12-16T07:18:20Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000165,
    "elaboration": 1.27,
@@ -808,6 +836,7 @@
   "sys_s": 0.176,
   "maxrss_kb": 786768,
   "ts": "2026-12-16T07:19:03Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000153,
    "elaboration": 2.53,
@@ -841,6 +870,7 @@
   "sys_s": 0.354,
   "maxrss_kb": 1070380,
   "ts": "2026-12-16T07:19:27Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000155,
    "elaboration": 5.84,
@@ -874,6 +904,7 @@
   "sys_s": 0.345,
   "maxrss_kb": 1052028,
   "ts": "2026-12-16T07:19:51Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000155,
    "elaboration": 7.22,
@@ -907,6 +938,7 @@
   "sys_s": 0.166,
   "maxrss_kb": 799516,
   "ts": "2026-12-16T07:20:10Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000147,
    "elaboration": 5.42,
@@ -940,6 +972,7 @@
   "sys_s": 0.323,
   "maxrss_kb": 1036244,
   "ts": "2026-12-16T07:20:28Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.00017199999999999998,
    "elaboration": 5.51,
@@ -973,6 +1006,7 @@
   "sys_s": 0.263,
   "maxrss_kb": 1023984,
   "ts": "2026-12-16T07:20:49Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.00016600000000000002,
    "elaboration": 7.61,
@@ -1006,6 +1040,7 @@
   "sys_s": 0.317,
   "maxrss_kb": 1018948,
   "ts": "2026-12-16T07:21:36Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000219,
    "elaboration": 6.85,
@@ -1039,6 +1074,7 @@
   "sys_s": 0.279,
   "maxrss_kb": 821212,
   "ts": "2026-12-16T07:22:16Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000158,
    "elaboration": 5.91,
@@ -1072,6 +1108,7 @@
   "sys_s": 0.411,
   "maxrss_kb": 954232,
   "ts": "2026-12-16T07:22:36Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.00016800000000000002,
    "elaboration": 6.55,
@@ -1105,6 +1142,7 @@
   "sys_s": 0.24,
   "maxrss_kb": 947576,
   "ts": "2026-12-16T07:22:56Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000165,
    "elaboration": 6.29,
@@ -1138,6 +1176,7 @@
   "sys_s": 1.011,
   "maxrss_kb": 1659832,
   "ts": "2026-12-16T07:23:55Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000311,
    "elaboration": 17.6,
@@ -1171,6 +1210,7 @@
   "sys_s": 0.631,
   "maxrss_kb": 1775336,
   "ts": "2026-12-16T07:24:34Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0721,
    "attribute application": 0.000366,
@@ -1204,6 +1244,7 @@
   "sys_s": 2.092,
   "maxrss_kb": 2355808,
   "ts": "2026-12-16T07:24:42Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0025499999999999997,
    "attribute application": 1.02e-05,
@@ -1238,6 +1279,7 @@
   "sys_s": 0.569,
   "maxrss_kb": 2256484,
   "ts": "2026-12-16T07:24:48Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.00285,
    "attribute application": 1.24e-05,
@@ -1272,6 +1314,7 @@
   "sys_s": 0.53,
   "maxrss_kb": 2156864,
   "ts": "2026-12-16T07:24:53Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.00268,
    "attribute application": 1.3700000000000001e-05,
@@ -1306,6 +1349,7 @@
   "sys_s": 0.503,
   "maxrss_kb": 2072136,
   "ts": "2026-12-16T07:24:57Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.00294,
    "attribute application": 1.6e-05,
@@ -1340,6 +1384,7 @@
   "sys_s": 0.544,
   "maxrss_kb": 1999648,
   "ts": "2026-12-16T07:25:00Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.00229,
    "attribute application": 1.21e-05,
@@ -1374,6 +1419,7 @@
   "sys_s": 0.418,
   "maxrss_kb": 1935116,
   "ts": "2026-12-16T07:25:03Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0023799999999999997,
    "attribute application": 1.1e-05,
@@ -1408,6 +1454,7 @@
   "sys_s": 0.397,
   "maxrss_kb": 1880528,
   "ts": "2026-12-16T07:25:05Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.00309,
    "attribute application": 1.12e-05,
@@ -1442,6 +1489,7 @@
   "sys_s": 0.329,
   "maxrss_kb": 1848440,
   "ts": "2026-12-16T07:25:07Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.00166,
    "attribute application": 1.15e-05,
@@ -1476,6 +1524,7 @@
   "sys_s": 0.305,
   "maxrss_kb": 1821520,
   "ts": "2026-12-16T07:25:08Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.00264,
    "attribute application": 1.11e-05,
@@ -1510,6 +1559,7 @@
   "sys_s": 0.285,
   "maxrss_kb": 1742592,
   "ts": "2026-12-16T07:25:10Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.00219,
    "attribute application": 1.3100000000000002e-05,
@@ -1543,6 +1593,7 @@
   "sys_s": 4.885,
   "maxrss_kb": 3423732,
   "ts": "2026-12-16T07:26:23Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0345,
    "attribute application": 0.0009180000000000001,
@@ -1577,6 +1628,7 @@
   "sys_s": 2.441,
   "maxrss_kb": 3288212,
   "ts": "2026-12-16T07:27:01Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.029500000000000002,
    "attribute application": 0.000885,
@@ -1611,6 +1663,7 @@
   "sys_s": 0.553,
   "maxrss_kb": 727160,
   "ts": "2026-12-16T07:27:40Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000128,
    "elaboration": 0.020800000000000003,
@@ -1644,6 +1697,7 @@
   "sys_s": 0.206,
   "maxrss_kb": 920172,
   "ts": "2026-12-16T07:27:43Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000154,
    "elaboration": 0.0267,
@@ -1677,6 +1731,7 @@
   "sys_s": 2.942,
   "maxrss_kb": 6009632,
   "ts": "2026-12-16T07:28:28Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000133,
    "elaboration": 0.0219,
@@ -1710,6 +1765,7 @@
   "sys_s": 0.42,
   "maxrss_kb": 1287260,
   "ts": "2026-12-16T07:29:55Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000183,
    "elaboration": 3.32,
@@ -1743,6 +1799,7 @@
   "sys_s": 0.385,
   "maxrss_kb": 1146220,
   "ts": "2026-12-16T07:30:04Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000204,
    "elaboration": 3.25,
@@ -1776,6 +1833,7 @@
   "sys_s": 0.117,
   "maxrss_kb": 659772,
   "ts": "2026-12-16T07:31:00Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000273,
    "elaboration": 1.37,
@@ -1809,6 +1867,7 @@
   "sys_s": 0.107,
   "maxrss_kb": 638196,
   "ts": "2026-12-16T07:31:03Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000255,
    "elaboration": 1.23,
@@ -1842,6 +1901,7 @@
   "sys_s": 0.11,
   "maxrss_kb": 587556,
   "ts": "2026-12-16T07:31:06Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000275,
    "elaboration": 1.36,
@@ -1875,6 +1935,7 @@
   "sys_s": 0.099,
   "maxrss_kb": 589368,
   "ts": "2026-12-16T07:31:09Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000218,
    "elaboration": 1.22,
@@ -1908,6 +1969,7 @@
   "sys_s": 0.311,
   "maxrss_kb": 1427284,
   "ts": "2026-12-16T07:32:38Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.00027200000000000005,
    "elaboration": 13.3,
@@ -1941,6 +2003,7 @@
   "sys_s": 0.372,
   "maxrss_kb": 1453976,
   "ts": "2026-12-16T07:33:55Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.00023799999999999998,
    "elaboration": 15.0,
@@ -1974,6 +2037,7 @@
   "sys_s": 0.663,
   "maxrss_kb": 1706096,
   "ts": "2026-12-16T07:34:25Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.00046400000000000006,
    "elaboration": 5.87,
@@ -2007,6 +2071,7 @@
   "sys_s": 0.456,
   "maxrss_kb": 1269868,
   "ts": "2026-12-16T07:34:34Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000256,
    "elaboration": 5.92,
@@ -2040,6 +2105,7 @@
   "sys_s": 0.459,
   "maxrss_kb": 1390828,
   "ts": "2026-12-16T07:35:39Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000287,
    "elaboration": 1.28,
@@ -2073,6 +2139,7 @@
   "sys_s": 0.055,
   "maxrss_kb": 481596,
   "ts": "2026-12-16T07:35:40Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 8.93e-05,
    "elaboration": 0.0141,
@@ -2106,6 +2173,7 @@
   "sys_s": 0.075,
   "maxrss_kb": 563648,
   "ts": "2026-12-16T07:35:41Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.00013600000000000003,
    "elaboration": 0.0223,
@@ -2139,6 +2207,7 @@
   "sys_s": 1.06,
   "maxrss_kb": 1683820,
   "ts": "2026-12-16T07:51:39Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.00026500000000000004,
    "elaboration": 0.42,
@@ -2172,6 +2241,7 @@
   "sys_s": 0.348,
   "maxrss_kb": 1251392,
   "ts": "2026-12-16T07:51:42Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000246,
    "elaboration": 0.373,
@@ -2205,6 +2275,7 @@
   "sys_s": 0.377,
   "maxrss_kb": 1269792,
   "ts": "2026-12-16T07:51:50Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000163,
    "elaboration": 0.271,
@@ -2238,6 +2309,7 @@
   "sys_s": 0.306,
   "maxrss_kb": 1128876,
   "ts": "2026-12-16T07:51:56Z",
+  "kind": "lean",
   "profile_s": {
    "attribute application": 0.000206,
    "elaboration": 0.295,
@@ -2271,6 +2343,7 @@
   "sys_s": 3.27,
   "maxrss_kb": 3186644,
   "ts": "2026-12-16T07:53:57Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0426,
    "attribute application": 0.0009370000000000001,
@@ -2304,6 +2377,7 @@
   "sys_s": 3.397,
   "maxrss_kb": 3204660,
   "ts": "2026-12-16T07:54:37Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.027800000000000002,
    "attribute application": 0.0008219999999999999,
@@ -2338,6 +2412,7 @@
   "sys_s": 1.479,
   "maxrss_kb": 3190740,
   "ts": "2026-12-16T07:55:16Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.032100000000000004,
    "attribute application": 0.000867,
@@ -2372,6 +2447,7 @@
   "sys_s": 1.546,
   "maxrss_kb": 3184472,
   "ts": "2026-12-16T07:55:53Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.028100000000000003,
    "attribute application": 0.000841,
@@ -2406,6 +2482,7 @@
   "sys_s": 1.64,
   "maxrss_kb": 3186608,
   "ts": "2026-12-16T07:56:32Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0272,
    "attribute application": 0.0008010000000000001,
@@ -2440,6 +2517,7 @@
   "sys_s": 1.522,
   "maxrss_kb": 3188116,
   "ts": "2026-12-16T07:57:09Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0304,
    "attribute application": 0.000809,
@@ -2474,6 +2552,7 @@
   "sys_s": 1.694,
   "maxrss_kb": 3183732,
   "ts": "2026-12-16T07:57:44Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0304,
    "attribute application": 0.0008120000000000001,
@@ -2508,6 +2587,7 @@
   "sys_s": 2.162,
   "maxrss_kb": 3185020,
   "ts": "2026-12-16T07:58:20Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0275,
    "attribute application": 0.000769,
@@ -2542,6 +2622,7 @@
   "sys_s": 2.128,
   "maxrss_kb": 3185744,
   "ts": "2026-12-16T07:58:56Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0272,
    "attribute application": 0.000734,
@@ -2576,6 +2657,7 @@
   "sys_s": 1.365,
   "maxrss_kb": 3182296,
   "ts": "2026-12-16T07:59:33Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0273,
    "attribute application": 0.000751,
@@ -2610,6 +2692,7 @@
   "sys_s": 2.256,
   "maxrss_kb": 3183748,
   "ts": "2026-12-16T08:00:08Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0294,
    "attribute application": 0.0007650000000000001,
@@ -2644,6 +2727,7 @@
   "sys_s": 1.729,
   "maxrss_kb": 3192504,
   "ts": "2026-12-16T08:00:44Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0313,
    "attribute application": 0.0008070000000000001,
@@ -2678,6 +2762,7 @@
   "sys_s": 1.972,
   "maxrss_kb": 3196480,
   "ts": "2026-12-16T08:01:22Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0366,
    "attribute application": 0.000892,
@@ -2712,6 +2797,7 @@
   "sys_s": 1.877,
   "maxrss_kb": 3198600,
   "ts": "2026-12-16T08:02:00Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.032100000000000004,
    "attribute application": 0.000857,
@@ -2746,6 +2832,7 @@
   "sys_s": 1.723,
   "maxrss_kb": 3190620,
   "ts": "2026-12-16T08:02:37Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0338,
    "attribute application": 0.000944,
@@ -2780,6 +2867,7 @@
   "sys_s": 1.934,
   "maxrss_kb": 3197204,
   "ts": "2026-12-16T08:03:16Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.04070000000000001,
    "attribute application": 0.0009519999999999999,
@@ -2814,6 +2902,7 @@
   "sys_s": 1.059,
   "maxrss_kb": 3202588,
   "ts": "2026-12-16T08:03:54Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0492,
    "attribute application": 0.0009379999999999999,
@@ -2848,6 +2937,7 @@
   "sys_s": 1.672,
   "maxrss_kb": 3194684,
   "ts": "2026-12-16T08:04:33Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0313,
    "attribute application": 0.0011899999999999999,
@@ -2882,6 +2972,7 @@
   "sys_s": 1.651,
   "maxrss_kb": 3195780,
   "ts": "2026-12-16T08:05:10Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0325,
    "attribute application": 0.000898,
@@ -2916,6 +3007,7 @@
   "sys_s": 1.231,
   "maxrss_kb": 3201880,
   "ts": "2026-12-16T08:05:47Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0308,
    "attribute application": 0.0009130000000000001,
@@ -2950,6 +3042,7 @@
   "sys_s": 1.717,
   "maxrss_kb": 3212776,
   "ts": "2026-12-16T08:06:27Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0424,
    "attribute application": 0.000967,
@@ -2984,6 +3077,7 @@
   "sys_s": 2.873,
   "maxrss_kb": 3213336,
   "ts": "2026-12-16T08:07:08Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.05670000000000001,
    "attribute application": 0.00125,
@@ -3018,6 +3112,7 @@
   "sys_s": 1.927,
   "maxrss_kb": 3219724,
   "ts": "2026-12-16T08:07:52Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0419,
    "attribute application": 0.00134,
@@ -3052,6 +3147,7 @@
   "sys_s": 2.157,
   "maxrss_kb": 3225168,
   "ts": "2026-12-16T08:08:34Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.048799999999999996,
    "attribute application": 0.00115,
@@ -3086,6 +3182,7 @@
   "sys_s": 1.268,
   "maxrss_kb": 3241744,
   "ts": "2026-12-16T08:09:16Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.040799999999999996,
    "attribute application": 0.00113,
@@ -3120,6 +3217,7 @@
   "sys_s": 1.739,
   "maxrss_kb": 3249340,
   "ts": "2026-12-16T08:10:01Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.048600000000000004,
    "attribute application": 0.00141,
@@ -3154,6 +3252,7 @@
   "sys_s": 2.429,
   "maxrss_kb": 3266544,
   "ts": "2026-12-16T08:10:43Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.048,
    "attribute application": 0.00136,
@@ -3188,6 +3287,7 @@
   "sys_s": 1.252,
   "maxrss_kb": 3273196,
   "ts": "2026-12-16T08:11:28Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0464,
    "attribute application": 0.00133,
@@ -3222,6 +3322,7 @@
   "sys_s": 0.988,
   "maxrss_kb": 3028916,
   "ts": "2026-12-16T08:12:14Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.0572,
    "attribute application": 0.00133,
@@ -3256,6 +3357,7 @@
   "sys_s": 1.701,
   "maxrss_kb": 2785692,
   "ts": "2026-12-16T08:13:46Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.23800000000000002,
    "attribute application": 0.00661,
@@ -3290,6 +3392,7 @@
   "sys_s": 0.563,
   "maxrss_kb": 1855812,
   "ts": "2026-12-16T08:14:08Z",
+  "kind": "lean",
   "profile_s": {
    ".olean serialization": 0.24,
    "attribute application": 0.011300000000000001,

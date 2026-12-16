@@ -30,7 +30,13 @@ kj845 = (sum(kern(k) for k in meas if k.startswith('join3_845_r1_')),) * 3
 BASE = 0.45
 sort_lo = (kernel('smj46_sort_10000_b') - kernel('exp_gen_30000_a') / 3) / (1e4 * 14)
 sort_hi = max(kernel('smj46_sort_10000_a') / (1e4 * 14), kernel('exp_sort_30000_a') / (3e4 * 15))
-merge_lo = min(kernel('smj46_merge_10000_a'), kernel('smj46_merge_10000_b')) / 16666      # per iteration, Nat keys (CPU is within 0.14 s of kernel)
+# Phase 5.46 review: mcnt on genD 2 n / genD 3 n at n = 10^4 does 16,666 iterations, consumes 20,000 elements, has 3,334 equal pairs.
+# Phase 5.45's `merge_steps` counts CONSUMED ELEMENTS, `raw_pairs` the EMITTED pairs (before the K > k0 filter); `pairs` the range-tested ones.
+# So the merge term is per consumed element (kernel time / 20,000), not per iteration; emitting a pair is not measured separately and is
+# charged at the same per-element constant (assumption, small: raw_pairs is 28 % of merge_steps at N = 845).
+CONSUMED_10K, ITER_10K = 20000, 16666
+merge_lo = min(kernel('smj46_merge_10000_a'), kernel('smj46_merge_10000_b')) / CONSUMED_10K   # per consumed element, Nat keys (CPU within 0.14 s of kernel)
+merge_iter_lo = min(kernel('smj46_merge_10000_a'), kernel('smj46_merge_10000_b')) / ITER_10K  # the earlier (Phase 5.47 draft) constant, kept for the comparison
 merge_hi = 105e-6                                                                          # tuple keys: assumption (sort constant)
 val_k = kernel('exp_pk2p_9016_a') / 9016                       # packed + decode, kernel
 val_c = (cpu('exp_pk2p_9016_a') - BASE) / 9016                  # same, CPU
@@ -41,7 +47,7 @@ GROW = 1.6    # allowance for per-item growth beyond the measured sizes (CI saw 
 bench = {(r['N'], r['wext']): r for r in json.load(open(os.path.join(H, '..', 'phase5.45', 'bench.json')))}
 FILE = 0.7    # CPU s per certificate file (start-up, import, preamble); entries per file <= 9,000 (memory ~117 KB per entry)
 out = {'join3_cpu': dict(N325=j325, N845=j845, N1371_other_runner=J1371_CI), 'join3_kernel': dict(N325=kj325, N845=kj845),
-       'const': dict(sort_per_elem_level=(sort_lo, sort_hi), merge_per_iter=(merge_lo, merge_hi), valid_kernel=val_k, valid_cpu=val_c,
+       'const': dict(sort_per_elem_level=(sort_lo, sort_hi), merge_per_consumed_element=(merge_lo, merge_hi), merge_per_iteration_old=merge_iter_lo, valid_kernel=val_k, valid_cpu=val_c,
                      range325_kernel=rng_k, range325_cpu=rng_c, range845_over_325=rng845, per_file_cpu=FILE), 'rows': []}
 def smj(N, basis):
     b = bench[(N, 0)]; E = b['F'] + 2 * b['Q']; lev = math.ceil(math.log2(E)); mg = b['merge_steps'] + b['raw_pairs']; pairs = b['pairs']
