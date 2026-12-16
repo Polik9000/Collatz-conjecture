@@ -29,9 +29,13 @@ class Phase547(unittest.TestCase):
     def test_model_output_consistent(self):
         m = json.load(open(os.path.join(P547, "model_out.json")))
         for d in m["rows"]:
-            self.assertLess(d["Cprime_total"][0], d["Cprime_total"][1])
-            self.assertLess(d["K_total"][0], d["K_total"][1])
-            self.assertGreater(d["K_total"][0], d["Cprime_total"][0])
+            for basis in ("kernel_basis", "cpu_basis"):
+                x = d[basis]
+                self.assertLess(x["Cprime"][0], x["Cprime"][1])
+                self.assertLess(x["K"][0], x["K"][1])
+                self.assertGreater(x["K"][0], x["Cprime"][0])   # kernel sorting is never cheaper than the validated certificate
+        r845 = [d for d in m["rows"] if d["N"] == 845][0]
+        self.assertLess(r845["cpu_basis"]["ratio_mid"][0], r845["cpu_basis"]["ratio_mid"][1])
 
 
 if __name__ == "__main__":

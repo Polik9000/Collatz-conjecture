@@ -181,4 +181,21 @@ def write_all():
     for p in PARTS: open(os.path.join(out, f'R_{p}_spaced_4000.lean'), 'w').write(build_part(p, 'spaced', 4000))
     for c in (False, True): open(os.path.join(out, f'R_pack9{"_neg" if c else ""}_spaced_9000.lean'), 'w').write(build_packed(9000, 9, corrupt=c)[0])
 
-if __name__ == '__main__' and sys.argv[1:] == ['ALL']: write_all()
+
+
+def pieces_code(src):
+    """Re-emit `noncomputable def CODE : Nat := 0x...` as `pkP [pieces]` of 16384-bit pieces (Join3 Data-module pattern)."""
+    m = re.search(r'noncomputable def CODE : Nat := 0x([0-9a-f]+)\n', src); v = int(m.group(1), 16)
+    n = max(1, -(-v.bit_length() // 16384)); pcs = [(v >> (16384 * i)) & (2 ** 16384 - 1) for i in range(n)]
+    new = ('noncomputable def pkP : List Nat → Nat :=\n  List.rec (motive := fun _ => Nat) 0 (fun p _ ih => Nat.add p (Nat.shiftLeft ih 16384))\n\n'
+           'noncomputable def CODE : Nat := pkP [\n  ' + ',\n  '.join('0x%x' % p for p in pcs) + ']\n')
+    return src.replace(m.group(0), new)
+
+def write_pieces():
+    out = os.path.join(HERE, 'exp_range')
+    for a, b in (('R_pack9_spaced_9000', 'R_pack9p_spaced_9000'), ('R_pack9_neg_spaced_9000', 'R_pack9pneg_spaced_9000'),
+                 ('V_pk2_9016', 'V_pk2p_9016'), ('V_pk2neg_9016', 'V_pk2pneg_9016')):
+        open(os.path.join(out, b + '.lean'), 'w').write(pieces_code(open(os.path.join(out, a + '.lean')).read()))
+
+if __name__ == '__main__' and sys.argv[1:] == ['ALL']:
+    write_all(); write_pieces()

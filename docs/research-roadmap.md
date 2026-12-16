@@ -317,12 +317,12 @@ That branch was only read in Phase 5.44; it is neither changed nor deleted.
 
 ## Phase 5.47 — Controlled benchmark of Join3 against the SMJ building blocks (same machine)
 
-**Outcome B (INCONCLUSIVE); variant K (kernel sorting) is a NO-GO.** Join3 and the SMJ blocks were run on one machine
-(cloud container, 4 cores, Lean 4.35.0-rc3), pinned and sequential; no GitHub Actions run. Join3: complete at N = 325 (107 CPU s), estimated at N = 845
-(1.2–2.3 ks from `Data`/`Y*` and 2 of 32 chunks; 89 % kernel). The kernel sort alone costs 2.2–3.1× the whole Join3 check at N = 325 and 176 KB of RSS per element
-(not runnable: 29 GB at N = 325). With an untrusted sorted certificate (C′: packed numeral decoded in the kernel, payload from a table, butterfly bit reversal,
-chunked lists) the measured overheads fall (literal certificate 74 → 10.6 s for 9,016 entries; validation 1.3 → 0.5 ms per entry; range test 114–126 → 8.6 s for
-9,000 pairs, i.e. the Phase 5.46 growth with n is an artefact of one long list), but the same-machine model gives Join3 / C′ = 1.15–1.82 at N = 845 (< 2×) and
-1.8–3.0 at N = 1,371 (mixed runners), and the ratio depends on the hardware. Recommendation: no `Join5` now; one follow-up (same-job run of Join3 N = 845 and the
-C′ blocks on the real index) only if m = 115 is wanted. External-review summary: `docs/external-review-readiness.md`. Report: `docs/phase5.47-report.md`.
-
+**Outcome C (NO-GO) for the sort-merge join in its current form; the kernel-sorting variant is excluded outright.** Join3 and the SMJ blocks were run on one machine
+(cloud container, 4 cores, Lean 4.35.0-rc3), pinned and sequential; no GitHub Actions run. Join3 was measured completely at N = 325 (107.5 CPU s) and N = 845
+(**1,360 CPU s, kernel 1,071 s**, 44 modules). The kernel sort alone costs 2.2–3.1× the whole Join3 check at N = 325 and ≈ 176 KB of RSS per element (29 GB). With an
+untrusted sorted certificate (C′: packed numeral in 16 kbit pieces decoded in the kernel, payload from a table, butterfly bit reversal, chunked lists) the measured
+overheads fall (9,016-entry check 72.6 → 5.2 CPU s; validation 1.3 → 0.5 ms per entry; 9,000-pair range test 114–126 → 7.0 s; the Phase 5.46 growth with n is an
+artefact of one long list), but the like-for-like model gives **Join3 / C′ = 0.85–1.32 (CPU) and 0.75–1.23 (kernel) at N = 845**, below the 1.5 threshold and the 2× target;
+1.4–2.2 at N = 1,371 is an extrapolation with a scaled, unmeasured Join3 figure. Recommendation: close the SMJ branch in its current form; keep the packed-certificate,
+chunking and table-payload findings. An earlier draft (Outcome B, 1.15–1.82) mixed CPU and kernel times and is superseded. External-review summary:
+`docs/external-review-readiness.md`. Report: `docs/phase5.47-report.md`.

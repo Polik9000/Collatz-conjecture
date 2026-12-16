@@ -36,7 +36,7 @@ whose statement and proof are copied verbatim from Marshall's repository (`Gelfo
 ## Contributions by kind
 
 * **Mathematical.** None new beyond the chain argument of Alick/Marshall. One new *finite fact*: B₃(2141) = 2159 (upper bound kernel-checked; sharpness by an explicit witness verified in Python).
-* **Algorithmic.** Join3: a bit-parallel packed join for the three-rise bounds (73–134× faster than Marshall's checker on the same runner, Phase 5.42, own measurements); analysis of a sort-merge join (Phases 5.45–5.47): design, cost model and measurements, **no implementation**; kernel sorting excluded, an untrusted-certificate variant unresolved (see the Phase 5.47 report).
+* **Algorithmic.** Join3: a bit-parallel packed join for the three-rise bounds (73–134× faster than Marshall's checker on the same runner, Phase 5.42, own measurements); analysis of a sort-merge join (Phases 5.45–5.47): design, cost model and measurements, **no implementation and no speed-up**; Phase 5.47 measured Join3 completely at N = 325 and N = 845 on one machine and found no advantage for the best modelled variant at N = 845 (kernel sorting excluded); the line is closed in its current form.
 * **Formal verification.** Extension of the kernel-checked bound from m ≤ 111 to m ≤ 114 by running Marshall's generators with new grid points; removal of `RhinBound` for m = 112–114 through Marshall's own effective measure and a kernel-checked ceiling (`ceilOK`); a workaround for the import cycle (verbatim copies with one changed import); a byte-for-byte regeneration script.
 
 ## Status of each ingredient
@@ -49,7 +49,7 @@ whose statement and proof are copied verbatim from Marshall's repository (`Gelfo
 | Bařina's 2⁷¹ verification | **external computation, assumed** (`hX`) |
 | Marshall's computed tables beyond m = 111 | not used, not endorsed |
 | Cost estimates for m ≥ 115 (470–710 CPU h for m = 115; m ≥ 117 out of reach) | **heuristic** |
-| SMJ speed-up | **unverified**; no checker exists |
+| SMJ speed-up | **none found** (Phase 5.47, Outcome C); no checker exists |
 | Literature comparison | informal, 13 Dec 2026, unrefereed repositories among the sources |
 
 ## Unresolved

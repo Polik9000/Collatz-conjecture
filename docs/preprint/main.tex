@@ -277,7 +277,7 @@ For $m=115$ we get $N\approx\vNeedCXV$ and roughly $\vCostCXVlow$ to $\vCostCXVh
 what the new modules of $m=114$ cost; for $m=121$ a point at $N=\vNeedCXXI$ (the top of Marshall's computed grid, which is a lower
 bound for the needed point) alone costs about $10^{6}$ CPU hours. These are order-of-magnitude figures, \emph{heuristic}.
 A new idea (a faster checker with a lower power of $N$, or a different bound than $B_3$) is needed beyond $m\approx116$.
-A sort-merge join with a lower power of $N$ was designed and benchmarked in Phases 5.45--5.47 (reports in~\cite{thisrepo}): the variant in which the kernel sorts the index is ruled out by measurement (cost and memory), and the variant with an untrusted, kernel-validated sorted certificate is predicted by a cost model, extrapolated far beyond the measured sizes, to beat Join3 by $2\times$ only for $N$ above roughly $10^3$; no checker was built and no speed-up was demonstrated.
+A sort-merge join with a lower power of $N$ was designed and benchmarked in Phases 5.45--5.47 (reports in~\cite{thisrepo}): measured against the complete Join3 check on one machine, kernel-side sorting was excluded (cost and memory) and the best variant, with an untrusted sorted certificate, showed no practical speed-up at $N=845$; no checker was built.
 \end{itemize}
 \begin{table}[ht]
 \centering
