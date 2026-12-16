@@ -61,7 +61,7 @@ version supersedes it (the git history keeps the draft).
   single numeral and 16 kbit pieces), checksum + 1 for the validation (1,078 and 9,016 entries), a flipped bit in entry 4,000 of the packed validation
   certificate (two encodings). Python asserts that each corruption changes the expected value.
 * **Hygiene.** The new Lean files are in `results/phase5.47/exp_range/` (not `lean/dev/`: no workflow runs). The workflow's forbidden-construct `grep`
-  (`sorry`, `native_decide`, `implemented_by`, `axiom`, `unsafe`, `extern`, …) is applied to all 33 files by `verify.py`; axioms printed: none or `propext`.
+  (`sorry`, `native_decide`, `implemented_by`, `axiom`, `unsafe`, `extern`, …) is applied to all 31 files by `verify.py`; axioms printed: none or `propext`.
 
 ## 3. Measurements
 
@@ -195,7 +195,7 @@ Reading:
 * **C′ is slower than Join3 at N = 325 and at best 1.3× faster at N = 845.** The ratio rises with N in the model because Join3 grows like N^2.7 here (measured
   between the two complete points) and C′ like E ∝ N² (model). At N = 1,371 the model reaches 1.4–2.2, but there Join3 is not measured here (a scaled figure
   from another runner), the entry count 2.85·10⁶ is ×17 the count at N = 325 (163,777) but **≈ 316 times the largest single certificate piece measured** (9,016 entries); the model treats
-  it as ≈ 316 independent chunks (N = 845: ≈ 121; N = 325: ≈ 18). Chunked scaling assumes (i) chunks of ≲ 9,000 entries with a constant per-entry cost, (ii) bounded memory per chunk (≈ 117 KB per entry above a 0.65 GB baseline, not accumulated across files), (iii) 0.7 CPU s fixed cost per file, and (iv) that composing the chunks (counts and the `prev` order across chunk boundaries) is free and provable. None of (i)–(iv) was measured at N = 1,371. This is a **hypothesis**, not a finding.
+  it as ≈ 316 independent validation-entry chunks (N = 845: ≈ 121; N = 325: ≈ 18). That is a different count from the **482 files** in the CPU model at N = 1,371: the model charges its 0.7 s per-file cost on `ceil((E + raw pairs) / 9,000)` files, i.e. it packs the 2.85·10⁶ validation entries **and** the range-test raw pairs (about 1.5 × 10⁶ more at this size) into ≈ 9,000-item files, so 482 ≈ 316 validation files + ≈ 166 range-test files; 482 × 0.7 s ≈ 337 s of the 3,399–5,376 s. Chunked scaling assumes (i) chunks of ≲ 9,000 entries with a constant per-entry cost, (ii) bounded memory per chunk (≈ 117 KB per entry above a 0.65 GB baseline, not accumulated across files), (iii) 0.7 CPU s fixed cost per file, and (iv) that composing the chunks (counts and the `prev` order across chunk boundaries) is free and provable. None of (i)–(iv) was measured at N = 1,371. This is a **hypothesis**, not a finding.
 * **Omissions in favour of SMJ that the model contains:** Join3's untouched parts (`k1Loop`, `kTail`) are in its 1,360 s and not in the C′ model; the generator, the
   soundness lemmas and chunk-composition checks of a real C′ checker are not in it; at N = 845 the per-entry validation cost with W = 1,802 is not measured.
   **Allowances against SMJ:** the ×1.6 growth allowance at the upper end; tuple-key merge steps at 105 µs.
@@ -268,9 +268,16 @@ kernel time, a label is duplicated, an expected module or experiment is absent, 
 (cache download, `lake build`, generator runs) are checked for the return code only.
 
 **B. Re-run the measurements (about 45 CPU minutes, one core).** Needs the toolchain; this container reaches releases.lean-lang.org and cache.mathlib.org.
+Do **not** run the scripts inside `results/phase5.47/`: `tm.py` appends to that directory's `ledger.jsonl` and overwrites its `logs/*.log`, which would mix new runs into the
+original evidence (and `collect.py` would then flag duplicate labels). Instead copy only the scripts into a sibling directory; the runners find `lean/` relative to their own
+location (`../../lean`), so a sibling of `results/phase5.47` works, and the original ledger, logs, measurements and `model_out.json` stay untouched:
 
 ```
-cd <repository root>; ROOT=$PWD; P=$ROOT/results/phase5.47
+cd <repository root>; ROOT=$PWD
+P=$ROOT/results/phase5.47_rerun; mkdir $P            # must not exist yet
+cp results/phase5.47/{tm.py,join3_run.sh,smj46_run.sh,exp_run.sh,gen_range_exp.py,gen_valid_exp.py,gen_sort_exp.py,collect.py,evidence.py,model.py,verify.py,ledger_show.py} $P/
+cp -r results/phase5.47/exp_range $P/                # generators rewrite these files; verify.py compares them with the generators
+# (the ledger and logs are deliberately NOT copied: $P/ledger.jsonl and $P/logs/ start empty)
 GEN=$(mktemp -d)                                  # generated Join3 N = 325 modules
 OUT=$ROOT/lean/.lake/build/lib/lean               # absolute: the scripts cd into lean/
 curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.35.0-rc3
@@ -292,11 +299,11 @@ PFX=S $P/exp_run.sh a gen_30000 sort_3000 sort_30000
 python3 $P/collect.py && python3 $P/model.py && python3 $P/verify.py
 ```
 
-Runs that take the same label twice would be flagged as duplicates by `collect.py`; use a new TAG (`r2`, `c`, …) for a repeat. The wall-clock figures depend on the machine
+The new ledger and logs live only in `results/phase5.47_rerun/` (do not commit that directory); compare its `model_out.json` and `measurements.json` with the preserved ones in `results/phase5.47/`. If the original directory is re-run by mistake, `collect.py` reports duplicate labels and exits 1; restore it with `git checkout results/phase5.47` and `tar xzf results/phase5.47/logs.tgz -C results/phase5.47`. The wall-clock figures depend on the machine
 (§3.2); the checks assert structure and evidence completeness, not equal timings.
 
-Checks run in this phase (actual results): `PYTHONPATH=src python -m unittest discover -s tests`: **129 tests OK** at the first run (11 import errors without
-`PYTHONPATH=src` and without `pip install -e .`: environment, not code), the new tests pass; verifiers 5.42, 5.43, 5.44, 5.45: all checks passed; 5.46 `--quick`: all checks
+Checks run in this phase (actual results): `PYTHONPATH=src python -m unittest discover -s tests`: **129 tests OK** at the first run of this phase (11 import errors without
+`PYTHONPATH=src` and without `pip install -e .`: environment, not code); after the review-fix pass the suite has **141 tests, all passing in CI (run 49778463316)** (the 12 added tests are the evidence-regression tests of `tests/test_phase547.py`, now 17); verifiers 5.42, 5.43, 5.44, 5.45: all checks passed; 5.46 `--quick`: all checks
 passed; 5.47 `verify.py`: all checks passed; `lake build MCycles.Join3` succeeded; all Lean files of this phase compile, axioms none / `propext`. The workflow `lean-dev.yml` was
 **not** run for this phase (nothing under `lean/dev/`, `Join3.lean` or `Join4.lean` changed).
 
