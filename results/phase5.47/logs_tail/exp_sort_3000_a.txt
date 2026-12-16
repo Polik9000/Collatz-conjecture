@@ -1,0 +1,40 @@
+attribute application took 0.00289ms
+compilation (LCNF base) took 0.802ms
+compilation (LCNF mono) took 0.128ms
+compilation (LCNF mono) took 0.162ms
+compilation (LCNF impure) took 0.289ms
+compilation (IR) took 0.0827ms
+attribute application took 0.00337ms
+process pre-definitions took 1.5ms
+interpretation of _private._stdin.0._eval took 0.0172ms
+interpretation of _private._stdin.0._eval._boxed took 0.134ms
+"4710 (lean) S 4709 4694 4687 0 -1 4194560 12889 0 0 0 332 19 0 0 20 0 7 0 147390 7343620096 230043 18446744073709551615 94164791281840 94164791282288 140736657238464 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 94164791291080 94164791291152 94165698408448 140736657248031 140736657248210 140736657248210 140736657260472 0\n"
+linting took 0.132ms
+elaboration took 1.09ms
+linting took 0.0446ms
+elaboration took 0.05parsing took 0.0011ms
+81ms
+linting took 0.0363ms
+module linting took 0.00585ms
+elaboration took 0.0227ms
+cumulative profiling times:
+	attribute application 0.154ms
+	compilation (IR) 0.0822ms
+	compilation (LCNF base) 0.801ms
+	compilation (LCNF impure) 0.289ms
+	compilation (LCNF mono) 0.29ms
+	elaboration 26.7ms
+	fix level params 0.154ms
+	import 157ms
+	initialization 37.4ms
+	instantiate metavars 0.141ms
+	interpretation 3.56ms
+	let-to-have transformation 0.477ms
+	linting 10.1ms
+	module linting 0.00566ms
+	parsing 6.25ms
+	process pre-definitions 5.68ms
+	share common exprs 0.407ms
+	tactic execution 0.48ms
+	type checking 3.46s
+	typeclass inference 3.2ms

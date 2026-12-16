@@ -314,3 +314,15 @@ That branch was only read in Phase 5.44; it is neither changed nor deleted.
 - A proof of Terras's coefficient stopping time conjecture is not automatically a proof that all paradoxical prefixes are finite.
 - A proof that paradoxical prefixes are finite would, by Rozier–Terracol, prove Collatz.
 - Any purported Collatz proof must be a complete argument for all positive integers, with every lemma and dependency stated. If a counterexample is found, verify it by exact arithmetic and provide the full trajectory or cycle certificate.
+
+## Phase 5.47 — Controlled benchmark of Join3 against the SMJ building blocks (same machine)
+
+**Outcome B (INCONCLUSIVE); variant K (kernel sorting) is a NO-GO.** Join3 and the SMJ blocks were run on one machine
+(cloud container, 4 cores, Lean 4.35.0-rc3), pinned and sequential; no GitHub Actions run. Join3: complete at N = 325 (107 CPU s), estimated at N = 845
+(1.2–2.3 ks from `Data`/`Y*` and 2 of 32 chunks; 89 % kernel). The kernel sort alone costs 2.2–3.1× the whole Join3 check at N = 325 and 176 KB of RSS per element
+(not runnable: 29 GB at N = 325). With an untrusted sorted certificate (C′: packed numeral decoded in the kernel, payload from a table, butterfly bit reversal,
+chunked lists) the measured overheads fall (literal certificate 74 → 10.6 s for 9,016 entries; validation 1.3 → 0.5 ms per entry; range test 114–126 → 8.6 s for
+9,000 pairs, i.e. the Phase 5.46 growth with n is an artefact of one long list), but the same-machine model gives Join3 / C′ = 1.15–1.82 at N = 845 (< 2×) and
+1.8–3.0 at N = 1,371 (mixed runners), and the ratio depends on the hardware. Recommendation: no `Join5` now; one follow-up (same-job run of Join3 N = 845 and the
+C′ blocks on the real index) only if m = 115 is wanted. External-review summary: `docs/external-review-readiness.md`. Report: `docs/phase5.47-report.md`.
+

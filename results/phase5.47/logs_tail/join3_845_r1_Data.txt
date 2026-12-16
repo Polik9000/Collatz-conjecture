@@ -1,0 +1,40 @@
+elaboration took 399ms
+elaboration took 409ms
+elaboration took 416ms
+elaboration took 404ms
+elaboration took 420ms
+elaboration took 409ms
+elaboration took 388ms
+elaboration took 404ms
+elaboration took 395ms
+elaboration took 400ms
+elaboration took 441ms
+elaboration took 417ms
+elaboration took 435ms
+elaboration took 396ms
+elaboration took 427ms
+elaboration took 418ms
+elaboration took 394ms
+cumulative profiling times:
+	.olean serialization 72.1ms
+	attribute application 0.366ms
+	compilation (IR) 5.57ms
+	compilation (LCNF base) 42.8ms
+	compilation (LCNF impure) 39ms
+	compilation (LCNF mono) 48.7ms
+	elaboration 8.69s
+	fix level params 0.411ms
+	import 1.45s
+	initialization 42.6ms
+	instantiate metavars 1.17ms
+	interpretation 274ms
+	let-to-have transformation 0.294ms
+	linting 16ms
+	module linting 0.00604ms
+	overlappingInstancesLinter 6.43ms
+	parsing 81.8ms
+	process pre-definitions 47.5ms
+	share common exprs 3.4ms
+	tacticAnalysis 23.3ms
+	type checking 3.46ms
+	typeclass inference 112ms

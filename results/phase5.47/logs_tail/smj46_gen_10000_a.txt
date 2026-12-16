@@ -1,0 +1,40 @@
+type checking took 0.0853ms
+attribute application took 0.00192ms
+compilation (LCNF base) took 0.876ms
+compilation (LCNF mono) took 0.126ms
+compilation (LCNF mono) took 0.15ms
+compilation (LCNF impure) took 0.337ms
+compilation (IR) took 0.0733ms
+attribute application took 0.00345ms
+process pre-definitions took 1.26ms
+interpretation of _private.dev.SMJ46s_03_gen_10000.0._eval took 0.0175ms
+interpretation of _private.dev.SMJ46s_03_gen_10000.0._eval._boxed took 0.0964ms
+"5125 (lean) S 5124 5097 5096 0 -1 4194560 13029 0 0 0 99 6 0 0 20 0 8 0 195401 8484409344 140118 18446744073709551615 94111202547888 94111202548336 140727504299120 0 0 0 0 4096 1088 0 0 0 17 2 0 0 0 0 0 94111202557128 94111202557200 94111447773184 140727504301907 140727504302040 140727504302040 140727504314296 0\n"
+linting took 0.118ms
+elaboration took 1.15ms
+linting took 0.0464ms
+elaboration took 0.0598ms
+linting took 0.0482ms
+module linting took 0.00623ms
+elaboration took 0.0761ms
+cumulative profiling times:
+	attribute application 0.136ms
+	compilation (IR) 0.073ms
+	compilation (LCNF base) 0.876ms
+	compilation (LCNF impure) 0.336ms
+	compilation (LCNF mono) 0.275ms
+	elaboration 22.3ms
+	fix level params 0.0944ms
+	import 137ms
+	initialization 48.4ms
+	instantiate metavars 0.135ms
+	interpretation 3.48ms
+	let-to-have transformation 0.367ms
+	linting 4.16ms
+	module linting 0.00601ms
+	parsing 5ms
+	process pre-definitions 4.19ms
+	share common exprs 0.429ms
+	tactic execution 2.93ms
+	type checking 824ms
+	typeclass inference 2.24ms

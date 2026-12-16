@@ -1,0 +1,40 @@
+tactic execution of Lean.Parser.Tactic.tacticSeq took 0.0383ms
+instantiate metavars took 0.0056ms
+instantiate metavars took 0.000438ms
+instantiate metavars took 0.000219ms
+instantiate metavars took 0.000266ms
+instantiate metavars took 0.000217ms
+share common exprs took 0.0248ms
+fix level params took 0.00899ms
+let-to-have transformation took 0.00578ms
+type checking took 0.1ms
+attribute application took 0.00392ms
+attribute application took 0.00139ms
+process pre-definitions took 0.149ms
+linting took 0.27ms
+elaboration took 1.66ms
+'SMJ46.X' does not depend on any axioms
+linting took 0.149ms
+elaboration took 12.7ms
+linting took 0.0627ms
+elaboration took 0.129ms
+linting took 0.051ms
+module linting took 0.00726ms
+elaboration took 0.0367ms
+cumulative profiling times:
+	attribute application 0.311ms
+	elaboration 17.6s
+	fix level params 2.66ms
+	import 186ms
+	initialization 46.9ms
+	instantiate metavars 51ms
+	interpretation 4.17ms
+	let-to-have transformation 83.4ms
+	linting 528ms
+	module linting 0.00696ms
+	parsing 1.04s
+	process pre-definitions 131ms
+	share common exprs 67ms
+	tactic execution 0.476ms
+	type checking 8.64s
+	typeclass inference 4.54s

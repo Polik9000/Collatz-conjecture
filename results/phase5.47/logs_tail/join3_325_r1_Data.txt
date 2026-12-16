@@ -1,0 +1,27 @@
+import took 878ms
+elaboration took 394ms
+elaboration took 433ms
+elaboration took 199ms
+cumulative profiling times:
+	.olean serialization 7.66ms
+	attribute application 0.0823ms
+	compilation (IR) 0.639ms
+	compilation (LCNF base) 5.9ms
+	compilation (LCNF impure) 4.61ms
+	compilation (LCNF mono) 6.46ms
+	elaboration 1.07s
+	fix level params 0.0781ms
+	import 878ms
+	initialization 54.4ms
+	instantiate metavars 0.14ms
+	interpretation 157ms
+	let-to-have transformation 0.0562ms
+	linting 6.91ms
+	module linting 0.00614ms
+	overlappingInstancesLinter 2.01ms
+	parsing 11.7ms
+	process pre-definitions 8.28ms
+	share common exprs 0.843ms
+	tacticAnalysis 5.9ms
+	type checking 0.666ms
+	typeclass inference 10.2ms
