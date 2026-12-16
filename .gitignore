@@ -10,3 +10,4 @@ dist/
 .mypy_cache/
 .coverage
 results/generated/
+results/phase5.47/logs/
