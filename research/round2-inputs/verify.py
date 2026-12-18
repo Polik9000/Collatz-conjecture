@@ -300,6 +300,85 @@ def test_meetings():
     print(f"Uspořádané dvojice na konečné masce včetně diagonály: {cases}")
 
 
+def test_common_suffix(levels):
+    # Obě strany (31) jsou úplné i přes nekonečně mnoho předků.
+    # Po složení operátoru je vnější argument z = 1, 5, 13 nebo 53.
+    comparisons = 0
+    strict = 0
+    for m in range(2, DEPTH+1):
+        for d in range(1, m):
+            lower = levels[d]
+            hi = levels[m]
+            lo = [lower[v % 3**d] for v in range(3**m)]
+            diff = [abs(a-b) for a, b in zip(hi, lo)]
+            for ell in range(DEPTH-m+1):
+                for z in ROOTS:
+                    a = hi[z % len(hi)]/z
+                    b = lo[z % len(lo)]/z
+                    tv = diff[z % len(diff)]/z
+                    assert (a, b) == (density(levels, z, m+ell), density(levels, z, d+ell))
+                    assert abs(a-b) <= tv <= a+b
+                    strict += tv > abs(a-b)
+                    comparisons += 1
+                if m+ell < DEPTH:
+                    hi, lo, diff = map(pullback, (hi, lo, diff))
+    assert strict
+    print(f"Společný zbytek: {comparisons} srovnání, {strict} ostrých prvních nerovností")
+
+
+def test_maximal(levels):
+    # Podmíněné průměry na ternární filtraci a slabá maximální nerovnost.
+    for d in range(1, DEPTH//3+1):
+        n = 3*d
+        vals = [r-levels[d][i % 3**d] for i, r in enumerate(levels[n])]
+        maxima = [F(0)]*len(vals)
+        for k in range(d, n+1):
+            step = 3**k
+            means = [sum(vals[x::step])/3**(n-k) for x in range(step)]
+            assert means == [r-levels[d][x % 3**d] for x, r in enumerate(levels[k])]
+            maxima = [max(h, abs(means[i % step])) for i, h in enumerate(maxima)]
+        total = sum(map(abs, vals))
+        for j, b in enumerate(sorted(maxima, reverse=True), 1):
+            assert b*j <= total
+        assert sum(maxima) >= total
+
+
+def test_joint_transport():
+    # Přímá kongruence, odříznutí na hrubou přesnost a konvoluce
+    # při přesném celkovém exponentu, včetně neproveditelných případů.
+    depth, limit = 5, 15
+    tables = [Counter({(0, 0): 1})]+[joint_counts(i, limit) for i in range(1, depth+1)]
+
+    def ways(length, total):
+        if not length:
+            return int(not total)
+        return comb(total-1, length-1) if total >= length else 0
+
+    for n in range(1, depth+1):
+        for k in range(n+1):
+            proj = Counter()
+            for (x, s), count in tables[n].items():
+                proj[x % 3**k, s] += count
+            for s in range(limit+1):
+                for x in range(3**k):
+                    expected = sum(tables[k][x, a]*ways(n-k, s-a) for a in range(s+1))
+                    assert proj[x, s] == expected
+        # (J0) kontrolujeme jen dvěma ekvivalentními výrazy oscilace.
+        for s in range(n, limit+1):
+            v = [F(tables[n][x, s], 2**s) for x in range(3**n)]
+            for k in range(1, n+1):
+                step = 3**k
+                raw = [sum(v[x::step]) for x in range(step)]
+                osc = sum(abs(p-raw[x % step]/3**(n-k)) for x, p in enumerate(v))
+                avg = sum(abs(3**n*p-3**k*raw[x % step]) for x, p in enumerate(v))/3**n
+                assert osc == avg <= 2*F(ways(n, s), 2**s)
+    # Dvě nezávislé rovnoměrné marginály s deterministickou vazbou.
+    # Hrubě jsou součty i polohy správné, společná dolní mez chybí.
+    joint = [[F(int(i == j), 3) for j in range(3)] for i in range(3)]
+    assert list(map(sum, joint)) == list(map(sum, zip(*joint))) == [F(1, 3)]*3
+    assert min(map(min, joint)) == 0
+
+
 def test_moments():
     # Bloky mají délku 2^(2^j), započtené algebraicky.
     n = s = square = 0
@@ -328,6 +407,11 @@ def test_constants():
     assert 3**128 < F(4, 3)**1000  # ln 3 / 1000 < lambda / 128
     assert 2**18 < F(4, 3)**75    # 18 ln 2 / 10000 < .0075 lambda
     assert 2**19 > 3**10
+    assert 3**256 < F(4, 3)**6000
+    assert F(1, 256)+F(75, 20000) < (1-F(2, 20000))/128
+    assert 9*(1+20*F(1001, 1000)) < 10*20
+    assert 2**190 > 3**103     # 100*c1 > 3*ln(3)
+    assert 2**1900 > 3**1023   # 1000*c1 > 23*ln(3)
     # Menší hloubky v (19) a meze pro přenos mezi pásy.
     assert F(1, 128)+F(75, 10000) < (1-F(2, 10000))/64
     assert 2 < F(4, 3)**3 and F(5+3, 1000) < F(1, 2)
@@ -346,5 +430,8 @@ if __name__ == "__main__":
     test_joint(rho)
     test_cuts(rho)
     test_meetings()
+    test_common_suffix(rho)
+    test_maximal(rho)
+    test_joint_transport()
     test_moments()
     print("Všechny konečné kontroly prošly.")
