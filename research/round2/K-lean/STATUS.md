@@ -2,6 +2,14 @@
 
 Průběžně aktualizováno. Poslední zápis je nahoře.
 
+## 2026-12-18 17:20 UTC
+
+| Co | Stav |
+|---|---|
+| CI 50284511895, etapa 2 (14:12–17:04) | **prošla** (`lake exit code 124` = konec etapy). 37 192 s CPU, špička RSS 4,0 GB, nejméně 7,2 GB volné paměti. Postaven zbytek mřížky trojic (16 modulů), `Join3`, data a moduly `Y*` všech J (J731 … J2141) a 14 modulů `J1371.C*`. Stav úloh 9582/10213 |
+| CI etapa 3 | běží od 17:04. Zbývá ~630 úloh, hlavně 380 × `J2141.C*` (~300 s) |
+| odhad konce `MCycles117` | 3–4 další etapy, tedy ~02:00–05:00 UTC 19. 12. |
+
 ## 2026-12-18 14:30 UTC
 
 | Co | Stav |
