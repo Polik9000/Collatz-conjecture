@@ -24,6 +24,17 @@ ENERGY_LOG = "6237b76e79ac588e19cfcb1be25ae09460e4f36c107fe22331b9e674d9d59786"
 BASIN_LOG = "260930d45985dca3d8b7abe88fff1c8c73aa154893d5fa1476b5c76b0b70a79c"
 CENSUS_LOG = "0d442ab3f21fe5ff9ec8e30a20e322a5fe058799d089f8e335d4744e1134a37c"
 AXIOMS = {"Classical.choice", "Quot.sound", "propext"}
+ADDITIONAL_REPLAYS = (
+    "Erdos1135.Tao.Fourier.Prop114CanonicalAssembly",
+    "Erdos1135.ND.Fourier.FixedTotalRawPolynomial",
+    "CanonicalSyracLawBridge",
+    "ActualUnconditionalGreen",
+    "NativeActualClockException",
+    "NaturalScalarPrefix",
+    "ActualBasinPolynomialFloor",
+    "CanonicalTracePolynomialFloor",
+    "GammaFreeFirstHitCoefficient",
+)
 
 
 def require(test, label):
@@ -88,6 +99,7 @@ def inventory(upstream):
         visit(name)
     sizes = [len(needed.intersection(x["modules"])) for x in (e, f)]
     require(sizes == [1614, 8], sizes)
+    require(set(ADDITIONAL_REPLAYS) <= needed, "Cíle kontroly jádrem")
     print(f"Manifesty a záznamy OK. Uzávěr {sizes[0]} + {sizes[1]} modulů.", flush=True)
     return files, {n: imports[n] & needed for n in needed}, hashes, targets
 
@@ -108,6 +120,9 @@ def main():
     modules, logs = out / "modules", out / "checks"
     files, deps, hashes, targets = inventory(args.upstream.resolve())
     lake = read(math / "lake-manifest.json", LAKE)
+    if (math / ".git").exists():
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=math, text=True)
+        require(head.strip() == MATH, "Odlišná revize mathlib")
     libraries = [math / ".lake/build/lib/lean"]
     for row in lake["packages"]:
         p = math / ".lake/packages" / row["name"] / ".lake/build/lib/lean"
@@ -185,7 +200,7 @@ def main():
                          report.rstrip()])
         print(f"Výpisy axiomů OK ({count}). Výstup je v {log}", flush=True)
     evidence.extend(["", "leanchecker --verbose"])
-    for name in ["Window", "Inputs", *targets]:
+    for name in ["Window", "Inputs", *targets, *ADDITIONAL_REPLAYS]:
         log = logs / (name + ".replay.log")
         command([lean / "leanchecker", "--verbose", name], out, log)
         require(f"replaying {name}" in log.read_text().splitlines(), str(log))
