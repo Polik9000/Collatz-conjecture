@@ -201,3 +201,56 @@ $$
 Každá limitní křivka jmenovatele je nerostoucí a $1/L$-Lipschitzova z meze na libovolném podintervalu. Podposloupnost s rovnoměrnou konvergencí dostaneme diagonálně na konečných mřížkách. Podíl lichých ve směru dolů od kritického řezu tedy může v limitě pouze růst a leží nejvýše na $c/(1-v/L)$. Jestliže také $p(t_j-v)\to c$ pro nějaké pevné $0<v\le b$, pak celé toto pásmo obsahuje $o(F(t_j))$ stavů. Platí-li $p(t)\to c$, iterujeme po pevných posunech do $b$ a dostaneme $F(t+w)/F(t)\to1$ pro každý pevný reálný $w$.
 
 Toto vylučuje soustředění kladné části hmoty do intervalů mizející logaritmické délky u kritických řezů. Neprokazuje plochost všech profilů při pouhém $p_-=c$, nevylučuje nahromadění na širším pásmu a neurčuje časovou hustotu návštěv u $-1$.
+
+## O6. Samostatná kontrola H3 bez věty D
+
+Tento dodatek odděluje původní tvrzení X od silnějšího (23). Postačí elementární sčítatelnost z O1, obě obálky z O2 a následující odhad. Pokračujeme v konvenci jednoho pevného unikajícího startu.
+
+**Logaritmická úspora.** Dokážeme
+
+$$
+F(j\ln2)\ll 2^{\beta j}(1+j)^{-3/2}. \tag{33}
+$$
+
+Použijeme bariéru z X, příbuznou argumentu v [28 v3, §§2–6](https://rstation.ai/problems/collatz/papers/28). Nejprve ověřme potřebný pravděpodobnostní odhad. Pro pomocné nezávislé bity s parametrem $c$ dejme $S_i$ rovno součtu prvních $i$ bitů minus $ci$. Pro $A,B\ge0$ a $n\ge1$ platí
+
+$$
+\Pr\{S_i\ge-A-B\ln(1+i),\ 1\le i\le n\}
+\ll_B (1+A)n^{-1/2},
+$$
+
+též pro $-S_i$. Skutečně $\mathbb E(S_n)_+\gg\sqrt n$ z centrování a $\mathbb E|S_n|\ge(\mathbb ES_n^2)^{3/2}/(\mathbb ES_n^4)^{1/2}$ podle Höldera. Druhý moment je $nc(1-c)$, čtvrtý $O(n^2)$, protože v rozvoji vymizí indexy s jediným výskytem. Označme $\tau$ první porušení, $E_n=\{\tau>n\}$. Událost přežití i kladná část jsou rostoucí v jednotlivých přírůstcích. Jejich kovariance je nezáporná. Pro jednu souřadnici stačí zprůměrovat součin rozdílů na dvou nezávislých kopiích, pro více podmíníme poslední souřadnicí a užijeme indukci na podmíněnou kovarianci i monotonii podmíněných průměrů. Proto
+
+$$
+\Pr(E_n)\,\mathbb E(S_n)_+\le \mathbb E[(S_n)_+\mathbf1_{E_n}].
+$$
+
+Zastavený součet v $\tau\wedge n$ má střed nula, protože přítomnost každého přírůstku závisí jen na minulosti. Při prvním porušení klesne součet pod bariéru nanejvýš o 1. Pro $B=0$ tedy $\mathbb E[S_n\mathbf1_{E_n}]\le A+1$ a záporná část na přežití je nejvýše $A$. Dostáváme konstantní verzi meze. Pro obecné $B$ nejprve použijeme konstantní bariéru s rezervou $A+B\ln(1+n)$. Odtud $\mathbb E\ln(1+\tau)\ll_B1+A$ součtem $\Pr(\tau>i)/(1+i)$ od nuly, neboť $\sum_{i\ge1}(1+\ln(1+i))i^{-3/2}<\infty$. Zastavení teď dává $\mathbb E[S_n\mathbf1_{E_n}]\le A+1+B\mathbb E\ln(1+\tau)$. Záporná část má na přežití integrál nejvýše $A+B\ln(1+n)\Pr(E_n)\ll_B 1+A$ podle hrubé meze. To uzavírá odhad. U opačného znaménka použijeme jako nezávislé přírůstky jejich zápory.
+
+Pro $0\le i\le j$ dejme $d_i=D_0+\lceil2\log_2(1+\min(i,j-i))\rceil$. Pokud pro vstup $x\le2^j$ nastane $T^ix\le2^{j-d_i}$, jeho skupina stojí nejvýše $F((j-d_i)\ln2)$ podle prostoty posunu. Pro pevné dost velké celé $D_0$ a pak velká $j$ je $d_i\le j/2$. Ve srovnání s pravou stranou (33) spotřebuje tento součet při silné indukci nanejvýš podíl
+
+$$
+2^{3/2}\cdot 2\cdot2^{-\beta D_0}\sum_{l\ge1}l^{-2\beta}<1/2
+$$
+
+volbou $D_0$, protože $2\beta>1$. Zbývající vstupy mají v prvních $j$ krocích stav nad $2^{j/2}$ a součet logaritmických oprav nejvýše $j/(3\cdot2^{j/2})$. Jelikož $\ln x\le j\ln2$, pro jejich paritní slova proto
+
+$$
+S_i\ge -A-B\ln(1+\min(i,j-i))
+$$
+
+s pevnými $A,B$ (lze vzít $A=c(D_0+1)+1$ a $B=2c/\ln2$). Rozdělme podle $-A+h\le S_j<-A+h+1$, celé $h\ge0$. První třetina slova stojí v pomocné pravděpodobnosti $O(j^{-1/2})$. V obrácené poslední třetině musí $S_{j-i}-S_j\ge-h-1-B\ln(1+i)$, cena je $O((h+2)j^{-1/2})$. Oba bloky délky $\lfloor j/3\rfloor$ jsou nezávislé. Po jejich fixaci musí zbývající střed trefit interval délky jedna, což má pravděpodobnost $O(j^{-1/2})$ podle maxima binomických pravděpodobností ze Stirlingova vzorce. Převrácená pravděpodobnost slova je $2^{\beta j}((1-c)/c)^{S_j}$. Sečteme geometricky vážené $(h+2)$ a užijeme nejvýše jeden kladný vstup na slovo do $2^j$. Tím získáme $O(2^{\beta j}j^{-3/2})$ pro zbytek, což uzavře indukci zvětšením konstanty. Zaokrouhlení dává $F(t)\ll e^{\beta t}t^{-3/2}$.
+
+**Pohyblivá jednostranná mez.** Uvažujme diferencovatelný parametr $s(t)$ se spojitou derivací a hodnotami v pevném kompaktním podintervalu $(0,\infty)$. Při dolní obálce předpokládejme $\limsup F/t=\infty$ a pro velká $t$ nerovnosti $p(t+u)\ge P(s(t))$ na celém $-b\le u\le a$. Z O2 s pevným parametrem plyne alespoň exponenciální dolní růst. Vezměme $f(w)=F(w)-B_0w$, kde $B_0$ volíme tak velké, že $B_0(LP(s)-a)>1$ s jednotnou rezervou na daném kompaktu. Pak nakonec $f>0$ a $Qf(t)\le0$ pro aktuální $s=s(t)$ podle (19) a $Q(w\mapsto w)(t)=(LP(s)-a)t+O(1)$. Při horní obálce $p(t+u)\le P(s(t))$ stačí $f=F$, takže $Qf(t)\ge0$.
+
+Položme $Y_{s,f}=e^{st}J_f$. V integrálu $\mathbb E\int_U^V e^{-sw}f(t+w)\,dw$ jsou logaritmické derivace hustot a exponenciály podle $s$ omezené, všechny intervaly pevně omezené. Tedy $|\partial_sY_{s,f}|\le C Y_{s,f}$ pro velká $t$. Při pevném $s$ je $\partial_tY_{s,f}=sY_{s,f}-Q f/m_s$ jako v (20), s pravou stranou spojitou i pro schodovité počty díky integraci. Obě derivace jsou společně spojité (u parametru lze integrovat přes posunuté spojité jádro nulové na krajích). Dostaneme
+
+$$
+\frac{d}{dt}\ln Y_{s(t),f}(t)
+\begin{cases}
+\ge s(t)-C|s'(t)| &\text{při dolní obálce},\\
+\le s(t)+C|s'(t)| &\text{při horní obálce}.
+\end{cases}
+$$
+
+Kdyby $\limsup t[P(\beta)-p(t)]<\tfrac32P'(\beta)$, vybereme $0<r<3/2$ tak, aby levá strana byla ostře pod $rP'(\beta)$. Taylorův vzorec s touto rezervou dá nakonec dolní obálku pro $s(t)=\beta-r/t$ i na celém okně, protože $1/(t+u)=1/t+O(t^{-2})$ stejnoměrně. Integrace s konečným $\int|s'|$ dává $Y_{s(t),f}(t)\gg e^{\beta t}t^{-r}$. To odporuje $Y_{s(t),f}(t)\ll F(t+a)\ll e^{\beta t}t^{-3/2}$. Původní H3 je tím znovu dokázána bez D. Ostrá konstantní mez (23) naopak používá D.

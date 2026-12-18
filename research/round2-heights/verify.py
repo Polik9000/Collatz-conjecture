@@ -94,6 +94,39 @@ def mixed():
     print("K2: exact residues, rejected unweighted laws", checks, failures)
 
 
+def actual_residue_bands():
+    cases = corrections = negative = 0
+    for start in range(1, 257):
+        x = start
+        path = []
+        while x not in path:
+            path.append(x)
+            x = step(x)
+        # Inputs are distinct, terminal image may be a repeat.
+        for M in (6, 12, 18, 36):
+            for X in (Q(1, 4), Q(3, 2), 3, 10, Q(3*start, 2), 100):
+                left = Counter(v % M for v in path if X < v <= 2*X)
+                exact = Counter(step(v) % M for v in path if X < step(v) <= 2*X)
+                rounded = Counter()
+                for v in path:
+                    scaled = 3*v if v % 2 else v
+                    if 2*X < scaled <= 4*X:
+                        rounded[step(v % (2*M)) % M] += 1
+                exact[start % M] += int(X < start <= 2*X)
+                exact[x % M] -= int(X < x <= 2*X)
+                assert all(exact[i] == left[i] for i in range(M))
+                rounded[start % M] += int(X < start <= 2*X)
+                rounded[x % M] -= int(X < x <= 2*X)
+                diff = sum(abs(left[i]-rounded[i]) for i in range(M))
+                assert diff <= 2
+                corrections += diff > 0
+                cases += 1
+            negative += step(1) % M != step(1+M) % M
+    assert corrections and negative
+    print("K2: path bands, rounding needed, failed same-modulus lifts",
+          cases, corrections, negative)
+
+
 def cut(path, X):
     # Exponentiate (16) and (18). All integration is by rational products.
     X = Q(X)
@@ -317,6 +350,7 @@ def varying_sources():
 if __name__ == "__main__":
     capacities()
     mixed()
+    actual_residue_bands()
     endpoints()
     extremes()
     certified_values()

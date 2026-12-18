@@ -71,15 +71,32 @@ Pro $\lambda\le1$ a $s>1-\lambda(1-H_2(p))$ zvolíme $u$ blízko $p$ a dostaneme
 
 Například pro $s=9/10$, $\lambda=9/10$, $\kappa=1/10$, $u=73/100$ platí $u<P(s)$ a $H_2(u)<0.85$. Pak $1-\lambda(1-H_2(u))<0.865<0.9$. Obecně pro každé $s>H_2(P(s))$ lze volit $\lambda<1$ a $\kappa=1-\lambda$. Nejde o vyloučení indexu $s$ pro všechny zákony. Konvergence tříd pro každý **pevný** modul neomezuje $D$ na těchto rostoucích modulech.
 
+**Která chyba se tu měří.** Označme $n_X^{(M)}$ vektor skutečných počtů v pásmu na modulu $M$, $B_X$ jeho součet. Nechť $T_{e,*}$ vybere z vektoru na $2M$ třídy parity $e$ a sečte je podle obrazu na $M$. Pro jednu neopakující se dráhu máme ve všech modulech současně
+
+$$
+\left\|n_X^{(M)}-T_{0,*}n_{2X}^{(2M)}
+-T_{1,*}n_{2X/3}^{(2M)}\right\|_1\le 3.
+$$
+
+Zdroj stojí nejvýše jeden bod. Skutečné liché meze jsou $((2X-1)/3,(4X-1)/3]$, tedy každé zaokrouhlení stojí nejvýše jeden bod. U prefixu s různými vstupy stojí konec další nejvýše jeden bod podle (15) v [O1](OBALKY.md). Pro počty s opakováním použijeme skutečné liché meze, aby nedošlo k násobnému zaokrouhlovacímu příspěvku.
+
+To je chyba **rovnice**. I její vynulování by samo nedalo odhad vzdálenosti od vybraného řešení H2. Přesněji pišme $E_e$ pro součtovou odchylku vstupního vektoru na paritě $e$ od $B_X 2^s\mu^{(2M)}$ pro sudé pásmo, resp. od $B_X(2/3)^s\mu^{(2M)}$ pro liché pásmo. Z (3) a kontrakce při sčítání souřadnic plyne
+
+$$
+2B_X D_{\min}\le 2B_X D\le 3+E_0+E_1.
+$$
+
+V situaci (4) s ostrou rezervou je tedy nutně $E_0+E_1\ge2B_X(1-X^{-\xi})-3$ pro výše popsané $\xi$. Alternativně máme-li na společném modulu $M$ pro kumulativní vektory do $X,2X$ odchylky $e_X,e_{2X}$ od jejich skutečných celkových počtů krát $\mu$, odečtením dostaneme $2B_XD\le e_X+e_{2X}$. Přenos s $e_X+e_{2X}=o(B_X)$ by rovněž selhal. Rozhoduje chyba na stejném modulu pro oba konce.
+
 ## K3. Jedna řídká množina, která zvládne i rostoucí test
 
 **Věta o nedostatečnosti.** Pro každé $0<s<1$ (pro aplikaci stačí $s\le\beta$) a
 
 $$
-0<\lambda,\kappa,\qquad w=\lambda+\kappa<\min(s,1-s)
+\lambda>0,\quad \kappa>0,\qquad w=\lambda+\kappa<\min(s,1-s)
 $$
 
-existuje jediná množina $\mathcal D\subset\mathbb N$ s následujícími vlastnostmi. Pro libovolné pevné $0<l<u<\infty$ a pevné celé $d\ge1$ je současně na všech modulech $M$ dělících $d\,2^{\lfloor\lambda\log_2 X\rfloor}3^{\lfloor\kappa\log_3 X\rfloor}$
+lze sestrojit jednu pevnou množinu $\mathcal D\subset\mathbb N$ s následujícími vlastnostmi. Pro libovolné pevné $0<l<u<\infty$ a pevné celé $d\ge1$ je současně na všech modulech $M$ dělících $d\,2^{\lfloor\lambda\log_2 X\rfloor}3^{\lfloor\kappa\log_3 X\rfloor}$
 
 $$
 \sum_{i\bmod M}\left|
