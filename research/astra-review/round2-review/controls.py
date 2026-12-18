@@ -96,6 +96,18 @@ def rotations():
     w = [1]+[0]*80+[1]+[0]*75
     assert affine(w) == 3+2**81
     assert sum([1, -1, 2**100]) == 2**100 and sum([1, -1]) == 0
+    # Q1: exact exponentials of the maximum suffix excess.
+    for length in range(1, 12):
+        for w in product((0, 1), repeat=length):
+            excess = max(F(3**sum(w[j:]), 2**(length-j)) for j in range(length+1))
+            assert affine(w) <= length * 2**length * excess
+            assert 1 <= excess <= F(3, 2)**sum(w)
+            if w == (1, 0)*(length//2):
+                assert excess == 1
+    # R2: a full-period shift really must be excluded.
+    assert U(1) == 1
+    for l in range(1, 50):
+        assert val(3*((2**(2*l)-1)//3)+1) == 2*l
     print("R", dict(stats))
 
 
@@ -183,6 +195,16 @@ def meetings():
         if t:
             assert letters[q][t-1] != letters[r][t-1]
             assert letters[q][t:] == letters[r][t:]
+            start = 0
+            for i in range(t):
+                if letters[q][i] == letters[r][i]:
+                    continue
+                diff = paths[q][start]-paths[r][start]
+                assert diff and diff % 2**sum(letters[q][start:i]) == 0
+                assert 2**i <= (max(q, r)+1)*3**start
+                start = i+1
+            assert start == t
+            assert sum(letters[r][:t]) <= r.bit_length()+2*t
             met += 1
     assert paths[1].count(1) == 10 and paths[5].count(5) == 1
     assert paths[5][1] == paths[1][1] == 1 and letters[5][0] != letters[1][0]
@@ -194,6 +216,46 @@ def meetings():
         # Each full dyadic range [2**j,2**(j+1)) weighs at least 1/4.
         assert k >= N//3 and last > N
     print("M", met, "positive first meetings, mod", mod, "full mean 1, unit mean 3/2")
+
+
+def meeting_graphs():
+    # Q3. Exhaust deterministic maps with <= 5 labelled vertices.
+    # Use uniform source weights, paths may arrive at different times.
+    maps = overlaps = 0
+    for n in range(1, 6):
+        for successor in product(range(n), repeat=n):
+            visits = [set() for _ in successor]
+            periodic = set()
+            for q in range(n):
+                x = q
+                while q not in visits[x]:
+                    visits[x].add(q)
+                    x = successor[x]
+                if x == q:
+                    periodic.add(q)
+            groups = [set(), set(), set()]
+            majorant = [0, 0, 0]
+            for u, v in product(range(n), repeat=2):
+                if u == v or successor[u] != successor[v]:
+                    continue
+                a, b = u in periodic, v in periodic
+                assert not (a and b)
+                group = int(a)+2*int(b)
+                # Replace a periodic parent's probability by 1, as in Q3a.
+                rectangle = set(product(range(n) if a else visits[u],
+                                        range(n) if b else visits[v]))
+                assert not groups[group].intersection(rectangle)
+                groups[group].update(rectangle)
+                majorant[group] += len(rectangle)
+            assert max(majorant) <= n*n and sum(majorant) <= 3*n*n
+            overlaps += bool(groups[1] & groups[2])
+            maps += 1
+    # Actual rectangles need not be disjoint across the two cyclic classes:
+    # 0 <-> 1, 2 -> 0, 3 -> 1. The source pair (2,3) visits (2,1) and (0,3).
+    graph = (1, 0, 0, 1)
+    assert graph[2] == graph[1] and graph[0] == graph[3]
+    assert maps == 3413 and overlaps > 0
+    print("Q3", maps, "functional graphs, overlaps after cyclic enlargement", overlaps)
 
 
 def prime_waves():
@@ -287,8 +349,13 @@ def survival():
     assert left > F(1, 64)
     assert (1-F(3, 2048))/192-F(1, 1024) > F(1, 384)
     assert 3**6309 < 2**10000
+    # c < 0.631 and entropy decreases to the right of 1/2.
+    assert 3**631 > 2**1000
+    assert 1000**1000 > 2**949 * 631**631 * 369**369
     assert 10000**10000 < 2**9500 * 6309**6309 * 3691**3691
     assert F(9, 8)**5 < 2 < F(9, 8)**6
+    assert F(9, 8)**25 > 2**4
+    assert F(63, 100)*F(1, 100)*F(4, 25)-F(37, 100)*F(1, 1000) > F(1, 2000)
     assert F(1)+F(17, 5000) < F(1088, 1000)*F(949, 1000)
 
     def legal(y, bits):
@@ -365,5 +432,6 @@ if __name__ == "__main__":
     rotations()
     heights()
     meetings()
+    meeting_graphs()
     prime_waves()
     survival()
