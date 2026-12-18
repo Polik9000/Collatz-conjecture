@@ -2,6 +2,15 @@
 
 Průběžně aktualizováno. Poslední zápis je nahoře.
 
+## 2026-12-18 14:30 UTC
+
+| Co | Stav |
+|---|---|
+| CI 50284511895, etapa 1 (11:20–14:12) | **prošla** (konec časovým limitem etapy, `lake exit code 124`, žádná chyba). 170 min stěny, 34 333 s CPU (user), špička RSS 10,6 GB, nejméně 9,0 GB volné paměti. Postaveny Marshallovy lehké moduly, R2, 284 modulů mřížky dvojic (`MCycleTwoRise103` sám 9068 s) a část mřížky trojic (N203, N325_1–3, N498_1–5, po 1328–2306 s) |
+| CI etapa 2 | běží od 14:12 |
+| lokální drahá část | **přerušena**: kontejner relace se během nečinnosti restartoval (procesy ukončeny, disk zachován). Do restartu bylo hotovo 10 modulů mřížky trojic (`N522_*` 1936–2427 s CPU). Dlouhé lokální sestavení tak přes nečinné období nevydrží. Ověření nese CI |
+| `Collatz.no_117_cycle_barina_only` | zatím nepřijato jádrem |
+
 ## 2026-12-18 12:35 UTC
 
 | Co | Stav |

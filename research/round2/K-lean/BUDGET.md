@@ -39,3 +39,9 @@ Repozitář je veřejný (`visibility: public`), takže standardní runnery GitH
 2. Po úspěchu spustit `target=MCyclesAll` se **stejným** prefixem. Je to test úplného čistého sestavení včetně historické věty 114.
 3. Kdyby selhal jen závěrečný modul (`NoRhin117`), opravit ho a spustit znovu se stejným prefixem. Drahé moduly zůstanou v cache.
 4. Souběžně lokální sestavení stejného cíle jako druhá reprodukce, pokud kontejner vydrží.
+
+## Měření po spuštění (doplněno 14:30 UTC)
+
+* CI etapa 1: 34 333 s CPU za 170 min stěny (využití 4 jader ~84 %), špička RSS 10,6 GB.
+* Marshallova mřížka trojic je dražší, než jsem odhadl. Moduly N203, N325_*, N498_* trvají na CI 1328–2306 s, lokálně N522_* 1936–2427 s. Samotných 22 modulů N498/N522 tedy dává ~13 CPU h místo odhadovaných ~5. Mřížka dvojic obsahuje `MCycleTwoRise103` s 9068 s.
+* Upravený odhad `MCycles117`: ~50–60 CPU h, tedy 6–7 etap a ~19–24 runner-hodin. Spolu s `MCyclesAll` stále pod ~40 runner-hodinami.
