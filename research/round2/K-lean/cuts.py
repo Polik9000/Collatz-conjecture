@@ -240,6 +240,7 @@ def write_lean(cuts):
     g2 = ", ".join(f"({n}, {b})" for r, n, b in G117 if r == 2)
     g3 = ", ".join(f"({n}, {b})" for r, n, b in G117 if r == 3)
     body = ",\n".join(lean_cut(c) for c in cuts)
+    body_e = ",\n".join(lean_cut(c) for c in cuts_of(ORIG))
     out = f"""import MCycles.R2.Cuts
 
 /-!
@@ -266,6 +267,10 @@ def grid117 : List (ℕ × ℕ × ℕ) :=
 /-- The cuts of `1 ≤ K < 10²⁶` (variant K1). -/
 def cuts117 : List Cut := [
 {body}]
+
+/-- For comparison: the cuts of E's original variant (heights 74, 75, 88, 120, 400), cut at `10²⁶`. -/
+def cutsE117 : List Cut := [
+{body_e}]
 
 end MCycles.R2
 """

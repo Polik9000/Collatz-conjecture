@@ -15,3 +15,4 @@ import MCyclesR2
 #print axioms MCycles.R2.ceil118
 #check @MCycles.R2.no_118_cycle_of_rises_J
 #check @MCycles.R2.no_118_cycle_of_rises_H
+#print axioms MCycles.R2.no_117_cycle_of_rises_E

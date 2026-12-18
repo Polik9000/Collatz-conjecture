@@ -132,7 +132,7 @@ Cesta 117 **nepoužívá** historický řetězec `no_111…no_114`, jeho tvary a
 | dál | (400,1) do 10²⁶ (E: do 10¹⁰⁰) | — (Marshallův `ceilOK`) | (400,1) od 10³⁰ |
 | `2⁷¹·cost` ve 4. řezu | 24691/131072 ≈ 0,18838 | 0,1875 | 0,189 |
 
-Obě varianty E/X používají tutéž rekurzi S/H a v Leanu procházejí (`cuts.py` ověřuje obě). K1 má tři výšky a o jeden řez méně. Rozdíl je v ceně: s prahem 112 místo 88 je arc mez o 0,0024 % vyšší a cost nižší. Původní rekurze B (s obálkou `Y_j` a odhadem `(t−1)b` pro krátké oblouky) dává ve 4. řezu o 0,16 % vyšší meze. Všechny tři projdou s rezervou ~16,5 %. Pro Lean byla zvolena K1, protože má méně výšek, neodkazuje na Simons–de Wegera a konec přebírá hotové `ceilOK`.
+Obě varianty E/X používají tutéž rekurzi S/H a **obě prošly jádrem Leanu**: K1 v `Main117.lean`, původní varianta E v [`Compare117.lean`](../../../lean/MCycles/R2/Compare117.lean) (`cutsE117_ok`, `no_117_cycle_of_rises_E`, stejný typ). K1 má tři výšky a o jeden řez méně. Rozdíl je v ceně: s prahem 112 místo 88 je arc mez o 0,0024 % vyšší a cost nižší. Původní rekurze B (s obálkou `Y_j` a odhadem `(t−1)b` pro krátké oblouky) dává ve 4. řezu o 0,16 % vyšší meze. Všechny tři projdou s rezervou ~16,5 %. Pro Lean byla zvolena K1, protože má méně výšek, neodkazuje na Simons–de Wegera a konec přebírá hotové `ceilOK`.
 
 ## 6. Náklady a sestavení
 
@@ -208,7 +208,7 @@ Pro m = 119 je `G₁₁₉/2⁸⁰ ≈ 0,897 > ln 2`, pro 120 je to 1,42, pro 12
 | `lake-manifest.json`, `lean-toolchain` | beze změny proti M |
 | Python | 3.10+, jen standardní knihovna. C++ audit: g++, GMP 6.3.0 |
 
-Nové soubory: `lean/MCycles/R2/{Arc,Lower,Height,Cuts,Data117,Main117,Neg117,Ceil,Main118}.lean`, `lean/MCycles/NoRhin117.lean`, fasády `MCyclesR2`, `MCycles117`, `MCyclesAll`, `lean/scripts/{AuditR2,Audit117}.lean`, cíle v `lakefile.toml`, úprava auditu v `.github/workflows/lean-m-cycles.yml`, tento adresář.
+Nové soubory: `lean/MCycles/R2/{Arc,Lower,Height,Cuts,Data117,Main117,Neg117,Ceil,Main118,Compare117}.lean`, `lean/MCycles/NoRhin117.lean`, fasády `MCyclesR2`, `MCycles117`, `MCyclesAll`, `lean/scripts/{AuditR2,Audit117}.lean`, cíle v `lakefile.toml`, úprava auditu v `.github/workflows/lean-m-cycles.yml`, tento adresář.
 
 ## 9. Nejbližší existující výroky
 
