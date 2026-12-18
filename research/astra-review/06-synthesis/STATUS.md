@@ -17,3 +17,5 @@
 9. Hotovo — původních 68 ID se zděděnými verdikty, [mapa](CLAIM-MAP.md), rozšířené zdroje, [výsledky a návod](NEW-RESULTS.md). Zbývají směry, zadání, zpráva a finální kontrola.
 
 10. Hotovo — 30 rozhodnutí a sedm plánů. K dokončení připojit prompty a hlavní zprávu.
+
+11. Hotovo — osm samostatných zadání k důkazům na f4b26d01663b07e8b0d1300859fa0c939275557b. Zbývá přehled pro čtenáře, rozhodnutí a konečná kontrola.
