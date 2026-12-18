@@ -1,4 +1,4 @@
-# Cyklová větev, nezávislý výpočet a mez 120
+# Cyklová větev, nezávislý výpočet a mez 122
 
 ## Výroky a síla důkazu
 
@@ -10,10 +10,12 @@ Pro $T$ s jedním půlením v lichém kroku označme $m$ počet lichých vstupů
 | 117 | G, 21 bodů z původních 118 | Gelfond100 | CONDITIONAL na X, dva recenzované argumenty a třetí výpočet níže |
 | 118 | G a první bod H, nebo G a tři body J | Gelfond100 | CONDITIONAL na X, druhá varianta obchází velké nové trojice |
 | 119 | G a H | Simons–de Weger | CONDITIONAL na X, oba nové body H zde přepočteny i ostře |
-| **120** | **G, H a J** | Simons–de Weger | **E2 · CONDITIONAL** na X, nový přepočet v této revizi |
+| 120 | G, H a J | Simons–de Weger | CONDITIONAL na X, první nový přepočet v této revizi |
+| 121 | G, ostré H, J a první dva body R | Simons–de Weger | CONDITIONAL na X |
+| **122** | **G, ostré H, J a R, stačí i zúžených 22 bodů** | Simons–de Weger | **E2 · CONDITIONAL** na X |
 | 135 | 29 bodů T | Simons–de Weger | CONDITIONAL na X **a** neúplně ověřenou tabulku T |
 
-G a T jsou položky 117 a 135 v [grids.json](grids.json), převzaté beze změny z [B](https://github.com/Polik9000/Collatz-conjecture/blob/14e1d9ef31a07bca58053071023b9fa5926fb99a/research/astra-review/02-continuation/cycles/tables.json). H obsahuje $(3,3499,3539),(3,5582,5622)$, J obsahuje $(4,74,89),(4,76,91),(4,123,144)$. J je výběr z T. **Výrok E2** tedy zní, že za X musí mít každý netriviální kladný cyklus alespoň 121 minim. Přijímám zde publikovanou diofantickou větu a běžný standard konečné počítačové kontroly včetně GMP. Při přísně formálním čtení jsou všechny použité tabulky samostatné předpoklady až do kontroly termů jádrem. Tato práce nepřidává nový term Lean. Čísla H ani J nepředkládám jako objev maxim ve světové literatuře.
+G a T jsou položky 117 a 135 v [grids.json](grids.json), převzaté beze změny z [B](https://github.com/Polik9000/Collatz-conjecture/blob/14e1d9ef31a07bca58053071023b9fa5926fb99a/research/astra-review/02-continuation/cycles/tables.json). H obsahuje $(3,3499,3539),(3,5582,5622)$, J obsahuje $(4,74,89),(4,76,91),(4,123,144)$. Ostré H má místo širších mezí hodnoty 3519 a 5604. R obsahuje $(3,2228,2246),(4,201,221),(4,326,349)$. Ostré H, J a R jsou výběr z T. **Výrok E2** tedy zní, že za X musí mít každý netriviální kladný cyklus alespoň 123 minim. Přijímám zde publikovanou diofantickou větu a běžný standard konečné počítačové kontroly včetně GMP. Při přísně formálním čtení jsou všechny použité tabulky samostatné předpoklady až do kontroly termů jádrem. Tato práce nepřidává nový term Lean. Čísla H ani J nepředkládám jako objev maxim ve světové literatuře.
 
 ## 1. Rekonstrukce
 
@@ -52,7 +54,7 @@ Pro sousedy $a/b>\log_2 3>c/e$, $ae-bc=1$, vyjádříme $(p,K)=u(a,b)+v(c,e)$. P
 | 7941964418702608664581 | $10^{-7}$ | (120,1) |
 | $10^{25}$ | $10^{-82}$ do $K<10^{100}$ | (400,1) |
 
-Například pro 120 ve čtvrtém intervalu jsou pravé strany (1) po řadě 171411391908839105825, 171411528945859909867 a 171406833575860156124. Všechny jsou menší než první $K$. Proto je škálovaný součet nejvýše $1/8+1/16+118/131072=12347/65536<0.21$. Přesné ostatní hodnoty, sousedé a záporné kontroly jsou v [cuts.txt](cuts.txt). Vypuštění 2141 v G nebo prosté zvýšení každé ze šesti testovaných mezí o 1 příslušný test rozbije. Netvrdím nutnost jednotlivých bodů pro jiné argumenty.
+Například pro 120 ve čtvrtém intervalu jsou pravé strany (1) po řadě 171411391908839105825, 171411528945859909867 a 171406833575860156124. Všechny jsou menší než první $K$. Proto je škálovaný součet nejvýše $1/8+1/16+118/131072=12347/65536<0.21$. Přesné ostatní hodnoty, sousedé a záporné kontroly jsou v [cuts.txt](cuts.txt). Vypuštění 2141 v G nebo prosté zvýšení každé z osmi testovaných mezí o 1 příslušný test rozbije. Netvrdím nutnost jednotlivých bodů pro jiné argumenty.
 
 Pro $K\ge10^{100}$ použijeme od nejmenšího minima $n$ nerovnost $x_{i+1}\le(317/200)x_i$. Potom $K\le G_M\log_2(n+1)$ při $G_M=\sum_{i<M}(317/200)^i$ a $\Lambda<2M\exp(-K\ln2/G_M)$. Pro $M\le118$ je $G_M<0.57\cdot2^{80}$, takže horní mez je pod $\exp(-K/2^{80})$ v rozporu s [Gelfond100](../../../lean/MCycles/Gelfond100.lean). Pro $M\le135$ je $G_M<10^{28}$. [Simons–de Weger v1.44, lemma 12](https://math.deweger.net/papers/%5B35a%5DSidW-3n%2B1-v1.44%5B2010%5D.pdf) dává $\Lambda>\exp(-13.3(0.46057+\ln K))$. Už na levém konci $0.69K/10^{28}>10^{70}$ a $\ln270+13.3(0.46057+\ln K)<4000$, dále má lineární člen větší derivaci. Také by stačila slabší verze z Lagariase s $p\le2K$, protože každý lichý krok násobí nejvýše dvěma. Tím je nekonečný rozsah pokryt.
 
@@ -78,3 +80,9 @@ Pro uvedená $N\le5582$ jsou délky a klíče v rozsahu typů. Tabulka má mén�
 Přečetl jsem definice [TwoRiseBound](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/MCycleSteps.lean), [ThreeRiseBound](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/MCycleSteps3.lean) i [numLocalMin](https://github.com/LeeMarshall1113/collatz-m-cycles/blob/4c5dfafd793e408578ef41d1608aee876587e40d/Collatz/Statements.lean). Přepis 105+13 bodů v D se shoduje včetně pořadí. V [historickém protokolu](https://github.com/Polik9000/Collatz-conjecture/actions/runs/49485262190/job/152379231097) na 35d1fe30a92b3cc29c19496b86e523edb31220db je u závěrečné věty 114 seznam propext, Classical.choice, Quot.sound. Podstrom lean/MCycles má u tohoto sestavení i M SHA 2f9d9d8d83ae58317f602b2ff7db2dd224e48e8d. Shodují se i fasády, nástroj a manifest. Celý adresář lean se liší v dev, README a NOTICE. Historický výpis nenahrazuje nové sestavení a hX zůstává v typu věty.
 
 Doporučuji nejdříve přenést (1) do Leanu pro G a 117. Poté porovnat náklady na J s jediným bodem H pro 118. Tvrdší test je stejné hX a žádná domněnka o tabulkách v typu věty. Výsledky [206](https://rstation.ai/problems/collatz/papers/206/v1) a [247](https://rstation.ai/problems/collatz/papers/247) již pracují s oblouky a rozdělením příspěvků k lineární formě a uvádějí vyšší meze. Srovnávacím cílem je malý ověřitelný důkaz, nikoli rekord.
+
+## 5. Rozšíření z 120 na 122 vyloučených minim
+
+Po dokončení prvního běhu jsem stejnou implementací přepočítal i R. [Výstup](extended.txt) dává přesná maxima $B_3(2228)=2246$, $B_4(201)=221$ a $B_4(326)=349$. Jde o 2 484 564, 66 018 499 a 462 047 978 přehrání kandidátů včetně možných opakování. V kombinaci s **ostrými** H je ve čtvrtém intervalu pro 122 škálovaná horní mez $3087/16384<0.21$. Výpočet prošel pro všech šest intervalů.
+
+Pro 122 stačí z G ponechat dvojice s $N=123$ nebo $N\ge9040$ a trojice s $N=522,845,1371$. Přidáme ostré H, J a R. Celkem $11+3+2+3+3=22$ řádků. Poslední část [protokolu](cuts.txt) vypisuje celý výběr. Zvlášť se počítá dostatečnost této redukce a neúspěch stejného testu pro 123. Není prokázána minimálnost sady. Všech 14 převzatých bodů z G pokrývá spuštěná kontrola B, osm dalších vlastní úplné hledání. Druhá tabulka T pro 135 má také 29 řádků jako nezkrácená varianta pro 122, ale obsah obou sad se liší. V T mám přímo přezkoušeno 11 z 29 řádků včetně tří sdílených s G. Její plné použití zůstává podmíněné.

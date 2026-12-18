@@ -16,6 +16,8 @@ tables = json.loads((HERE/'grids.json').read_text())
 core, high = (list(map(tuple,tables[k])) for k in ('117','135'))
 loose = [(3,3499,3539),(3,5582,5622)]
 extra = [(4,74,89),(4,76,91),(4,123,144)]
+tight = [(3,3499,3519),(3,5582,5604)]
+additional = [(3,2228,2246),(4,201,221),(4,326,349)]
 # Starts, strict lower bound on 2^71 Lambda, and (threshold, rank) pairs.
 windows = [
     (1, 350, []),
@@ -116,6 +118,7 @@ def certificate(m,grid,show=False):
 def witness_check():
     triples=set()
     rows=(HERE/'rises.txt').read_text().splitlines()
+    rows+=(HERE/'extended.txt').read_text().splitlines()
     for line in rows:
         a,b,c,_,_,hexfield=line.split()
         r,n,m=map(int,(a,b,c))
@@ -130,8 +133,9 @@ def witness_check():
                 x//=2
         assert k==m
         triples.add((r,n,m))
-    assert len(triples)==len(rows)==60
-    assert set(extra+[(3,3499,3519),(3,5582,5604),(3,2141,2159)])<=triples
+    assert len(triples)==len(rows)==63
+    assert set(extra+tight+additional+[(3,2141,2159)])<=triples
+    assert set(extra+tight+additional)<=set(high)
     print(len(rows),"positive witnesses checked by shortcut iteration")
 
 
@@ -165,9 +169,16 @@ if __name__=="__main__":
         logarithms()
         witness_check()
         for m,g in [(117,core),(118,core+loose[:1]),(118,core+extra),
-                    (119,core+loose),(120,core+loose+extra),(135,high)]:
+                    (119,core+loose),(120,core+loose+extra),
+                    (121,core+tight+extra+additional[:2]),
+                    (122,core+tight+extra+additional),(135,high)]:
             print("M",m,"inputs",len(g))
             assert certificate(m,g,True)
             assert not certificate(m+1,g)
+        # Sparse 122 variant. Test sufficiency, not uniqueness or minimum size.
+        short=[row for row in core if (row[0]==2 and (row[1]==123 or row[1]>=9040))
+               or (row[0]==3 and row[1] in (522,845,1371))]+tight+extra+additional
+        assert len(short)==22 and certificate(122,short) and not certificate(123,short)
+        print("compact 122, 22 rows",short)
         assert not certificate(117,[row for row in core if row[1]!=2141])
         print("all finite implications and negative controls passed")
