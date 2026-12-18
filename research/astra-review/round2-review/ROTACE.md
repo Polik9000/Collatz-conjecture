@@ -63,5 +63,33 @@ V R2 na celém oběhu z minima lze vzít kratší orientaci $\ell=\min(h,u-h)$ a
 ## Co už bylo známo
 
 - [stgoa, důsledky 2, 3, 5](https://github.com/stgoa/collatz/blob/07a0b5f833b023ce847e7eae05e54e1b0eabada7/areas/cycles/results/short-rotation-mismatch-growth/README.md) pro $\ell\le u^{1-\theta}$ uvádí $\theta\log_\kappa u-O(\log\log u)$ s $\kappa\to\alpha$ a balení rozdílů. To nedává pro každé pevné $C$ libovolně malou mocninu v R4. [Důsledek 6](https://github.com/stgoa/collatz/blob/07a0b5f833b023ce847e7eae05e54e1b0eabada7/areas/cycles/results/largest-letter-rho-reduction.md) už vynucuje lineární rozdíl přes variaci a výšku. R3 má jiný konečný vzorec. Číselné tabulky s jejich externím gap_all zde nepoužívám.
-- [Weaver 15 v2, věta 9, (A1)](https://rstation.ai/problems/collatz/papers/15/v2) účtuje celkový součet exponentů slovníku $\mathcal B$ a $k$ dílů, jednotlivé exponenty $\ge2$ mohou stát jeden díl, jedničky jsou zdarma. Je-li pro shodné běhy dostupný přípustný slovník s $\log H+\mathcal B+1\le N^{1-\delta}$ a $k=O(d_N+1)$, dává přímo $d_N\gg_\delta\log N\log\log N$. Například při omezených exponentech a $B\le N^{1-\epsilon}$ stačí při pokusu $d_N=O(\log N)$ vzít pro každý dlouhý běh první $h$ písmen, krátký běh celý. V cyklu mají tato slova délku $<u$, na neopakující se dráze také nehrozí zásah jejich cyklů. Při prázdném slovníku stačí přidat (2). Celkový rozpočet je $O((d_N+1)h)$, což stačí. U nekontrolovaných krátkých běhů nelze prostě nahradit součet exponentů počtem písmen. R2 má navíc režim libovolně pomalého $N/B\to\infty$. Úplné zahrnutí jinou redukcí nechávám otevřené.
-- [218 v3, věta 1 a důsledek 3](https://rstation.ai/problems/collatz/papers/218/v3) a C2 §3 počítají neshody binárních parit při pevném bitovém posunu. [276, věty 1 a 3](https://rstation.ai/problems/collatz/papers/276) porovnává synchronizované ostrovy se stejnou váhou. Změna jediného exponentu posune všechny další bitové hranice. Tyto věty tedy nelze bez převodu dosadit za R2. Priorita konkrétního rozsahu zůstává otevřená.
+- [Weaver 15 v2, věta 9, (A1)](https://rstation.ai/problems/collatz/papers/15/v2) účtuje celkový součet exponentů slovníku $\mathcal B$ a $k$ dílů, jednotlivé exponenty $\ge2$ mohou stát jeden díl, jedničky jsou zdarma. Je-li pro shodné běhy dostupný přípustný slovník s $\log H+\mathcal B+1\le N^{1-\delta}$ a $k=O(d_N+1)$, dává přímo $d_N\gg_\delta\log N\log\log N$. Přesnější porovnání pro libovolně pomalý růst poměru je níže.
+- [218 v3, věta 1 a důsledek 3](https://rstation.ai/problems/collatz/papers/218/v3) a C2 §3 počítají neshody binárních parit při pevném bitovém posunu. [276, věty 1 a 3](https://rstation.ai/problems/collatz/papers/276) porovnává synchronizované ostrovy se stejnou váhou. V 218 je u obecné rotace navíc podmínka na řád posunu $M\ge s+1$ pro $s$ bitových neshod. V 276 v2, (3.2) a důkazu věty 3, už je cena šířka plus $(\alpha-1)$ krát váha. Lokální odhad čitatele v (Q1) proto nepovažuji za původní. Zde se aplikuje na jedinou cestu mezi různými periodickými referencemi, bez druhého slova stejné váhy. Změna jediného exponentu posune všechny další bitové hranice. Tyto věty tedy nelze bez převodu dosadit za R2. Priorita konkrétního rozsahu zůstává otevřená.
+
+## Dvě zpřesnění v tomto posudku
+
+**Které volné bity opravdu stojí navíc.** Pro volný díl dejme
+
+$$E_i=\max_{v\text{ koncový úsek dílu }i}\big(\alpha |v|_1-|v|\big),$$
+
+včetně prázdného úseku. Člen $2^{b_j}3^{q_i-j}$ v $R_i$ má dvojkový logaritmus nejvýše $l_i+E_i$, jak vidíme na úseku od pozice $b_j$ včetně. Proto $R_i\le L2^{l_i+E_i}$ a v důkazu (Q1) lze $(\alpha-1)q$ nahradit $\sum E_i$. Vždy $E_i\le(\alpha-1)q_i$. Například na volném dílu $(10)^m$ je $E_i=0$ pro každé $m$, i když počet jedniček může růst lineárně s $L$. Volba nulové reference zde nevyžaduje výluku pevného bodu na tomto dílu.
+
+**Důsledek Q2 pro polohu neshod.** Za předpokladů R2 pokryjme všechny pozice neshod v $[0,N)$ nejvýše $k$ intervaly lichých indexů, $k$ pevné. Pro délku jejich sjednocení $w$ platí
+
+$$\liminf w/N\ \ge\ 1/\alpha=\log_3 2.$$
+
+Překryvy nejprve sloučíme. Na případné porušující podposloupnosti fixujeme počet intervalů a limity relativních délek všech mezer. Binární délka celého okna je $N\le L\le 2N+\log_2 X_0=O(N)$. Mezery nulové relativní délky i pokrytí označíme za volné, dohromady s $q=w+o(N)$ jedničkami. Každá zbývající mezera je pravidelná s periodou o $O(h)=o(N)$ bitech jako v R2. Výluka platí ze stejného důvodu. Nepokryté pravidelné díly mají aspoň $N-q$ bitů. Proto
+
+$$N-q\le L-D\le\log_2(X_0+1)+(\alpha-1)q+o(N).$$
+
+Odtud závěr, neboť $\log_2(X_0+1)=o(N)$. Jde o délku pokrytí, **nikoli** o kladnou hustotu neshod. U cyklu s $N=u$ můžeme začít v minimu, přičemž jeden kruhový interval se případně rozpadne na dva. Důsledek nevyžaduje synchronizaci součtů exponentů na vybraných intervalech. Podobná číselná konstanta v 276 se týká jiných hodin a jiného předpokladu.
+
+## Přesný překryv se slovníkovou větou 15
+
+Položme $\rho=N/B\to\infty$ ve značení R2. Nechť $A_h$ je největší součet exponentů na podslově délky nejvýše $h$ v prvních $N$ písmenech. Za dodatečné podmínky $A_h\le C B\rho^{1-\delta}$ s pevnými $C>0$, $0<\delta\le1$ dává už (A1) z 15 v2
+
+$$d_N(h)\gg_{\delta,C} \ln\rho\ \ln\ln\rho.$$
+
+Skutečně pro každou neprázdnou souvislou část shod vložíme do slovníku prvních $h$ písmen nebo kratší část celou. Zbytek je předepsán periodicitou. Slova samých jedniček vynecháme, jedničky jsou zdarma. Je-li slovník prázdný, přidáme (2). Neshodná písmena aspoň 2 účtujeme jednotlivě jako dovolené samostatné kroky. V primitivním cyklu mají vzory délku nejvýše $h<u$ a nemohou jeho stavy reprezentovat, na neopakující se dráze je výluka automatická. Při $d=d_N(h)$ tak $k\le2d+1$ a $\mathcal B\le 2+(d+1)A_h$. Výchozí racionální výška je $X_0$. Je-li $d>\ln\rho\ln\ln\rho$, máme hotovo. Jinak $\ln X_0+\mathcal B+1\le N\rho^{-\delta/2}$ pro dost velké $\rho$. Z (A1) vyjde $(k+1)/\ln(k+2)\gg_\delta\ln\rho$, což nejdřív dává $k\gg_\delta\ln\rho$ a po dosazení zpět tvrzený řád.
+
+Pokrývá to i stejnoměrně omezené exponenty při libovolně pomalém růstu $\rho$. Prosté násobení počtu písmen $h$ pevnou konstantou bez jejich omezení není oprávněné. Na jediném kroku například $x=(2^{2l}-1)/3$ dává $a(x)=2l$. To ilustruje problém s převodem délky, není to protipříklad k R2. Pro obecný rozsah jsem z (A1) odstranění předpokladu na $A_h$ neodvodil. Důkazy R1–R4 v tomto posudku na (A1) nezávisí.
