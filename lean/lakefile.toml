@@ -38,3 +38,7 @@ name = "MCyclesR2"
 # It does not need M112-M114 nor Marshall's MCycle103-111 data.
 [[lean_lib]]
 name = "MCycles117"
+
+# Everything: m <= 113, m <= 114 (historical) and m <= 117 (Round 2 K), for one clean build.
+[[lean_lib]]
+name = "MCyclesAll"
