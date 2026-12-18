@@ -16,3 +16,8 @@ import MCyclesR2
 #check @MCycles.R2.no_118_cycle_of_rises_J
 #check @MCycles.R2.no_118_cycle_of_rises_H
 #print axioms MCycles.R2.no_117_cycle_of_rises_E
+#print axioms Collatz.Gelfond.effMeasure100_200
+#print axioms MCycles.R2.ceil122
+#print axioms MCycles.R2.no_119_cycle_of_rises
+#print axioms MCycles.R2.no_122_cycle_of_rises
+#check @MCycles.R2.no_122_cycle_of_rises

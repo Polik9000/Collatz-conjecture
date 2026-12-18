@@ -20,7 +20,10 @@ Zadání: [`06-synthesis/prompts/05-lean.md`](https://github.com/Polik9000/Colla
 | `Collatz.no_117_cycle_barina_only` (jen `hX`) | zdroj úplný; jaderné přijetí podle oddílu 6 | [`NoRhin117.lean`](../../../lean/MCycles/NoRhin117.lean) |
 | `no_118_cycle_of_rises_J` / `_H`: 118 za `hX`, G a buď tří mezí J pro čtyři vzestupy, nebo `B₃(3499) ≤ 3539`; strop V zvýšen na 2048 | DOKÁZÁNO, jádro, **podmíněně na nedokázané J resp. H₁** | oddíl 7.1, `Main118.lean` |
 | Audit filtru E pro N = 325 a 845 | EMPIRIE / opakovaný výpočet, ne důkaz | oddíl 7.2, [filter/](filter/) |
-| Pro m ≥ 119 Gelfond100 na konci nestačí | DOKÁZÁNO výpočtem racionální nerovnosti (Python); formální koncová mez chybí | oddíl 7.3 |
+| Pro m ≥ 119 metoda konce s Gelfond100 (2⁸⁰) nestačí (`G₁₁₉/2⁸⁰ > ln 2`) | výpočet racionální nerovnosti | oddíl 7.3 |
+| `Gelfond.effMeasure100_200`: `|p ln 2 − K ln 3| > exp(−K/2²⁰⁰)` pro `K ≥ 10¹⁰⁰` (Marshallův Gelfondův důkaz s 2²⁰⁰ místo 2⁸⁰) | **DOKÁZÁNO, jádro** | [`Gelfond200.lean`](../../../lean/MCycles/R2/Gelfond200.lean) |
+| Formální konec `K < 10²⁷` pro všechna m ≤ 122 (`ceil122`) | **DOKÁZÁNO, jádro**: nahrazuje Simons–de Wegera / Rhina z E a X | [`Ceil200.lean`](../../../lean/MCycles/R2/Ceil200.lean) |
+| `no_119_cycle_of_rises` (G + volné H ⇒ ≥ 120 minim), `no_122_cycle_of_rises` (22 řádků E2 ⇒ ≥ 123 minim) | **DOKÁZÁNO, jádro, podmíněně** na nedokázané nové řádky (2 resp. 8) | [`Main122.lean`](../../../lean/MCycles/R2/Main122.lean) |
 
 Hypotéza `hX` zůstává v typu věty a není dokázána. Je to stejná hypotéza jako u `no_114_cycle_barina_only`, totiž Bařinova verifikace do 2⁷¹.
 
@@ -188,9 +191,22 @@ Program `rises.cpp` z E (Git objekt `95ce15c`, beze změny) jsem auditoval dvěm
 
 Shrnutí: pro 325 a 845 se výsledek filtru shoduje s jádrem ověřenými mezemi `B₃(325) ≤ 340` (Marshall) a `B₃(845) ≤ 866` (M, `J845`) a maxima jsou dosažena. Dvě přihrádky i řádky `t = 1` jsou nutné. Jde o **empirii a opakovaný výpočet**, ne o důkaz pokrytí. Formální důkaz pokrytí filtru v Leanu zůstává otevřený. Pro 325 a 845 není pro důkaz 117 potřeba, protože obě meze už jádro ověřilo jinou cestou.
 
-### 7.3 Koncová mez před 119
+### 7.3 Koncová mez před 119 — dodána formálně
 
-Pro m = 119 je `G₁₁₉/2⁸⁰ ≈ 0,897 > ln 2`, pro 120 je to 1,42, pro 122 už 3,57. Odhad `Λ < 2m·2^{−K/G_m}` proto proti `exp(−K/2⁸⁰)` z Gelfond100 nedává spor při **žádném** K. Pro 119 a výše je nutná silnější efektivní míra iracionality `log₂ 3` v Leanu. E a X zde citují Simons–de Weger, lemma 12 (Rhinova míra). V Marshallově knihovně je to jen hypotéza `RhinBound` nebo `RhinAll`, není dokázána. **Před 119 tedy trvám na formálním důkazu koncové meze.** Stačilo by například `|p ln 2 − K ln 3| > exp(−K/2^{83})` od nějakého K₀ (pro 122 potřeba `G₁₂₂ < 2^{83}·ln 2`), tedy přeparametrizování Gelfondova důkazu v `Collatz/Gelfond`. Nezkoušel jsem to.
+Pro m = 119 je `G₁₁₉/2⁸⁰ ≈ 0,897 > ln 2`, pro 120 je to 1,42, pro 122 už 3,57. Odhad `Λ < 2m·2^{−K/G_m}` proto proti `exp(−K/2⁸⁰)` z Gelfond100 nedává spor při **žádném** K. E a X zde citovaly Simons–de Weger, lemma 12 (Rhinovu míru), kterou Marshallova knihovna nese jen jako hypotézu `RhinBound` / `RhinAll`. Zadání před 119 požaduje formální důkaz koncové meze.
+
+**Dodáno (jádro).** Konstanta 2⁸⁰ vstupuje do Marshallova Gelfondova důkazu (`Collatz/Gelfond/Params.lean`) jen přes nerovnost `10¹⁵ b⁶ 2⁸¹ ≤ 2^b` pro bitovou délku `b ≥ 333`, která má obrovskou rezervu (~2¹⁸¹ ≤ 2³³³).
+
+* [`GelfondParams200.lean`](../../../lean/MCycles/R2/GelfondParams200.lean) je Marshallův soubor, v němž je jen `2 ^ 80` nahrazeno `2 ^ 200` (a `2 ^ 81` za `2 ^ 201`). Prošel jádrem beze změny důkazu.
+* [`Gelfond200.lean`](../../../lean/MCycles/R2/Gelfond200.lean) dokazuje `effMeasure100_200 : ∀ p K, 10¹⁰⁰ ≤ K → exp(−K/2²⁰⁰) < |p ln 2 − K ln 3|`.
+* [`Ceil200.lean`](../../../lean/MCycles/R2/Ceil200.lean) je Marshallův strop s Fareyho úseky `fareySegs ++ midSegs` (za 10¹⁰⁰), 215místným obalem δ a koncem od 10¹⁰⁰ s touto mírou. Platí `ceilOK2 1024 m 10²⁷` pro všechna `1 ≤ m ≤ 122` (`ceil122`). Výpočtem ověřeno i pro m ≤ 135 s Kf = 10³⁰.
+
+**Důsledek (jádro, podmíněně).** [`Main122.lean`](../../../lean/MCycles/R2/Main122.lean) formalizuje implikaci E2 bez citace Simons–de Wegera:
+
+* `no_119_cycle_of_rises`: `hX`, G a dvě volné meze B `B₃(3499) ≤ 3539`, `B₃(5582) ≤ 5622` ⇒ alespoň 120 minim;
+* `no_122_cycle_of_rises`: `hX` a 22 řádků E2 ⇒ alespoň 123 minim. 14 z nich jsou řádky G (`E122_old_sub_G`), tedy už jádrem ověřená lemmata. 8 je nových a **nedokázaných**: `B₃(3499) ≤ 3519`, `B₃(5582) ≤ 5604`, `B₃(2228) ≤ 2246` a čtyřvzestupové `(74,89), (76,91), (123,144), (201,221), (326,349)`.
+
+Záporné kontroly: stejná data nedají 123 (`neg_123`) a G + H nedá 120 (`neg_120`). Je to formalizace implikace, ne důkaz 119 nebo 122. Čísla nových řádků jsou výpočty B/E/X, ověřené jen opakovaným výpočtem (X: 565 211 933 přehrání), ne jádrem. Brána „před 119 formální koncová mez" je tím splněna. Zbývá formálně dokázat nové řádky.
 
 ## 8. Závislosti a verze
 
@@ -208,7 +224,7 @@ Pro m = 119 je `G₁₁₉/2⁸⁰ ≈ 0,897 > ln 2`, pro 120 je to 1,42, pro 12
 | `lake-manifest.json`, `lean-toolchain` | beze změny proti M |
 | Python | 3.10+, jen standardní knihovna. C++ audit: g++, GMP 6.3.0 |
 
-Nové soubory: `lean/MCycles/R2/{Arc,Lower,Height,Cuts,Data117,Main117,Neg117,Ceil,Main118,Compare117}.lean`, `lean/MCycles/NoRhin117.lean`, fasády `MCyclesR2`, `MCycles117`, `MCyclesAll`, `lean/scripts/{AuditR2,Audit117}.lean`, cíle v `lakefile.toml`, úprava auditu v `.github/workflows/lean-m-cycles.yml`, tento adresář.
+Nové soubory: `lean/MCycles/R2/{Arc,Lower,Height,Cuts,Data117,Main117,Neg117,Ceil,Main118,Compare117,GelfondParams200,Gelfond200,Ceil200,Data122,Main122}.lean`, `lean/MCycles/NoRhin117.lean`, fasády `MCyclesR2`, `MCycles117`, `MCyclesAll`, `lean/scripts/{AuditR2,Audit117}.lean`, cíle v `lakefile.toml`, úprava auditu v `.github/workflows/lean-m-cycles.yml`, tento adresář.
 
 ## 9. Nejbližší existující výroky
 
@@ -223,7 +239,7 @@ Nové soubory: `lean/MCycles/R2/{Arc,Lower,Height,Cuts,Data117,Main117,Neg117,Ce
 * **Předpoklady:** `hX` (Bařina, mimo Lean). `h2`/`h3` jsou splněny lemmaty M a Marshalla, jejichž jaderné ověření je historické (5.44). Nové sestavení uvádí oddíl 6.
 * **Konečné ověření:** 5 řezů, 117× `ceilOK`, pokrytí a záporné kontroly, vše `decide +kernel` bez `native_decide`.
 * **Empirie:** audit filtru (oddíl 7.2), časy a paměť sestavení.
-* **Otevřené:** jaderné přijetí `no_117_cycle_barina_only` (podle CI), 118 (formální důkaz J nebo H₁; redukce je hotová), formální koncová mez pro 119+, formální pokrytí filtru, sestavení MCyclesAll.
+* **Otevřené:** jaderné přijetí `no_117_cycle_barina_only` (podle CI), 118 až 122 (formální důkazy nových řádků J, H, R; redukce a konec jsou hotové), formální pokrytí filtru, sestavení MCyclesAll.
 
 ## 11. Pro středoškoláka
 
