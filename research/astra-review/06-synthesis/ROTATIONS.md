@@ -1,4 +1,4 @@
-# R1–R3 · Kolik exponentů se musí lišit
+# R1–R4 · Kolik exponentů se musí lišit
 
 Podklady jsou [C1](https://github.com/Polik9000/Collatz-conjecture/blob/a10bc884d7d59b132990e15f12fbc605c3e20e1c/research/astra-review/03-alternatives/CYCLES.md), [C2](https://github.com/Polik9000/Collatz-conjecture/blob/a10bc884d7d59b132990e15f12fbc605c3e20e1c/research/astra-review/03-alternatives/PIECES.md) a [E3, lemma (1)](https://github.com/Polik9000/Collatz-conjecture/blob/95ce15c3412a0d4ea2d479e3e66aba1f0beb6784/research/astra-review/05-peer-review/SEPARATION.md). Kontrola lemmatu je v [E-CHECK.md](E-CHECK.md). Zde je důležitý **počet** změn exponentů $a_i=v_2(3X_i+1)$ na hodinách $X_{i+1}=U(X_i)=(3X_i+1)2^{-a_i}$. Každá změna má cenu jedna bez ohledu na délku dělení.
 
@@ -55,3 +55,9 @@ Proto už **elementárně** při omezeném $d$ musí $D=\Omega_d(u)$, neboť $\D
 ### Co zůstává
 
 Přesný půlobrat $h=u/2$ nemá krátký nenulový pevný násobek. Ani iracionální limita $h/u$ takový násobek neposkytuje. R3 nevylučuje jednotlivá dělení délky úměrné periodě. V R2 nelze nechat násobek posunu volně růst a zachovat tvrzenou rychlost. Přímý spor by vyžadoval i opačnou podmínku vynucenou celočíselností. Srovnání s [Weaver 15 v2](https://rstation.ai/problems/collatz/papers/15/v2) je nutné zejména pro submocninné posuny. Jeho kvantitativní slovníky mohou pokrýt části rozsahu. Zde se používá kvalitativní E3, volná část s malým počtem lichých kroků a libovolný poměr $N/B$ jdoucí do nekonečna. Priorita zůstává otevřená.
+
+## R4. Důsledek pro celý soubor posunů
+
+Pro každé pevné $C>0$ má množina posunů s $d_u(h)\le C\log_2 u$, **včetně nuly**, velikost $u^{o(1)}$ podél všech výše uvedených posloupností cyklů. Dva různé prvky mají podle trojúhelníkové nerovnosti rozdíl s nejvýše $2C\log_2 u$ neshodami. Pro libovolné pevné $0<\epsilon<1$ tedy jejich kruhová vzdálenost nakonec přesahuje $u^{1-\epsilon}$ podle R2. Sečtením mezer je počet nejvýše $u^\epsilon$. Mez je kvalitativní a nezaručuje ani dvě různé takové rotace.
+
+**Srovnání po dohledání předchůdce.** V [projektu stgoa, krátké rotace, důsledky 2, 3 a 5](https://github.com/stgoa/collatz/blob/07a0b5f833b023ce847e7eae05e54e1b0eabada7/areas/cycles/results/short-rotation-mismatch-growth/README.md) je již explicitní logaritmická mez pro krátké posuny, kombinování vzdáleností rozdílem a [vynucení velkého písmene](https://github.com/stgoa/collatz/blob/07a0b5f833b023ce847e7eae05e54e1b0eabada7/areas/cycles/results/largest-letter-rho-reduction.md). R3 ani princip balení posunů si tedy nenárokují původnost. Pro $h\le u^{1-\epsilon}$ má tam logaritmický koeficient závislost na $\epsilon$. V R2 lze při každém pevném $\epsilon$ převýšit libovolný pevný koeficient, bez výpočetního prahu. V R4 lze nejdřív fixovat libovolné $C$, až pak volit libovolně malé $\epsilon$. Zda totéž už neplyne z jiného textu, zůstává otevřeno. [Otázka pro všechny posuny](https://github.com/stgoa/collatz/blob/07a0b5f833b023ce847e7eae05e54e1b0eabada7/areas/cycles/questions/rotation-distance-growth.md) zůstává nezodpovězena.

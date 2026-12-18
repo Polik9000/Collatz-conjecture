@@ -1,6 +1,6 @@
-# M1–M3 · Co se děje před prvním synchronním setkáním
+# M1–M4 · Co se děje před prvním synchronním setkáním
 
-Základem jsou [5.28 §4](../../../docs/phase5.28-report.md), [5.29 §§1–4](../../../docs/phase5.29-report.md), [5.30 §§1–2](../../../docs/phase5.30-report.md), [5.32](../../../docs/phase5.32-report.md), [D–B3](https://github.com/Polik9000/Collatz-conjecture/blob/b83b6fcdb2755c768a96d250d1077d2b7e6c7b19/research/astra-review/04-literature/ORBIT-RESULTS.md) a [E3](https://github.com/Polik9000/Collatz-conjecture/blob/95ce15c3412a0d4ea2d479e3e66aba1f0beb6784/research/astra-review/05-peer-review/SEPARATION.md). M1 je elementární. V M2 je zřetelně oddělen lokální výrok s minimem předpokladů od globálního použití. M3 závisí také na normalizaci z D.
+Základem jsou [5.28 §4](../../../docs/phase5.28-report.md), [5.29 §§1–4](../../../docs/phase5.29-report.md), [5.30 §§1–2](../../../docs/phase5.30-report.md), [5.32](../../../docs/phase5.32-report.md), [D–B3](https://github.com/Polik9000/Collatz-conjecture/blob/b83b6fcdb2755c768a96d250d1077d2b7e6c7b19/research/astra-review/04-literature/ORBIT-RESULTS.md) a [E3](https://github.com/Polik9000/Collatz-conjecture/blob/95ce15c3412a0d4ea2d479e3e66aba1f0beb6784/research/astra-review/05-peer-review/SEPARATION.md). M1 je elementární. V M2 je oddělen lokální výrok od globálního použití. M3 závisí také na normalizaci z D. V §5 se podařilo nahradit (C) slabší podmínkou (T).
 
 ## 1. Stejná veličina na obou stranách
 
@@ -102,3 +102,57 @@ $$
 První souřadnici dává D–B3. Na $[\eta,1]$ platí M2, zbývající hmotnost dělená $K$ je nejvýše $A\eta+o(1)$. Použijeme omezené spojité testy a poté $\eta\downarrow0$. Při $A>0$ je tedy $D_K/K$ ve vážené pravděpodobnosti limitně rovnoměrné na $[0,2/3]$ a $L_K/K$ na $[0,4/3]$. Při $A=0$ pravděpodobnostní závěr nepoužíváme.
 
 **Rozhodující srovnání.** Pro $0<a<b\le1$ je celá váha na $aK<\tau\le bK$ rovna $A(b-a)K+o(K)$. Omezení na $D_\tau\le\tau/2$ ji sníží na $o(K)$, ale *také dolní předpověď na této podmnožině je nula v měřítku $K$*. Na $|D_\tau/\tau-2/3|<0.01$ zůstává původní hlavní člen. Přímý spor by dal nezávislý odhad $o(K)$ právě tam, třeba ještě s omezením na typické profily a návratovou masku. E3 se svým pevným počtem změn tuto část nezasahuje. Nelze tudíž zaměnit širokou dolní mez za mez na blízkých dvojicích. Nejperspektivnější doplněk musí využít společné pokračování za setkáním. Vlastní přenos M2 lze falšovat už na jediném neperiodickém kořeni, i když později vstoupí do cyklu.
+
+## 5. M4 · Odstranění individuálního zákona (C) z průměrovaného výsledku
+
+Pro pevný neperiodický lichý cíl $z$ označme $T_z(q)$ první čas zásahu na hodinách $U$ (pouze v tomto oddílu). Na množině návštěvníků použijme míru $\sigma(q)=W_{T_z(q)}(q)/q$. Položme
+$$
+B(N)=\sigma\{\ln q\le\lambda N\},\qquad H(N)=\sigma\{T_z(q)\le N\}=\sum_{0\le t\le N} h_t(z).
+$$
+Pro průměrovaný závěr M2 stačí vedle $\sup_t h_t(z)<\infty$ **jediná jednostranná podmínka**
+$$
+\limsup_{N\to\infty}(B(N)-H(N))/N\le0. \tag{T}
+$$
+Klasická normalizace z 5.28 má oba členy po dělení $N$ konvergentní k $\lambda D_z/2$. Lze tedy v globálním použití M2–M3 úplně vynechat samostatné převzetí 5.30 o hodinách v každé jednotlivé hloubce. Samotné (T) zde nedokazuji bez vstupů a neodstraňuji prostorovou lokalizaci.
+
+### 5.1. Rychlé příchody jsou vzácné bez (T) i bez meze na $h$
+
+Pro každé pevné $\delta>0$ platí
+$$
+\sigma\{t=T_z(q)\le K,\ \ln q>\lambda t+\delta K\}=o(K). \tag{4}
+$$
+Nejprve lze omezit na $\ln q\le 6K$. Pro $t\le K$ platí $q\le z\,2^{A_t}3^{-t}$, kde $A_t$ je součet prvních $t$ exponentů. Hmota vyšších zdrojů je v každé vrstvě nejvýše
+$$
+3^t z^{-1}\Pr\left\{\textstyle\sum_{i=1}^t G_i>(6K-\ln z)/\ln2\right\}\le z^{-1}6^K(4/3)^{-(6K-\ln z)/\ln2}
+$$
+podle (1) bez kongruence. Pravá strana klesá exponenciálně.
+
+Užitečný pomocný fakt pro libovolné $0<d<1$ a $\zeta>0$ zní takto. Položme $v_i=U^iq$ a $I=[e^{dK},e^{8K}]$. Až na $\sigma$-hmotnost $o(K)$ mezi návštěvníky s $t\le K,\ln q\le6K$ platí
+$$
+\left|\ln v_l-\ln q+\lambda l\right|\le\zeta K \tag{5}
+$$
+současně pro $0\le l\le t$, dokud $v_0,\dots,v_{l-1}\in I$, **včetně kroku opuštění**. Horní kraj nelze překročit z růstové meze. Pro důkaz použijme §§3.1–3.3 v jedné souřadnici, s $m=\lfloor\kappa K\rfloor$ a $4\kappa\ln2<d$. V každém bloku zařazeném na základě už prošlých hranic požadujme
+$$
+\max_{l\le m}|A_l(v_{jm})-2l|\le \zeta' m.
+$$
+Geometrický zákon má momenty v okolí nuly, takže pevná kladná tolerance dává exponenciálně malý doplněk. Explicitně pro centrovaný přírůstek je logaritmus momentové funkce $O(s^2)$ pro $s$ blízko nuly. Použijeme obě znaménka se $s$ dost malým proti $\zeta'$ a sečteme $m$ odhadů. Opět připojíme výjimku $A_m>3m$. Lze otestovat celý následující blok, i když k zásahu či výstupu dojde uvnitř něj. Majoranta na začátku bloku používá jen předchozí váhu. Každý zdroj se počítá pro daný blok jednou, v součtu přes časy se cena nenásobí. Odstraňování těžkých tříd probíhá jen u dokončených bloků s hranicí v $I$, stejně jako v §3.2. Po sečtení odchylek je chyba v součtu exponentů nejvýše $2\zeta'K$ pro $\kappa<1$ a velká $K$. Korekce logaritmu je před výstupem nejvýše $K e^{-dK}/3$. To dává (5) při dost malé $\zeta'$, po odeslání ceny řezů k nule. Jestliže $\ln q>\lambda t+\delta K$, zvolme $d,\zeta<\min(1,\delta/3)$. Podle (5) nelze odejít spodem ani skončit v pevném $z$. To dokazuje (4).
+
+### 5.2. Porovnání dvou řezů téže míry
+
+Z (4) a elementární meze
+$$
+\sigma\{\lambda N<\ln q\le(\lambda+\delta)N\}\le\delta N+O(1)
+$$
+dostáváme $\sigma\{t\le N,\ln q>\lambda N\}=o(N)$, když nakonec pošleme $\delta$ k nule. To samo dává $\liminf (B-H)/N\ge0$. Podmínka (T) po odečtení průniku dává přesně chybějící opačnou část
+$$
+\sigma\{\ln q\le\lambda N,\ t>N\}=o(N).
+$$
+Pro pevné $\delta>0$ vložme mezi $\ln q/\lambda$ a $t$ při rozdílu větším než $\delta K/\lambda$ některý z konečně mnoha bodů mřížky $N=\lfloor i K/J\rfloor$, $1\le i\le J$, kde $J>2\lambda/\delta+2$. Proto
+$$
+\sigma\{t\le K,\ |\ln q-\lambda t|>\delta K\}=o(K). \tag{6}
+$$
+Tento krok nepřenáší chybu z jedné vrstvy na všechny časy bez kontroly.
+
+### 5.3. Z výšky zdroje na maximální hodiny v průměru
+
+Na $t\ge\eta K$ zvolme malé $0<\gamma<\eta/2$. Uplatníme (6) a (5) s $d,\delta,\zeta<\lambda\gamma/4$. Do času $\lfloor t-\gamma K\rfloor$ nemůže nastat výstup spodem, protože i při prvním výstupu by logaritmus byl nad $dK$. Dostáváme proto správný profil do této chvíle s chybou nejvýše $(\delta+\zeta)K+\ln z$. Na zbytku je logaritmus nezáporný a roste na krok nejvýše o $\ln2$. Je tedy nejvýše $(\lambda\gamma+\delta+\zeta+\gamma\ln2)K+O_z(1)$. Zvolíme nejprve $\gamma$ dost malou vzhledem k $\epsilon\eta$. Tím je (C) prokázáno **v součtu přes vrstvy s výjimkou $o(K)$**, což je přesně forma použitá v §3. Mezi jednotlivými vrstvami ještě může být řídká výjimečná podposloupnost. Meze na partnerskou hmotnost používáme až při přechodu na dvojice. Pro směr 23 tak stačí auditovat méně externích vstupů.

@@ -9,3 +9,5 @@
 5. Hotovo — vlastní důkazy M1–M3, P1, S1. M2 a M3 nesou analytické vstupy výslovně. Pro dokončení přidat testy, oponenturu E a rozhodovací dokumenty.
 
 6. Hotovo — [kontrola E1–E5](E-CHECK.md), plný cílený přepočet 22 mezí pro 122 a samostatná kontrola intervalů. Dokončit společné testy, souhrn, plány, prompty a PR.
+
+7. Hotovo — R4, M4, [kontroly](checks.py) a [protokol](checks.txt). Oba krátké výpočty reprodukují uložené výstupy. Následuje mapa a rozhodování.
