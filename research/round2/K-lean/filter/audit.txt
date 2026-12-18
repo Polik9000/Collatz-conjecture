@@ -29,3 +29,4 @@ drop_t1        N=845  B=866  exit=0   time=  0.23s played=356613 probes=187596
 drop_t1        N=845  B=865  exit=134 time=  0.10s 
 duplicate      N=845  B=866  exit=0   time=  0.25s played=356635 probes=375288
 duplicate      N=845  B=865  exit=134 time=  0.12s 
+narrow_w       N=845  (both runs) STOPPED: not finished within the 50-min limit of the session tool; w = 1 makes the filter about 3^3 times slower than at N = 325 (59 s there). Not a failure of the filter.

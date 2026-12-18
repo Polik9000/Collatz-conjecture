@@ -18,7 +18,7 @@ Zadání: [`06-synthesis/prompts/05-lean.md`](https://github.com/Polik9000/Colla
 | Konečné kontroly: 5 řezů, `ceilOK m 10²⁶` pro m = 1…117, pokrytí `1 ≤ K < 10²⁶` | KONEČNÉ OVĚŘENÍ jádrem (`decide +kernel`) | `cuts117_ok`, `ceil117`, `cuts117_cover` |
 | Záporné kontroly (bez řádku 2141, M = 118, každý jednotlivý řádek G, těsnost 4. řezu, strop 10²⁵) | jádrem dokázáno `= false` | [`Neg117.lean`](../../../lean/MCycles/R2/Neg117.lean) |
 | `Collatz.no_117_cycle_barina_only` (jen `hX`) | zdroj úplný; jaderné přijetí podle oddílu 6 | [`NoRhin117.lean`](../../../lean/MCycles/NoRhin117.lean) |
-| Pro 118 stačí G + J nebo G + H₁ v konečné části do 10²⁶; konec potřebuje upravený strop | KONEČNÝ VÝPOČET (Python), ne Lean | oddíl 7.1 |
+| `no_118_cycle_of_rises_J` / `_H`: 118 za `hX`, G a buď tří mezí J pro čtyři vzestupy, nebo `B₃(3499) ≤ 3539`; strop V zvýšen na 2048 | DOKÁZÁNO, jádro, **podmíněně na nedokázané J resp. H₁** | oddíl 7.1, `Main118.lean` |
 | Audit filtru E pro N = 325 a 845 | EMPIRIE / opakovaný výpočet, ne důkaz | oddíl 7.2, [filter/](filter/) |
 | Pro m ≥ 119 Gelfond100 na konci nestačí | DOKÁZÁNO výpočtem racionální nerovnosti (Python); formální koncová mez chybí | oddíl 7.3 |
 
@@ -159,7 +159,14 @@ Konečná část ve stejném formátu řezů (K1, do 10²⁶, `cuts.py`):
 | G + H (obě volné meze) | projde | projde | selže |
 | G + H + J | projde | projde | projde |
 
-**Konec pro 118.** Marshallův `ceilOK 118 Kf` selže pro každé Kf. Důvodem není matematika, protože `G₁₁₈/2⁸⁰ ≈ 0,566 < ln 2`. Kontrola ale omezuje exponent `V ≤ 1024`, zatímco potřeba je `V ≥ 236/0,127 ≈ 1854`. Se stropem 2048 úseky od 10²⁶ i konec projdou (výpočet). Pro 118 tedy stačí v Leanu zobecnit `ceilChain_sound` o parametr stropu. Jde o mechanickou úpravu Marshallova důkazu bez nového vstupu. Udělána zatím není.
+**Konec pro 118.** Marshallův `ceilOK 118 Kf` selže pro každé Kf (jádrem: `neg_ceil118_cap1024`). Důvodem není matematika, protože `G₁₁₈/2⁸⁰ ≈ 0,566 < ln 2`. Kontrola ale omezuje exponent `V ≤ 1024`, zatímco potřeba je `V ≥ 236/0,127 ≈ 1854`. [`Ceil.lean`](../../../lean/MCycles/R2/Ceil.lean) je Marshallův kód doslova, jen s parametrem `cap` místo 1024. Se stropem 2048 platí `ceilOKc 2048 m 10²⁶` pro všechna m ≤ 118 (`ceil118`, jádro).
+
+**Formální redukce 118 (DOKÁZÁNO, jádro, podmíněně).** [`Main118.lean`](../../../lean/MCycles/R2/Main118.lean) obsahuje dvě věty se závěrem `119 ≤ numLocalMin x p`. Liší se jen novými, **nedokázanými** řádky:
+
+* `no_118_cycle_of_rises_J`: `hX`, G a `RiseBound 4 N B` pro J = (74,89), (76,91), (123,144);
+* `no_118_cycle_of_rises_H`: `hX`, G a `ThreeRiseBound 3499 3539`.
+
+Řezy jsou tytéž jako pro 117 a jejich kontrola s M = 118 prochází (`cuts118J_ok`, `cuts118H_ok`). Samotná G pro 118 nestačí (`neg_118_G_only`). Jde o formalizaci, ne o důkaz 118: čísla J a H₁ spočítaly E/X a v Leanu nejsou.
 
 **Cena nových řádků** (odhady, ne měření):
 
@@ -170,7 +177,7 @@ Konečná část ve stejném formátu řezů (K1, do 10²⁶, `cuts.py`):
 | odhad jádra | podle 5.44 §5 (N⁴ škálování Join3): ~110 CPU h generování + ~226 CPU h kontrola, 10krát J2141 | nové. Malé N dávají malá čísla. Neznámý je počet a struktura certifikátů |
 | riziko | jen výpočetní | nová teorie, ale levný výpočet |
 
-Doporučení: pro 118 nejdřív zobecnit strop (levné), pak J. Krátká formalizace checkeru čtyř vzestupů pro N ≤ 123 je pravděpodobně levnější než 300+ CPU h pro H₁. Ověří to až pilot na (4,74,89).
+Doporučení: strop je zobecněn (hotovo). Pro 118 dál J. Krátká formalizace checkeru čtyř vzestupů pro N ≤ 123 je pravděpodobně levnější než 300+ CPU h pro H₁. Ověří to až pilot na (4,74,89).
 
 ### 7.2 Audit filtru pro 325 a 845 (směr 05)
 
@@ -201,7 +208,7 @@ Pro m = 119 je `G₁₁₉/2⁸⁰ ≈ 0,897 > ln 2`, pro 120 je to 1,42, pro 12
 | `lake-manifest.json`, `lean-toolchain` | beze změny proti M |
 | Python | 3.10+, jen standardní knihovna. C++ audit: g++, GMP 6.3.0 |
 
-Nové soubory: `lean/MCycles/R2/{Arc,Lower,Height,Cuts,Data117,Main117,Neg117}.lean`, `lean/MCycles/NoRhin117.lean`, fasády `MCyclesR2`, `MCycles117`, `MCyclesAll`, `lean/scripts/{AuditR2,Audit117}.lean`, cíle v `lakefile.toml`, úprava auditu v `.github/workflows/lean-m-cycles.yml`, tento adresář.
+Nové soubory: `lean/MCycles/R2/{Arc,Lower,Height,Cuts,Data117,Main117,Neg117,Ceil,Main118}.lean`, `lean/MCycles/NoRhin117.lean`, fasády `MCyclesR2`, `MCycles117`, `MCyclesAll`, `lean/scripts/{AuditR2,Audit117}.lean`, cíle v `lakefile.toml`, úprava auditu v `.github/workflows/lean-m-cycles.yml`, tento adresář.
 
 ## 9. Nejbližší existující výroky
 
@@ -216,7 +223,7 @@ Nové soubory: `lean/MCycles/R2/{Arc,Lower,Height,Cuts,Data117,Main117,Neg117}.l
 * **Předpoklady:** `hX` (Bařina, mimo Lean). `h2`/`h3` jsou splněny lemmaty M a Marshalla, jejichž jaderné ověření je historické (5.44). Nové sestavení uvádí oddíl 6.
 * **Konečné ověření:** 5 řezů, 117× `ceilOK`, pokrytí a záporné kontroly, vše `decide +kernel` bez `native_decide`.
 * **Empirie:** audit filtru (oddíl 7.2), časy a paměť sestavení.
-* **Otevřené:** jaderné přijetí `no_117_cycle_barina_only` (podle CI), 118 (strop V a nové řádky), formální koncová mez pro 119+, formální pokrytí filtru, sestavení MCyclesAll.
+* **Otevřené:** jaderné přijetí `no_117_cycle_barina_only` (podle CI), 118 (formální důkaz J nebo H₁; redukce je hotová), formální koncová mez pro 119+, formální pokrytí filtru, sestavení MCyclesAll.
 
 ## 11. Pro středoškoláka
 

@@ -89,12 +89,13 @@ theorem coverOK_sound : ∀ (cuts : List Cut) (lo Kf K : ℕ), coverOK lo Kf cut
     · obtain ⟨c, hc, hc'⟩ := coverOK_sound rest cut.hi Kf K h.2 (by omega) h2
       exact ⟨c, List.mem_cons_of_mem _ hc, hc'⟩
 
-/-- **The cycle-level theorem.** -/
-theorem no_cycle_of_cuts (hE : EffMeasure) {M Kf : ℕ} {grid : List (ℕ × ℕ × ℕ)}
+/-- **The cycle-level theorem**, with the ceiling `K < Kf` as a hypothesis. -/
+theorem no_cycle_of_cuts_core {M Kf : ℕ} {grid : List (ℕ × ℕ × ℕ)}
     (hgrid : ∀ row ∈ grid, RiseBound row.1 row.2.1 row.2.2) {cuts : List Cut}
-    (hceil : ∀ m, 1 ≤ m → m ≤ M → ceilOK m Kf = true) (hcov : coverOK 1 Kf cuts = true)
+    (hcov : coverOK 1 Kf cuts = true)
     (hcuts : cuts.all (cutOK M grid) = true) {x p : ℕ} (hx : 0 < x) (hp : 0 < p)
-    (hcyc : T^[p] x = x) (hm : numLocalMin x p ≤ M) (hlow : ∀ j, 2 ^ 71 < T^[j] x) : False := by
+    (hcyc : T^[p] x = x) (hm : numLocalMin x p ≤ M) (hlow : ∀ j, 2 ^ 71 < T^[j] x)
+    (hKx : oddCount T x p < Kf) : False := by
   -- rotate to a local minimum `y`
   have hpos := numLocalMin_pos hx hp hcyc
   obtain ⟨i, _, hmin⟩ := exists_isMin_rotation hpos
@@ -110,7 +111,7 @@ theorem no_cycle_of_cuts (hE : EffMeasure) {M Kf : ℕ} {grid : List (ℕ × ℕ
   have hmM : m ≤ M := by rw [hmy]; exact hm
   set K := oddCount T y p with hK_def
   -- `1 ≤ K < Kf`
-  have hKf : K < Kf := K_lt_of_ceilOK hE hy0 hp hcycy rfl (hceil m hm1 hmM)
+  have hKf : K < Kf := by rw [hKy]; exact hKx
   have hK1 : 1 ≤ K := oddCount_pos_of_numLocalMin_pos (by omega)
   obtain ⟨cut, hcut, hlo, hhi⟩ := coverOK_sound cuts 1 Kf K hcov hK1 hKf
   have hc := List.all_eq_true.mp hcuts cut hcut
@@ -205,5 +206,14 @@ theorem no_cycle_of_cuts (hE : EffMeasure) {M Kf : ℕ} {grid : List (ℕ × ℕ
       Real.log 2 * ((p : ℝ) - K * Real.logb 2 3) :=
     mul_le_mul_of_nonneg_left (le_trans hgap' hfar) hl2pos.le
   linarith
+
+/-- **The cycle-level theorem** with Marshall's ceiling `ceilOK` (cap 1024). -/
+theorem no_cycle_of_cuts (hE : EffMeasure) {M Kf : ℕ} {grid : List (ℕ × ℕ × ℕ)}
+    (hgrid : ∀ row ∈ grid, RiseBound row.1 row.2.1 row.2.2) {cuts : List Cut}
+    (hceil : ∀ m, 1 ≤ m → m ≤ M → ceilOK m Kf = true) (hcov : coverOK 1 Kf cuts = true)
+    (hcuts : cuts.all (cutOK M grid) = true) {x p : ℕ} (hx : 0 < x) (hp : 0 < p)
+    (hcyc : T^[p] x = x) (hm : numLocalMin x p ≤ M) (hlow : ∀ j, 2 ^ 71 < T^[j] x) : False :=
+  no_cycle_of_cuts_core hgrid hcov hcuts hx hp hcyc hm hlow
+    (K_lt_of_ceilOK hE hx hp hcyc rfl (hceil _ (numLocalMin_pos hx hp hcyc) hm))
 
 end MCycles.R2
