@@ -5,3 +5,5 @@
 3. Zbývá — syntéza katalogu, rozhodnutí, plány, prompty, kontrola odkazů a samostatný PR. Nezačleňovat #53 až #57.
 
 4. Hotovo — [H1–H2](HEIGHTS.md) a [R1–R3](ROTATIONS.md). Následuje kontrola E a výzkum setkání, vah a pozdních zásahů. Odkazy na E-CHECK a checks.py zatím míří na plánované soubory.
+
+5. Hotovo — vlastní důkazy M1–M3, P1, S1. M2 a M3 nesou analytické vstupy výslovně. Pro dokončení přidat testy, oponenturu E a rozhodovací dokumenty.
