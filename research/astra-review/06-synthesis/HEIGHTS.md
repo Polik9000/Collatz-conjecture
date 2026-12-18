@@ -1,4 +1,4 @@
-# H1–H2 · Růst bez limity parity a meze reziduální metody
+# H1–H3 · Růst bez limity parity a meze reziduální metody
 
 Výchozí [C3](https://github.com/Polik9000/Collatz-conjecture/blob/a10bc884d7d59b132990e15f12fbc605c3e20e1c/research/astra-review/03-alternatives/HEIGHTS.md) a [oponentura §§1–2](https://github.com/Polik9000/Collatz-conjecture/blob/95ce15c3412a0d4ea2d479e3e66aba1f0beb6784/research/astra-review/05-peer-review/PROOFS.md). Zde jsou vlastní odvození. Vše platí pro **jeden pevný** kladný start s neopakující se dráhou. Existence takové dráhy je otevřená.
 
@@ -76,3 +76,35 @@ Na kladných číslech se malá aditivní oprava při posunu výšky dotkne nejv
 Převážení bitu v čase 0 faktory z (R) změní jeho rozdělení z $p$ na $q$, součet vah je jedna. Po posunu je z něj nejnovější minulý bit a všechny nezávislosti zůstávají. Tím je (R) dokázána **pro všechny moduly najednou**, včetně smíšených. Například modulo 3 je hmotnost třídy 2 rovna $1/(2-q)$ a třídy 1 rovna $(1-q)/(2-q)$ podle geometrické délky posledního běhu nul.
 
 Konstrukce není jediná kladná celočíselná dráha ani model všech omezení z různých měřítek. Vyvrací konkrétní možnost získat spor jen z linearit (R), jejich konzistence a kladnosti. Testovat je třeba například četnost při rostoucí přesnosti spolu s počtem skutečně dostupných reprezentantů. Zkouška [checks.py](checks.py) používá racionální váhy na obou koncích, kontroluje projekce a porušení při chybném převážení.
+
+## 4. H3 · Jak těsně se lze držet u krajní parity
+
+Na větvi $\limsup F(t)/t=\infty$ platí bez existence limity
+$$
+\limsup_{t\to\infty}t\,[P(\beta)-p(t)]\ \ge\ \tfrac32P'(\beta)=0.16377\ldots . \tag{H3}
+$$
+Kombinujeme pohyblivou verzi H1 s logaritmickou úsporou v počítání stavů. Tato úspora samotná už je v silnější intervalové verzi [Weaver 28 v3, (24)](https://rstation.ai/problems/collatz/papers/28). Přidávám krátký důkaz potřebné verze pro interval od nuly, aby zde nebyla závislost na neprověřené mocninné větě z téhož rukopisu.
+
+**Počítání.** Ukážeme $F(j\ln2)\ll 2^{\beta j}(j+1)^{-3/2}$. Pro každý čas $0\le i\le j$ dejme
+$$d_i=D+\lceil 2\log_2(1+\min(i,j-i))\rceil.$$
+Pokud $T^ix\le2^{j-d_i}$ pro některé $i$, stojí takové vstupy celkem nejvýše $\sum_i F((j-d_i)\ln2)$ z prostoty pro každý pevný posun. Pro dost velké $j$ jsou všechna $d_i\le j/2$. Při silné indukci tedy tato část spotřebuje nejvýše
+$$2^{3/2}\cdot 2\cdot 2^{-\beta D}\sum_{l\ge1}l^{-2\beta}$$
+násobek cílové meze, což při pevném dost velkém $D$ nastavíme pod $1/2$.
+
+U všech ostatních $x\le2^j$ je každý stav větší než $2^{j/2}$. Součin korekcí má logaritmus $o(1)$ a v notaci [S1, lemma o nejmenších zdrojích](SURVIVAL.md) platí
+$$S_i\ge-cd_i-1\ge-A-B\ln(1+\min(i,j-i))$$
+pro pevné $A,B>0$. Použijeme stejný tříčástový argument s touto pomaleji klesající bariérou. Zde je potřebná úprava důkazu.
+
+U centrované procházky z S1 je pro $a_0\ge0$ a pevné $B$ pravděpodobnost přežití do $m$ nad $-a_0-B\ln(1+i)$ nejvýše $C_B(a_0+1)/\sqrt m$. Nechť $\tau$ je první porušení. Hrubá konstantní bariéra z S1 dává
+$\Pr(\tau>i)\ll(a_0+1+B\ln(1+i))/\sqrt i$.
+Proto $\mathbb E\ln(1+\tau)\ll_B a_0+1$ součtem přírůstků logaritmu proti ocasům. Zastavení v $\tau\wedge n$ dává $\mathbb E[S_n{\bf1}_{\tau>n}]\le a_0+1+B\,\mathbb E\ln(1+\tau)$. Na dalších $m-n$ krocích, $n=\lfloor m/2\rfloor$, použijeme konstantní bariéru s rezervou $S_n+a_0+B\ln(1+m)$ na přeživších. V průměru je čitatel $O_B(a_0+1)$ z posledního odhadu a z $\ln(1+m)\Pr(\tau>n)\ll_B a_0+1$ pro $m\ge2$. To je požadovaná mez. Funguje i pro opačná znaménka.
+
+Při $S_j\in[-A+h,-A+h+1)$, $h\ge0$ celé, tedy začátek stojí $O(j^{-1/2})$, obrácený konec $O((h+2)j^{-1/2})$ a střed dalších $O(j^{-1/2})$. Po změně váhy na počet slov se opět sečte geometrická řada. Jednomu slovu odpovídá nejvýše jeden zdroj. Tím je indukce uzavřena zvětšením společné konstanty včetně konečného začátku. Po zaokrouhlení $F(t)\ll e^{\beta t}t^{-3/2}$.
+
+**Pohyblivý parametr.** Kdyby (H3) neplatilo, pro nějaké $0<r<3/2$ by nakonec $p(t)\ge P(s(t))$ při $s(t)=\beta-r/t$ podle Taylorova vzorce a přísné kladnosti derivace. Přesněji potřebujeme na celém $[t-b,t+a]$ dolní mez $P(s(t))$. Tu dostaneme volbou $r$ s ostrou rezervou, protože změna $s$ na tomto intervalu je $O(t^{-2})$. Podle H1 s pevným parametrem už $F$ roste alespoň exponenciálně. Zvolme $f(t)=F(t)-Lt$ pro dost velké pevné $L$. Pak $f>0$ nakonec a $Q_{P(s(t))}f(t)\le0$, neboť koeficient lineární části $Q_{P(s(t))}(Lt)$ je $L(P(s(t))(a+b)-a)$, stejnoměrně větší než 1.
+
+Pišme $Y_s(t)=e^{st}J_f(t)$ s parametrem $s$ v obou rozděleních. Při pevném $s$ platí $\partial_tY_s=sY_s-Q_{P(s)}f/m_s$. Navíc $|\partial_sY_s|\le C Y_s$ pro $s$ poblíž $\beta$ a velká $t$. Vskutku v integrálu přes $U,V$ a $U<w<V$ jsou hustoty úměrné $e^{sU},e^{sV}$ a integrand $e^{-sw}f(t+w)$. Logaritmické derivace kladných faktorů jsou na pevných intervalech omezené a $f$ je nezáporná. Derivace v $t$ vychází z integrovaných konců jako v H1, jejich integrály jsou spojité i pro lokálně omezenou schodovitou $F$, takže lze použít řetězové pravidlo. Odtud
+$$
+\frac{d}{dt}\ln Y_{s(t)}(t)\ge s(t)-C|s'(t)|.
+$$
+Integrace vynutí $Y_{s(t)}(t)\gg e^{\beta t}t^{-r}$. To odporuje $Y_{s(t)}(t)\ll F(t+a)\ll e^{\beta t}t^{-3/2}$. H3 je dokázáno. Nedává pevný odstup. Pokud by se navíc přijal mocninný odhad (P1) z Weaver 28 v3, prostota a H1 by daly silnější $p_-\le P(\beta-\gamma)$ pro nějaké $\gamma>0$. Tuto dodatečnou větu zde nepřebírám jako ověřenou.

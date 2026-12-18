@@ -1,4 +1,4 @@
-# S1 · Kritická mez pro pozdní zásahy do oken E1
+# S1–S2 · Kritická mez pro pozdní zásahy do oken E1
 
 Používám [E1, lemmata 1–2](https://github.com/Polik9000/Collatz-conjecture/blob/95ce15c3412a0d4ea2d479e3e66aba1f0beb6784/research/astra-review/05-peer-review/SURVIVAL.md) po vlastní [kontrole](E-CHECK.md). Následující argument mění rozhraní mezi krátkými a dlouhými cestami, počítá kandidáty podle všech prefixů a omezuje počet cílových stavů, které může jediná krátká část jedné dráhy odstranit. Nejde o výrok o jednom pevném věčně přežívajícím startu.
 
@@ -43,3 +43,19 @@ U pozdního konkurenta vezměme nejmenší kladný zdroj vedoucí do cíle a prv
 Stejně jako v E1 parita délky $j$ určí $v=(y+5)/8^r$ modulo $2^j$ z $z=9^r v-5$, tedy v daném polootevřeném intervalu určí $v$ celé. Nad $0.57j$ lichými vstupy je cílů nejvýše $2^{j H_2(0.57)}=o(2^j)$. Ostatní mají obraz $O(2^{L+r/5-0.088j}+(3/2)^j)=o(2^j)$, protože $1+0.017/5<1.088\cdot0.949$. Prostota tento odhad přenese na počet. V (S) zvolme $C$ tak velké, že $C_2 2^{-C}<1/1024$. Z $(1-3/2048)/192-1/1024>1/384$ vychází požadovaná mez po odečtení $o(2^j)$. Každému cíli odpovídá jediné $p$. Konec okna a vstup v čase nula pokrývá E1, lemma 1.
 
 Testy [checks.py](checks.py) kontrolují konečnou aritmetiku, dělitelnost, dynamické počítání slov i okraje. Nedávají efektivní práh pro $C,L$ ani důkaz, že mez (S) je optimální. Bariéra počítání podle všech minimálních zdrojů je konkrétní ztráta. U ještě delších oken by bylo třeba kontrolovat, které zdroje skutečně dosáhnou předepsané ternární třídy.
+
+## S2 · Podmíněné překročení lineární konstanty
+
+Stačí následující přesně oddělený vstup pro původní zdroje, bez požadavku rovnoměrnosti v poloze intervalu.
+
+**(R)** Pro některá pevná $0<\delta<10^{-3}$ a $\gamma>0$ má nejvýše $O(2^{(\beta-\gamma)L})$ kladných zdrojů $s<2^{L+1}$ v prvních $T=L+\lfloor\delta L\rfloor$ krocích aspoň $cT-2$ lichých vstupů. Toto by plynulo z [Weaver 28 v3, §8.3 (R16)–(R20)](https://rstation.ai/problems/collatz/papers/28) použitím na dva intervaly délky $2^L$, volbou dost malého pevného $\delta$ po volbě $\beta<d<1$ a pohlcením faktoru $L$ do poloviny úspory. Plnou kontrolu zdrojového odhadu (R4) zde nemám. Kratší efektivní odhad (24) je jiná věta.
+
+**Závěr za (R).** Existuje $\epsilon>0$ takové, že závěr S1 platí pro všechna $j\ge(\beta-\epsilon)L$. Důvod, proč nelze jen dosadit cizí výsledek, je časová mezera mezi $K=L-10$ a $T$. Tu pokryje vysoká poloha koncového cíle.
+
+Zvolme $\epsilon$ tak malé, že $j\ge0.949L$, tedy $r\le0.017L$, a řešme jako v S1 jen $r\ge L/100$. Při minimálním konkurentovi s prvním zásahem v čase $K<k\le T$ máme $z\ge X(9/8)^r$. Podle afinního vztahu, $s<2X$ a zbytku nejvýše $(3/2)^k=o(X)$ je
+$$q_k\ge ck+c\,r\log_2(9/8)-O(1).$$
+Proto $q_K-cK\ge c\,r\log_2(9/8)-(1-c)(k-K)-O(1)\ge0.0005L$ pro velká $L$. Slova délky $K$ tím ztratí pevnou mocninu, protože $H_2(c+0.0005)<\beta$. Každé stojí nejvýše $2^{11}$ zdrojů a každý zdroj pokryje nejvýše $T+1$ cílů do tohoto času.
+
+U zásahů po $T$ je nejmenší zdroj buď $\le\sqrt X$, nebo jej neklesnutí pod vlastní start a součinový odhad zařadí do (R). Na disjunktní cesty rozložíme pouze dráhy těchto zdrojů. Jejich konce stojí $O(j(2^{L/2}+2^{(\beta-\gamma)L}))$ cílů i bez lemmatu o rozestupech. Všechno ostatní kryje poslední argument S1. Stačí volit
+$$0<\epsilon<\min\{\beta-0.949,\gamma,\beta-H_2(c+0.0005)\}.$$
+Dostaneme $o(2^j)$ z obou nových ztrát. Znovu se nemění kvantifikátor přes $p$. Jde o podmíněnou aplikaci externího rukopisu s vlastním mezikrokem, nikoli o druhý nezávislý důkaz (R).

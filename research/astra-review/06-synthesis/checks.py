@@ -282,9 +282,64 @@ def mixed_pieces():
     print("R1: mixed transports, all-zero free segments",tested,huge)
 
 
+def extra_controls():
+    # Finite forms of H3: induction split and barrier, with c=log_3(2).
+    checked=good=0
+    for j in (9,12,15):
+        for x in range(1,2**j+1):
+            v=x
+            q=0
+            ok=True
+            for i in range(j+1):
+                d=3+((1+min(i,j-i))**2-1).bit_length()
+                if v*(1<<d)<=1<<j:
+                    ok=False
+                    break
+                assert (3**(q+1))*(1<<d)>=1<<i
+                q+=v%2
+                v=T(v)
+            good+=ok
+            checked+=1
+    assert 0<good<checked
+    # S2 uses c>.63 and log2(9/8)>.16.
+    assert 3**63<2**100 and 9**25>8**25*16
+    assert Q(63,100)*Q(16,10000)-Q(37,100000)>Q(5,10000)
+    # M4: compare the two different orderings on a common finite measure.
+    # Do not impose a time cap on the height side of a comparison.
+    z=5
+    start=[]
+    for q in range(1,4096,2):
+        v=q
+        w=Q(1,q)
+        t=0
+        while v!=1 and v!=z:
+            w*=Q(3*v,3*v+1)
+            v,_=U(v)
+            t+=1
+        if v==z:
+            start.append((q,t,w))
+    left=right=0
+    for N in range(1,33):
+        B=H=late=fast=Q(0)
+        for q,t,w in start:
+            by_height=q*3**N<=4**N
+            by_time=t<=N
+            B+=w*by_height
+            H+=w*by_time
+            late+=w*(by_height and not by_time)
+            fast+=w*(by_time and not by_height)
+        assert B-H==late-fast
+        left+=late>0
+        right+=fast>0
+    assert left and right
+    print("H3: finite splits, retained",checked,good,
+          "M4: sources, nonempty late, fast",len(start),left,right)
+
+
 if __name__=="__main__":
     survival()
     mixed_residues()
     modular_transport()
     prime_and_change()
     mixed_pieces()
+    extra_controls()

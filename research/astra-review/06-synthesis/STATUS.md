@@ -11,3 +11,5 @@
 6. Hotovo — [kontrola E1–E5](E-CHECK.md), plný cílený přepočet 22 mezí pro 122 a samostatná kontrola intervalů. Dokončit společné testy, souhrn, plány, prompty a PR.
 
 7. Hotovo — R4, M4, [kontroly](checks.py) a [protokol](checks.txt). Oba krátké výpočty reprodukují uložené výstupy. Následuje mapa a rozhodování.
+
+8. Hotovo — doplněny H3, podmíněná S2 a testy konečných rozkladů H3 a M4. Tento stav slouží jako pevná verze matematických příloh pro budoucí zadání.
