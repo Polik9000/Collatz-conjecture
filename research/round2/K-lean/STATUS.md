@@ -2,6 +2,13 @@
 
 Průběžně aktualizováno. Poslední zápis je nahoře.
 
+## 2026-12-18 23:15 UTC
+
+| Co | Stav |
+|---|---|
+| CI 50378986642, etapa 1 (20:12–23:04) | **prošla** (`lake exit code 124`). Navázala na cache `…-s3` běhu 50284511895, 33 980 s CPU, špička RSS 7,4 GB. Na CI postaveny všechny nové moduly R2 (`Ceil`, `Ceil200`, `Compare117`, `Cuts`, `Data117`, `Data122`, `Gelfond200`, `GelfondParams200`, `Main117`, `Main118`, `Main122`, `Neg117`) a 227 modulů `J2141.C*`. Stav úloh 10202/10208 |
+| CI etapa 2 | běží od 23:04: zbylých 13 × `J2141.C*`, `J2141.All`, `Grid3_114`, `NoRhin117`, fasády; pak prázdné etapy a audit |
+
 ## 2026-12-18 20:20 UTC
 
 | Co | Stav |
