@@ -101,7 +101,7 @@ Pro pevný neperiodický $z$ máme
 $$
  D_z=\sum_{Uv=z}c(v)D_v . \tag{27}
 $$
-Pro konečně mnoho rodičů se limity sčítají, neboť se jejich návštěvníci nepřekrývají a váhy se násobí. Zdroj $z$ má nulovou hustotu. Pro každé $M$ prochází před $z$ přes konečně mnoho jeho rodičů dráhy všech zdrojů do $M$, které jej zasáhnou. U každého zbývajícího rodiče by malý předek musel být jedním z těchto zdrojů. Jeho návštěvníci proto mají všichni stejnou značku $L_M(z)$, ledaže $z\le M$, kdy jde konkrétně o značku $z$ (výsledek je týž). Součet přes **celý** zbytek stojí v relativní horní logaritmické hustotě $O((\ln M)^{-1/3})$ podle (11). Tím je (27) dokázáno. Samotné malé jednotlivé členy by nestačily.
+Pro konečně mnoho rodičů se limity sčítají, neboť se jejich návštěvníci nepřekrývají a váhy se násobí. Zdroj $z$ má nulovou hustotu. Zvolme $M\ge z$. Každý lichý start do $M$ zasáhne $z$ nejvýše jednou. Ponechme všechny rodiče, přes které tyto dráhy přijdou do $z$. Je jich konečně mnoho. Pokud by některý návštěvník zbývajícího rodiče prošel před jeho návštěvou bodem $\le M$, pak by cesta z tohoto malého bodu k $z$ musela projít tímto rodičem. Totéž platí, je-li malý sám rodič. Proto **všichni** návštěvníci všech zbývajících rodičů mají značku $L_M=z$. Součet přes **celý** zbytek stojí v relativní horní logaritmické hustotě $O((\ln M)^{-1/3})$ podle (11). Tím je (27) dokázáno. Samotné malé jednotlivé členy by nestačily.
 
 Vektor $(c(v)h_{t-1}(v))_{Uv=z}$ konverguje po složkách podle (12) a jeho součet $h_t(z)$ konverguje podle (12), (27) k součtu limit. Pro nezáporné vektory to dává konvergenci v $\ell^1$ výběrem konečné hlavy a odhadem obou ocasů. Zejména
 $$
@@ -137,4 +137,38 @@ $$
  \frac1K(\tau/K,D_K/K,L_K/K)_*\nu_K
  \Longrightarrow A\int_0^1\delta_{(u,\,2u/3,\,4u/3)}\,du . \tag{30}
 $$
-Zvláště $E_K/K\to A$. Pro tuto identitu jsme neimportovali (V), zákon pokračující inverzní cesty, přirozené hustoty ani JF. Alternativní cesta přes D–B3 vyžaduje navíc jeho hypotézy. Normalizovat na pravděpodobnost tímto výpočtem smíme při $A>0$. Díky (20) a kladnému součinu je tomu tak právě tehdy, existuje-li divergentní komponenta. Z (30) neplyne $A=0$, a i nulovost by ještě nevyloučila další cykly.
+Zvláště pro $E_K=\|\nu_K\|$ platí $E_K/K\to A$. Pro tuto identitu jsme neimportovali (V), zákon pokračující inverzní cesty, přirozené hustoty ani JF. Alternativní cesta přes D–B3 vyžaduje navíc jeho hypotézy. Normalizovat na pravděpodobnost tímto výpočtem smíme při $A>0$. Díky (20) a kladnému součinu je tomu tak právě tehdy, existuje-li divergentní komponenta. Z (30) neplyne $A=0$, a i nulovost by ještě nevyloučila další cykly.
+
+## 6. Zesílení lokálního závěru na jednotlivé hloubky
+
+Tento dodatek není vstupem do §§1–5. Dokazuje pro **pevný neperiodický lichý** $z$ zákon (C) z 5.30 §2 i (22) s výjimečnou hmotností $o_z(1)$ v každém $t\to\infty$. U (22) jsou obě hloubky vždy stejné. Výsledek platí i po omezení na $\tau=t$ v absolutní míře. Relativní závěr na podmnožině by vyžadoval kontrolu její hmotnosti zdola.
+
+Položme $\mu_n=\sum_{U^n q=z}W_n(q)\delta_q/q$. Zvolme pevné $0<\alpha\le 1/50000$, $d=\lfloor\alpha t\rfloor$, $2d\le m<3d$ a $n=t-m+d$. Na společný zbytek délky $t-m$ se pošlou dvě míry
+$$
+ P=(U^m)_*\mu_t,\qquad Q=(U^d)_*\mu_n .
+$$
+Důkaz [rovnice (19)](HLADINY.md) ve skutečnosti odhaduje
+$$
+ \|P-Q\|_1=
+ \sum_{U^{t-m}v=z}\frac{W_{t-m}(v)}v|\rho_m(v)-\rho_d(v)|=o_z(1) \tag{31}
+$$
+stejnoměrně v $m$ pro každou takto pevnou $\alpha$. Uprostřed se sčítaly absolutní rozdíly, na obou koncích se odhadovaly obě kladné části zvlášť. Zmenšení pevného podílu $d/t$ zachovává všechny potřebné nerovnosti a $t d^{-3}\to0$. Z omezenosti hmotností také
+$\|P\otimes P-Q\otimes Q\|_1\le(\|P\|_1+\|Q\|_1)\|P-Q\|_1=o_z(1)$.
+Nejde o přenos závislý na nepozorované historii. Událost musí být měřitelná na zbylé dráze z $v$, popřípadě ze dvou takových stavů.
+
+**Výšky.** Označme
+$$
+ E_n(q)=\max_{0\le i\le n}|\ln U^i q-\ln z-\lambda(n-i)|.
+$$
+Mimo $\mu_t$-hmotnost $o_z(1)$ je $s(q)\in[t/64,20t]$ podle (18) a geometrického ocasu. Na tomto rozsahu užijeme (4) na konečně mnoha intervalech $[R,2R)$ od $R=t/64$ výše, neboť $3d\le t/6400$. Výjimka z (4) má i v $\mu_t$ hmotnost $o(1)$. Na dobré části se každá z podepsaných odchylek do $m$ liší od odchylky v $m$ nejvýše o $O(t^{2/3})$. Je-li $E_t(q)>\epsilon t$, pak $E_{t-m}(U^m q)>\epsilon t/2$ pro velká $t$. To je test na zbylé dráze. Pro každý vzor $q'$ při přenosu z $Q$ platí $E_n(q')\ge E_{t-m}(U^d q')$. Tudíž
+$$
+ \mu_t\{E_t>\epsilon t\}\le\mu_n\{E_n>\epsilon n/2\}+o_z(1).
+$$
+Průměr přes $m$ na pravé straně je $o_z(1)$ podle zprůměrovaných hodin v §1, protože $d\asymp_\alpha t$ a $n$ probíhá různé časy v $[t/2,t]$. Tím je (C) dokázáno. Přesná logaritmická identita a $-\ln W_t\le(1+\ln t)/3$ dávají i maximální odchylku součtů exponentů od dvojnásobku délky jak ve zpětném, tak v dopředném pořadí, s výjimkou $o_z(1)$ při každé pevné relativní toleranci.
+
+**Dvojice.** Nechť $F_n$ je maximum absolutních centrovaných součtů vlevo v (22) a $B=\sup|f-\mathbb E f|<\infty$. Volme navíc $4B\alpha<\epsilon/2$. Odstranění prvních $m$ členů sníží maximum nejvýše o $Bm$. Přidáním libovolných $d$ členů před zbylou posloupnost se maximum sníží nejvýše o dalších $Bd$. Použijeme proto na zbytku test $F_{t-m}>\epsilon t-Bm$ a (31) pro součinové míry. Dostáváme
+$$
+ \mu_t^{\otimes2}\{F_t>\epsilon t\}
+ \le\mu_n^{\otimes2}\{F_n>\epsilon n/2\}+o_z(1).
+$$
+Stejný průměr přes $m$ a (22) dávají $o_z(1)$. Pro neomezené $|a-b|$ funguje ořezání z konce §1 nyní pro jednotlivé hladiny, díky právě dokázaným hodinám a omezenosti partnerské hmotnosti. Tím se obejde předpoklad individuálního inverzního zákona i při tomto zesílení. Pro cíl měnící se s $t$ není k dispozici krok (18).
