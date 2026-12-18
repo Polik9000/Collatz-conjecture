@@ -97,3 +97,64 @@ V $2^k\le r=\max(q,r)<2^{k+1}$ dá volba míst a kladných náhrad nejvýše $\b
 $$2(1+(k+1)\ln2)2^{-k}\sum_{d\le(1-\epsilon)\log_\alpha t}\binom td\binom{k+1+2t}d.$$
 
 Logaritmus všeho kromě $2^{-k}$ je $O(\ln t\ln(k+2t))=o(k)$ stejnoměrně pro $k\gg t^\epsilon$ (zde $\ln t=O_\epsilon(\ln k)$). Geometrický ocas dává $\exp(-c_\epsilon t^\epsilon)$, při pevném limitu změn exponenciální pokles. Stačí i bez masky a bez korekcí. Součet přes $\tau\ge\eta K$ je $o(1)$. Při pouhé rovnosti v čase $t$ by prošel pár $(1,1)$, takže podmínka prvního setkání je podstatná. Oproti 5.32 jde o součet přes oba zdroje, oproti E3 se připouští skutečná rovnost v posledním kroku. Žádné tvrzení o běžných dvojicích se z této úzké třídy neodvozuje.
+
+## Q3 | Přímá kontrola lokalizace a alternativní důkaz M3
+
+Následující argument jsem doplnil pro oddělení skutečně potřebných vstupů. Zpřesňuje kontrolu prostorového ocasu i pro stavy, které později vstoupí do cyklu. Využívá rozklad přes různé předchůdce z [5.29 §4](https://github.com/Polik9000/Collatz-conjecture/blob/3a95b0bc17deb45e6588c5090c756ea249f16805/docs/phase5.29-report.md), ale sčítá přímo přes všechny stavy ještě před výběrem divergentních komponent.
+
+### První místo setkání má sčítatelnou majorantu
+
+Pro neperiodický lichý $v$ předpokládejme existenci
+
+$$D_v=\lim_{R\to\infty}\frac{2}{\ln R}
+\sum_{\substack{q\le R\ {\rm liché}\\q\ \rm navštíví\ v}}\frac{W_{T_v(q)}(q)}q,$$
+
+kde $T_v$ je čas první návštěvy. Budeme potřebovat společný odhad pro $k\ge1$ a $v$ bez návratu v časech $1,\ldots,k$,
+
+$$h_k(v)\le L_*d_v^*,\qquad d_v^*=
+\begin{cases}D_v&v\text{ neperiodický},\\1&v\text{ periodický}.\end{cases} \tag{Q3a}$$
+
+V [tao-basin-densities, ct-first-hit-depth-bound, ct-finite-return-cylinder-bound](https://github.com/x1xhlol/collatz-two-coordinate-obstruction/blob/a7275d5a73814d3d9a400c6fe6577de9542b03a3/paper/tao-basin-densities.tex) není na výšku $v$ žádný řez. Toto je zde externí předpoklad. Odhad pouze pro $v<3^k$ by pro další krok nestačil. Definujme
+
+$$R(z)=\sum_{\substack{Uu=Uv=z\\u\ne v}}d_u^*d_v^*.$$
+
+Tvrdím, že $\sum_z R(z)\le3$. K důkazu rozdělme uspořádané dvojice předchůdců do tří tříd.
+
+1. Oba předchůdci jsou neperiodičtí. Označme množinu všech lichých návštěvníků $v$ jako $P_v$. Obdélníky $P_u\times P_v$ pro všechny tyto trojice $(z,u,v)$ jsou disjunktní. Skutečně pokud by dvojice zdrojů patřila i k $(z',u',v')$, při $z=z'$ jsou neperiodičtí předchůdci na každé cestě jednoznační. I kdyby se $z$ opakovalo, další předchůdce při návratu už je periodický. Při $z\ne z'$ musí oba cíle na cestách ležet ve stejném pořadí, ledaže leží na stejném cyklu. V něm však dvě první vstupní hrany z neperiodických stavů na jedné cestě nejsou možné. V témže pořadí obě cesty z dřívějšího cíle sledují totožné pokračování. Nemohou přijít do pozdějšího poprvé přes různé neperiodické předchůdce. To dokazuje disjunktnost i pro různé časy návštěv. Na každé konečné rodině obdélníků použijeme součin dvou měr $2/(q\ln R)$ na lichých $q\le R$ o hmotnosti $1+o(1)$. Váhy $W$ je jen zmenší. Limitou a supremem přes konečné rodiny vyjde příspěvek nejvýše 1.
+2. Je-li $u$ periodický, je $z$ na témže cyklu a $u$ je jeho jediný cyklický předchůdce. Pak $v$ je neperiodický a hrana z $v$ je prvním vstupem do cyklu. Množiny $P_v$ těchto vstupů přes **všechny** cykly jsou disjunktní, takže $\sum_v D_v\le1$. Každé $v$ určuje $z$ i $u$.
+3. Pro periodické $v$ využijeme opačné pořadí. Třída se dvěma různými periodickými předchůdci je prázdná.
+
+Při $\tau=t\ge1$ dá poslední krok přes dvojici $u\ne v$ do $z$ přesně součin $c(u)h_{t-1}(u)c(v)h_{t-1}(v)$, násobený následným $W_{K-t}(z)^2$ a indikátorem koncové masky. Různost v $t-1$ vylučuje každou dřívější synchronní rovnost. Na masce se žádný z předchůdců nevrátí do $t-1$, jinak by se v témže počtu kroků vrátil koncový stav. Pro $t\ge2$ už tedy stačí (Q3a), pro $t=1$ máme $h_1(z)^2\le4/z^2$ přímo z ternární číslice. Čas 0 má nejvýše $1/z^2$. Pro první společný stav $z_*$ tudíž platí
+
+$$\sup_{K\ge1}\frac{\nu_K(z_*=z)}K
+ \le 5/z^2+L_*^2 R(z),\qquad
+\sum_{z\ {\rm liché}}\sup_{K\ge1}\frac{\nu_K(z_*=z)}K
+ \le 5\pi^2/8+3L_*^2. \tag{Q3b}$$
+
+Tím je dokázána i lokalizace s horním supremem místo horní limity. Přirozená hustota spočetného sjednocení nikde nevystupuje.
+
+### Limita bez předchozí znalosti rozložení časů
+
+K předchozím dvěma vstupům přidejme pouze pro každý pevný **divergentní** lichý stav $v$ vztah
+
+$$\frac1K\sum_{k=0}^{K-1}|h_k(v)-(\lambda/2)D_v|\to0.\tag{V}$$
+
+Pro $3\mid v$ je $D_v=0$ a kladné hloubky mají nulovou hmotnost. Pro neperiodickou jednotku jde o přesně přepočtenou rovnici eq:cesaro-absolute z výše odkazovaného rukopisu. Zde ji předpokládám. Pro $\tau=t\ge2$ při pevném divergentním $z$ označme součet přes různé předchůdce před společným pokračováním $\Phi_t(z)$. Na každém pevném páru lze podle (V) v průměru absolutních chyb nahradit obě $h_{t-1}$ hodnotami $(\lambda/2)D$. Rozklad rozdílu součinů využívá omezenost obou činitelů. Součet umožní majoranta $(L_*^2+\lambda^2/4)R(z)$, čtená po dvojicích.
+
+Položme $W_\infty(z)=\lim_j W_j(z)$ a $m(z)=W_\infty(z)D_z$. Pro všechna $0\le t\le K$ maska na pokračování z pevného divergentního $z$ nakonec projde, neboť $U^{K-t}z+1\le(3/2)^K(z+1)<3^K$ pro velká $K$. Nahrazení $W_{K-t}^2$ limitou stojí po dělení $K$ jen Cesàrovu chybu z omezené konvergentní posloupnosti. Tedy příspěvek v $aK<t\le bK$ po dělení $K$ má pro $0\le a<b\le1$ limitu
+
+$$ (b-a)\frac{\lambda^2}{4}\sum_{Uu=Uv=z,\ u\ne v} m(u)m(v),$$
+
+protože $W_\infty(u)=c(u)W_\infty(z)$. U pevného periodického $z$ maska nakonec všechny časy vyloučí. U přísně předperiodického zbude nejvýše pevný počet posledních časů, tedy nula v limitě. Přes $z$ sčítáme podle (Q3b). Diagonála po dělení $K$ mizí. Výsledkem je první marginála $A'\,du$, kde
+
+$$A'=\frac{\lambda^2}{4}\sum_{z\ {\rm divergentní}}\sum_{Uu=Uv=z,\ u\ne v}m(u)m(v).$$
+
+Pro pevný divergentní $z$ z definice $D_z$ plyne $B(N)/N\to\lambda D_z/2$ a z (V) totéž pro $H(N)/N$. Máme tedy (T). M4 a M2 s Taovou oscilací dávají zbývající dvě souřadnice M3, neboť nedivergentní stavy už v limitě nenesou hmotnost. Tento krok nevyžaduje (V) na přísně předperiodických stavech.
+
+### Kdy je $A'=A$
+
+Stačí navíc, aby na předcích každého pevného divergentního $y$ platilo $D_v\to0$ pro $v\to\infty$. To zajišťuje například ct-fixed-basin-boundary v témže rukopisu o hustotách, protože relativní lichá vážená hustota je nejvýše dvojnásobek plné nevážené logaritmické hustoty. Z $h_t(z)=\sum_{Uv=z}c(v)h_{t-1}(v)$ na divergentních stavech dostaneme průměrováním od $t=2$ podle (V) zákon $D_z=\sum_{Uv=z} c(v)D_v$. Pro přehození stačí (Q3a) a $\sum_{Uv=z}D_v\le1$ z disjunktnosti návštěvníků. Tedy $m(z)=\sum_{Uv=z}m(v)$.
+
+Součet přes různé předchůdce v $A'$ je $m(z)^2-\sum_{Uv=z}m(v)^2$. Součtem přes prvních $l$ pater stromu pod $y$ dostaneme $m(y)^2-\sum_{U^lv=y}m(v)^2$. Zbytek je nejvýše $m(y)\sup_{U^lv=y}D_v\to0$ (prázdný součet bereme jako nulu), neboť každý předek má jedinou hloubku a v omezené výšce je jen konečně mnoho stavů. Podél pevného divergentního ocasu $x_i$ tyto stromy po zahrnutí všech hloubek rostou na celou lichou komponentu, kde se dovolují i různě dlouhé příchody. Přitom $m(x_i)$ neklesá a je nejvýše 1. Podle [prvního počítacího odhadu H1](VYSKY.md) je na příslušné dráze $T$ součet reciprokých hodnot konečný, a tedy $W_\infty(x_i)\to1$. Proto i $D_{x_i}\to b_C=\lim_i m(x_i)$ a součet za komponentu je $b_C^2$. Tím $A'=A$.
+
+Tato cesta využívá principy 5.28–29 a D–B3, ale lze při ní vynechat profilovou aproximaci, rozklad podle malých předků a samostatný předpoklad prostorové lokalizace. Její vstupy zůstávají silné. Například už (Q3a) pro $k=1$ dává na neperiodických jednotkách $D_v\ge 1/(L_*v)$, tedy při znalosti příslušných přirozených hustot i dolní mez typu F. Neprokazuji tím nezávislost na této aritmetice ani prvenství argumentu.
