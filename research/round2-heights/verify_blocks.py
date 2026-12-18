@@ -1,4 +1,4 @@
-"""Exact finite checks for D1-D5. No finite test of the Subspace threshold."""
+"""Exact finite checks for D1-D6. No finite test of the Subspace threshold."""
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
 from itertools import product

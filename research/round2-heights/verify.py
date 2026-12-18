@@ -286,6 +286,9 @@ def greedy_coverage():
                 goal = {t for t in range(len(hits)) if any(hits[max(0, t-lag):t+1])}
                 assert goal <= covered
                 assert len(chosen) <= 1+Q(len(hits), J-lag)
+                pieces = sum(i-1 not in goal for i in goal)
+                assert pieces <= 1+Q(len(hits), lag+1)
+                assert len(goal ^ {i+1 for i in goal}) == 2*pieces
                 cases += 1
     # Negative control: hits 0,3 with J=4 and lag 1. Stride 4 loses time 4.
     hits = (0, 3)
@@ -347,6 +350,45 @@ def varying_sources():
     print("N5: distinct stabilized prefixes", cases)
 
 
+def smoothed_heights():
+    # Isolate the deterministic calculation in N7 on rational test paths.
+    # Heights are on the half-integer grid. Each step has magnitude <= 1.
+    # Even gaps in grid units ensure that every midpoint is on the grid.
+    checks = failed = 0
+    for B in ((0,), (-3, 1), (-4, -2, 0, 4)):
+        for w in (1, 2, 5):
+            def f(i):
+                return max(Q(0), 1-Q(min(abs(i-b) for b in B), 2*w))
+
+            G = {-16: Q(0)}
+            for i in range(-16, 16):
+                G[i+1] = G[i]+(f(i)+f(i+1))/4
+            assert G[16] <= 2*w*len(B)
+            for i, d in product(range(-12, 13), (-2, -1, 0, 1, 2)):
+                dx = Q(d, 2)
+                err = G[i+d]-G[i]-dx*f(i)
+                assert abs(err) <= dx**2/(2*w)
+                assert abs(f(i+d)-f(i)) <= abs(dx)/w
+                checks += 1
+            # Test the endpoint and weight terms against all signs of the
+            # observable simultaneously by taking a sum of absolute values.
+            for steps in product((-2, 1), repeat=6):
+                y = [0]
+                for d in steps:
+                    y.append(y[-1]+d)
+                weights = [f(i) for i in y[:-1]]
+                tv = weights[0]+weights[-1]+sum(abs(u-v)
+                      for u, v in zip(weights, weights[1:]))
+                assert tv <= 2+Q(len(steps), w)
+                total = sum(v*Q(d, 2) for v, d in zip(weights, steps))
+                assert abs(total-(G[y[-1]]-G[0])) <= Q(len(steps), 2*w)
+                checks += 1
+                if y[-1] == 0:
+                    failed += sum(d for i, d in zip(y, steps) if i in B) != 0
+    assert failed
+    print("N6-7: smoothing tests, failures of sharp selection on loops", checks, failed)
+
+
 if __name__ == "__main__":
     capacities()
     mixed()
@@ -357,3 +399,4 @@ if __name__ == "__main__":
     greedy_coverage()
     masks()
     varying_sources()
+    smoothed_heights()

@@ -144,3 +144,81 @@ K přísnému cíli by nyní stačilo pro každou takovou pevnou dráhu najít p
 Výsledný start $n_k$ dojde do $y$ v čase $t=\sum e\le4q$, s $n_k<2^t y/3^q\le2^{t-\lfloor\sqrt k\rfloor}$. Nejmenší kladný reprezentant zdroje modulo $2^j$ je tedy trvale $n_k$ už od $j=t-\lfloor\sqrt k\rfloor$. Od kotvy vezměme jen $j_k=\lfloor k/4\rfloor$ dalších vstupů a $N=t+j_k$. Až do času $N$ jsou stavy různé pro všechna velká $k$. Opakování do $t$ by přineslo dřívější výskyt $y$, ale návrat do $y$ potřebuje alespoň $k$ lichých kroků díky přísnému vzestupu a $q<k$. Kdyby se stav v čase $t+j$ s $0<j\le j_k$ vyskytl už před kotvou, musel by od tohoto dřívějšího výskytu před dosažením menšího $y$ proběhnout celý zbývající vzestup délky $k-j>q$. V předehře je však pouze $q$ lichých vstupů. Uvnitř vzestupu je různost přímá.
 
 Všech $j_k$ pozic je nakonec označených, protože $d_N=O(\log k)$. Sousední stavy na vzestupu jsou vzdáleny alespoň $2^{k-1}$, takže každý interval z N2 zasáhne nanejvýš jeden. Prvních $l$ míst může vidět nízký čas z předehry, ostatní kryté pozice stojí nejvýše $(l+1)N^{1/10000}=o(k)$. Mimo pokrytí tedy zbývá podíl značek s dolní limitou alespoň $1/(16c+1)>c_w/16$. Přitom $n_k+1\ge(2/3)^q2^k\to\infty$ podle inverzních kroků. Tento příklad vyvrací příslušnou uniformní konečnou náhradu založenou na různých stavech a ustálení. Start se mění, proto nejde o protipříklad pro jednu dráhu ani o zjištění její asymptotické hustoty.
+
+## N6. Která část atomu u −1 může pocházet z pokrytých časů
+
+Vrátíme se k **jednomu pevnému** unikajícímu startu. V [M 5.23](../../docs/phase5.23-report.md) se sledují slabé limity pravděpodobností $\nu_N=N^{-1}\sum_{t<N}\delta_{x_t}$ na $\mathbb Z_2$. Pro libovolné výběry z N2 dejme
+
+$$
+\gamma_N=\frac1N\sum_{t\in\mathcal C_N}\delta_{x_t},
+\qquad \zeta_N=\nu_N-\gamma_N.
+$$
+
+Normalizace je stále celým $N$. Podposloupnost se společnými limitami $\nu,\gamma,\zeta$ získáme diagonálně na třídách modulo $2^j$. Konzistentní váhy těchto tříd určují míry na kompaktní $\mathbb Z_2$ a spojité funkce se stejnoměrně aproximují funkcemi na konečných rozkladech.
+
+**Pevné hloubky.** Označme pravou stranu (28) jako $b_{\rm cov}$. Potom dokonce
+
+$$
+\lim_{D\to\infty}\limsup_{N\to\infty}
+\sup_{\mathcal I_N}\frac{R_D(N;\mathcal C_N)}N
+\le b_{\rm cov}. \tag{34}
+$$
+
+Levá strana existuje z monotonie. Kdyby byla větší, pro $D=j\to\infty$ bychom našli rostoucí $N_j$ a povolené výběry s porušením o pevnou rezervu. V (28) vezměme hloubku $j$ na $[N_j,N_{j+1})$, na ostatních horizontech doplňme výběry libovolně. To dává spor. Tato úvaha používá důkaz pro **každou** rostoucí hloubku. Ze samotné meze pro $d_N$ by (34) neplynulo.
+
+Pro pevné $D\ge1$ je $-1+2^D\mathbb Z_2$ současně otevřená i uzavřená množina. Její $\gamma_N$-hmotnost je nejvýše $R_D(N;\mathcal C_N)/N$. Nejprve pošleme $N$ do nekonečna na podposloupnosti a pak $D\to\infty$. Z (34)
+
+$$
+\gamma(\{-1\})\le b_{\rm cov},
+\qquad
+\zeta(\{-1\})\ge \nu(\{-1\})-b_{\rm cov}. \tag{35}
+$$
+
+Při $\theta>0$ jsou obě části invariantní vůči $T$. Množina $\mathcal C_N$ je totiž sjednocení časových intervalů délky $l+1$ oříznutých na pravém kraji. Po spojení je jich nejvýše $1+N/(l+1)$. Na každý z nich stojí posun součtu spojité funkce nejvýše dvojnásobek její normy. Po dělení $N$ chyba mizí a $T$ je na $\mathbb Z_2$ spojitá. Pro celou $\nu_N$ je jen jeden interval. Totéž tedy platí i pro rozdíl v limitě.
+
+V konkrétní volbě (32) existuje pevné $D_0$ takové, že pro všechna dost velká $N$ je i $R_{D_0}(N;\mathcal C_N)/N<0.0151$, jednotně ve výběru. Pokud nějaká $\nu$ má v $-1$ atom alespoň $c_w/16$, přes $1/800$ hmotnosti celé pravděpodobnosti zůstává přímo v atomu invariantní části $\zeta$. Z toho pro předepsanou rostoucí hloubku dolní mez neodvozujeme. Pro ni má N3 samostatný předpoklad.
+
+## N7. Logaritmická výška a nulová střední změna na rozšířeném pokrytí
+
+Následující omezení nepotřebuje D a dovoluje větší rozsah. Zvolme pro každé $N$ sjednocení $B_N$ nejvýše $k_N=o(N)$ omezených intervalů **na ose logaritmů** o celkové délce $o(N)$. Můžeme počítat libovolnou množinu časů $C_N\subset\{t<N:\ln x_t\in B_N\}$. Nahradíme v definici $\gamma_N$ množinu $\mathcal C_N$ tímto $C_N$. Pro každou společnou limitu $\gamma,\nu$ existuje konečná nezáporná invariantní míra $\omega$ taková, že
+
+$$
+\gamma\le\omega\le\nu,\qquad
+\int\varphi\,d\omega=0,\qquad
+\varphi(x)=\ln3\cdot\mathbf1_{x\ {\rm liché}}-\ln2. \tag{36}
+$$
+
+Konkrétně lze pokrýt zásahy až $o(N/\ln N)$ libovolně posunutých intervalů šířky nejvýše $N^A$ pro libovolné pevné $A>0$ a všechny časy do vzdálenosti $O(\ln N)$ před nimi i po nich. Po protnutí s $[1,\infty)$ má logaritmický obraz každého intervalu délku nejvýše $\ln(1+N^A)$, každý krok změní logaritmus nejvýše o $\ln2$. Stačí rozšířit každý obraz na obě strany o příslušný počet kroků krát $\ln2$. To zahrnuje i všechny výběry N2.
+
+**Důkaz.** Pišme $y_t=\ln x_t$. Zvolme $w_N\to\infty$ s $k_Nw_N=o(N)$, například $\sqrt{N/(k_N+1)}$. Dejme
+
+$$
+f_N(y)=\left(1-\operatorname{dist}(y,B_N)/w_N\right)_+,\qquad
+G_N^*(y)=\int_{-\infty}^y f_N(v)\,dv
+$$
+
+s $f_N=0$ pro prázdnou množinu. Funkce $f_N$ je mezi nulou a jednou, je rovna jedné na $B_N$ a má Lipschitzovu konstantu nejvýše $1/w_N$. Tedy $0\le G_N^*\le |B_N|+2k_Nw_N=o(N)$. Protože $|y_{t+1}-y_t|\le\ln2$,
+
+$$
+\left|G_N^*(y_{t+1})-G_N^*(y_t)-f_N(y_t)(y_{t+1}-y_t)\right|
+\le\frac{(\ln2)^2}{2w_N}.
+$$
+
+Sečtením a dělením $N$ získáme nulovou limitu vážené změny. Podle O1 je $y_{t+1}-y_t=\varphi(x_t)+r_t$ s $\sum r_t<\infty$. Stačila by i mez $O(\ln N)$ pro prvních $N$ různých kladných vstupů. Zvažme míry $\omega_N=N^{-1}\sum_{t<N} f_N(y_t)\delta_{x_t}$. Máme $\gamma_N\le\omega_N\le\nu_N$ a $\int\varphi\,d\omega_N\to0$. Při testu invariance spojitou funkcí $g$ stojí oba konce a změny vah dohromady nejvýše
+
+$$
+\|g\|_\infty(2/N+\ln2/w_N).
+$$
+
+Libovolná další podposloupnost s limitou $\omega$ tak dává (36), neboť $\varphi$ je spojitá. Nulový průměr je pro rozšířené váhy. Na samotné $\gamma$ jej bez dalšího požadovat nelze.
+
+**Důsledky.** Označme $p_\nu=\nu(1+2\mathbb Z_2)$, tedy časovou hodnotu v podposloupnosti. Podle (36) má $\omega$ lichou část $c\|\omega\|$ a sudou část $(1-c)\|\omega\|$, kde norma značí celkovou hmotnost. Odtud
+
+$$
+\|\gamma\|\le\frac{1-p_\nu}{1-c},\qquad
+\gamma(\{-1\})\le\frac{c(1-p_\nu)}{1-c}.
+$$
+
+Pokud je $\nu$ ergodická a $p_\nu>c$, je dokonce $\gamma=0$. Skutečně ergodická pravděpodobnost je extrémní mezi invariantními pravděpodobnostmi. Zde to lze vidět přímo. Pro $h=d\omega/d\nu$ je $0\le h\le1$. Invariance dává $\int h(h\circ T)\,d\nu=\int h^2\,d\nu=\int (h\circ T)^2\,d\nu$, tedy $h=h\circ T$ skoro všude. Ergodicita činí $h$ konstantní a (36) ji pak nutí k nule. Na celé posloupnosti s touto limitou je tedy $|C_N|=o(N)$ jednotně ve výběrech s danými mezemi rozsahu, jinak bychom vybrali nenulovou limitu $\gamma$.
+
+To je omezení polohy hmoty, slučitelné i s $\nu=\delta_{-1}$. Ergodicita ani kladná střední změna se pro obecnou limitu nepředpokládají. M 5.23, věta 5, dává pro celou limitu jen nezápornost střední změny. Dokud zůstává možnost úniku hmoty mimo pokrytí, není tím rozhodnuta velikost celého atomu.
