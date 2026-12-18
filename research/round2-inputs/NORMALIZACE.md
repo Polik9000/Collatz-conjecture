@@ -31,11 +31,11 @@ $$
 B_k^{\rm ter}=\sum_{i=1}^k3^{i-1}2^{-(G_1+\cdots+G_i)}
 \bmod 3^k,\qquad \rho_k(v)=3^k\Pr(B_k^{\rm ter}=v\bmod 3^k).
 $$
-Platí $\rho_0=1$. Podmínění na první exponent dává
+Platí $\rho_0=1$. Pro každé $k$ se exponenty v definici berou od kořene směrem k předkům. Podmínění na první exponent dává
 $$
 \rho_{k+1}(v)=\sum_{a\ge1:\,2^av\equiv1\bmod3}3\,2^{-a}\rho_k((2^av-1)/3).
 $$
-Dělení třemi snižuje přesnost o jeden řád. Každý celočíselný předchůdce je kladný lichý a jeho exponent je přesně $a$, protože $v$ je liché. Rekurze tudíž dává bijekci se slovy čtenými od cíle ke zdroji. V opačném pořadí jde o skutečné exponenty dráhy. Telescopováním jako u 5 dostáváme, i pro periodické cíle,
+Dělení třemi snižuje přesnost o jeden řád. Každý celočíselný předchůdce je kladný lichý a jeho exponent je přesně $a$, protože $v$ je liché. Rekurze tudíž dává bijekci se slovy čtenými od cíle ke zdroji. V opačném pořadí jde o skutečné exponenty dráhy. Zkrácením součinu jako u 5 dostáváme, i pro periodické cíle,
 $$
 h_k(z)=\rho_k(z)/z=\sum_{U^k q=z}W_k(q)/q,\qquad
 h_{k+l}(z)=\sum_{U^k v=z}\frac{W_k(v)}v\rho_l(v). \tag{1}
@@ -49,6 +49,8 @@ Přeskupení konvergentních nezáporných řad je přípustné. Máme $\rho_k\l
 | Referenční funkce $\varrho_k$ z [B], eq:ct-fan-mixing-input | Plný průměr $2/3$. Podobné značení neopravňuje k záměně zákonů. |
 | Všechna kladná $q$ | $D_z=\lim_{X\to\infty}(\ln X)^{-1}\sum_{q\le X}w_z(q)/q$, pokud existuje. |
 | Jen lichá $q$ | Součet dělený $\ln X$ má limitu $D_z/2$. Relativní lichá hustota užívá $2/\ln X$. |
+
+Ve dvou řádcích s hustotami je $w_z(q)$ pro **všechny** kladné starty součin $c(x)$ přes liché odchody před prvním zásahem v $T$, s nulou při neúspěchu. Pro lichý start je to přesně součin po $U$. Je-li $q=2^j q_0$ s lichým $q_0$, úvodní půlení nemůže lichý cíl zasáhnout před $q_0$ a nepřidá žádnou korekci.
 
 Poslední řádek plyne odečtením $\frac12\sum_{q\le X/2} w_z(q)/q$, neboť $w_z(2q)=w_z(q)$ pro lichý cíl. Obráceně se sečtou dyadické posuny lichého součtu s faktory $2^{-j}$ a zbytek od $j>J$ má po normalizaci limsup nejvýše $2^{-J}$. Existuje-li přirozený vážený průměr jako v [E], stejnou logaritmickou limitu dává částečná sumace. Obrácený přechod tím zdůvodněn není.
 
