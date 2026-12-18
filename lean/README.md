@@ -8,8 +8,8 @@ and what is new, and `docs/phase5.43-report.md` for the theorems and the cost of
 
 Do not run a plain `lake build` on a laptop. The targets are `MCycles` (m ≤ 113) and `MCycles114` (m ≤ 114,
 includes the first); see the cost table and the recipe below. Both are run in GitHub Actions by
-`.github/workflows/lean-m-cycles.yml` (chained stages of 170 minutes, build cache in between). A cloud agent
-session cannot install the Lean toolchain (elan is blocked), so no Lean build runs outside Actions here.
+`.github/workflows/lean-m-cycles.yml` (chained stages of 170 minutes, build cache in between). (Round 2: in a cloud agent session of December 2026 elan and the Mathlib cache could be installed;
+the cheap targets were built there.)
 
 ### Recipe (measured in Phase 5.44, clean build of `MCycles114`)
 
@@ -33,6 +33,19 @@ session cannot install the Lean toolchain (elan is blocked), so no Lean build ru
 Measured cost (run 49217939882 and the earlier attempt 49142886190, see `docs/phase5.44-report.md`, section 3): 10 working stages of 170 minutes,
 27.3 hours of Lean wall time, 75.6 CPU hours (user time, 4 cores, about 69 % utilised), peak 12.0 GB resident, 32.5 runner hours for the three
 runs of the build (one stage was lost with the runner; one run only repeated the audit).
+
+## Round 2 · K: m ≤ 117 (`MCyclesR2`, `MCycles117`)
+
+`MCycles/R2/` proves `MCycles.R2.no_117_cycle_of_rises` (hypotheses: `hX` and the 21 rise bounds of
+G, as `TwoRiseBound`/`ThreeRiseBound`), and `MCycles/NoRhin117.lean` discharges the 21 bounds with
+`grid111_ok` and `grid3_114_ok`, giving `Collatz.no_117_cycle_barina_only` with `hX` only. The route
+does not use the historical chain `no_111 … no_114` nor its data `M112`–`M114`.
+
+    lake build MCyclesR2 && lake env lean scripts/AuditR2.lean     # cheap: about 2.5 min on the Mathlib cache
+    lake build MCycles117 && lake env lean scripts/Audit117.lean   # expensive: the grid certificates (J2141 …)
+
+`MCyclesAll` imports `MCycles`, `MCycles114` and `MCycles117` (one clean build of everything). The
+mathematical text, checks and costs are in `research/round2/K-lean/REPORT.md`.
 
 ## Regenerating the generated modules (Phase 5.44)
 

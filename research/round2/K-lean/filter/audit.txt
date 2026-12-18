@@ -1,0 +1,31 @@
+rises.cpp from 95ce15c3412a0d4ea2d479e3e66aba1f0beb6784, sha256 prefix 412dc8916de4a96a
+original       N=325  B=340  exit=0   time=  0.03s played=52703 probes=54119
+original       N=325  B=339  exit=134 time=  0.02s 
+one_bin        N=325  B=340  exit=0   time=  0.04s played=52693 probes=39388
+one_bin        N=325  B=339  exit=134 time=  0.02s 
+no_endpoint    N=325  B=340  exit=0   time=  0.04s played=52702 probes=53934
+no_endpoint    N=325  B=339  exit=134 time=  0.02s 
+edge_shift     N=325  B=340  exit=0   time=  0.03s played=52703 probes=53848
+edge_shift     N=325  B=339  exit=134 time=  0.02s 
+no_gap_test    N=325  B=340  exit=0   time=  0.03s played=52379 probes=54119
+no_gap_test    N=325  B=339  exit=134 time=  0.02s 
+drop_t1        N=325  B=340  exit=0   time=  0.03s played=52702 probes=53960
+drop_t1        N=325  B=339  exit=134 time=  0.02s 
+duplicate      N=325  B=340  exit=0   time=  0.03s played=52755 probes=108238
+duplicate      N=325  B=339  exit=134 time=  0.02s 
+narrow_w       N=325  B=340  exit=0   time= 59.29s played=2915944 probes=918268974
+narrow_w       N=325  B=339  exit=134 time= 28.71s 
+original       N=845  B=866  exit=0   time=  0.26s played=356613 probes=187644
+original       N=845  B=865  exit=134 time=  0.10s 
+one_bin        N=845  B=866  exit=0   time=  0.23s played=356605 probes=177080
+one_bin        N=845  B=865  exit=134 time=  0.10s 
+no_endpoint    N=845  B=866  exit=0   time=  0.23s played=356613 probes=187599
+no_endpoint    N=845  B=865  exit=134 time=  0.10s 
+edge_shift     N=845  B=866  exit=0   time=  0.22s played=356613 probes=187453
+edge_shift     N=845  B=865  exit=134 time=  0.10s 
+no_gap_test    N=845  B=866  exit=0   time=  0.23s played=355769 probes=187644
+no_gap_test    N=845  B=865  exit=134 time=  0.10s 
+drop_t1        N=845  B=866  exit=0   time=  0.23s played=356613 probes=187596
+drop_t1        N=845  B=865  exit=134 time=  0.10s 
+duplicate      N=845  B=866  exit=0   time=  0.25s played=356635 probes=375288
+duplicate      N=845  B=865  exit=134 time=  0.12s 

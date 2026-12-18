@@ -1,0 +1,115 @@
+rises.cpp from 95ce15c3412a0d4ea2d479e3e66aba1f0beb6784 (threshold mode). Columns: N b, count of starts with total >= b.
+== small N against complete enumeration (every b with N <= b <= max)
+N=6 b=6 want=9 original:ok one_bin:MISS1 no_endpoint:MISS1 edge_shift:MISS1 no_gap_test:MISS2 drop_t1:ok duplicate:ok
+N=6 b=7 want=7 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS1 drop_t1:ok duplicate:ok
+N=6 b=8 want=4 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS1 drop_t1:ok duplicate:ok
+N=6 b=9 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=6 b=10 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=6 b=11 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=7 b=7 want=17 original:ok one_bin:MISS1 no_endpoint:MISS1 edge_shift:MISS3 no_gap_test:MISS2 drop_t1:MISS3 duplicate:ok
+N=7 b=8 want=10 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS2 drop_t1:MISS1 duplicate:ok
+N=7 b=9 want=5 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS2 drop_t1:MISS1 duplicate:ok
+N=7 b=10 want=3 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS2 drop_t1:ok duplicate:ok
+N=7 b=11 want=2 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS1 drop_t1:ok duplicate:ok
+N=7 b=12 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=8 b=8 want=28 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS3 no_gap_test:MISS3 drop_t1:MISS8 duplicate:ok
+N=8 b=9 want=16 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS2 no_gap_test:MISS3 drop_t1:MISS6 duplicate:ok
+N=8 b=10 want=9 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS2 drop_t1:MISS3 duplicate:ok
+N=8 b=11 want=5 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS1 drop_t1:MISS2 duplicate:ok
+N=8 b=12 want=2 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:ok drop_t1:MISS1 duplicate:ok
+N=9 b=9 want=35 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS5 no_gap_test:MISS4 drop_t1:MISS12 duplicate:ok
+N=9 b=10 want=21 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS4 no_gap_test:MISS3 drop_t1:MISS7 duplicate:ok
+N=9 b=11 want=10 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS2 no_gap_test:MISS1 drop_t1:MISS4 duplicate:ok
+N=9 b=12 want=3 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:ok drop_t1:MISS2 duplicate:ok
+N=10 b=10 want=44 original:ok one_bin:MISS2 no_endpoint:ok edge_shift:MISS5 no_gap_test:MISS3 drop_t1:MISS13 duplicate:ok
+N=10 b=11 want=22 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS3 no_gap_test:MISS1 drop_t1:MISS6 duplicate:ok
+N=10 b=12 want=10 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS1 no_gap_test:ok drop_t1:MISS3 duplicate:ok
+N=10 b=13 want=3 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:MISS1 duplicate:ok
+N=10 b=14 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=10 b=15 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=11 b=11 want=52 original:ok one_bin:MISS2 no_endpoint:ok edge_shift:MISS7 no_gap_test:MISS2 drop_t1:MISS16 duplicate:ok
+N=11 b=12 want=23 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS3 no_gap_test:MISS1 drop_t1:MISS8 duplicate:ok
+N=11 b=13 want=11 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:ok drop_t1:MISS4 duplicate:ok
+N=11 b=14 want=6 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:ok drop_t1:MISS2 duplicate:ok
+N=11 b=15 want=4 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:ok drop_t1:MISS1 duplicate:ok
+N=11 b=16 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=11 b=17 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=11 b=18 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=12 b=12 want=52 original:ok one_bin:MISS3 no_endpoint:MISS2 edge_shift:MISS3 no_gap_test:MISS2 drop_t1:MISS16 duplicate:ok
+N=12 b=13 want=28 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS1 drop_t1:MISS9 duplicate:ok
+N=12 b=14 want=18 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS1 drop_t1:MISS6 duplicate:ok
+N=12 b=15 want=9 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS1 drop_t1:MISS3 duplicate:ok
+N=12 b=16 want=4 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS1 drop_t1:ok duplicate:ok
+N=12 b=17 want=3 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS1 drop_t1:ok duplicate:ok
+N=12 b=18 want=2 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS1 drop_t1:ok duplicate:ok
+N=12 b=19 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=12 b=20 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=12 b=21 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=13 b=13 want=71 original:ok one_bin:MISS4 no_endpoint:MISS2 edge_shift:MISS8 no_gap_test:MISS3 drop_t1:MISS22 duplicate:ok
+N=13 b=14 want=42 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS3 no_gap_test:MISS3 drop_t1:MISS12 duplicate:ok
+N=13 b=15 want=27 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS3 no_gap_test:MISS3 drop_t1:MISS7 duplicate:ok
+N=13 b=16 want=14 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS2 drop_t1:MISS2 duplicate:ok
+N=13 b=17 want=7 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS2 drop_t1:MISS1 duplicate:ok
+N=13 b=18 want=4 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS2 drop_t1:ok duplicate:ok
+N=13 b=19 want=2 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS2 drop_t1:ok duplicate:ok
+N=13 b=20 want=2 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS2 drop_t1:ok duplicate:ok
+N=13 b=21 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS1 drop_t1:ok duplicate:ok
+N=14 b=14 want=81 original:ok one_bin:MISS2 no_endpoint:ok edge_shift:MISS8 no_gap_test:MISS6 drop_t1:MISS24 duplicate:ok
+N=14 b=15 want=49 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS5 no_gap_test:MISS5 drop_t1:MISS11 duplicate:ok
+N=14 b=16 want=27 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS2 no_gap_test:MISS4 drop_t1:MISS5 duplicate:ok
+N=14 b=17 want=15 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS4 drop_t1:MISS3 duplicate:ok
+N=14 b=18 want=10 original:ok one_bin:ok no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS4 drop_t1:MISS1 duplicate:ok
+N=14 b=19 want=4 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS3 drop_t1:ok duplicate:ok
+N=14 b=20 want=3 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS2 drop_t1:ok duplicate:ok
+N=14 b=21 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS1 drop_t1:ok duplicate:ok
+N=15 b=15 want=103 original:ok one_bin:MISS5 no_endpoint:MISS2 edge_shift:MISS11 no_gap_test:MISS5 drop_t1:MISS32 duplicate:ok
+N=15 b=16 want=59 original:ok one_bin:MISS3 no_endpoint:MISS1 edge_shift:MISS5 no_gap_test:MISS4 drop_t1:MISS15 duplicate:ok
+N=15 b=17 want=32 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS2 no_gap_test:MISS4 drop_t1:MISS8 duplicate:ok
+N=15 b=18 want=17 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS4 drop_t1:MISS2 duplicate:ok
+N=15 b=19 want=8 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:ok no_gap_test:MISS4 drop_t1:ok duplicate:ok
+N=15 b=20 want=6 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:ok no_gap_test:MISS3 drop_t1:ok duplicate:ok
+N=15 b=21 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS1 drop_t1:ok duplicate:ok
+N=16 b=16 want=115 original:ok one_bin:MISS7 no_endpoint:MISS3 edge_shift:MISS10 no_gap_test:MISS4 drop_t1:MISS32 duplicate:ok
+N=16 b=17 want=64 original:ok one_bin:MISS3 no_endpoint:ok edge_shift:MISS4 no_gap_test:MISS4 drop_t1:MISS15 duplicate:ok
+N=16 b=18 want=34 original:ok one_bin:MISS2 no_endpoint:ok edge_shift:MISS2 no_gap_test:MISS3 drop_t1:MISS3 duplicate:ok
+N=16 b=19 want=17 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:ok no_gap_test:MISS3 drop_t1:ok duplicate:ok
+N=16 b=20 want=10 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:ok no_gap_test:MISS2 drop_t1:ok duplicate:ok
+N=16 b=21 want=2 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS1 drop_t1:ok duplicate:ok
+N=16 b=22 want=1 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=17 b=17 want=132 original:ok one_bin:MISS15 no_endpoint:MISS3 edge_shift:MISS14 no_gap_test:MISS4 drop_t1:MISS39 duplicate:ok
+N=17 b=18 want=73 original:ok one_bin:MISS6 no_endpoint:MISS1 edge_shift:MISS9 no_gap_test:MISS3 drop_t1:MISS12 duplicate:ok
+N=17 b=19 want=45 original:ok one_bin:MISS4 no_endpoint:MISS1 edge_shift:MISS3 no_gap_test:MISS2 drop_t1:MISS5 duplicate:ok
+N=17 b=20 want=25 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS1 drop_t1:MISS1 duplicate:ok
+N=17 b=21 want=8 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:MISS1 no_gap_test:ok drop_t1:MISS1 duplicate:ok
+N=17 b=22 want=2 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=18 b=18 want=157 original:ok one_bin:MISS29 no_endpoint:MISS6 edge_shift:MISS13 no_gap_test:MISS3 drop_t1:MISS36 duplicate:ok
+N=18 b=19 want=91 original:ok one_bin:MISS16 no_endpoint:MISS3 edge_shift:MISS7 no_gap_test:MISS2 drop_t1:MISS13 duplicate:ok
+N=18 b=20 want=51 original:ok one_bin:MISS9 no_endpoint:ok edge_shift:MISS3 no_gap_test:ok drop_t1:MISS8 duplicate:ok
+N=18 b=21 want=24 original:ok one_bin:MISS7 no_endpoint:ok edge_shift:MISS1 no_gap_test:ok drop_t1:MISS5 duplicate:ok
+N=18 b=22 want=10 original:ok one_bin:MISS3 no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:MISS2 duplicate:ok
+N=18 b=23 want=3 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:MISS2 duplicate:ok
+N=18 b=24 want=2 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:MISS1 duplicate:ok
+N=19 b=19 want=179 original:ok one_bin:MISS31 no_endpoint:MISS4 edge_shift:MISS12 no_gap_test:MISS3 drop_t1:MISS52 duplicate:ok
+N=19 b=20 want=103 original:ok one_bin:MISS15 no_endpoint:ok edge_shift:MISS8 no_gap_test:MISS2 drop_t1:MISS33 duplicate:ok
+N=19 b=21 want=52 original:ok one_bin:MISS9 no_endpoint:ok edge_shift:MISS3 no_gap_test:MISS2 drop_t1:MISS19 duplicate:ok
+N=19 b=22 want=24 original:ok one_bin:MISS4 no_endpoint:ok edge_shift:MISS2 no_gap_test:MISS2 drop_t1:MISS10 duplicate:ok
+N=19 b=23 want=9 original:ok one_bin:MISS2 no_endpoint:ok edge_shift:ok no_gap_test:MISS2 drop_t1:MISS5 duplicate:ok
+N=19 b=24 want=5 original:ok one_bin:ok no_endpoint:ok edge_shift:ok no_gap_test:MISS1 drop_t1:MISS2 duplicate:ok
+N=20 b=20 want=213 original:ok one_bin:MISS23 no_endpoint:ok edge_shift:MISS12 no_gap_test:MISS3 drop_t1:MISS83 duplicate:ok
+N=20 b=21 want=116 original:ok one_bin:MISS14 no_endpoint:ok edge_shift:MISS6 no_gap_test:MISS3 drop_t1:MISS48 duplicate:ok
+N=20 b=22 want=63 original:ok one_bin:MISS6 no_endpoint:ok edge_shift:MISS3 no_gap_test:MISS2 drop_t1:MISS23 duplicate:ok
+N=20 b=23 want=29 original:ok one_bin:MISS3 no_endpoint:ok edge_shift:MISS1 no_gap_test:MISS2 drop_t1:MISS8 duplicate:ok
+N=20 b=24 want=10 original:ok one_bin:MISS2 no_endpoint:ok edge_shift:ok no_gap_test:MISS1 drop_t1:MISS3 duplicate:ok
+N=20 b=25 want=1 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+N=20 b=26 want=1 original:ok one_bin:MISS1 no_endpoint:ok edge_shift:ok no_gap_test:ok drop_t1:ok duplicate:ok
+== N = 325, 845: mutants against the original, b from B-4 to B
+N=325 b=336 original=22 one_bin:miss=3,extra=0 no_endpoint:miss=0,extra=0 edge_shift:miss=0,extra=0 no_gap_test:miss=0,extra=0 drop_t1:miss=3,extra=0 duplicate:miss=0,extra=0
+N=325 b=337 original=8 one_bin:miss=0,extra=0 no_endpoint:miss=0,extra=0 edge_shift:miss=0,extra=0 no_gap_test:miss=0,extra=0 drop_t1:miss=2,extra=0 duplicate:miss=0,extra=0
+N=325 b=338 original=5 one_bin:miss=0,extra=0 no_endpoint:miss=0,extra=0 edge_shift:miss=0,extra=0 no_gap_test:miss=0,extra=0 drop_t1:miss=1,extra=0 duplicate:miss=0,extra=0
+N=325 b=339 original=4 one_bin:miss=0,extra=0 no_endpoint:miss=0,extra=0 edge_shift:miss=0,extra=0 no_gap_test:miss=0,extra=0 drop_t1:miss=1,extra=0 duplicate:miss=0,extra=0
+N=325 b=340 original=2 one_bin:miss=0,extra=0 no_endpoint:miss=0,extra=0 edge_shift:miss=0,extra=0 no_gap_test:miss=0,extra=0 drop_t1:miss=1,extra=0 duplicate:miss=0,extra=0
+N=845 b=862 original=7 one_bin:miss=1,extra=0 no_endpoint:miss=0,extra=0 edge_shift:miss=0,extra=0 no_gap_test:miss=0,extra=0 drop_t1:miss=2,extra=0 duplicate:miss=0,extra=0
+N=845 b=863 original=5 one_bin:miss=0,extra=0 no_endpoint:miss=0,extra=0 edge_shift:miss=0,extra=0 no_gap_test:miss=0,extra=0 drop_t1:miss=1,extra=0 duplicate:miss=0,extra=0
+N=845 b=864 original=3 one_bin:miss=0,extra=0 no_endpoint:miss=0,extra=0 edge_shift:miss=0,extra=0 no_gap_test:miss=0,extra=0 drop_t1:miss=0,extra=0 duplicate:miss=0,extra=0
+N=845 b=865 original=2 one_bin:miss=0,extra=0 no_endpoint:miss=0,extra=0 edge_shift:miss=0,extra=0 no_gap_test:miss=0,extra=0 drop_t1:miss=0,extra=0 duplicate:miss=0,extra=0
+N=845 b=866 original=1 one_bin:miss=0,extra=0 no_endpoint:miss=0,extra=0 edge_shift:miss=0,extra=0 no_gap_test:miss=0,extra=0 drop_t1:miss=0,extra=0 duplicate:miss=0,extra=0
