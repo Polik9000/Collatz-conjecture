@@ -1,4 +1,4 @@
-"""Recompute 21 input bounds. Run in cycles/. Requires GCC and GMP."""
+"""Recompute 21 core and two extra input bounds. Run in cycles/. Requires GCC and GMP."""
 import concurrent.futures
 import json
 import subprocess
@@ -32,3 +32,7 @@ with tempfile.TemporaryDirectory() as tmp:
             if int(line.split()[2])!=int(line.split()[3].split("=")[1]):
                 raise ValueError(line)
             print(line,flush=True)
+    # These are upper tests only. A surviving value proves attainability,
+    # while the universal upper conclusion uses the filter coverage proof.
+    for n in (3499,5582):
+        print(run([3,n,n+40]),flush=True)

@@ -48,8 +48,13 @@ rows=[line for line in (root/'check.txt').read_text().splitlines() if line.start
 starts=[1,4640282259296926456,27444133206411171953,77692117359936589403,
         205632218873398596256,7941964418702608664581,10**30,10**100]
 jobs=[[],[(20,88)],[(13,88)],[(7,88)],[(1,74),(2,75),(3,88)],[(1,120)],[(1,400)]]
-for M in [117,135]:
-    grid=json.loads((root/'tables.json').read_text())[str(M)]
+assert len(rows)>=7
+for M in [117,118,119,135]:
+    grid=json.loads((root/'tables.json').read_text())[str(117 if M in (118,119) else M)]
+    if M in (118,119):
+        grid.append([3,3499,3539])
+    if M==119:
+        grid.append([3,5582,5622])
     for j,line in enumerate(rows[:7]):
         k=starts[j]
         (p,q),(u,v)=ast.literal_eval(line.split('neighbors ')[1].replace(') (','),('))

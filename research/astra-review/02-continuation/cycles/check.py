@@ -59,6 +59,8 @@ def brackets():
 
 
 def load(m):
+    if m in (118,119):
+        return load(117)+[(3,n,n+40) for n in (3499,5582)[:m-117]]
     return [tuple(row) for row in json.loads((HERE/'tables.json').read_text())[str(m)]]
 
 
@@ -100,6 +102,7 @@ def tail():
     # K >= 10^100. Core via EffMeasure100, extension via SW Lemma 12.
     g = lambda m: sum(Q(317,200)**j for j in range(m))
     assert 100*g(117)<36*2**80
+    assert 100*g(118)<57*2**80
     assert g(135)<10**28
     assert 3**200<2**317
 
@@ -107,10 +110,10 @@ def tail():
 if __name__ == '__main__':
     ls = brackets()
     tail()
-    for m in (117,135):
+    for m in (117,118,119,135):
         grid = load(m)
         assert len(set(grid))==len(grid)
-        assert all(2<=r<= (3 if m==117 else 4) and 1<=n<=u for r,n,u in grid)
+        assert all(2<=r<= (3 if m<135 else 4) and 1<=n<=u for r,n,u in grid)
         print('M',m,'assumed points',len(grid))
         assert verify(m,grid,ls,True)
         assert not verify(m+1,grid,ls)

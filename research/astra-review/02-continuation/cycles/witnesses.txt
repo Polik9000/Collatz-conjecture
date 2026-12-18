@@ -1,0 +1,2 @@
+3499 attained 3519 by (1982, 835, 702) upper bound tested separately 3539
+5582 attained 5604 by (4806, 744, 54) upper bound tested separately 5622

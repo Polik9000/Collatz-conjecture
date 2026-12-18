@@ -89,7 +89,7 @@ struct Test {
         }
     }
     void three(){
-        int w=min(22,b+1-n);
+        int w=min(n>=3499 ? 25 : 22,b+1-n);
         if(w<1) throw logic_error("width");
         int size=1<<w;
         vector<Z> u(n+1);

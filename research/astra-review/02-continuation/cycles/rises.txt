@@ -20,3 +20,5 @@
 2 123 128 max_tested=128 played=5
 3 122 135 max_tested=135 played=13312
 3 79 88 max_tested=88 played=11806
+3 3499 3539 max_tested=3516 played=9740269
+3 5582 5622 max_tested=5596 played=27726534

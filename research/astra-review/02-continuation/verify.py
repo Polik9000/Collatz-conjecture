@@ -9,7 +9,7 @@ root=Path(__file__).resolve().parent
 parser=argparse.ArgumentParser()
 parser.add_argument('--full',action='store_true')
 args=parser.parse_args()
-jobs=[('cycles','check','check'),('cycles','cross','cross'),
+jobs=[('cycles','check','check'),('cycles','cross','cross'),('cycles','witnesses','witnesses'),
       ('defects','test','results'),('mergers','test','results'),
       ('visits','test','results'),('windows','test','results'),('windows','deeper','deeper')]
 if args.full:
