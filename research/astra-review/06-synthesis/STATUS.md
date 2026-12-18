@@ -15,3 +15,5 @@
 8. Hotovo — doplněny H3, podmíněná S2 a testy konečných rozkladů H3 a M4. Tento stav slouží jako pevná verze matematických příloh pro budoucí zadání.
 
 9. Hotovo — původních 68 ID se zděděnými verdikty, [mapa](CLAIM-MAP.md), rozšířené zdroje, [výsledky a návod](NEW-RESULTS.md). Zbývají směry, zadání, zpráva a finální kontrola.
+
+10. Hotovo — 30 rozhodnutí a sedm plánů. K dokončení připojit prompty a hlavní zprávu.
