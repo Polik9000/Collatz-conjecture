@@ -1,4 +1,4 @@
-"""Independent finite implications. No external files beyond the two data files.
+"""Independent finite implications. No external files beyond the three data files.
 For the optional comparison provide the Marshall checkout and both PR folders.
 """
 from pathlib import Path
