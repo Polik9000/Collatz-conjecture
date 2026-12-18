@@ -57,7 +57,13 @@ def constants():
     assert Q(".96")+2*(Q("2.89")+7)*z < Q("1.09")
     upper = Q("8.87")/400+z/2+Q("1.09")**2/(4*(3*Q("2.88")+7))
     assert upper < Q(".0445") < Q(".04528")
-    print("D5: exact upper bound", upper, "< 0.0445 < 0.04528")
+    # D6: fixed linear barrier, both signs of a and z.
+    assert 3**100 > 2**158
+    assert Q("1.58")-(7/Q("2.88")-1)*Q(".78") > 0
+    assert Q(".0445")+(3*Q("1.585")+2*Q(".78"))/10000 < Q(".04528")
+    assert Q("1.58")*20000/10000 > 3
+    assert Q(".585")*3 < 2-Q("1.585")/10000
+    print("D5-6: exact upper bound", upper, "and linear barrier pass")
 
 
 def finite_pairs():

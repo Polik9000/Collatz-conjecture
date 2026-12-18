@@ -15,7 +15,7 @@ $$
 
 Stačí uvažovat zprava uzavřený, zleva otevřený interval, u jiných konvencí lze přidat 1. Číslo $\sigma=0.9474555\ldots$ je konkrétní použitelný exponent. Počáteční práh ani absolutní konstanta nejsou efektivní. Věta netvrdí existenci takové dráhy.
 
-**Vztah k literatuře.** [Lyapunov Weaver, rStation 28 v3](https://rstation.ai/problems/collatz/papers/28/v3), §8.1 (P2), uvádí stejný typ úspory s blíže neurčeným kladným rozdílem a pokrývá také konečné cykly jako množiny. Odtud pochází námět přenosu rozdílů přes dvě prvočísla (§7.3) a využití entropie součtu bitů s přenosy (§§7.2, 7.5). Níže **nepředpokládáme** žádný výsledek toho rukopisu. Dokazujeme přímo mez pro vybranou množinu slov s explicitním rozdílem $1/400$. Podmíněné kopírování jednoho bloku dovoluje závislost mezi oběma bloky. Číselnou rezervu získáme vyčíslením ztrát při obnově zbytků. Neprokazujeme všechna tvrzení rukopisu ani prvenství.
+**Vztah k literatuře.** [Lyapunov Weaver, rStation 28 v3](https://rstation.ai/problems/collatz/papers/28), §8.1 (P2), uvádí stejný typ úspory s blíže neurčeným kladným rozdílem a pokrývá také konečné cykly jako množiny. Odtud pochází námět přenosu rozdílů přes dvě prvočísla (§7.3) a využití entropie součtu bitů s přenosy (§§7.2, 7.5). Níže **nepředpokládáme** žádný výsledek toho rukopisu. Dokazujeme přímo mez pro vybranou množinu slov s explicitním rozdílem $1/400$. Podmíněné kopírování jednoho bloku dovoluje závislost mezi oběma bloky. Číselnou rezervu získáme vyčíslením ztrát při obnově zbytků. Neprokazujeme všechna tvrzení rukopisu ani prvenství.
 
 ## D1. Aritmetická separace
 
@@ -125,11 +125,11 @@ $$
 jako náhodnou veličinu podle odhalené historie a obdobně $u_i'$ pro $A'$. Potom $\sum_i\mathbb E(u_i-c)=am$. Z (7) součtem po bitech a z dolní meze na $H(A\mid B)=H(A,B)-H(B)$ vyplývá
 
 $$
-\frac C m\sum_i\mathbb E(u_i-c)^2
+\frac C m\sum_i\mathbb E[(u_i-c)^2]
 \le 2g-Lz-Cb^2+o(1). \tag{10}
 $$
 
-Při výpočtu entropie $\Delta\bmod 2^m$ od nejnižšího bitu podmiňme každý bit navíc na $B$ a obě předchozí paritní historie. Ty určují všechny nižší bity rozdílu i přenos. Pod tímto podmíněním jsou oba nové paritní bity nezávislé. Podle D2 má bit rozdílu, případně jeho doplněk, pravděpodobnost jedničky
+Máme $H(\Delta)\ge H(\Delta\bmod 2^m)$. Při výpočtu entropie $\Delta\bmod 2^m$ od nejnižšího bitu podmiňme každý bit navíc na $B$ a obě předchozí paritní historie. Ty určují všechny nižší bity rozdílu i přenos. Pod tímto podmíněním jsou oba nové paritní bity nezávislé. Podle D2 má bit rozdílu, případně jeho doplněk, pravděpodobnost jedničky
 
 $$
 \frac{1-(1-2u_i)(1-2u_i')}{2}.
@@ -173,7 +173,7 @@ $$
 \end{aligned} \tag{13}
 $$
 
-Poslední krok využívá druhou část (9). Prosté nahrazení $H(Y\mid Y-Y')$ výrazem $H(Y\mid A,A')$ bez této kontroly by obecně neplatilo.
+Zde jsme použili $H(Y\mid Y-Y')\ge H(Y\mid A,A',Y-Y')\ge H(Y\mid A,A')-H(Y-Y'\mid A,A')$. Poslední krok využívá druhou část (9) a řetězové pravidlo pro $(B,Y)$ při daných $A,A'$. Prosté nahrazení $H(Y\mid Y-Y')$ výrazem $H(Y\mid A,A')$ bez této kontroly by obecně neplatilo.
 
 ## D5. Číselný spor a indukce
 
@@ -215,4 +215,46 @@ $$
 
 Zaokrouhlení argumentu nahoru na mocninu čtyř přidá faktor nanejvýš 4. V silné indukci s cílem $G(W)\le K W^\rho$ je koeficient u $K W^\rho$ z druhého členu $O(m^{2-10\lambda\rho})<1/2$ nakonec. Zvolme $K\ge2$ i pro konečný začátek podle počtu celých bodů. Zaokrouhlení obecné šířky dokazuje (D) s $\sigma_*=\rho$. Žádná limita přes různé počáteční hodnoty se nepřenáší na časový průměr jedné výjimky.
 
-**Alternativní verze pro konečné kontroly.** Do D2–D5 po (14) není potřeba prostota obrazů. V poslední indukci je naopak zásadní. Na konečné cestě lze pevný posun pro danou vrstvu počítat jen při dostatečném pokračování s navzájem různými obrazy. Důkaz o všech měřítkách používá nekonečnou neopakující se dráhu.
+V D2–D5 až po (14) není potřeba prostota obrazů. V poslední indukci je naopak zásadní. Při konečném pozorování ji lze nahradit následujícím počítáním dvojic.
+
+## D6. Nepodmíněná konečná verze se společným časem
+
+Pro $j\ge0$ označme $q_j(x)$ počet lichých vstupů před krokem $j$ a $G_j(W)$ největší počet **různých dvojic** $(T^j x,q_j(x))$ z libovolného intervalu šířky $W$ kladných celočíselných vstupů. Nadále bereme interval otevřený vlevo, uzavřený vpravo. Existuje absolutní $\rho'<\sigma$ tak, že pro $W\ge2$ a každý celý čas
+
+$$
+j\ge 20000\lceil\log_2 W\rceil
+\quad\Longrightarrow\quad
+G_j(W)\ll W^{\rho'}. \tag{D'}
+$$
+
+Zde se nic nepředpokládá o úniku ani o různosti stavů. Čas je lineární v počtu bitů šířky, s velkým násobkem. Rukopis 28 v3 (P1) užívá čas $\lceil\log_2 W\rceil^2$ a neurčenou kladnou úsporu v exponentu. Prahová šířka a konstanta v (D') stále nejsou efektivní.
+
+**Změna bariéry.** V (6) nahraďme $10\log_2 m$ výrazem $\varepsilon m$ s $\varepsilon=1/10000$. Prokážeme stejný ostrý závěr D2. Uvádíme všechny změny v argumentu sporem.
+
+* V limitě jsou $a,z\ge-\varepsilon$ a nadále $Lz\le 2g$. V (8) přibude vpravo $L\varepsilon$ z konce $3m$. Odhad rozdílu obrazů v D3 zůstává, neboť $3^r\ge 2^{(2-\lambda\varepsilon)m}>(3/2)^{2m}$.
+* V rozsazích pro $R(A),R(B)$ přibude v obou exponentech $\lambda\varepsilon m$ (sčítáme nejvýše $m$ členů). Pro první přenos v (9) je nyní $n=r_A\ge(c-\varepsilon)m$. Při $uv\ne0$ důkaz D1 používá jen horní mez na $n$, tedy ponechává rozestup $2^{m-o(m)}$. Při $u=0$ a $D\ne0$ máme alespoň $3^{r_A}\ge2^{(1-\lambda\varepsilon)m}$, při $v=0$ alespoň $2^m$. Proto stačí rozestup $2^{(1-\lambda\varepsilon)m-o(m)}$. Ve druhém přenosu je stále $n=r\ge cm$. Pravé strany (9) tak lze vzít $\lambda(a+2\varepsilon)m+o(m)$ a $\lambda(z+\varepsilon)m+o(m)$.
+* (10)–(12) ani cena jednoho bitu se nemění. V (13) přibude ztráta $3\lambda\varepsilon m$, v (14) tedy na pravé straně $(3\lambda+2L)\varepsilon$. Oba lineární koeficienty u $a,z$ v (14) jsou kladné (pro druhý stačí $\lambda>1.58$, $L<0.78$, $C>2.88$). Protože $|z|<0.0065$, po rozvinutí čtverce omezíme lineární a smíšený člen v $a$ shora $1.09|a|$ stejně jako v D5. Stejné doplnění na čtverec dává horní mez
+  $$0.0445+(3\cdot1.585+2\cdot0.78)/10000<0.04528.$$
+  Spor přetrvává i se zápornými odchylkami. To dokazuje D2 s novou bariérou a s vhodným pevným exponentem $0.9<\rho'<\sigma$ pro všechna dost velká $m$.
+
+**Rekurze s konečným časem.** Pro $W=2^{2m}$ nechť $j\ge 20000(2m)$. Skupina bez porušení dá nejvýše $W^{\rho'}$ dvojic. Při porušení v $i\le3m$ s pevným $q_i$ lze obrazy uložit do intervalu šířky $3W2^{-\lambda\varepsilon m}$ pro velká $m$, protože $3\log_2(3/2)<2-\lambda\varepsilon$. Zaokrouhleme šířku nahoru na mocninu čtyř $W'$, takže $\log_2 W'\le 2m-\lambda\varepsilon m+4$. Platí
+
+$$
+j-i\ge 20000\log_2 W'
+$$
+
+pro všechna dost velká $m$, neboť $20000\lambda\varepsilon=2\lambda>3$. Dvojice od mezistavu po $j-i$ krocích určí výslednou dvojici přičtením pevného $q_i$. Případná sloučení počet pouze sníží. Silná indukce současně pro všechny přípustné časy proto dává horní mez
+
+$$
+W^{\rho'}+O(m^2)K(W')^{\rho'}\le K W^{\rho'}
+$$
+
+po zvětšení $K$ pro začátek, jako v D5. Pro obecné $W$ se může čas při zaokrouhlení změnit. Místo prodloužení času rozdělme interval na nejvýše čtyři intervaly o šířce nejvýše nejbližší **nižší** mocniny čtyř. U šířek pod 4 stačí přímý počet. Tím je (D') dokázáno.
+
+**Pozorování na prefixu.** Jsou-li různé pouze vstupy $x_0,\ldots,x_{N-1}$, pro $j=20000\lceil\log_2 W\rceil$ dostaneme na šířce $W\ge2$
+
+$$
+\#\{t<N:x_t\in I\}\ll W^{\rho'}+j.
+$$
+
+Stačí odebrat posledních nejvýše $j$ vstupů. Zbylé časy mají různé $j$-té obrazy ještě v seznamu. Pro skutečnou nekonečnou neopakující se dráhu není třeba nic odebírat. Na jediném cyklu je posun rovněž prostý. Napříč těmito verzemi lze $\sigma_*$ a $\rho'$ sjednotit jejich maximem.

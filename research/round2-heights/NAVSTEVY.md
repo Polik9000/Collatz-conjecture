@@ -94,6 +94,8 @@ slov, i s volbou masky. Jediné slovo určí vstup modulo $2^J$, tedy nejvýše 
 
 **Krok 3. Pokrytí časů.** Vyberme první zásah $\mathcal I_N$ před $N$, potom vždy první zásah nejméně $J-l$ kroků po předchozím vybraném. Je jich nejvýše $1+N/(J-l)$. Nevybraný zásah je nejvýše $J-l-1$ kroků za vybraným, takže i všech $l$ dalších pozic leží v jeho okně délky $J$. Tato okna tedy pokryjí $\mathcal C_N$. Překryvy mohou horní mez jen zvětšit. Výjimečná okna stojí dohromady $o(N)$, ostatní nejvýše $uJ(1+N/(J-l))$. Po dělení $N$ a limitě necháme $u$ klesnout k uvedenému prahu. Tím je (28) dokázáno. I poslední useknuté okno má započítány jen časy před $N$, v důkazu jsme ho shora odhadli pomocí celé délky.
 
+**Konečný dosah.** Dokonce stačí libovolná rodina s různými prvními $N$ vstupy v každém řádku, při $N\to\infty$. Na konci prvního kroku vynechme posledních $J$ začátků, aby i $J$-té obrazy ležely mezi prvními $N$ stavy. Použijme konečný důsledek (D') z D6 na intervaly šířky $O(N^\xi)$. Celkový přídavek je $O(J+(J+1)N^\tau\log N)=o(N/J)$, protože $\tau<1$. Krok 2 potřebuje pouze různé vstupy, přes okraj se maska může doplnit z libovolného skutečného pokračování. Pro cílovou nerovnost na jedné dráze zůstávají $n,S,r$ pevné.
+
 **Konkrétní čísla.** Bereme $A=1.06001$, $\tau=0.0001$, $\xi=1.0552$, $\theta=0.1$. Pak $\tau+0.9475\xi=0.999902<1$. Použijeme $\beta<0.95$, $L_2<0.78$, $1/\lambda<0.631$, $B_2>0.66$ z $c<0.631$ umocněním. Pravá strana (28) je nejvýše
 
 $$
