@@ -13,3 +13,5 @@
 7. Hotovo — R4, M4, [kontroly](checks.py) a [protokol](checks.txt). Oba krátké výpočty reprodukují uložené výstupy. Následuje mapa a rozhodování.
 
 8. Hotovo — doplněny H3, podmíněná S2 a testy konečných rozkladů H3 a M4. Tento stav slouží jako pevná verze matematických příloh pro budoucí zadání.
+
+9. Hotovo — původních 68 ID se zděděnými verdikty, [mapa](CLAIM-MAP.md), rozšířené zdroje, [výsledky a návod](NEW-RESULTS.md). Zbývají směry, zadání, zpráva a finální kontrola.
