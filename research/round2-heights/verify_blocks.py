@@ -1,7 +1,8 @@
 """Exact finite checks for D1-D5. No finite test of the Subspace threshold."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from fractions import Fraction as Q
 from itertools import product
+from math import lcm, prod
 
 if not __debug__:
     raise RuntimeError("Run without -O")
@@ -135,7 +136,87 @@ def triangular():
     print("D2: triangular contexts", len(forced))
 
 
+def dependent_pairs():
+    """Exact (12)-(13) before the asymptotic error estimates in (9)."""
+    tested = dependent = failed_shortcuts = 0
+    for m in range(2, 5):
+        M = 2**m
+        for offset, select in product((0, 7, 10**32+7), (False, True)):
+            groups = defaultdict(lambda: defaultdict(list))
+            for x in range(offset+1, offset+M*M+1):
+                a, v = word(x, m)
+                b, y = word(v, m)
+                if select and (y % 3 == x % 3 or x % 7 == 1):
+                    continue
+                groups[sum(a), sum(b)][b].append((a, y % M))
+            for (r, s), by_b in groups.items():
+                # P(A,B) uniform, A'|B a fresh copy. A common denominator
+                # makes all entropies comparable by integer products.
+                multiple = lcm(*(len(g) for g in by_b.values()))
+                data = []
+                for b, group in by_b.items():
+                    for (a, y), (ap, yp) in product(group, repeat=2):
+                        record = dict(A=a, P=ap, B=b, Y=y, Z=yp, D=(y-yp) % M,
+                                      R=numerator(a)-numerator(ap))
+                        data.append((record, multiple//len(group)))
+                size = sum(w for _, w in data)
+
+                def exp_h(fields):
+                    # Return 2^(size * H(fields)), exactly.
+                    counts = Counter()
+                    for row, w in data:
+                        counts[tuple(row[k] for k in fields)] += w
+                    return Q(size**size, prod(n**n for n in counts.values()))
+
+                def cond(fields, known):
+                    return exp_h(fields+known)/exp_h(known)
+
+                assert exp_h("Y") == exp_h("Z")
+                dependent += exp_h("AB") < exp_h("A")*exp_h("B")
+                assert cond("B", "AP") >= exp_h("AB")**2/(exp_h("B")*exp_h("A")**2)
+                assert cond("D", "AP") <= 2**size
+                shortcut_fails = cond("Y", "D") < cond("Y", "AP")
+                failed_shortcuts += shortcut_fails
+                if (m, offset, select, r, s) == (3, 0, False, 1, 1):
+                    assert size == 27 and shortcut_fails
+                    assert cond("Y", "AP")/cond("Y", "D") == Q(136048896, 9765625)
+                assert exp_h("Y")**2 >= exp_h("YZ") == exp_h("DY")
+                assert exp_h("DY") >= (exp_h("R")*cond("B", "AP")
+                                      / (cond("R", "D")*cond("B", "YAP")*2**size))
+                tested += 1
+    assert dependent and failed_shortcuts
+    print("D4: laws, dependent laws, invalid shortcuts", tested, dependent, failed_shortcuts)
+
+
+def joint_labels():
+    # Finite check of the decomposition at a common time, including
+    # collisions of integer endpoints with different odd-count labels.
+    tests = collisions = 0
+    for width, offset in product((4, 16, 64, 256), (0, 57, 10**20+37)):
+        domain = range(offset+1, offset+width+1)
+        for t in (3, 8, 15):
+            outcomes = {(y, sum(bits)) for x in domain for bits, y in (word(x, t),)}
+            collisions += len({y for y, _ in outcomes}) < len(outcomes)
+            for i in range(t+1):
+                parts = defaultdict(set)
+                for x in domain:
+                    bits, mid = word(x, i)
+                    parts[sum(bits)].add(mid)
+                represented = set()
+                for q, mids in parts.items():
+                    assert (max(mids)-min(mids))*2**i <= 3**q*width+3**i-2**i
+                    for y in mids:
+                        bits, end = word(y, t-i)
+                        represented.add((end, q+sum(bits)))
+                assert outcomes == represented
+                tests += 1
+    assert collisions
+    print("D6: time cuts, cases requiring odd-count labels", tests, collisions)
+
+
 if __name__ == "__main__":
     constants()
     triangular()
     finite_pairs()
+    dependent_pairs()
+    joint_labels()

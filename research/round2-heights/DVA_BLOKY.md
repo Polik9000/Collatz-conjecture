@@ -175,6 +175,14 @@ $$
 
 Zde jsme použili $H(Y\mid Y-Y')\ge H(Y\mid A,A',Y-Y')\ge H(Y\mid A,A')-H(Y-Y'\mid A,A')$. Poslední krok využívá druhou část (9) a řetězové pravidlo pro $(B,Y)$ při daných $A,A'$. Prosté nahrazení $H(Y\mid Y-Y')$ výrazem $H(Y\mid A,A')$ bez této kontroly by obecně neplatilo.
 
+**Záporná kontrola.** Vezměme $m=3$ a všech devět vstupů v $(0,64]$ s $r_A=r_B=1$, bez filtru (6). Každý ze tří tvarů $B$ má tři možnosti $A$. Podmíněné kopírování dává 27 stejně pravděpodobných trojic. Zde skutečně
+
+$$
+2^{27[H(Y\mid A,A')-H(Y\mid Y-Y')]}=136048896/9765625>1.
+$$
+
+Pro ruční kontrolu jsou počty ve vláknech $Y-Y'$ rovny $2,2,4,4,15$ a ve vláknech $(Y,Y-Y')$ jsou dvě jedničky, šest dvojek, dvě čtyřky a pětka. Podmíněně na každém $(A,A')$ má $Y$ tři různé stejně pravděpodobné hodnoty. I tato velmi malá úplná skupina tedy vyžaduje kontrolu možné ztráty v (13).
+
 ## D5. Číselný spor a indukce
 
 Z (8), (11)–(13) po dělení a přechodu k limitám dostaneme
