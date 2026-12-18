@@ -1,6 +1,7 @@
 # Kam pokračovat ve výzkumu Collatzovy domněnky
 
-**Výzkumný report • 18. prosince 2026**  
+**Výzkumný report • 18. prosince 2026**
+
 Výchozí [`main`, `3a95b0bc17deb45e6588c5090c756ea249f16805`](https://github.com/Polik9000/Collatz-conjecture/commit/3a95b0bc17deb45e6588c5090c756ea249f16805) • větev `astra/research-continuation`
 
 **Verdikt.** Pokračování má smysl ve třech konkrétních otázkách. Nejlépe ověřitelný výstup je kratší argument pro vyloučení malých počtů lokálních minim v cyklu. Největší matematický dosah může mít omezení opakujících se paritních vzorů. Třetí směr zpřesňuje podmínky, za nichž se mohou setkat dvě různé dráhy. Ani jeden dnes nedává důkaz či protipříklad k celé domněnce.
@@ -64,7 +65,7 @@ Pro $D\ge234$ vychází $r-i\ge D+31$. Příklady s $D=1,2$ dosahují první mez
 | Kde jsou data | Skutečně provedený test | Co mohlo vyvrátit tvrzení |
 |---|---|---|
 | [C, přepočet](cycles/rises.txt), [filtry](cycles/FILTERS.md) | 32 úplných malých maxim, 21 základních bodů, další dvě horní meze. Pro 3499 a 5582 bylo simulováno 9 740 269 a 27 726 534 kandidátů včetně případných opakování. | Skutečný start porušující mez, chybějící přenos při odečtu, neúplné pokrytí koncových případů. [Samostatné dolní příklady](cycles/witnesses.txt) dávají intervaly 3519–3539 a 5604–5622. |
-| [C, první metoda](cycles/check.txt), [druhá metoda](cycles/cross.txt) | Dvě různá rozvinutí logaritmů, obálka výšek oproti dynamickému programu nad součty a všemi rozklady. | Špatné znaménko logaritmické formy, mezera v intervalech nebo příliš vysoký součet. Stejná sada 23 bodů nestačila těmito testy na 120. |
+| [C, první metoda](cycles/check.txt), [druhá metoda](cycles/cross.txt) | Dvě různá rozvinutí logaritmů, obálka výšek oproti dynamickému programu nad součty a všemi rozklady. | Špatné znaménko logaritmické formy, mezera v intervalech nebo příliš vysoký součet. Stejná sada 23 bodů nestačila těmito testy na 120. [Negativní kontroly](cycles/negatives.txt) selhaly podle očekávání i po odebrání nejvyššího tříběhového bodu nebo oslabení dolní meze. |
 | [D](defects/results.txt) | 8 232 identit, z toho 130 s nulovým výsledkem, a enumerace maxim pro 1–4 běhy. | Nulový výsledek ukazuje nutnost kontroly pevného bodu. $B_4(20)=32$ vyvrací univerzální přídavek 10. |
 | [M](mergers/results.txt) | 446 545 nespojených prefixů, 76 391 kontrol se dvěma či méně změnami, 150 případů blízko hranice. | V 1 619 případech neplatil naivní konečný odhad bez ztráty v exponentu. Dráhy z 1 a 5 ukazují nutnost vyloučit splynutí. |
 | [V](visits/results.txt) | Všechny paritní kódy do délky 16 a 35 076 rozdělení konečných prefixů bez opakování. | Opakující se cyklus 1, 2 vyvrací rozšíření na obecné počty návštěv v čase. |

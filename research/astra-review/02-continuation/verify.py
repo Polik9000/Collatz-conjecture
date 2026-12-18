@@ -10,6 +10,7 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--full',action='store_true')
 args=parser.parse_args()
 jobs=[('cycles','check','check'),('cycles','cross','cross'),('cycles','witnesses','witnesses'),
+      ('cycles','negatives','negatives'),
       ('defects','test','results'),('mergers','test','results'),
       ('visits','test','results'),('windows','test','results'),('windows','deeper','deeper')]
 if args.full:
