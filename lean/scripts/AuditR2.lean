@@ -1,0 +1,12 @@
+import MCyclesR2
+
+#print axioms MCycles.R2.no_117_cycle_of_rises
+#print axioms MCycles.R2.arc_sum_le
+#print axioms MCycles.R2.S_sound
+#print axioms MCycles.R2.farey_lower
+#print axioms MCycles.R2.sum_inv_le_costBound
+#print axioms MCycles.R2.no_cycle_of_cuts
+#print axioms MCycles.R2.cuts117_ok
+#print axioms MCycles.R2.ceil117
+#print axioms MCycles.R2.neg_each_row
+#check @MCycles.R2.no_117_cycle_of_rises
