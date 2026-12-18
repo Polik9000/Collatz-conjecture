@@ -96,3 +96,17 @@ Každý prefix před řezem je nenulový násobek $2^{t_i}$, protože rozdíl se
 ### Původnost a kontrola
 
 Jádro argumentu vychází z archivní 5.8 a B–C. Blízké [rStation 276 v2](https://rstation.ai/problems/collatz/papers/276) používá vyvážené změny uvnitř intervalů stejných binárních hodin. Zde se délky binárních úseků mohou rozcházet. [rStation 15 v2](https://rstation.ai/problems/collatz/papers/15/v2) již používá rušení s chráněným počátkem. Nepřisuzuji prioritu obecné metodě. Přínosem v projektu je (1) pro nenulové prefixy, odstranění mezipoloh z hypotézy B a důsledek (3). Pro další kontrolu je vhodné formalizovat konečnou indukci při přijaté větě o podprostorech a zvlášť porovnat přesný koeficient s pracemi o růstu cyklového maxima.
+
+## E4. Protipříklad k odstranění výškové podmínky ve verzi bez trojek
+
+**VERIFIED.** Pro každé $j\ge3$ vezměme $y=1$ a $z=1+10\cdot9^m$. Zvolme $m$ mezi $2^{2j-4}$ a $2^{2j-3}-1$ tak, aby
+
+$$15\cdot9^m\equiv-1\pmod{2^{2j-1}}.$$
+
+Prvek $-1/15$ je jednotka rovná 1 modulo 8. Mocniny 9 tvoří právě tuto podgrupu jednotek, protože $v_2(9^{2^s}-1)=s+3$ indukcí čtvercováním. Zadaný interval má délku řádu prvku 9 a obsahuje právě jedno řešení.
+
+První exponent druhé dráhy je 1 a $Z_1=2+15\cdot9^m\equiv1\bmod2^{2j-1}$. Jestliže $v\equiv1\bmod2^t$, $t\ge3$, pak $a(v)=2$ a $U(v)-1=3(v-1)/4$. Zbývajících $j-1$ exponentů je tedy 2 a všechny stavy druhé dráhy zůstávají přísně nad 1. První dráha stojí v 1, má $A_j=2j$ a k jediné změně dojde v čase 0. Avšak
+
+$$\log_2(|z-y|/3^{v_3(z-y)})=\log_2 10.$$
+
+Podmínka na velikost druhého zdroje ve **zesílené** verzi (2) má tedy skutečný obsah. Tento příklad neporušuje B–M ani slabší verzi (2) pro celou mezeru. Používá stále tutéž první dráhu, která není unikající. Pro hypotetickou unikající první dráhu zde takový protipříklad netvrdím. [Kontrola](counterexample.py) používá modulární zvedání do $j=128$ a přímé dráhy do $j=9$. Tento argument využívá tutéž elementární grupu jako C4, tentokrát pro problém z B–M.

@@ -1,0 +1,8 @@
+3 6 23 6
+4 26 86 8
+5 122 391 10
+6 378 1202 12
+7 1402 4448 14
+8 4474 14186 16
+9 24954 79106 18
+first change only, reduced gap 10, congruences through j=128
