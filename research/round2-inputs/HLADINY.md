@@ -104,3 +104,22 @@ $$
 podle (8), neboť $d/t\to1/10000$. To dokazuje (12). Násobení a umocňování omezených konvergentních posloupností je zde oprávněné. Na obecnou posloupnost se správnou střední hodnotou se argument nevztahuje.
 
 **Rozsah.** Důkaz používá masku přesně v časovém součtu (14) a v disjunktnosti (16). Při periodickém cíli s krátkou periodou nelze tento postup přímo přenést na $h_t$. V (18) a (19) zůstává cíl pevný. Prohlásit (12) za stejnoměrnou v cíli by vyžadovalo nový odhad na dobu, po které zmizí malé zdroje.
+
+## 4. Kontrola periodického kořene
+
+**Důsledek pro každý pevný kladný lichý cíl.** S návratovým faktorem z [§3 normalizace](NORMALIZACE.md) platí
+$$
+ h_t(y)\longrightarrow G_y\delta D_y,\qquad
+ h_t^*(y)\longrightarrow\delta D_y,
+$$
+kde hvězda započítává jen první zásahy. U periodického $y$ nechť $r$ je nejmenší perioda v čase $U$ a $\beta=W_r(y)<1$. Následující argument má konstanty a prahy závislé na $y$.
+
+Nejdříve v (14) až (18) testujeme **první** zásah v každém výskytu časového indexu. V (15) se testuje první zásah z $v$ ve zbývajícím čase, což původní první zásah nutně splňuje. Při rozbalení do $q'$ mají všechny stavy až do $v$ souřadnici $s>R/2>s(y)$ pro velká $R$. Proto se u $q'$ skutečně počítá první zásah. V (16) přeneseme test prvního zásahu s vahou $1/q$. Na obou dobrých prefixech je $s\ge S/3>s(y)$, takže nejde o pouhý test pozdější návštěvy. Cena výjimek je již v chybě posunu. Aditivita a únik konečných zdrojů z časového okna nyní platí díky jednoznačnosti prvního času. Máme tedy $\sup_t h_t^*(y)<\infty$ a (18) pro první zásahy.
+
+Identita
+$$
+ h_t(y)=\sum_{0\le j\le t/r}\beta^j h_{t-rj}^*(y)
+$$
+platí i po omezení na libovolnou společnou množinu zdrojů. Dává omezenost a analogii (18) pro úplné $h_t(y)$ s řezem $s(q)\le t/128$. Pro $t-rj\ge t/2$ použijeme odhad pro první zásahy a sečteme geometrické váhy, pro $t-rj<t/2$ použijeme geometrický ocas a omezenost.
+
+Nakonec zopakujeme (19) pro úplné hladiny s $d=\lfloor t/20000\rfloor$ a spodní hranicí střední oblasti $t/256$. Platí $3^{3d}<\exp(\lambda t/256)$ a $t/256+18d\ln2/\lambda<(t-2d)/128$. Průměr úplných hladin má podle (8) a součtu přes návraty limitu $G_y\delta D_y$. To dává první tvrzení, druhé plyne odečtením $\beta h_{t-r}(y)$. Zvláště u 1 má plná hladina čtyřnásobnou limitu proti prvnímu zásahu. Hodnotu $D_1$ tento výpočet neurčuje.
