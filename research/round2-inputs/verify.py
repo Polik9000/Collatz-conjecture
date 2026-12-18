@@ -3,7 +3,7 @@
 from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import product
-from math import comb
+from math import comb, lcm
 from sys import flags
 
 if flags.optimize:
@@ -94,17 +94,19 @@ def forward_levels(depth):
 def pullback(row):
     """Inverze, přesná nekonečná řada přes rodiče a → a + 2."""
     n = len(row)
+    den = lcm(*(v.denominator for v in row))
+    nums = [v.numerator*(den//v.denominator) for v in row]
     result = [F(0)]*(3*n)
     for residue in range(1, 3*n):
         if residue % 3 == 0:
             continue
         a = 1 if residue % 3 == 2 else 2
         y = (2**a * residue - 1)//3
-        acc = F(0)
+        acc = 0
         for _ in range(n):
-            acc = 4*acc + row[y % n]
+            acc = 4*acc + nums[y % n]
             y = (4*y + 1) % n
-        result[residue] = 3 * F(4, 2**a*(4**n-1)) * acc
+        result[residue] = F(12*acc, den * 2**a * (4**n-1))
     return result
 
 
@@ -372,11 +374,65 @@ def test_joint_transport():
                 osc = sum(abs(p-raw[x % step]/3**(n-k)) for x, p in enumerate(v))
                 avg = sum(abs(3**n*p-3**k*raw[x % step]) for x, p in enumerate(v))/3**n
                 assert osc == avg <= 2*F(ways(n, s), 2**s)
-    # Dvě nezávislé rovnoměrné marginály s deterministickou vazbou.
+    # Obě marginální rozdělení jsou rovnoměrná, vazba je deterministická.
     # Hrubě jsou součty i polohy správné, společná dolní mez chybí.
     joint = [[F(int(i == j), 3) for j in range(3)] for i in range(3)]
     assert list(map(sum, joint)) == list(map(sum, zip(*joint))) == [F(1, 3)]*3
     assert min(map(min, joint)) == 0
+
+
+def test_lags(levels):
+    # Stejná výšková i časová maska pro oba činitele v (36).
+    # Dva nezávislé výpočty jen na konečné množině lichých zdrojů.
+    def admit(y, K, k, successors):
+        assert len(successors) >= k >= K
+        return y < 3**K and y not in successors[:k]
+
+    horizon = 2*DEPTH
+    rows = []
+    heads = [Counter() for _ in range(horizon+1)]
+    for q in range(1, 258, 2):
+        states, exps = path(q, horizon)
+        A = 0
+        weights = []
+        for t, y in enumerate(states):
+            weights.append(F(3**t, y*2**A))
+            heads[t][y] += weights[-1]
+            if t < horizon:
+                A += exps[t]
+        rows.append((states, weights))
+    comparisons = 0
+    witnesses = 0
+    for K in range(1, DEPTH+1):
+        for lag in range(horizon-K+1):
+            k = K+lag
+            mask = {y for y in heads[K] if admit(y, K, k, path(y, k)[0][1:])}
+            assert 1 not in mask
+            by_head = sum(heads[K][y]*heads[k][y] for y in mask)
+            by_pairs = F(0)
+            for x, w in rows:
+                if x[K] not in mask:
+                    continue
+                for y, v in rows:
+                    if x[K] == y[k]:
+                        i = next(i for i in range(K+1) if x[i] == y[i+lag])
+                        assert x[i:K+1] == y[i+lag:k+1]
+                        by_pairs += w[K]*v[k]
+            assert by_head == by_pairs
+            if k <= DEPTH:
+                full = sum(density(levels, y, K)*density(levels, y, k)
+                           for y in range(1, 3**K, 2) if y not in path(y, k)[0][1:])
+                assert by_head <= full
+            if lag > K and by_head:
+                witnesses += 1
+            comparisons += 1
+    assert witnesses
+    # Syntetický cyklus délky 3 projde kratší maskou do 2, delší už ne.
+    cycle = (7, 11, 5)
+    assert admit(5, 2, 2, cycle) and not admit(5, 2, 3, cycle)
+    assert not admit(5, 1, 2, cycle)  # zůstává řez 3**K
+    print(f"Společná maska: {comparisons} dvojic hloubek, {witnesses} "
+          "nenulových případů při s > K")
 
 
 def test_moments():
@@ -385,9 +441,11 @@ def test_moments():
     trace = []
     for j in range(9):
         length = 2**(2**j)
+        pair = (1, 1) if j % 2 == 0 else (0, 2)
+        assert abs(s + pair[0] - (n+1)) <= 1
         n += length
-        s += length
-        square += length*(1+j % 2)
+        s += (length//2)*sum(pair)
+        square += (length//2)*sum(x*x for x in pair)
         assert s == n
         trace.append(F(square, n))
     assert trace[-1] < F(101, 100) and trace[-2] > F(199, 100)
@@ -433,5 +491,6 @@ if __name__ == "__main__":
     test_common_suffix(rho)
     test_maximal(rho)
     test_joint_transport()
+    test_lags(rho)
     test_moments()
     print("Všechny konečné kontroly prošly.")
