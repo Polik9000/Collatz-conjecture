@@ -53,11 +53,11 @@ Jde přesně o 21 řádků `grids.json["117"]` z X. Všechny leží se stejnými
 
 Značení: cyklus `x`, perioda `p > 0`, `T^[p] x = x`, `x ∉ {1, 2}`, `m = numLocalMin x p`, `K = oddCount T x p` (počet lichých vstupů za periodu), `δ = log₂ 3`, `Λ = p ln 2 − K ln 3`. Předpokládejme sporem `m ≤ M = 117`.
 
-**Krok 0 (prahová hodnota).** Z `hX` má každý prvek cyklu hodnotu větší než 2⁷¹. Jinak by dosáhl 1, a tedy i x, spor s `x ∉ {1,2}`. V Leanu `cycle_gt_of_hX` (Marshallova `cycle_gt_of_verified`, znovu dokázaná, aby nebyl potřeba těžký modul `MCycle101`).
+**Krok 0 (prahová hodnota).** Z `hX` má každý prvek cyklu hodnotu větší než 2⁷¹. Jinak by některý prvek dosáhl 1, takže by 1 ležela na cyklu, cyklus by byl {1, 2} a to je spor s `x ∉ {1, 2}`. V Leanu `cycle_gt_of_hX` (Marshallova `cycle_gt_of_verified`, znovu dokázaná, aby nebyl potřeba těžký modul `MCycle101`).
 
 **Krok 1 (rotace a minima).** Netriviální cyklus má aspoň jedno minimum (`numLocalMin_pos`). Otočením do minima `y` se nezmění `m` ani `K` (`numLocalMin_rotate`, `oddCount_rotate`). Minima jsou `n_r = nextMin^[r] y`, jsou lichá, větší než 2⁷¹ a mají periodu `m` (`nextMin_periodic`). Dále `K = Σ_{r<m} k_r` s `k_r = orun(n_r)` (`oddCount_eq_sum_orun`). Vše je Marshallovo.
 
-**Krok 2 (horní mez Λ).** `3Λ ≤ Σ_r T(n_r)` (Hercherova věta 16, `theorem16_of_isMin`) a `T(n) < 3/n` podél vzestupu (`riseSum_lt`). Proto `0 < Λ < Σ_{r<m} 1/n_r`. Kladnost plyne z `δ < p/K` (`logb_lt_ratio`). Předpoklad nesoudělnosti se nikde nepoužije.
+**Krok 2 (horní mez Λ).** `3Λ ≤ Σ_r R(n_r)`, kde `R(n) = Σ_{t<k} 1/T^t(n)` je Hercherův součet podél vzestupu (`riseSum`, věta 16, `theorem16_of_isMin`), a `R(n) < 3/n` (`riseSum_lt`). Proto `0 < Λ < Σ_{r<m} 1/n_r`. Kladnost plyne z `δ < p/K` (`logb_lt_ratio`). Předpoklad nesoudělnosti se nikde nepoužije.
 
 **Krok 3 (strop K < 10²⁶).** Marshallovo `K_lt_of_ceilOK` dává `K < Kf` pro cyklus s přesně `m` minimy z `EffMeasure` a racionální kontroly `ceilOK m Kf`. `EffMeasure` plyne z `Gelfond.effMeasure100` (M, `Gelfond100.lean`) a `effMeasure_of_100` (Marshall, `MidRange`). Kontrola `ceilOK m (10^26)` platí pro **každé** `1 ≤ m ≤ 117` (`ceil117`, jádro). Uvnitř se používá Marshallovo lemma 7, `Λ < 2m·2^{−K/G_m}`, s Fareyho úseky až za 10³⁶. Tento krok nahrazuje poslední interval E i oddělení K1 v 10³⁰. Pro `10²⁵` kontrola u m = 114…117 selže (`neg_ceil_1e25`).
 
