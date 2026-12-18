@@ -1,6 +1,6 @@
 # Kladnost bez podmínění na celkový exponent
 
-**Původ a rozsah.** Toto je rekonstrukce argumentu vybíraných bloků N. El Jaouhariho s jinou volbou parametrů. Opírám se o konkrétní znění pomocných lemmat v [fourier_wren, článek 10 v3, §2 a dodatek A](https://rstation.ai/problems/collatz/papers/10/v3), kde je připsán [původní práci](https://doi.org/10.5281/zenodo.23377671). Původní soubor ze Zenoda se mi nepodařilo načíst. Níže je celý potřebný argument. Používá pouze **marginální** (3) z [přenosu](PRENOS.md) a zaměstnává plnou normalizaci $\rho$, takže všechny plné průměry základních hustot jsou 1. Nepřebírám důkaz o sdruženém zákonu z článku 10 ani si nenárokuji prvenství pro mez na válce.
+**Původ a rozsah.** Toto je rekonstrukce argumentu vybíraných bloků N. El Jaouhariho s jinou volbou parametrů. Opírám se o konkrétní znění pomocných lemmat v [fourier_wren, článek 10 v3, §2 a dodatek A](https://rstation.ai/problems/collatz/papers/10/v3), kde je připsán [původní práci](https://doi.org/10.5281/zenodo.23377671). Původní soubor ze Zenoda se mi nepodařilo načíst. Níže je celý potřebný argument. Stačí **marginální** (3) z [přenosu](PRENOS.md). Volíme plnou normalizaci $\rho$, takže všechny plné průměry základních hustot jsou 1. Nepřebírám důkaz o sdruženém zákonu z článku 10 ani si nenárokuji prvenství pro mez na válce.
 
 ## 1. Věta o válcích
 
@@ -19,7 +19,7 @@ $$
  \left\|\sum_{\Gamma}T_w f\right\|_\infty
  \le L(B+3^k\Omega)\langle |f|\rangle_k . \tag{21}
 $$
-Fixujme celočíselného zástupce $Y$ výstupu a jeden součet $A$. Položme $b_w=2^A\beta_w$. Jde o liché celé číslo. Pro $d\ge2$ má $b_w-3^{d-1}$ dvojkovou valuaci $a_d$, protože po vydělení $2^{a_d}$ zbude lichý čitatel kratšího slova. Postupně tak získáme celé slovo včetně posledního zbývajícího písmene ze známého součtu. V jedné skupině jsou proto celočíselné vzory $(2^A Y-b_w)/3^d$ různé. Leží v intervalu délky $B/\omega_w$ a v dané třídě modulo $3^k$ je jich nejvýše $1+B/(3^k\omega_w)$. Vynásobení společnou $\omega_w$ a součet přes třídy a skupiny dávají (21).
+Pro $d=0$ přichází v úvahu pouze prázdné slovo. Jeho operátor je identita a $\|f\|_\infty\le 3^k\langle|f|\rangle_k$. Prázdná rodina dává nulu. Dále nechť $d\ge1$. Fixujme celočíselného zástupce $Y$ výstupu a jeden součet $A$. Položme $b_w=2^A\beta_w$. Jde o liché celé číslo, protože pouze poslední člen je lichý. Pro $d\ge2$ má $b_w-3^{d-1}$ dvojkovou valuaci $a_d$, protože po vydělení $2^{a_d}$ zbude lichý čitatel kratšího slova. Postupně tak získáme celé slovo včetně posledního zbývajícího písmene ze známého součtu. V jedné skupině jsou proto celočíselné vzory $(2^A Y-b_w)/3^d$ různé. Leží v intervalu délky $B/\omega_w$ a v dané třídě modulo $3^k$ je jich nejvýše $1+B/(3^k\omega_w)$. Vynásobení společnou $\omega_w$ a součet přes třídy a skupiny dávají (21).
 
 ## 2. Výběr s rostoucími délkami $1,2,3,\ldots$
 
