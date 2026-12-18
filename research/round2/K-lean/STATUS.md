@@ -2,6 +2,15 @@
 
 Průběžně aktualizováno. Poslední zápis je nahoře.
 
+## 2026-12-18 20:20 UTC
+
+| Co | Stav |
+|---|---|
+| CI 50284511895, etapa 3 (17:04–19:56) | **prošla** (`lake exit code 124`). 34 823 s CPU, špička RSS 5,1 GB. Postaveny všechny certifikáty J731, J767, J845, J1185, J1244, J1371 (`C*`: 24, 24, 32, 48, 56, 50) a 140 z 380 modulů `J2141.C*`. Cache `r2k-clean-117-50284511895-1-s3` uložena |
+| CI 50284511895, etapa 4 | **selhala mimo Lean**: runner se nepřipojil ke github.com (`Failed to connect to github.com port 443` při stahování Mathlibu). Ve stejnou dobu vracel GitHub 503 i mně. Zbylé etapy a audit byly přeskočeny |
+| CI [50378986642](https://github.com/Polik9000/Collatz-conjecture/actions/runs/50378986642) | nové spuštění se **stejným** prefixem `r2k-clean-117` z posledního commitu `f6c3069` (navazuje na cache etapy 3, staví i nové moduly R2 pro 118–122). Etapa 1 od 20:11, obnova cache a Mathlib v pořádku |
+| zbývá | 240 × `J2141.C*`, `All`, `Grid3_114`, `NoRhin117`, ~2–3 etapy |
+
 ## 2026-12-18 17:20 UTC
 
 | Co | Stav |
