@@ -27,3 +27,18 @@ name = "MCycles"
 # Phase 5.43 Part B: m <= 114 (separate target so that the m <= 113 build stays independent).
 [[lean_lib]]
 name = "MCycles114"
+
+# Round 2 · K: the conditional result for m <= 117 (grid bounds as hypotheses). Cheap: about
+# 2 minutes on top of the Mathlib cache (light Marshall modules, Gelfond100, the R2 modules).
+[[lean_lib]]
+name = "MCyclesR2"
+
+# Round 2 · K: no_117_cycle_barina_only (only hX). Needs the grid proofs: Marshall's two- and
+# three-rise grids and MCycles/J731..J2141 (expensive, see research/round2/K-lean/REPORT.md).
+# It does not need M112-M114 nor Marshall's MCycle103-111 data.
+[[lean_lib]]
+name = "MCycles117"
+
+# Everything: m <= 113, m <= 114 (historical) and m <= 117 (Round 2 K), for one clean build.
+[[lean_lib]]
+name = "MCyclesAll"
