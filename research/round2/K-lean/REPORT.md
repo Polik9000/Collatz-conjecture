@@ -171,7 +171,29 @@ Collatz.no_117_cycle_barina_only : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Co
   ∀ (x p : ℕ), 0 < x → 0 < p → Collatz.T^[p] x = x → x ≠ 1 → x ≠ 2 → 118 ≤ Collatz.numLocalMin x p
 ```
 
-Úplné čisté sestavení včetně historické věty 114 (`target=MCyclesAll`, stejný prefix, navazuje na tuto cache) vede [STATUS.md](STATUS.md).
+**Úplné čisté sestavení včetně historické věty 114** (`target=MCyclesAll`, stejný prefix, navazuje na cache výše, běh [50431590127](https://github.com/Polik9000/Collatz-conjecture/actions/runs/50431590127), commit `83344ba`):
+
+| Etapa | Výsledek | CPU (user) | špička RSS |
+|---|---|---|---|
+| 1 | konec etapy: 1154 Marshallových modulů `Collatz.*` (historický řetězec 103–111), ~345 modulů každého z `M112`, `M113`, `M114` | 36 350 s | 12,3 GB |
+| 2 | konec etapy: dalších 1246 modulů `M112`–`M114`, 394 Marshallových, nejdelší `MCycle111Shapes` 1067 s | 34 573 s | 12,8 GB |
+| 3 | konec etapy: 1262 modulů `M112`–`M114` | 23 144 s | 5,3 GB |
+| 4 | konec etapy: 1152 modulů `M113`, `M114` | 17 808 s | 7,7 GB |
+| 5 | **`lake exit code 0`, `Build completed successfully (17557 jobs)`**: zbytek `M114`, `NoRhin114` (17 s), `MCycles114`, `MCyclesAll` | 21 679 s | 8,5 GB |
+| 6–20 | `already up to date` | – | – |
+| audit | **prošel** (18:00–18:05 UTC): `Audit.lean`, `Audit114.lean` a `Audit117.lean`, všechny hlavní věty `[propext, Classical.choice, Quot.sound]` | – | – |
+
+Audit vypsal mimo jiné:
+
+```
+'Collatz.no_111_cycle_2_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.no_113_cycle_barina_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.Gelfond.effMeasure100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.no_114_cycle_barina_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.no_117_cycle_barina_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+
+Zbytek 114 stál **133 554 s ≈ 37,1 CPU h** a 15,6 runner-hodiny, z toho ~1,1 h prázdné etapy. Odhad v BUDGET.md byl ~30 CPU h a 11–13 runner-hodin. Vše dohromady (`MCycles117` + `MCyclesAll`) vyšlo na **~276 500 s ≈ 76,8 CPU h a 28,8 runner-hodin**, pod stropem ~40 runner-hodin. To odpovídá historickému sestavení 114 v 5.44 (75,6 CPU h): uzávěr `MCycles117` je podmnožinou uzávěru `MCycles114` plus 10 nových modulů. Opakované stažení závislostí bylo v běhu `MCyclesAll` potřeba jednou (etapa 1, timeout u `Qq`).
 
 ## 7. Krok 3: 118, filtr 325/845 a konec před 119
 
@@ -253,7 +275,7 @@ Nové soubory: `lean/MCycles/R2/{Arc,Lower,Height,Cuts,Data117,Main117,Neg117,Ce
 
 ## 9. Nejbližší existující výroky
 
-* **Projekt, M:** `no_114_cycle_barina_only`, jádrem ověřeno v 5.44 (běh 49217939882, audit 49485262190), stejné `hX`. Nová věta posouvá mez ze 114 na 117 s toutéž jedinou věcnou hypotézou a bez nového certifikátu mřížky.
+* **Projekt, M:** `no_114_cycle_barina_only`, jádrem ověřeno v 5.44 (běh 49217939882, audit 49485262190) a znovu v čistém sestavení `MCyclesAll` této větve (běh 50431590127), stejné `hX`. Nová věta posouvá mez ze 114 na 117 s toutéž jedinou věcnou hypotézou a bez nového certifikátu mřížky.
 * **Marshall (`4c5dfaf`):** `no_111_cycle_2_71` (s `RhinBound`) a Rhin-free verze přes `EffMeasure`.
 * **Literatura:** Hercher (2023) 92 minim. Simons–de Weger 68. Neformální výsledky [č. 206](https://rstation.ai/problems/collatz/papers/206/v1) a [č. 247](https://rstation.ai/problems/collatz/papers/247) uvádějí vyšší meze a už pracují s oblouky a rozdělením příspěvků k Λ. Nepřisuzuji si prvenství metody ani čísla. Přínosem je ověření jádrem Leanu a malý, auditovatelný důkaz z existujících certifikátů.
 * Metoda řezu ve více malých minimech je převzata z B/D/E. Zápis rekurze je z X. Nové jsou formální důkazy a volba stropu 10²⁶ přes `ceilOK`.
@@ -264,7 +286,7 @@ Nové soubory: `lean/MCycles/R2/{Arc,Lower,Height,Cuts,Data117,Main117,Neg117,Ce
 * **Předpoklady:** `hX` (Bařina, mimo Lean), jediný předpoklad věty `no_117_cycle_barina_only`. `h2`/`h3` z podmíněné věty jsou splněny lemmaty M a Marshalla. Ta jádro znovu ověřilo v čistém sestavení CI (oddíl 6).
 * **Konečné ověření:** 5 řezů, 117× `ceilOK`, pokrytí a záporné kontroly, vše `decide +kernel` bez `native_decide`.
 * **Empirie:** audit filtru (oddíl 7.2), časy a paměť sestavení.
-* **Otevřené:** úplné čisté sestavení `MCyclesAll` včetně historické věty 114 (běží, STATUS.md), 118 až 122 (formální důkazy nových řádků J, H, R; redukce a konec jsou hotové), formální pokrytí filtru.
+* **Otevřené:** 118 až 122 (formální důkazy nových řádků J, H, R; redukce a konec jsou hotové), formální pokrytí filtru.
 
 ## 11. Pro středoškoláka
 

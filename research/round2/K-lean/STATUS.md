@@ -2,6 +2,16 @@
 
 Průběžně aktualizováno. Poslední zápis je nahoře.
 
+## 2026-12-19 18:15 UTC
+
+| Co | Stav |
+|---|---|
+| CI [50431590127](https://github.com/Polik9000/Collatz-conjecture/actions/runs/50431590127) (`MCyclesAll`, commit `83344ba`) | **prošel celý**: etapy 6–20 `already up to date`, audit (18:00–18:05) **prošel** |
+| audit | `Audit.lean` (m ≤ 113, `lake build MCycles`: 14122 úloh), `Audit114.lean`, `Audit117.lean`: všechny hlavní věty `[propext, Classical.choice, Quot.sound]`, mj. `no_111_cycle_2_71`, `no_112_cycle_2_71`, `no_113_cycle_barina_only`, `Gelfond.effMeasure100`, `no_114_cycle_barina_only`, `no_117_cycle_barina_only`. `G2_117_sub_grid111`, `G3_117_sub_grid3_114`: `[propext, Quot.sound]`. Žádný `sorryAx`, kontroly zakázaných konstrukcí prošly |
+| úplné čisté sestavení | **hotovo**: historická věta 114 i nová věta 117 přijaty jádrem v jednom řetězci sestavení od prázdné cache |
+| náklady | `MCyclesAll` (zbytek 114): 133 554 s ≈ 37,1 CPU h, 15,6 runner-hodin (odhad ~30 CPU h, 11–13 h). Celkem s `MCycles117`: ~276 500 s ≈ 76,8 CPU h, 28,8 runner-hodin |
+| opakování stažení | v tomto běhu jednou (etapa 1) |
+
 ## 2026-12-19 17:25 UTC
 
 | Co | Stav |
