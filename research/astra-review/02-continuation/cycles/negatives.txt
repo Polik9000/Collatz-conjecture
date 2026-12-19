@@ -1,0 +1,4 @@
+117 rejected missing (3, 2141, 2159) weak floor and extra minimum
+118 rejected missing (3, 3499, 3539) weak floor and extra minimum
+119 rejected missing (3, 5582, 5622) weak floor and extra minimum
+135 rejected missing (3, 90000, 90031) weak floor and extra minimum

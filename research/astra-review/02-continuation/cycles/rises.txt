@@ -1,0 +1,24 @@
+32 brute-force maxima matched
+2 647476 647493 max_tested=647493 played=4
+2 403213 403231 max_tested=403231 played=5
+2 247533 247549 max_tested=247549 played=2
+2 151960 151978 max_tested=151978 played=2
+2 97951 97965 max_tested=97965 played=2
+2 60821 60836 max_tested=60836 played=2
+2 37763 37775 max_tested=37775 played=4
+2 23446 23458 max_tested=23458 played=4
+2 14558 14573 max_tested=14573 played=2
+2 9040 9054 max_tested=9054 played=2
+2 5613 5626 max_tested=5626 played=3
+2 3485 3494 max_tested=3494 played=5
+3 2141 2159 max_tested=2159 played=10147281
+3 1371 1390 max_tested=1390 played=1950604
+3 845 866 max_tested=866 played=544235
+3 522 539 max_tested=539 played=249291
+3 325 340 max_tested=340 played=106770
+3 203 216 max_tested=216 played=48713
+2 123 128 max_tested=128 played=5
+3 122 135 max_tested=135 played=13312
+3 79 88 max_tested=88 played=11806
+3 3499 3539 max_tested=3516 played=9740269
+3 5582 5622 max_tested=5596 played=27726534

@@ -1,0 +1,3 @@
+checked parity bijections and affine bounds j=1..16
+distinct-prefix splits 35076
+periodic control: 1 hits D=1 every second step
