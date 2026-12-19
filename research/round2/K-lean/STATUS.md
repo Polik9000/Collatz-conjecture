@@ -2,6 +2,14 @@
 
 Průběžně aktualizováno. Poslední zápis je nahoře.
 
+## 2026-12-19 05:40 UTC
+
+| Co | Stav |
+|---|---|
+| CI [50431590127](https://github.com/Polik9000/Collatz-conjecture/actions/runs/50431590127), `target=MCyclesAll`, commit `83344ba`, stejný prefix `r2k-clean-117` | etapa 1 (02:26–05:24) **prošla** (`lake exit code 124` = konec etapy, žádná chyba). Navázala na cache `…50378986642-1-s2`. 36 350 s CPU (user), špička RSS 12,3 GB, nejméně 12,4 GB dostupné paměti. Stažení závislostí potřebovalo jedno opakování (timeout u `Qq`) |
+| postaveno v etapě 1 | historický řetězec, který cesta ke 117 nepotřebuje: 1154 Marshallových modulů `Collatz.*` (nejdelší `MCycle102Data` 273 s, `MCycle101Data` 122 s) a po ~345 modulech `MCycles.M112`, `M113`, `M114`. Stav úloh 12406/17557. Cache `…50431590127-1-s1` uložena |
+| CI etapa 2 | běží od 05:25 |
+
 ## 2026-12-19 02:35 UTC
 
 | Co | Stav |
