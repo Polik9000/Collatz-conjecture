@@ -1,0 +1,8 @@
+nonmeeting controls {'prefixes': 446545, 'near': 76391, 'below': 1619, 'coalesced': 4073}
+primitive words, shifts, half turns 6315 63382 4326
+first drops 8 14 15
+first drops 12 129 175
+first drops 16 1444 1741
+endpoint 5294 8408
+largest odd tested, max U time 639169 189
+largest odd tested, max U time 1150505 196
