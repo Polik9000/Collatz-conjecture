@@ -2,6 +2,15 @@
 
 Průběžně aktualizováno. Poslední zápis je nahoře.
 
+## 2026-12-19 17:25 UTC
+
+| Co | Stav |
+|---|---|
+| CI 50431590127 (`MCyclesAll`), etapa 5 (14:08–16:53) | **sestavení úplné**: `lake exit code 0`, `Build completed successfully (17557 jobs)`. 21 679 s CPU, špička RSS 8,5 GB, nejméně 9,2 GB dostupné paměti. Postaveno posledních 1087 modulů `M114` (nejdelší `MCycle114Shapes` 50 s), `MCycle114Data`, `NoRhin114` (17 s), `MCycles114` (4,2 s), `MCyclesAll` (4,3 s). Jádro tedy v čistém sestavení znovu přijalo i historickou `no_114_cycle_barina_only`. Cache `…-s5` uložena |
+| etapy 6–20 | prázdné (`already up to date`), ~4,5 min každá |
+| audit | čeká po etapě 20 (~18:15 UTC): `Audit.lean`, `Audit114.lean`, `Audit117.lean` |
+| náklady `MCyclesAll` | 133 554 s ≈ 37,1 CPU h na sestavení zbytku 114 (odhad BUDGET.md ~30 CPU h). S `MCycles117` celkem ~276 500 s ≈ 76,8 CPU h. Runner-hodiny po auditu |
+
 ## 2026-12-19 14:30 UTC
 
 | Co | Stav |
