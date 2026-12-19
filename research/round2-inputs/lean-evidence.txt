@@ -1,0 +1,253 @@
+Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)
+mathlib 5450b53e5ddc75d46418fabb605edbf36bd0beb6
+lake-manifest.json 71f9e393a23807b33a5369e8f45888debe0cb79e872188b8dfbe308175e6d90c
+Shodné objekty závislostí 1622
+SHA-256 seznamu 9d2400164a25492b98ec1d062da4872b74d9a0e14a9c933d1ee04a7cbcfcacbd
+lean -j1 -DwarningAsError=true
+
+Window.lean f7b62dbb48d6bec4ecae3b307add98123aa16fe973707aa6356ac9ade67d0fc8
+Window.olean 94440985764e2397282784617a0972d2692240e3bfa5f9fc28b925e698e3c537
+'Round2Window.single_visit' depends on axioms: [propext, Quot.sound]
+'Round2Window.window_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Window.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Window.scaled_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Window.layer_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Inputs.lean f4744cb289c97966bf290b31be251b1fcf34c1d25e4d4336f10f10f4b9a62880
+Inputs.olean fbb2c7715f730ff24af88f70b0761ef5d21f9fc437cc3b021e2bd1b1d1428cd1
+Erdos1135.Tao.taoProp114FineScaleMixing : TaoProp114FineScaleMixingStatement
+Erdos1135.Tao.geom2PNatListPMF_apply_length_toReal_eq_weight (as : List ℕ+) :
+  ((geom2PNatListPMF as.length) as).toReal = (1 / 2) ^ taoTupleWeight as
+Erdos1135.Tao.syracPMF_eq_geom2PNatListPMF_map_taoSection7OffsetZMod (n : ℕ) :
+  syracPMF n = PMF.map (fun as => taoSection7OffsetZMod n as) (geom2PNatListPMF n)
+Erdos1135.ND.ndSection6FixedSplitTailSubmass_zero_head_zero_weight_eq_gatedSubmass (n L : ℕ) (y : ZMod (3 ^ n)) :
+  Erdos1135.ND.ndSection6FixedSplitTailSubmass 0 n 0 L y =
+    taoGatedSubmass (geom2PNatListPMF n) (fun as => taoTupleWeight as = L) (taoSection7OffsetZMod n) y
+Erdos1135.ND.exists_ndSection6FixedTotalRawOscillation_le (Q : ℕ) :
+  ∃ C,
+    0 ≤ C ∧
+      ∃ N0,
+        2 ≤ N0 ∧
+          ∀ (n L m : ℕ),
+            N0 ≤ n →
+              m ≤ n →
+                9 * n ≤ 10 * m →
+                  taoZModPowOscillation m n (Erdos1135.ND.ndSection6FixedSplitTailSubmass 0 n 0 L) ≤ C / ↑n ^ (Q + 1)
+CollatzCylinderPacking.Arithmetic.canonical_cylinder_real_eq_syracPMF (k : ℕ) (v : ZMod (3 ^ k)) :
+  (canonicalSyracuseMeasure {x | (PadicInt.toZModPow k) x = v}).toReal = ((syracPMF k) v).toReal
+CollatzCylinderPacking.Arithmetic.firstHitPartialTerm_eq_weight (K N q : ℕ) :
+  firstHitPartialTerm K N q =
+    if q % 2 = 1 ∧ ∃ A, FirstHit q N A ∧ oddCount A q ≤ K then ↑N * firstHitWeight N q / ↑q else 0
+CollatzCanonical.PeriodicCensusFloor.shortcut_firstHit_odd_depth_iff_syrFirstHit {q N k : ℕ} (hq : Odd q) (hN : Odd N) :
+  (∃ A, FirstHit q N A ∧ oddCount A q = k) ↔ SyrFirstHit q N k
+CollatzCanonical.PeriodicCensusFloor.syrFirstHit_coefficient {q N k : ℕ} (hq : Odd q) (hN : Odd N)
+  (hf : SyrFirstHit q N k) :
+  ↑N * firstHitWeight N q / ↑q = 3 ^ k * (1 / 2) ^ taoTupleWeight (syracuseValuationPNatList k q hq)
+CollatzCanonical.NativeTao.actual_firstHitOddDepth_exception_mean_zero (N : ℕ) {ε : ℝ} (hε : 0 < ε) :
+  Tendsto
+    (fun t =>
+      logarithmicCumulative
+          (CollatzCanonical.ClockSqueeze.clockExceptionIndicator (fun q => q % 2 = 1 ∧ ∃ K, iterate K q = N)
+            (firstHitOddDepth N) (2 * delta) ε)
+          t /
+        t)
+    atTop (𝓝 0)
+CollatzCylinderPacking.Arithmetic.actual_firstHitWeight_odd_mean (N : ℕ) :
+  Tendsto (fun t => logarithmicCumulative (oddFirstHitWeight N) t / t) atTop (𝓝 (actualFirstHitDensity N / 2))
+CollatzCylinderPacking.Arithmetic.actual_unconditional_canonical_identification {N : ℕ} (hN : 0 < N) :
+  Tendsto (fun K => firstHitPartialSum K N / ↑K) atTop (𝓝 (delta * ↑N * actualFirstHitDensity N)) ∧
+    Tendsto (fun K => (∑ k ∈ Finset.range (K + 1), canonicalRho k N) / ↑K) atTop
+        (𝓝 (greenCycleFactor 1 N * delta * ↑N * actualFirstHitDensity N)) ∧
+      Tendsto (CollatzCanonical.CesaroAbel.cesaroMean fun k => canonicalRho k N) atTop
+          (𝓝 (greenCycleFactor 1 N * delta * ↑N * actualFirstHitDensity N)) ∧
+        Tendsto (fun z => (1 - z) * ∑' (k : ℕ), canonicalRho k N * z ^ k) (𝓝[<] 1)
+            (𝓝 (greenCycleFactor 1 N * delta * ↑N * actualFirstHitDensity N)) ∧
+          Tendsto (fun s => normalizedGreen s N) (𝓝[>] 1)
+            (𝓝 (greenCycleFactor 1 N * delta * ↑N * actualFirstHitDensity N))
+CollatzCanonical.NativeTao.actual_basin_natural_density (N : ℕ) :
+  Tendsto (fun X => (∑ n ∈ Finset.range X, basinIndicator N (n + 1)) / ↑X) atTop (𝓝 (actualBasinDensity N))
+CollatzCanonical.NativeTao.actual_firstHitWeight_natural_mean (N : ℕ) :
+  Tendsto (fun X => (∑ n ∈ Finset.range X, firstHitWeight N (n + 1)) / ↑X) atTop (𝓝 (actualFirstHitDensity N))
+CollatzCanonical.PeriodicCensusFloor.actual_basin_polynomial_lower_density {N : ℕ} (hN : 0 < N) (hunit : N % 3 ≠ 0) :
+  3 / (128 * ↑CollatzCanonical.BoundedInverseSeed.predecessorSeedMultiplier * ↑N) ≤ actualBasinDensity N
+CollatzCanonical.PeriodicCensusFloor.exists_uniform_firstHit_reciprocal_floor :
+  ∃ c, 0 < c ∧ ∀ (N : ℕ), 0 < N → N % 3 ≠ 0 → c / ↑N ≤ actualFirstHitDensity N
+CollatzCanonical.PeriodicCensusFloor.exactFirstHitCoefficient_le_density {b : ℝ} (hb : 0 < b)
+  (hfloor : ∀ (q : ℕ), 0 < q → q % 3 ≠ 0 → b / ↑q ≤ actualFirstHitDensity q) {N : ℕ} (hN : Odd N) (k : ℕ) :
+  exactFirstHitCoefficient (k + 1) N ≤ 64 * (↑N * actualFirstHitDensity N / b)
+CollatzCanonical.PeriodicCensusFloor.exists_uniform_odd_masked_cylinder_bound :
+  ∃ C,
+    0 < C ∧
+      ∀ (N : ℕ),
+        Odd N →
+          ∀ (k : ℕ),
+            0 < k →
+              (∀ (j : ℕ), 0 < j → j ≤ k → syracuse^[j] N ≠ N) → canonicalRho k N ≤ C * ↑N * actualFirstHitDensity N
+CollatzCylinderPacking.Arithmetic.exists_uniform_basin_boundary_function :
+  ∃ ε,
+    (∀ (M : ℝ), 0 ≤ ε M) ∧
+      Tendsto ε atTop (𝓝 0) ∧
+        (∃ C c, 0 ≤ C ∧ 0 < c ∧ ∀ᶠ (M : ℝ) in atTop, ε M = C * Real.log M ^ (-c)) ∧
+          ∀ (M : ℝ) (v : ℕ), 0 < v → NoSmallAncestor v M → actualBasinDensity v ≤ ε M
+CollatzCanonical.PeriodicCensusFloor.exists_uniform_noSmallAncestor_masked_energy_bound :
+  ∃ L,
+    0 < L ∧
+      ∃ ε,
+        (∀ (M : ℝ), 0 ≤ ε M) ∧
+          Tendsto ε atTop (𝓝 0) ∧
+            (∃ C c, 0 ≤ C ∧ 0 < c ∧ ∀ᶠ (M : ℝ) in atTop, ε M = C * Real.log M ^ (-c)) ∧
+              ∀ (Q : Finset ℕ) (K : ℕ) (M : ℝ),
+                0 < K →
+                  (∀ N ∈ Q, Odd N) →
+                    (∀ N ∈ Q, N ≤ 3 ^ K) →
+                      (∀ N ∈ Q, ∀ (j : ℕ), 0 < j → j ≤ K → syracuse^[j] N ≠ N) →
+                        (∀ N ∈ Q, NoSmallAncestor N M) →
+                          ∑ N ∈ Q, (canonicalRho K N / ↑N) ^ 2 ≤ L * ε M * cylinderHeadL1Budget K
+CollatzCanonical.PeriodicCensusFloor.finite_odd_cylinderHead_mass_bound (Q : Finset ℕ) {K : ℕ} (hK : 0 < K)
+  (hodd : ∀ N ∈ Q, Odd N) (hheight : ∀ N ∈ Q, N ≤ 3 ^ K) : ∑ N ∈ Q, canonicalRho K N / ↑N ≤ cylinderHeadL1Budget K
+CollatzCanonical.PeriodicCensusFloor.exists_uniform_maskedEnergy_decomposition :
+  ∃ L,
+    0 < L ∧
+      ∃ ε,
+        (∀ (M : ℝ), 0 ≤ ε M) ∧
+          Tendsto ε atTop (𝓝 0) ∧
+            (∃ C c, 0 ≤ C ∧ 0 < c ∧ ∀ᶠ (M : ℝ) in atTop, ε M = C * Real.log M ^ (-c)) ∧
+              ∀ (K : ℕ),
+                0 < K →
+                  ∀ (M : ℝ),
+                    maskedNoSmallAncestorEnergy K M ≤ L * ε M * cylinderHeadL1Budget K ∧
+                      maskedCylinderHeadEnergy K ≤ maskedSmallAncestorEnergy K M + L * ε M * cylinderHeadL1Budget K
+Round2Inputs.energy_mask (K : ℕ) :
+  maskedCylinderHeadEnergy K =
+    ∑ z ∈ Finset.range (3 ^ K) with Odd z ∧ ∀ (j : ℕ), 0 < j → j ≤ K → syracuse^[j] z ≠ z, Round2Inputs.h K z ^ 2
+CollatzCanonical.IntegerStationaryEnvelope.periodic_marked_firstHit_mean {N M : ℕ} (hN : 0 < N) (hM : 0 < M) (f : ℕ → ℝ)
+  (hp : Function.Periodic f M) {L : ℝ} (hL : 0 ≤ L) (hf0 : ∀ (q : ℕ), 0 ≤ f q) (hfL : ∀ (q : ℕ), f q ≤ L)
+  (hsupport : ∀ (q : ℕ), ¬(q % 2 = 1 ∧ q % 3 ≠ 0) → f q = 0) :
+  Tendsto (fun K => markedFirstHitPartialSum K N f / ↑K) atTop
+    (𝓝 (2 * delta * ↑N * actualFirstHitDensity N * ((∑ q ∈ Finset.range M, f q) / ↑M)))
+CollatzCanonical.IntegerStationaryEnvelope.canonicalRho_mean_abs_native_trace {n : ℕ} (hn : 0 < n) :
+  Tendsto (fun K => (∑ k ∈ Finset.range K, |canonicalRho k n - actualDensityValue actualFirstHitDensity n|) / ↑K) atTop
+    (𝓝 0)
+CollatzCanonical.IntegerStationaryEnvelope.exists_uniform_canonicalRho_unit_floor :
+  ∃ c, 0 < c ∧ ∀ (k : ℕ), 1 ≤ k → ∀ (n : ℕ), n % 3 ≠ 0 → c ≤ canonicalRho k n
+Round2Inputs.five_no_return : Round2Inputs.noReturn 5
+Round2Inputs.parents_no_return : Round2Inputs.noReturn 13 ∧ Round2Inputs.noReturn 53
+Round2Inputs.return_one : greenCycleFactor 1 1 = 4
+Round2Inputs.target_five :
+  (∃ M, ∀ (k : ℕ), Round2Inputs.h k 5 ≤ M) ∧
+    Tendsto (fun K => (Round2Inputs.B K 5 - Round2Inputs.H K 5) / ↑K) atTop (𝓝 0)
+Round2Inputs.full_mean_mixing :
+  ∃ C, 0 ≤ C ∧ ∀ (n m : ℕ), 1 ≤ m → m ≤ n → (∑ y, |canonicalRho n y.val - canonicalRho m y.val|) / 3 ^ n ≤ C / ↑m ^ 3
+Round2Inputs.joint_fine :
+  ∃ C,
+    0 ≤ C ∧
+      ∃ N,
+        2 ≤ N ∧
+          ∀ (n L m : ℕ),
+            N ≤ n →
+              m ≤ n →
+                9 * n ≤ 10 * m →
+                  taoZModPowOscillation m n
+                      (taoGatedSubmass (geom2PNatListPMF n) (fun w => taoTupleWeight w = L) (taoSection7OffsetZMod n)) ≤
+                    C / ↑n ^ 3
+Round2Inputs.joint_mean_mixing :
+  ∃ C,
+    0 ≤ C ∧
+      ∃ N,
+        2 ≤ N ∧
+          ∀ (n L m : ℕ),
+            N ≤ n →
+              m ≤ n →
+                9 * n ≤ 10 * m →
+                  (∑ y,
+                        |3 ^ n * Round2Inputs.jointMass n L y -
+                            3 ^ m * zmodPowFiberSum m n (Round2Inputs.jointMass n L) y|) /
+                      3 ^ n ≤
+                    C / ↑n ^ 3
+Round2Inputs.height_cut (K z : ℕ) :
+  Round2Inputs.B K z =
+    ∑ i ∈ Finset.range ⌊(4 / 3) ^ K⌋₊, (if (i + 1) % 2 = 1 then firstHitWeight z (i + 1) else 0) / ↑(i + 1)
+Round2Inputs.first_cut {z : ℕ} (hz : 0 < z) (K : ℕ) :
+  Round2Inputs.firstH K z =
+    ∑' (q : ℕ), if q % 2 = 1 ∧ ∃ A, FirstHit q z A ∧ oddCount A q ≤ K then firstHitWeight z q / ↑q else 0
+Round2Inputs.finite_cut {z : ℕ} (hz : Odd z) (K : ℕ) (hn : ∀ (j : ℕ), 0 < j → j ≤ K → syracuse^[j] z ≠ z) :
+  Round2Inputs.H K z = Round2Inputs.firstH K z
+Round2Inputs.masked_bound :
+  ∃ C,
+    0 < C ∧
+      ∀ (z : ℕ),
+        Odd z →
+          ∀ (k : ℕ),
+            0 < k → (∀ (j : ℕ), 0 < j → j ≤ k → syracuse^[j] z ≠ z) → Round2Inputs.h k z ≤ C * actualFirstHitDensity z
+Round2Inputs.height_slope (z : ℕ) :
+  Tendsto (fun K => Round2Inputs.B K z / ↑K) atTop (𝓝 (delta * actualFirstHitDensity z))
+Round2Inputs.first_slope {z : ℕ} (hz : 0 < z) :
+  Tendsto (fun K => Round2Inputs.firstH K z / ↑K) atTop (𝓝 (delta * actualFirstHitDensity z))
+Round2Inputs.depth_slope {z : ℕ} (hz : Odd z) (hn : Round2Inputs.noReturn z) :
+  Tendsto (fun K => Round2Inputs.H K z / ↑K) atTop (𝓝 (delta * actualFirstHitDensity z))
+Round2Inputs.fixed_target {z : ℕ} (hz : Odd z) (hn : Round2Inputs.noReturn z) :
+  (∃ M, ∀ (k : ℕ), Round2Inputs.h k z ≤ M) ∧
+    Tendsto (fun K => (Round2Inputs.B K z - Round2Inputs.H K z) / ↑K) atTop (𝓝 0)
+Round2Inputs.normalized_abs_mean {z : ℕ} (hz : Odd z) (hn : Round2Inputs.noReturn z) :
+  Tendsto (fun K => (∑ k ∈ Finset.range K, |Round2Inputs.h k z - delta * actualFirstHitDensity z|) / ↑K) atTop (𝓝 0)
+'Round2Inputs.five_no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.parents_no_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.return_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.target_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.full_mean_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.joint_fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.joint_mean_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.height_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.first_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.finite_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.masked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.height_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.first_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.depth_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.fixed_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2Inputs.normalized_abs_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCanonical.NativeTao.actual_basin_natural_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCanonical.NativeTao.actual_firstHitWeight_natural_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCanonical.PeriodicCensusFloor.actual_basin_polynomial_lower_density' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCanonical.PeriodicCensusFloor.exists_uniform_firstHit_reciprocal_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCylinderPacking.Arithmetic.exists_uniform_basin_boundary_function' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCanonical.PeriodicCensusFloor.exists_uniform_noSmallAncestor_masked_energy_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCanonical.PeriodicCensusFloor.exists_uniform_maskedEnergy_decomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCanonical.IntegerStationaryEnvelope.periodic_marked_firstHit_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CollatzCanonical.IntegerStationaryEnvelope.exists_uniform_canonicalRho_unit_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+leanchecker --verbose
+replaying Window
+replaying Inputs
+replaying ActualUnconditionalCanonicalTrace
+replaying CanonicalEnvelopeTraceConsequences
+replaying CanonicalEnvelopeUniformCylinderFloor
+replaying MaskedCylinderNoSmallAncestorEnergy
+replaying PeriodicMarkedFirstHitMeanFromSources
+replaying UniformBasinBoundaryFunction
+replaying Erdos1135.Tao.Fourier.Prop114CanonicalAssembly
+replaying Erdos1135.ND.Fourier.FixedTotalRawPolynomial
+replaying CanonicalSyracLawBridge
+replaying ActualUnconditionalGreen
+replaying NativeActualClockException
+replaying NaturalScalarPrefix
+replaying ActualBasinPolynomialFloor
+replaying CanonicalTracePolynomialFloor
+replaying GammaFreeFirstHitCoefficient
