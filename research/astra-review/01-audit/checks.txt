@@ -1,0 +1,39 @@
+entropy rational certificates and m=4..400 OK
+shortened CRT 36 including exhaustive inverse checks 16
+cuts 842
+recovered 5.47 70c4979fde32a9e5ca67bd0a3c4e4f2c47f3a5aa58446eddeeaf9789df403009
+h,Z,T,L,D 1 2 0 4 4
+h,Z,T,L,D 2 4 2 6 8
+h,Z,T,L,D 3 7 5 7 12
+h,Z,T,L,D 4 12 6 9 15
+h,Z,T,L,D 5 19 6 10 16
+h,Z,T,L,D 8 67 41 14 55
+h,Z,T,L,D 10 152 44 17 61
+h,Z,T,L,D 12 344 52 20 72
+h,Z,T,L,D 16 1750 66 25 91
+h,Z,T,L,D 20 8866 96 31 127
+h,Z,T,L,D 24 44889 119 37 156
+h,Z,T,L,D 28 227259 142 42 184
+h,Z,T,L,D 30 511335 166 45 211
+h,Z,T,L,D 32 1150505 196 48 244
+lag comparisons (m>=3) 900018 least surplus 2
+Census [((8, 5), 5), ((27, 17), 50), ((46, 29), 231), ((54, 34), 2), ((65, 41), 244), ((73, 46), 56), ((92, 58), 5)] Terras 176 999999
+<=7 within census 38 min run CDF 15338536/132713007 0.11557673469036837
+matched phase2/parity_word_pruned_J80.csv 588
+matched phase3/known_sequences_diagnostics.csv 593
+matched phase3/paradoxical_at_most_7_runs.csv 38
+9 3 1
+41 15 5
+937 18 157
+10617 20 623
+60073 27 57925
+60169 30 29405
+360361 37 428885
+939497 39 1061363
+1501353 44 98137
+1859241 51 1365679
+8842233 52 1541275
+12374185 57 8189569
+17895561 58 12335167
+19171705 62 3215365
+85387433 69 39772919
