@@ -1,0 +1,143 @@
+{
+  "bounds": {
+    "general": [
+      {
+        "excluded_cost_through": 44,
+        "floor_of_strict_upper_bound": 177348960465,
+        "threshold": 217932000000
+      },
+      {
+        "excluded_cost_through": 46,
+        "floor_of_strict_upper_bound": 2839585681848,
+        "threshold": 4398046511104
+      },
+      {
+        "excluded_cost_through": 132,
+        "floor_of_strict_upper_bound": 1073446248326199533519817810059,
+        "threshold": 1267650600228229401496703205376
+      }
+    ],
+    "half_period": [
+      {
+        "floor_of_half_upper_bound": 81412001051,
+        "minimum_full_distance": 86,
+        "threshold": 217932000000
+      },
+      {
+        "floor_of_half_upper_bound": 1838918593738,
+        "minimum_full_distance": 92,
+        "threshold": 4398046511104
+      },
+      {
+        "floor_of_half_upper_bound": 441152058212618358305172416994,
+        "minimum_full_distance": 262,
+        "threshold": 1267650600228229401496703205376
+      }
+    ]
+  },
+  "cycles": {
+    "arc_pivots": 498196,
+    "gapped_paths": 806784,
+    "half_periods": 4326,
+    "integer_words": 2,
+    "odd_rotations": 24675,
+    "paths_with_odd_cost": 379260,
+    "primitive_positive_words": 6315,
+    "shifts": 63382
+  },
+  "heights": {
+    "above_cut": 1856,
+    "cut_checks": 98304,
+    "iterated_counts": 21000,
+    "max_shortcut_steps": 165,
+    "prefixes": 8192,
+    "wrong_if_endpoint_dropped": 98304
+  },
+  "pieces": {
+    "hits_at_piece_entry": 32,
+    "prefix_checks": 49152,
+    "sharp_one_piece_examples": 255,
+    "words": 4096,
+    "zero_jumps": 512
+  },
+  "potential": {
+    "block_words": 256,
+    "distinct_pivot_states": 228,
+    "latest_pivot": 14,
+    "mersenne": [
+      {
+        "d": 5,
+        "m": 14,
+        "raw_safe_through": 25
+      },
+      {
+        "d": 6,
+        "m": 30,
+        "raw_safe_through": 52
+      },
+      {
+        "d": 7,
+        "m": 46,
+        "raw_safe_through": 79
+      },
+      {
+        "d": 8,
+        "m": 110,
+        "raw_safe_through": 182
+      },
+      {
+        "d": 9,
+        "m": 174,
+        "raw_safe_through": 285
+      },
+      {
+        "d": 10,
+        "m": 430,
+        "raw_safe_through": 692
+      },
+      {
+        "d": 11,
+        "m": 686,
+        "raw_safe_through": 1099
+      },
+      {
+        "d": 12,
+        "m": 1198,
+        "raw_safe_through": 1913
+      },
+      {
+        "d": 13,
+        "m": 3246,
+        "raw_safe_through": 5160
+      },
+      {
+        "d": 14,
+        "m": 5294,
+        "raw_safe_through": 8408
+      }
+    ],
+    "scans": [
+      {
+        "corrected": 15,
+        "horizon": 11,
+        "m": 8,
+        "raw": 14,
+        "starts": 256
+      },
+      {
+        "corrected": 175,
+        "horizon": 16,
+        "m": 12,
+        "raw": 129,
+        "starts": 4096
+      },
+      {
+        "corrected": 1741,
+        "horizon": 21,
+        "m": 16,
+        "raw": 1444,
+        "starts": 65536
+      }
+    ]
+  }
+}
