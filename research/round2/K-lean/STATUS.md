@@ -2,6 +2,14 @@
 
 Průběžně aktualizováno. Poslední zápis je nahoře.
 
+## 2026-12-19 11:35 UTC
+
+| Co | Stav |
+|---|---|
+| CI 50431590127 (`MCyclesAll`), etapa 3 (08:19–11:14) | **prošla** (`lake exit code 124`, žádná chyba). 23 144 s CPU (využití ~2,3 ze 4 jader: moduly `Walk*` jsou krátké, nejdelší `M114.MCycle114Walk1109` 85 s), špička RSS 5,3 GB, nejméně 11,0 GB dostupné paměti. Postaveno 475 + 473 + 314 modulů `M114`/`M113`/`M112`. Stav úloh 15311/17557. Cache `…-s3` uložena |
+| CI etapa 4 | běží od 11:14 |
+| náklady `MCyclesAll` zatím | 94 067 s ≈ 26,1 CPU h, ~8,8 runner-hodin. Zbývá 2246 úloh, odhad 2 etapy |
+
 ## 2026-12-19 08:40 UTC
 
 | Co | Stav |
