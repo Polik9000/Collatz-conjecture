@@ -2,6 +2,16 @@
 
 Průběžně aktualizováno. Poslední zápis je nahoře.
 
+## 2026-12-19 01:05 UTC
+
+| Co | Stav |
+|---|---|
+| CI 50378986642, etapa 2 (23:04–23:22) | **prošla, sestavení je úplné**: `lake exit code 0`, `Build completed successfully (10221 jobs)`, 2 661 s CPU, špička RSS 7,5 GB. Postaveny poslední `J2141.C*`, `J2141.All` (58 s), `Grid3_114` (6,0 s), `NoRhin117` (10 s), `MCycles117` (3,1 s). Modul `NoRhin117` s větou `Collatz.no_117_cycle_barina_only` tedy jádro **přijalo** (bez chyby). Cache `r2k-clean-117-50378986642-1-s2` uložena |
+| CI 50378986642, etapa 3 | **selhala mimo Lean** (už podruhé síť): `git` při stahování závislosti `plausible` z github.com, `Connection timed out after 300010 milliseconds`. Zbylé etapy a **audit byly přeskočeny**, výpis `#print axioms` z CI tedy zatím chybí |
+| oprava | krok „Mathlib cache“ ve všech 21 úlohách workflow nyní při selhání až 4× opakuje (s čekáním 1, 2, 3, 4 min) a předtím smaže jen částečně stažené balíčky, ne ty z cache sestavení. Logika ověřena lokální simulací (falešný `lake`, 1. pokus selže, 2. projde) |
+| další krok | nové spuštění `target=MCycles117` se stejným prefixem `r2k-clean-117`: obnoví cache `…-s2`, etapa 1 jen ověří úplnost (`lake build --no-build`), pak audit (`#print axioms`, kontrola řetězce axiomů) |
+| `Collatz.no_117_cycle_barina_only` | **přijato jádrem** v CI (etapa 2 výše); výpis axiomů z CI čeká na audit |
+
 ## 2026-12-18 23:15 UTC
 
 | Co | Stav |

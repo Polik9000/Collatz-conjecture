@@ -66,7 +66,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -109,7 +123,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -152,7 +180,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -195,7 +237,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -238,7 +294,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -281,7 +351,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -324,7 +408,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -367,7 +465,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -410,7 +522,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -453,7 +579,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -496,7 +636,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -539,7 +693,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -582,7 +750,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -625,7 +807,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -668,7 +864,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -711,7 +921,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -754,7 +978,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -797,7 +1035,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -840,7 +1092,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -883,7 +1149,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: Build (at most 170 minutes)
         id: build
         env:
@@ -922,7 +1202,21 @@ jobs:
           restore-keys: ${{ inputs.cache_prefix || 'mcyc-v1' }}-
       - name: Mathlib cache
         working-directory: lean
-        run: lake exe cache get
+        run: |
+          # Round 2 K: the dependency fetch from github.com timed out in runs 50284511895 and 50378986642
+          # (git: "Connection timed out after 300010 milliseconds"). Retry instead of failing the stage;
+          # packages fetched only partially (not restored from the build cache) are removed first.
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
       - name: The build is complete
         working-directory: lean
         run: lake build --no-build "$TARGET"
