@@ -39,7 +39,9 @@ runs of the build (one stage was lost with the runner; one run only repeated the
 `MCycles/R2/` proves `MCycles.R2.no_117_cycle_of_rises` (hypotheses: `hX` and the 21 rise bounds of
 G, as `TwoRiseBound`/`ThreeRiseBound`), and `MCycles/NoRhin117.lean` discharges the 21 bounds with
 `grid111_ok` and `grid3_114_ok`, giving `Collatz.no_117_cycle_barina_only` with `hX` only. The route
-does not use the historical chain `no_111 … no_114` nor its data `M112`–`M114`.
+does not use the historical chain `no_111 … no_114` nor its data `M112`–`M114`. The kernel accepted
+`Collatz.no_117_cycle_barina_only` in a clean CI build (runs 50284511895, 50378986642; audit in run
+50422323266: axioms `[propext, Classical.choice, Quot.sound]`; about 40 CPU hours).
 
     lake build MCyclesR2 && lake env lean scripts/AuditR2.lean     # cheap: about 2.5 min on the Mathlib cache
     lake build MCycles117 && lake env lean scripts/Audit117.lean   # expensive: the grid certificates (J2141 …)

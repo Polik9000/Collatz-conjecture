@@ -2,6 +2,16 @@
 
 Průběžně aktualizováno. Poslední zápis je nahoře.
 
+## 2026-12-19 02:35 UTC
+
+| Co | Stav |
+|---|---|
+| CI [50422323266](https://github.com/Polik9000/Collatz-conjecture/actions/runs/50422323266), `target=MCycles117`, commit `eb6a091` | **prošel celý**. Etapa 1 obnovila cache `…50378986642-1-s2` a hlásila `already up to date`. Etapy 2–20 prázdné. Opakované stahování závislostí bylo potřeba ve 4 úlohách: etapy 4, 5, 7 jednou, etapa 20 třikrát. Šlo o timeouty `git` u `LeanSearchClient`, `aesop`, `quote4`. Bez opravy by běh znovu selhal |
+| audit (02:21–02:23) | **prošel**: `'Collatz.no_117_cycle_barina_only' depends on axioms: [propext, Classical.choice, Quot.sound]`, stejně `no_117_cycle_of_rises`, `cuts117_ok`, `ceil117`, `grid111_ok`, `grid3_114_ok`, `neg_each_row`. `G2_117_sub_grid111`, `G3_117_sub_grid3_114`: `[propext, Quot.sound]`. Kontrola řetězce axiomů a zákaz `sorry`/`native_decide`/… (projekt i Marshall `4c5dfaf`) prošly |
+| `Collatz.no_117_cycle_barina_only` | **PŘIJATO JÁDREM** (CI, čisté sestavení), jediná věcná hypotéza `hX` |
+| náklady `MCycles117` celkem | ~142 990 s ≈ 39,7 CPU h, 13,2 runner-hodin (8,60 + 3,27 + 1,32) |
+| další krok | `target=MCyclesAll`, stejný prefix `r2k-clean-117`: úplné čisté sestavení včetně historické věty 114. Odhad zbytku ~30 CPU h, ~11–13 runner-hodin (BUDGET.md) |
+
 ## 2026-12-19 01:05 UTC
 
 | Co | Stav |

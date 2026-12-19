@@ -4,7 +4,7 @@ Zadání: [`06-synthesis/prompts/05-lean.md`](https://github.com/Polik9000/Colla
 
 **Výchozí otázka.** Lze s existujícími důkazy G a Gelfond100 odvodit v Leanu vyloučení nejvýše 117 minim se stejnou jedinou věcnou hypotézou jako u 114?
 
-**Odpověď: ano.** Podmíněná věta je přijata jádrem Leanu, se třemi jmenovanými hypotézami: `hX` a dvěma seznamy mezí G, viz oddíl 0. Konečná věta `Collatz.no_117_cycle_barina_only` se samotným `hX` je napsaná a napojená na skutečná lemmata mřížky. Její jaderné přijetí závisí na drahém sestavení certifikátů mřížky. Výsledek tohoto sestavení uvádí oddíl 6 a [STATUS.md](STATUS.md). Neplatný krok jsem nenašel.
+**Odpověď: ano.** `Collatz.no_117_cycle_barina_only` se samotnou hypotézou `hX` je **přijata jádrem Leanu**. Sestavení proběhlo v GitHub Actions z čisté cache (jen Mathlib) a audit vypsal axiomy `[propext, Classical.choice, Quot.sound]`, viz oddíl 6. Věta dosazuje za meze G skutečná lemmata mřížky `grid111_ok` a `grid3_114_ok`. Podmíněná věta `no_117_cycle_of_rises` (`hX` a dva seznamy mezí G) je přijata jádrem i lokálně. Neplatný krok jsem nenašel.
 
 ## 0. Výsledky podle síly důkazu
 
@@ -17,7 +17,7 @@ Zadání: [`06-synthesis/prompts/05-lean.md`](https://github.com/Polik9000/Colla
 | Věta na úrovni cyklu pro libovolný seznam řezů (`no_cycle_of_cuts`) | DOKÁZÁNO, jádro | [`Cuts.lean`](../../../lean/MCycles/R2/Cuts.lean) |
 | Konečné kontroly: 5 řezů, `ceilOK m 10²⁶` pro m = 1…117, pokrytí `1 ≤ K < 10²⁶` | KONEČNÉ OVĚŘENÍ jádrem (`decide +kernel`) | `cuts117_ok`, `ceil117`, `cuts117_cover` |
 | Záporné kontroly (bez řádku 2141, M = 118, každý jednotlivý řádek G, těsnost 4. řezu, strop 10²⁵) | jádrem dokázáno `= false` | [`Neg117.lean`](../../../lean/MCycles/R2/Neg117.lean) |
-| `Collatz.no_117_cycle_barina_only` (jen `hX`) | zdroj úplný; jaderné přijetí podle oddílu 6 | [`NoRhin117.lean`](../../../lean/MCycles/NoRhin117.lean) |
+| `Collatz.no_117_cycle_barina_only` (jen `hX`): každý netriviální kladný `T`-cyklus má alespoň 118 lokálních minim | **DOKÁZÁNO, jádro Leanu (CI)**, axiomy `[propext, Classical.choice, Quot.sound]`, audit běhu [50422323266](https://github.com/Polik9000/Collatz-conjecture/actions/runs/50422323266) | [`NoRhin117.lean`](../../../lean/MCycles/NoRhin117.lean) |
 | `no_118_cycle_of_rises_J` / `_H`: 118 za `hX`, G a buď tří mezí J pro čtyři vzestupy, nebo `B₃(3499) ≤ 3539`; strop V zvýšen na 2048 | DOKÁZÁNO, jádro, **podmíněně na nedokázané J resp. H₁** | oddíl 7.1, `Main118.lean` |
 | Audit filtru E pro N = 325 a 845 | EMPIRIE / opakovaný výpočet, ne důkaz | oddíl 7.2, [filter/](filter/) |
 | Pro m ≥ 119 metoda konce s Gelfond100 (2⁸⁰) nestačí (`G₁₁₉/2⁸⁰ > ln 2`) | výpočet racionální nerovnosti | oddíl 7.3 |
@@ -119,10 +119,10 @@ Cesta 117 **nepoužívá** historický řetězec `no_111…no_114`, jeho tvary a
 | snížená mez | `neg_M118`, `neg_ceil_1e25`, `neg_cover_to_1e27`, `neg_tight_cut4`, `neg_cut4_without_rank1` | jádrem dokázáno `= false` |
 | odstraněné záznamy | `neg_each_row`: odebrání **kteréhokoli** z 21 řádků rozbije některý řez. `neg_without_2141` zvlášť | jádrem `= false` / `true` |
 | duplicitní záznamy | `pos_duplicate`: zdvojený řádek 2141 nic nemění | jádrem `= true` |
-| `#print axioms` | `scripts/AuditR2.lean`, `scripts/Audit117.lean` | `[propext, Classical.choice, Quot.sound]` u všech nových vět |
+| `#print axioms` | `scripts/AuditR2.lean` (lokálně), `scripts/Audit117.lean` (lokálně i v CI, audit běhu 50422323266) | `[propext, Classical.choice, Quot.sound]` u všech nových vět včetně `no_117_cycle_barina_only`. `G2_117_sub_grid111`, `G3_117_sub_grid3_114`: jen `[propext, Quot.sound]` |
 | absence `sorry` atd. | grep workflow (`sorry`, `native_decide`, `ofReduceBool`, `axiom`, `unsafe`, `extern`, `skipKernelTC`, `run_cmd`, `addDecl`) | čisté |
 | obsah pomocných předpokladů | `no_117_cycle_of_rises`: jen `hX`, `h2`, `h3` (výše). `no_cycle_of_cuts`: `EffMeasure`, platnost řádků, Bool kontroly | žádný skrytý předpoklad. `LEAN_NAT_MAX_SIZE` je jen limit prostředků |
-| čas jádra | lokálně (4 jádra, souběžně jiná zátěž): `Arc` 4,0 s, `Height` 4,3 s, `Lower` 8,6 s, `Cuts` ~5 s, `Main117` ~10 s (z toho `decide +kernel` < 1 s na řez), `Neg117` 45 s. Celý `MCyclesR2` nad cache 52 s | měřeno. Drahá část v oddílu 6 |
+| čas jádra | lokálně (4 jádra, souběžně jiná zátěž): `Arc` 4,0 s, `Height` 4,3 s, `Lower` 8,6 s, `Cuts` ~5 s, `Main117` ~10 s (z toho `decide +kernel` < 1 s na řez), `Neg117` 45 s. Celý `MCyclesR2` nad cache 52 s. V CI: `NoRhin117` 10 s, `Grid3_114` 6,0 s, `J2141.All` 58 s, celý uzávěr `MCycles117` ~143 000 s CPU | měřeno, podrobně v oddílu 6 |
 
 ## 5. K1 proti původní rekurzi
 
@@ -146,7 +146,32 @@ Před spuštěním jsem sepsal rozpočet ([BUDGET.md](BUDGET.md)). Shrnutí:
 * drahá část jsou jen certifikáty mřížky: J2141 (~32 CPU h), J731–J1371 (6,6 CPU h), Marshallovy mřížky dvojic a trojic. Odhad celkem ~45 CPU h, ~17–21 runner-hodin. Repozitář je veřejný, takže minuty nejsou účtovány;
 * lokální měření: Marshallovy moduly `MCycleThreeRiseN522_*` trvají přes 25 min CPU každý (2–2,6 GB RAM). Viz [STATUS.md](STATUS.md).
 
-CI: workflow `lean-m-cycles.yml` jsem rozšířil o `MCycles117` a `MCyclesAll` (audit `Audit117.lean`). Pro `MCycles117` se už nestaví fasáda m ≤ 113, která není závislostí. Běh 50284511895 (`target=MCycles117`, čistá cache `r2k-clean-117`) a navazující úplné sestavení `MCyclesAll` vede [STATUS.md](STATUS.md).
+CI: workflow `lean-m-cycles.yml` jsem rozšířil o `MCycles117` a `MCyclesAll` (audit `Audit117.lean`). Pro `MCycles117` se už nestaví fasáda m ≤ 113, která není závislostí.
+
+**Skutečné sestavení `MCycles117`** (prefix cache `r2k-clean-117`, start z prázdné cache, obnovena jen Mathlib cache):
+
+| Běh | Commit | Etapa | Výsledek | CPU (user) | špička RSS |
+|---|---|---|---|---|---|
+| [50284511895](https://github.com/Polik9000/Collatz-conjecture/actions/runs/50284511895) | `71f7058` | 1 | konec etapy (`exit 124`): Marshallovy lehké moduly, R2, mřížka dvojic, část mřížky trojic | 34 333 s | 10,6 GB |
+| | | 2 | konec etapy: zbytek mřížky trojic, data a `Y*` všech J, 14 × `J1371.C*` | 37 192 s | 4,0 GB |
+| | | 3 | konec etapy: certifikáty J731 … J1371, 140/380 × `J2141.C*` | 34 823 s | 5,1 GB |
+| | | 4 | **síť** (github.com nedostupný při stahování Mathlibu), běh skončil | – | – |
+| [50378986642](https://github.com/Polik9000/Collatz-conjecture/actions/runs/50378986642) | `f6c3069` | 1 | konec etapy: nové moduly R2 (zdroje změněné od `71f7058`) a 227 × `J2141.C*` | 33 980 s | 7,4 GB |
+| | | 2 | **`lake exit code 0`, `Build completed successfully (10221 jobs)`**: zbylé `J2141.C*`, `J2141.All` (58 s), `Grid3_114` (6,0 s), `NoRhin117` (10 s), `MCycles117` (3,1 s) | 2 661 s | 7,5 GB |
+| | | 3 | **síť** (timeout `git` u závislosti `plausible`), audit přeskočen | – | – |
+| [50422323266](https://github.com/Polik9000/Collatz-conjecture/actions/runs/50422323266) | `eb6a091` | 1–20 | `already up to date` (zdroje Leanu shodné s `f6c3069`). Stahování závislostí se nově opakuje a bylo potřeba ve 4 úlohách (etapy 4, 5, 7, 20) | – | – |
+| | | audit | **prošel**: `'Collatz.no_117_cycle_barina_only' depends on axioms: [propext, Classical.choice, Quot.sound]`, kontrola řetězce axiomů, zákaz `sorry`/`native_decide`/… v projektu i v Marshallově závislosti (`4c5dfaf`) | – | – |
+
+Součet: **~142 990 s ≈ 39,7 CPU h** (user, bez systémového času). Runner-hodiny podle časů úloh: 8,60 + 3,27 + 1,32 = **13,2**. Odhad v BUDGET.md byl 45, resp. upravených 50–60 CPU h a 17–24 runner-hodin. Repozitář je veřejný, minuty se neúčtují.
+
+Sestavení navazuje přes etapy a běhy na stejnou cache. Lake přestavuje každý modul, jehož zdroj nebo závislost se změnila (stopy podle hashů), takže výsledný stav odpovídá zdrojům `f6c3069` = `eb6a091`. Typ přijaté věty vypsaný auditem:
+
+```
+Collatz.no_117_cycle_barina_only : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ (x p : ℕ), 0 < x → 0 < p → Collatz.T^[p] x = x → x ≠ 1 → x ≠ 2 → 118 ≤ Collatz.numLocalMin x p
+```
+
+Úplné čisté sestavení včetně historické věty 114 (`target=MCyclesAll`, stejný prefix, navazuje na tuto cache) vede [STATUS.md](STATUS.md).
 
 ## 7. Krok 3: 118, filtr 325/845 a konec před 119
 
@@ -236,10 +261,10 @@ Nové soubory: `lean/MCycles/R2/{Arc,Lower,Height,Cuts,Data117,Main117,Neg117,Ce
 ## 10. Co je co
 
 * **Logický důkaz (jádro):** kroky 0–9 v Leanu, `no_117_cycle_of_rises`.
-* **Předpoklady:** `hX` (Bařina, mimo Lean). `h2`/`h3` jsou splněny lemmaty M a Marshalla, jejichž jaderné ověření je historické (5.44). Nové sestavení uvádí oddíl 6.
+* **Předpoklady:** `hX` (Bařina, mimo Lean), jediný předpoklad věty `no_117_cycle_barina_only`. `h2`/`h3` z podmíněné věty jsou splněny lemmaty M a Marshalla. Ta jádro znovu ověřilo v čistém sestavení CI (oddíl 6).
 * **Konečné ověření:** 5 řezů, 117× `ceilOK`, pokrytí a záporné kontroly, vše `decide +kernel` bez `native_decide`.
 * **Empirie:** audit filtru (oddíl 7.2), časy a paměť sestavení.
-* **Otevřené:** jaderné přijetí `no_117_cycle_barina_only` (podle CI), 118 až 122 (formální důkazy nových řádků J, H, R; redukce a konec jsou hotové), formální pokrytí filtru, sestavení MCyclesAll.
+* **Otevřené:** úplné čisté sestavení `MCyclesAll` včetně historické věty 114 (běží, STATUS.md), 118 až 122 (formální důkazy nových řádků J, H, R; redukce a konec jsou hotové), formální pokrytí filtru.
 
 ## 11. Pro středoškoláka
 
