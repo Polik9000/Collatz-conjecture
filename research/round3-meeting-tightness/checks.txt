@@ -1,0 +1,10 @@
+full K=1 mask=0 nonempty_times=0
+full K=2 mask=3 nonempty_times=3
+full K=3 mask=12 nonempty_times=4
+full K=4 mask=39 nonempty_times=5
+finite q,r odd <=257 K=1..7 ordered_masked_occurrences=1208
+Q3 disjoint rectangles, all maps n=1..4: 288
+projected L1 on complete fibres: 50 comparisons
+selection operator: 12 families, sibling cycles mod 3^p p=1..5
+negative controls: escaping labels, alternating time masses
+OK
