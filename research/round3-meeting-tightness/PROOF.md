@@ -195,4 +195,82 @@ $$
 
 Přenesené body jsou jednotky a $B^z_j(v)\ge\alpha W_j(v)/v$ podle (20) a (12) V. Proto stačí $h_j(z)\to\delta D_z>0$. To dokazuje nutnost ve větě 1. Konstrukce funguje i při určeném jednotkovém posledním rodiči $u$ a $j\ge2$ s náhradou $h_j(z)$ za $c(u)h_{j-1}(u)$, jelikož mění pouze první odchod.
 
-Pracovní stav. Následuje důkaz přenosu na první setkání a velikosti seznamů.
+## 5. Důkaz věty 2 a překážka pro testy společného pokračování
+
+Pro $j\ge1$ značí $R_j(v,w)$ indikátor $U^{j-1}v\ne U^{j-1}w$. Na vlákně $U^jv=U^jw=z$ platí přesná rovnost měr
+
+$$
+ N_{K,t,j}(z,\cdot,\cdot)=
+ {\bf1}_{F_K}(U^{K-t}z)\,W_{K-t}(z)^2\,
+ R_j\, (H^z_{t,j}\otimes H^z_{t,j}). \tag{11}
+$$
+
+Pro periodický bod se zde $H$ chápe jen podle prvního vzorce (1). Různost v předposledním stavu vylučuje veškeré dřívější rovnosti, i kdyby nastaly na vynechané části. Součin se bere před tímto omezením.
+
+Pro pevný divergentní $z$ nahradíme oba činitele $H$ za $B$ podle (2). Chyba v normě je nejvýše $(h_t(z)+\delta D_z)\|H^z_{t,j}-B^z_j\|_1$. Maska pro velká $K$ prochází a $W_{K-t}(z)\to W_\infty(z)$. Protože $W_\infty(z)W_j(v)=W_\infty(v)$, dostaneme přesně (3). Pro každý jiný pevný $z$ maska při $K-t\to\infty$ nakonec selže. Skutečná hmotnost na každém $z$ je pro všechny $j,t,K$ majorizována sčítatelnou $g(z)$ z (Q). V (3) je hmotnost při daném $z$ přesně $\delta^2b(z)$ u divergentního bodu, jinak 0. Stačí k tomu seskupit oba součty podle jejich posledních rodičů pomocí zachování $m$. Jejich součet přes $z$ je $A$ podle (29) V. V normě tedy můžeme vybrat konečnou hlavu nezávisle na všech délkách, provést právě dokázanou náhradu na ní a nakonec nechat zbytek klesnout k nule. To dokazuje (4) a (5). U $j=1$ jde přímo o spojení Q3 s (12) V, bez nutnosti věty 1.
+
+Je-li $A>0$, zvolme divergentní jednotku $z$ a dva různé jednotkové rodiče $u,u'$, kteří existují podle popisu rodičů a trojice sourozenců v auditu. Na podposloupnosti $r\le R$ je $j\to\infty$. Omezme první faktor na posledního rodiče $u$ a třídu z (10), druhý jen na rodiče $u'$. Poslední podmínka dává v prvním vzorci (1) druhému faktoru hmotnost $c(u')h_{t-1}(u')\to\delta c(u')D_{u'}>0$, v druhém vzorci přesně tuto limitu. První faktor má podle (10) nejvýše čtvrtinu referenční hmotnosti, která je oddělena od nuly. Zbývající poměr $W_{K-t}(z)^2/W_\infty(z)^2$ jde k 1. Na dané události je tedy pro velká $t,K-t$ skutečná hmotnost nejvýše polovinou referenční hmotnosti s kladnou dolní mezí. To dokazuje nutnost. Při $A=0$ už (5) zaručí (4) pro jakýkoli $j$.
+
+### Přesný dosah pro pozdní testy
+
+V libovolném vnitřním pruhu nechť $1\le j(K,t)\le t$ a $\min_t(t-j(K,t))\to\infty$. Pro každé $t$ vyberme libovolný test s hodnotami v $[0,1]$ měřitelný z $z$, obou posledních $j(K,t)$ úseků a celého dalšího vývoje ze $z$. Tento vývoj je deterministický. Pro součet přes pruh lze skutečné míry nahradit $\Pi_{j(K,t)}$ se souhrnnou chybou $o(K)$ **stejnoměrně přes testy**. Jinak by šlo vybrat časy porušující (4). Zvláště pro test $f_{K,t}(z)$ závisející jen na společném pokračování a časech dostaneme
+
+$$
+ \int_{aK\le\tau\le bK} f_{K,\tau}(Z)\,d\nu_K
+ =
+ \delta^2\sum_{z\ {\rm divergentní}} b(z)
+       \sum_{aK\le t\le bK} f_{K,t}(z)+o(K). \tag{12}
+$$
+
+Levý člen je $o(K)$ právě tehdy, když pro každý pevný $z$ s $b(z)>0$ je jeho vnitřní součet $o(K)$. Nutnost plyne z nezápornosti, postačitelnost ze sčítatelnosti. Pro test ověřující nutnou vlastnost všech divergentních pokračování vychází opět celý hlavní člen. Konkrétně ani omezení počtu návštěv daného výškového intervalu na jedné neopakující se dráze z #59 nemění počet příchozích dvojic při daných $t,z$, pokud takto pouze ověřujeme vlastnost společné dráhy. Počet návštěv v hodinách $T$ by navíc musel být vyhodnocen na skutečném čase $A_{K-t}(z)$.
+
+I v (5), (11) a (12) lze při pevných tolerancích ponechat jen typické dvojice M2. Pro pevnou neperiodickou hlavu je cena porušení $o_z(1)$ v jednotlivém čase podle §6 V, pro zbytek součet $g(z)$ přes ocas. Tím je celková ztráta $o(1)$ při $t,K-t\to\infty$. Nejde o tvrzení při libovolně rychle se zužujících tolerancích.
+
+## 6. Důkaz věty 3
+
+Omezíme nejprve na pevné neperiodické $z$. Pro každý $t\ge j$ je míra stavu $v=U^{t-j}q$ při příchodu do $z$ v čase $t$ rovna $H^z_{t,j}$. Potřebujeme odhad její hmotnosti na krátkém seznamu tříd, **stejnoměrný i v rozdílu** $t-j$.
+
+Pro $t>j$ máme díky (Q) a jeho důkazu
+
+$$
+ H^z_{t,j}\le (L_*/\delta) B^z_j . \tag{13}
+$$
+
+To využívá pouze neperiodické předky. Pro $t=j$ ponecháme přímo $H^z_{j,j}$. Ve výpočtu pro $B^z_j$ ji smíme nahradit $H^z_{j+m,j}$ až na $o_z(1)$ v normě podle (2), kde
+
+$$
+ m=\lfloor\sqrt{\min(j,p)}\rfloor .
+$$
+
+Pro přímý případ $t=j$ použijeme v následujících odhadech $m=0$. V obou případech $m=o(j)$ a $m=o(p)$. Pro libovolné pevné $0<\theta<\epsilon\lambda/2$ můžeme až na $o_z(1)$ ponechat jen
+
+$$
+ |\ln v-\lambda j|\le\theta j,\qquad v\in\mathcal G_j . \tag{14}
+$$
+
+Skutečně, maximální hodiny V v hloubce $j+m$ v čase $m$ dávají první omezení po absorbování pevného $\ln z$. Na následujících $l_j$ krocích dávají i druhé, protože referenční logaritmy jsou $\ln z+\lambda(j-i)$ pro $0\le i\le l_j$. Stačí začít s pevnou menší tolerancí. V každém bodě je $H^z_{j+m,j}(v)\le3^m W_j(v)/v$.
+
+* Jestliže $p\le l_j$, použijeme (7) při parametru $j$ s indikátorem vybraných tříd. Pro libovolný seznam velikosti $s_0$ vyjde cena na (14) nejvýše $C3^m p^3s_0 3^{-p}$. Zde $M_{j,p}=p\ln3$, takže při předepsaném rozsahu seznamu mez mizí. Faktor $p^3$ je důležitý místo obecného $O(j)$ pro pomalu rostoucí $p$.
+* Jestliže $p>l_j$, má jedna třída v rozsahu (14) součet reciprokých hodnot nejvýše $C(j3^{-p}+e^{-(\lambda-\theta)j})$. Plyne to porovnáním klesající funkce $1/v$ na postupu s krokem $3^p$ s integrálem a prvním členem. Po násobení $3^m s_0$ první část klesá exponenciálně v $j$, protože $p>j/10000$ a $s_0\le3^{(1-\epsilon)p}$. Druhá část také, neboť $s_0\le e^{(1-\epsilon)\lambda j}$ a $\theta<\epsilon\lambda/2$.
+
+Odhad platí pro každý seznam včetně výběru podle druhého zdroje, protože při daném $z$ a pevné druhé dráze můžeme v horní mezi zahodit požadavek různých posledních rodičů. Za partnera pak platíme nejvýše $h_t(z)$ a společná váha je nejvýše 1. Při součtu přes $z$ použijeme na **původním** omezení na první rovnost (Q), nikoli součet přes uvolněné součiny. Konečné periodické cíle nakonec vypadnou. To dokazuje (6).
+
+Pro opačnou část, je-li $p\ln3\le\lambda j$, vybereme všechny třídy. Jinak vezmeme třídy všech lichých $v\le\exp((1+\epsilon)\lambda j)$. Počet se vejde do rozpočtu. V druhém případě (13) a (14) ukazují, že vynechaná hmotnost je $o_z(1)$ při každém pevném neperiodickém $z$, včetně samostatně ošetřeného $t=j$. Stejným součtem a (5) dostáváme $A+o(1)$.
+
+### Důsledek pro jednu hypotetickou komponentu
+
+Pro libovolnou pevnou divergentní jednotku $z$ a dva různé jednotkové rodiče $u,u'$ stojí při $t,K-t\to\infty$ tyto konkrétní poslední hrany
+
+$$
+ \delta^2 m(u)m(u')+o(1)>0\quad\text{pro dost velké časy}.
+$$
+
+Je to (4) při $j=1$. Na každém takovém páru musí mít **i po určení druhé dráhy v pravidle výběru** všechny seznamy z (6) mizející absolutní a zde též relativní úspěšnost v míře dvojic. To je průměr přes druhou dráhu, bez tvrzení o pravděpodobnosti při každém jednotlivém druhém startu. Požadujeme-li např. shodu s jednou z $3^{0.99p}$ předpovědí při $p\ln3\le\lambda j$, zůstane $o(1)$ i pro libovolně pomalu rostoucí $p$. Omezení na takovou podtřídu nelze použít jako horní mez na celek.
+
+## 7. Hranice pokroku
+
+Tento postup sleduje první rovnost, pokračování obou větví a informace o jejich ternárních třídách. Odhad pro řídké neshody z #58 již míří mimo typickou třídu. Samotné výšky na společné dráze mají přesnou překážku (12). Při výběru podle druhé větve dává (6) novou horní mez, ale chybí důvod, proč by malé seznamy měly zachytit kladný podíl skutečné hmotnosti na některé divergentní větvi. Právě zde končí argument. V [NEXT](NEXT.md) vymezuji jeden konkrétní další test.
+
+Kladný výsledek má i kontrolu proti příliš široké formulaci. Při $z=5$, $u=13$, $u'=53$ před společným pokračováním platí stejná kladná limita $\delta^2 c(u)c(u')D_uD_{u'}$ a stejné vymizení pro krátké seznamy. Dráha z 5 přitom po jednom kroku dosáhne 1. Na skutečné pozdní masce tento příklad po dalším kroku vypadne. Vlastnost pouze příchozích větví tedy sama nerozeznává únik. Konkrétní aritmetický vstup by musel využít odchozí dráhu způsobem, který dává informaci o příchozí větvi.
+
+Závěry jsou relativní vůči uvedenému stavu repozitáře. Srovnání s literaturou je v [SOURCES](SOURCES.md). Nejsou tvrzením o světovém prvenství, řešení úniku ani vyloučení dalších cyklů.
