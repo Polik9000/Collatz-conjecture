@@ -101,7 +101,7 @@ def full_fibres(rows):
         assert by_time == [b-a for a, b in zip([F(0)] + cum, cum)]
         assert sum(by_time) == sum(rows[k][y]**2/(y*y) for y in head)
         if k == 2:
-            assert by_time[-1] > 0 and not by_time[0] == cum[-1]
+            assert by_time[-1] > 0 and by_time[0] != cum[-1]
         print(f"full K={k} mask={len(head)} nonempty_times={sum(x>0 for x in by_time)}")
     assert rows[1][1]-F(3, 4)*rows[0][0] == F(1, 4)
     assert orbit(13, 1)[:2] == ([13, 5], [3])
@@ -263,6 +263,68 @@ def selection():
     print(f"selection operator: {families} families, sibling cycles mod 3^p p=1..5")
 
 
+def reject_transfer():
+    # A finite alphabet to check the order of three successive blocks.
+    # Blocks are processed from source toward target. Each affine word
+    # itself is evaluated from the target toward its predecessors.
+    letters = (1, 2, 3)
+    lengths = (1, 2, 2)
+    start = [F(3), F(0), F(5)]
+    def keep(w):
+        return sum(w) == 2*len(w)
+    def transfer(g, d, choice):
+        prev = len(g)
+        n = prev*3**d
+        out = [F(0)]*n
+        for word in product(letters, repeat=d):
+            if choice is not None and keep(word) != choice:
+                continue
+            for x, val in enumerate(g):
+                if not val:
+                    continue
+                y = x
+                for a in word:
+                    y = ((3*y+1) * pow(2, -a, n)) % n
+                out[y] += val*F(3**d, 2**sum(word))
+        return out
+    def channel(i):
+        g = start
+        for pos, d in enumerate(lengths):
+            g = transfer(g, d, False if pos < i else True if pos == i else None)
+        return g
+    channels = [channel(i) for i in range(len(lengths)+1)]
+    n = len(channels[0])
+    oracle = [[F(0)]*n for _ in channels]
+    for w in product(letters, repeat=sum(lengths)):
+        parts = (w[:1], w[1:3], w[3:])
+        first = next((i for i, block in enumerate(parts) if keep(block)), 3)
+        multiple, rem = 1, 0
+        for a in w:
+            rem = 3*rem + multiple
+            multiple <<= a
+        for x, val in enumerate(start):
+            y = ((3**len(w)*x+rem)*pow(multiple, -1, n)) % n
+            oracle[first][y] += F(3**len(w), multiple)*val
+    assert oracle == channels and all(sum(row) > 0 for row in channels)
+    assert sum(map(sum, channels))/n == sum(start)/3*F(7, 8)**5
+    print(f"first accepted block or all rejected: 4 channels, {n} residues each")
+
+
+def windows():
+    # Test the inclusion underlying (16), with the original integer endpoints.
+    tried = 0
+    for t in range(10, 161):
+        for s in range(1, t//10+1):
+            wide = {n for n in range(t+1) if 2*n >= t+8*s}
+            late = {n for n in range(t+1) if 50*n >= 50*t-s}
+            upper = {n for n in range(t+1) if 2*n >= t+16*s}
+            shifted = {n-j for n in upper for j in (s, 2*s)}
+            assert shifted <= wide and late <= wide and not (late & shifted)
+            assert all(t+12*s <= 2*n and n <= t-s for n in shifted)
+            tried += 1
+    print(f"shifted window inclusions t=10..160, 1<=S<=t/10: {tried}")
+
+
 def failures():
     # Scalar convergence is not uniform tightness. Weak time convergence
     # alone does not give a pointwise time law.
@@ -281,5 +343,7 @@ if __name__ == "__main__":
     rectangles()
     projection(data)
     selection()
+    reject_transfer()
+    windows()
     failures()
     print("OK")
