@@ -6,5 +6,7 @@ finite q,r odd <=257 K=1..7 ordered_masked_occurrences=1208
 Q3 disjoint rectangles, all maps n=1..4: 288
 projected L1 on complete fibres: 50 comparisons
 selection operator: 12 families, sibling cycles mod 3^p p=1..5
+first accepted block or all rejected: 4 channels, 729 residues each
+shifted window inclusions t=10..160, 1<=S<=t/10: 1216
 negative controls: escaping labels, alternating time masses
 OK
