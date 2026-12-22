@@ -149,14 +149,36 @@ direct formulas in Python, and end to end against brute force, see below).
 * `test_pes.py 18`, `test_pescert.py 18`: Python mirror vs brute force, N ≤ 18, all B from N − 2
   (resp. N) to B3 + 2, several w, b ∈ {1,2}, e ∈ {0,1,3}: every violating n is among the tested
   candidates and the check fails iff B < B3(N) (1 491 cases, 0 mismatches).
-* `test_lean_small.py 10 22 DIR`: Lean kernel accepts the generated certificate iff B ≥ B3(N).
+* `test_lean_small.py 10 22 DIR`: Lean kernel accepts the generated certificate iff B ≥ B3(N); N = 10…22,
+  B ∈ {B3 − 1, B3, B3 + 1} (where w = B + 3 − N ≥ 4), (b, e) ∈ {(1,0), (2,2), (2,5)}: 117 runs
+  (39 rejected, 78 accepted), 0 mismatches.
 * N = 79: B = 88 accepted; B = 87 rejected in the theorem of bucket 2, exactly at
   n = 554195698888403223107583 (rises 11 + 21 + 56 = 88).
+* N = 845: B = 866 accepted; B = 865 (w = 21) rejected, only in module P2_4; the mirror finds exactly
+  one violating candidate, n in `witness_845_866.txt` (842 bits, rises 66 + 163 + 637 = 866, checked
+  again by plain iteration of T). So B3(845) = 866 is reproduced.
+* Tampering: flipping one value bit of one certified piece (N = 845, `p3_100`) makes pass 1 of that
+  chunk fail.
+* `#print axioms` on every generated theorem: N = 845 (292), 1371 (335), 2141 (395), 3499 (837):
+  all `[propext]` only.
 
 ## 5. Measurements
 
-See `results` in the loop repo (T0002) for the table; reproduce with
+CPU = sum of user + sys over all generated modules (PES.lean itself compiled once, not counted; generator
+not counted). Join3 = `lake build MCycles.J<N>.All` after `lake build MCycles.Join3`.
 
-    python3 gen_lean.py N B w e b d1 d2 OUTDIR 16 && ./run_lean.sh OUTDIR 3
+| N, B | entries E | E/N² | sources | Join3 CPU s | PES CPU s (Actions, EPYC 9V45) | PES CPU s (Xeon 2.1 GHz) | max RSS |
+|---|---|---|---|---|---|---|---|
+| 845, 866 | 580 334 | 0.813 | 11 MB | 972 (same runner) | 45.9 | 81.4 | 2.2 GB |
+| 1371, 1390 | 1 522 726 | 0.810 | 30 MB | 9 297 (5.42) | 110 | 150.6 | 2.2 GB |
+| 2141, 2159 | 3 707 469 | 0.809 | 73 MB | ≈ 114 000 (5.44, 380 × 300 s) | 322 | 746 | 6.2 GB |
+| 3499, 3539 | 9 908 381 | 0.809 | 257 MB | – | (run 2) | 1 764 | 3.5 GB |
 
-(w = B + 3 − N, e = 10, b = 8, d1 = 16, d2 = 12…14), CPU = sum of user + sys over all modules.
+(2141 on the Xeon was still built with `Elab.async` on; the other rows with it off.)
+
+Reproduce with
+
+    python3 gen_lean.py N B w e b d1 d2 OUTDIR 8 && ./run_lean.sh OUTDIR 3
+
+(w = 24, 22, 21, 43; e = 10; b = 8 (9 for 3499); d1 = 16; d2 = 0 = automatic), or the workflow
+`.github/workflows/t0002-bench.yml`.
