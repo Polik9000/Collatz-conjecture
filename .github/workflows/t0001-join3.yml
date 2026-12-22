@@ -1,0 +1,195 @@
+name: t0001-join3
+
+# Research loop T0001: kernel check of a three-rise bound B3(N) <= B with Join3 (lean/MCycles/Join3.lean,
+# Marshall's soundness chain), certificate generated on the runner by research/loop/T0001-h1/genj.py
+# (lean/scripts/genmods.py with a chosen window). The C modules are independent given Data/Y, so they are
+# compiled in parallel jobs (plain `lake env lean -o`, the same kernel as `lake build`) and the oleans are
+# passed on as artifacts. Parameters: research/loop/T0001-h1/config.env. Runs only on research/loop.
+
+on:
+  push:
+    branches: [research/loop]
+    paths:
+      - research/loop/T0001-h1/config.env
+      - .github/workflows/t0001-join3.yml
+
+permissions:
+  contents: read
+
+env:
+  LEAN_NAT_MAX_SIZE: "2147483648"
+  CFG: research/loop/T0001-h1/config.env
+
+concurrency:
+  group: t0001-join3-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+      mode: ${{ steps.p.outputs.mode }}
+      n: ${{ steps.p.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Forbidden constructs in lean/ and the final theorem template
+        run: |
+          set -euo pipefail
+          if grep -rnE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b|skipKernelTC|\brun_cmd\b|\baddDecl' --include=*.lean lean research/loop/T0001-h1/H.lean.in; then
+            echo "forbidden construct found" >&2; exit 1
+          fi
+      - name: Parameters
+        id: p
+        run: |
+          set -a; . $CFG; set +a
+          echo "parts=$(python3 -c "import json; print(json.dumps(list(range($PARTS))))")" >> "$GITHUB_OUTPUT"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"; echo "n=$N" >> "$GITHUB_OUTPUT"
+          cat $CFG; nproc; free -g
+      - name: Marshall's Python mirror (pinned commit of the lean/ dependency)
+        run: |
+          rev=$(python3 -c "import json; print([p['rev'] for p in json.load(open('lean/lake-manifest.json'))['packages'] if p['name']=='collatz'][0])")
+          git clone -q https://github.com/LeeMarshall1113/collatz-m-cycles $RUNNER_TEMP/marshall
+          git -C $RUNNER_TEMP/marshall checkout -q $rev; git -C $RUNNER_TEMP/marshall log -1 --oneline
+      - name: Generate (every kernel test mirrored in Python first)
+        run: |
+          set -euo pipefail; set -a; . $CFG; set +a
+          /usr/bin/time -v python3 -u research/loop/T0001-h1/genj.py gen lean/scripts $RUNNER_TEMP/marshall $WIN $N $B $RUNNER_TEMP/j.pkl 2>&1 | grep -vE '^\s+(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)'
+          python3 -u research/loop/T0001-h1/genj.py write lean/scripts $RUNNER_TEMP/marshall $RUNNER_TEMP/j.pkl $BUDGET $CMODS lean
+          ls lean/MCycles/J$N | wc -l; du -sh lean/MCycles/J$N
+          sed "s/@N@/$N/g; s/@B@/$B/g" research/loop/T0001-h1/H.lean.in > lean/MCycles/J$N/H.lean.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: src
+          path: lean/MCycles/J${{ steps.p.outputs.n }}
+          retention-days: 7
+
+  ybuild:
+    needs: gen
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: src
+          path: lean/MCycles/J${{ needs.gen.outputs.n }}
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache and Join3 base
+        working-directory: lean
+        run: |
+          for i in 1 2 3 4; do lake exe cache get && break; sleep $((60 * i)); done
+          lake build MCycles.Join3 Collatz.MCycleSteps3 2>&1 | tail -5
+      - name: Data, field validation (Y), YAll
+        working-directory: lean
+        run: |
+          set -euo pipefail; set -a; . ../$CFG; set +a
+          ( while true; do echo "[mem] $(date -u +%H:%M:%S) $(free -m | awk 'NR==2{printf "used %d MB, available %d MB", $3, $7}')"; sleep 60; done ) &
+          ../research/loop/T0001-h1/build_mods.sh $N 1 Data
+          ys=$(cd MCycles/J$N && ls Y*.lean | grep -v YAll | sed 's/\.lean$//' | sort -V)
+          ../research/loop/T0001-h1/build_mods.sh $N $PAR $ys
+          ../research/loop/T0001-h1/build_mods.sh $N 1 YAll
+          cat logs/*.time | awk '{for(i=1;i<=NF;i++){if($i~/^user=/){sub("user=","",$i);sub("s","",$i);u+=$i} if($i~/^sys=/){sub("sys=","",$i);sub("s","",$i);s+=$i}}} END {print "Data+Y CPU s:", u+s}'
+          sort -t= -k6 -n logs/*.time | tail -3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ydeps
+          path: lean/.lake/build/lib/lean/MCycles/J${{ needs.gen.outputs.n }}
+          retention-days: 7
+
+  cbuild:
+    needs: [gen, ybuild]
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.gen.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: src
+          path: lean/MCycles/J${{ needs.gen.outputs.n }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ydeps
+          path: lean/.lake/build/lib/lean/MCycles/J${{ needs.gen.outputs.n }}
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache and Join3 base
+        working-directory: lean
+        run: |
+          for i in 1 2 3 4; do lake exe cache get && break; sleep $((60 * i)); done
+          lake build MCycles.Join3 Collatz.MCycleSteps3 2>&1 | tail -5
+      - name: C modules of this part
+        working-directory: lean
+        run: |
+          set -euo pipefail; set -a; . ../$CFG; set +a
+          P=${{ matrix.part }}
+          n=$(ls MCycles/J$N | grep -cE '^C[0-9]+\.lean$')
+          if [ "$MODE" = probe ]; then mods="$SAMPLE"; else mods=$(python3 -c "n=$n; P=$PARTS; p=$P; print(' '.join(f'C{i}' for i in range(p*n//P, (p+1)*n//P)))"); fi
+          echo "part $P of $PARTS: $mods"
+          ( while true; do echo "[mem] $(date -u +%H:%M:%S) $(free -m | awk 'NR==2{printf "used %d MB, available %d MB", $3, $7}')"; sleep 120; done ) &
+          ../research/loop/T0001-h1/build_mods.sh $N $PAR $mods
+          cat logs/*.time | awk '{for(i=1;i<=NF;i++){if($i~/^user=/){sub("user=","",$i);sub("s","",$i);u+=$i} if($i~/^sys=/){sub("sys=","",$i);sub("s","",$i);s+=$i}}} END {print "part CPU s:", u+s}'
+          mkdir -p ../cout && for m in $mods; do cp .lake/build/lib/lean/MCycles/J$N/$m.olean .lake/build/lib/lean/MCycles/J$N/$m.ilean ../cout/; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: c-${{ matrix.part }}
+          path: cout
+          retention-days: 7
+
+  final:
+    needs: [gen, ybuild, cbuild]
+    if: needs.gen.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: src
+          path: lean/MCycles/J${{ needs.gen.outputs.n }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: ydeps
+          path: lean/.lake/build/lib/lean/MCycles/J${{ needs.gen.outputs.n }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: c-*
+          merge-multiple: true
+          path: lean/.lake/build/lib/lean/MCycles/J${{ needs.gen.outputs.n }}
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache and Join3 base
+        working-directory: lean
+        run: |
+          for i in 1 2 3 4; do lake exe cache get && break; sleep $((60 * i)); done
+          lake build MCycles.Join3 Collatz.MCycleSteps3 2>&1 | tail -5
+      - name: All C modules present, then All and the final theorem
+        working-directory: lean
+        run: |
+          set -euo pipefail; set -a; . ../$CFG; set +a
+          n=$(ls MCycles/J$N | grep -cE '^C[0-9]+\.lean$')
+          have=$(ls .lake/build/lib/lean/MCycles/J$N | grep -cE '^C[0-9]+\.olean$')
+          echo "C modules: $n sources, $have oleans"; [ "$n" = "$have" ]
+          ../research/loop/T0001-h1/build_mods.sh $N 1 All
+          cp MCycles/J$N/H.lean.txt MCycles/J$N/H.lean
+          ../research/loop/T0001-h1/build_mods.sh $N 1 H
+          echo "=== axioms"; cat logs/H.log
+          python3 - <<'PY'
+          import re, sys
+          t = open('logs/H.log').read()
+          ax = re.findall(r"depends on axioms: \[([^\]]*)\]", t)
+          ok = len(ax) == 2 and all(set(a.replace(' ', '').split(',')) <= {'propext', 'Classical.choice', 'Quot.sound'} for a in ax)
+          print('axioms', ax, 'OK' if ok else 'NOT OK'); sys.exit(0 if ok else 1)
+          PY
