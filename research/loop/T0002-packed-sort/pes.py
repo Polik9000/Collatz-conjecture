@@ -18,9 +18,10 @@ def low_scan(x):           # index of lowest set bit (x > 0)
     return gmpy2.bit_scan1(mpz(x))
 
 class Params:
-    def __init__(self, N, B, w, b=8, cb=16):
+    def __init__(self, N, B, w, b=8, cb=16, e=0):
         assert 1 <= w <= B + 3 - N
         self.N, self.B, self.w, self.b, self.cb = N, B, w, b, cb
+        self.e, self.wv = e, w + e          # slot values are (w+e)-bit windows shifted down by e
         self.W = 2 * N + w + 80
         M = mpz(1) << self.W
         i3 = gmpy2.invert(mpz(3), M)
@@ -32,7 +33,7 @@ class Params:
         self.KB = (N + 1).bit_length()
         self.JB = (3 * N + 2 * w + 2).bit_length()
         self.TB = self.KB + self.JB
-        self.S = 1 + w + self.TB
+        self.S = 1 + w + e + self.TB
         self.hi = [0] * (N + 1)
         for k in range(1, N):
             A = N - k
@@ -72,8 +73,8 @@ class Params:
         return x
 
     def windows(self, x, n):
-        """slot i (i < n) = bits [i, i+w) of x, stride S"""
-        S, w = self.S, self.w
+        """slot i (i < n) = bits [i, i+wv) of x, stride S"""
+        S, w = self.S, self.wv
         m = n + w - 1
         cc = mpz(x) % (mpz(1) << m)
         sp = self.spread(cc, m)
@@ -83,17 +84,17 @@ class Params:
 
     def block(self, k):
         """packed entries of k: fields l1 = fmax..1 (j = N-k-1-l1), ref removed, queries l0 = 1..hi-1"""
-        N, w, S, TB = self.N, self.w, self.S, self.TB
+        N, w, S, TB, wv = self.N, self.w, self.S, self.TB, self.wv
         A = N - k
         hi = self.hi[k]
         fm = self.fmax(k) if k >= 2 else 0
         jlo = A - 1 - fm
         n = fm + hi                                  # windows j = jlo .. A+hi-2
-        x = ((mpz(self.c[k]) << w) >> (jlo + w))
+        x = ((mpz(self.c[k]) << wv) >> (jlo + w))          # windows at positions j - e
         Wn = self.windows(x, n)
-        ref = (self.c[k] >> (A - 1)) % (1 << w)
+        ref = ((mpz(self.c[k]) << wv) >> (A - 1 + w)) % (1 << wv)
         O = ones(S, n)
-        V = (Wn + ((1 << w) - ref) * O) & (((1 << w) - 1) * O)
+        V = (Wn + ((1 << wv) - ref) * O) & (((1 << wv) - 1) * O)
         ramp = sum(mpz(i) << (i * S) for i in range(n))      # kernel: closed form
         X = (V << TB) | (((mpz((k << self.JB) + jlo + w)) * O) + ramp)
         r0 = fm                                      # ref slot
@@ -108,7 +109,7 @@ class Params:
         return [int((X >> (i * S)) & m) for i in range(n)]
 
     def decode(self, s):
-        TB, JB, w = self.TB, self.JB, self.w
+        TB, JB, w = self.TB, self.JB, self.wv
         v = s >> TB
         tag = s & ((1 << TB) - 1)
         k = tag >> JB
@@ -124,13 +125,15 @@ def build(P):
         sl = P.slots(X, n)
         # direct check
         A = N - k
-        ref = int((P.c[k] >> (A - 1)) % (1 << w))
+        e, wv = P.e, P.wv
+        def winv(j):
+            return int(((P.c[k] << wv) >> (j + wv)) % (1 << wv))
+        ref = winv(A - 1 - e)
         direct = []
         fm = P.fmax(k) if k >= 2 else 0
         js = list(range(A - 1 - fm, A - 1)) + list(range(A, A + P.hi[k] - 1))
         for j in js:
-            win = int(((P.c[k] << w) >> (j + w)) % (1 << w))
-            v = (win - ref) % (1 << w)
+            v = (winv(j - e) - ref) % (1 << wv)
             direct.append((v << P.TB) | (k << P.JB) | (j + w))
         assert sl == direct, k
         out[k] = sl
