@@ -1,0 +1,7 @@
+$ time python3 check_classes.py 16 400 18   (Python 3, 2026-12-22, cloud container, 4 cores)
+check1: 112908 words with 2^j>3^q, j<=1..16, each realised as a T_d cycle with d=2^j-3^q (x0=0 only for the 16 all-zero words)
+check2: 1215 pairs (v, v^k), |v|<=8, k<=4: same cycle point
+check3: 30710 coprime (j,q), j<=400: integer balanced cycles: [(2, 1, [1, 2])]
+check4: j<=1..18: (j,q) where the balanced word does NOT maximise x_min: 0
+real 5m53.608s, user 5m46.827s
+Python 3.13.18
