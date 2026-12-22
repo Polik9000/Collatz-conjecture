@@ -1,10 +1,10 @@
 name: t0006-pesf
 
 # Research loop T0006: end-to-end PESF certificates (checker lean/MCycles/PESF/Check.lean, soundness
-# proof lean/MCycles/PESF/{Pack,Sort,Arith,Slot,P2,P1,Glue}.lean). For each configuration: generate the
+# proof lean/MCycles/PESF/{Pack,Sort,Arith,Slot,P2,P1,Glue,Tr}.lean). For each configuration: generate the
 # certificate (research/loop/T0006-pes-formal/pesf.py), compile all generated modules (timed per process,
 # user + sys CPU) and print the axioms of the final `Collatz.ThreeRiseBound N B`. The shared base
-# (Mathlib cache, Marshall's modules, MCycles.PESF.Glue) is built first and not counted.
+# (Mathlib cache, Marshall's modules, MCycles.PESF.Tr) is built first and not counted.
 
 on:
   workflow_dispatch:
@@ -47,8 +47,8 @@ jobs:
         working-directory: lean
         run: |
           lake exe cache get
-          lake build MCycles.PESF.Glue
-          lake env lean MCycles/PESF/Glue.lean 2>&1 | grep -E 'error|sorry' && exit 1 || true
+          lake build MCycles.PESF.Tr
+          lake env lean MCycles/PESF/Tr.lean 2>&1 | grep -E 'error|sorry' && exit 1 || true
       - name: PESF N = 845 (generate, compile, axioms)
         working-directory: lean
         run: |

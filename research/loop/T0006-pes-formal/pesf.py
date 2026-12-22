@@ -238,14 +238,38 @@ def emit(p, chunks, buckets, out, flags):
         f"def PM : List (List Nat) := {lst([f'pc{ci}' for ci in range(C)])}\n"
         f"def NM : List (List Nat) := {lst([f'nc{ci}' for ci in range(C)])}\n\nend {ns}\n")
     mods.append("Mat")
+    # the transposed matrices (one row per bucket), data only, about DBYTES of source per module
+    DBYTES = int(os.environ.get("PESF_DBYTES", "3000000"))
+    dgroups, cur, size = [], [], 0
+    for bk in buckets:
+        r = bk['r']
+        qc = [lit(sum(x << (p.S * i) for i, x in enumerate(ch['pieces'][r]))) for ch in chunks]
+        qn = [len(ch['pieces'][r]) for ch in chunks]
+        txt = (f"def qc{r} : List Nat := [" + ",\n  ".join(qc) + "]\n\n" + f"def qn{r} : List Nat := {lst(qn)}")
+        cur.append(txt); size += len(txt)
+        if size >= DBYTES:
+            dgroups.append(cur); cur, size = [], 0
+    if cur: dgroups.append(cur)
+    dnames = []
+    for gi, L in enumerate(dgroups):
+        name = f"D{gi}"; dnames.append(name); mods.append(name)
+        open(f"{out}/{name}.lean", "w").write(hdr([f"{mod}.Prm"]) + "\n\n".join(L) + f"\n\nend {ns}\n")
+    open(f"{out}/QD.lean", "w").write(hdr([f"{mod}.{g}" for g in dnames]) +
+        f"def QC : List (List Nat) := {lst([f'qc{r}' for r in range(p.R)])}\n"
+        f"def QN : List (List Nat) := {lst([f'qn{r}' for r in range(p.R)])}\n\nend {ns}\n")
+    mods.append("QD")
+    open(f"{out}/T.lean", "w").write(hdr([f"{mod}.Mat", f"{mod}.QD", "MCycles.PESF.Tr"]) +
+        "theorem hT : eqLL (tr (2 ^ prm.b) PM) QC = true := by decide +kernel\n\n"
+        "theorem hTN : eqLL (tr (2 ^ prm.b) NM) QN = true := by decide +kernel\n\n" + f"end {ns}\n")
+    mods.append("T")
     for g0 in range(0, len(buckets), G2):
         L = []
         for bk in buckets[g0:g0 + G2]:
             r = bk['r']; r1 = (r + 1) % p.R
-            L.append(f"theorem p2_{r} : pass2 prm {r} {bk['d']} (col {r} PM) (col {r} NM) (col {r1} PM) (col {r1} NM)\n"
+            L.append(f"theorem p2_{r} : pass2 prm {r} {bk['d']} (nthL QC {r}) (nthL QN {r}) (nthL QC {r1}) (nthL QN {r1})\n"
                      f"    {lst(bk['ms'])}\n    {lst([lst(Li) for Li in bk['lists']])} = true := by decide +kernel")
         name = f"Q{g0 // G2}"; mods.append(name)
-        open(f"{out}/{name}.lean", "w").write(hdr([f"{mod}.Mat"]) + "\n\n".join(L) + f"\n\nend {ns}\n")
+        open(f"{out}/{name}.lean", "w").write(hdr([f"{mod}.QD"]) + "\n\n".join(L) + f"\n\nend {ns}\n")
     # assembly: chain the chunk and bucket theorems into the final bound
     qmods = [m for m in mods if m.startswith("Q")]
     L = [f"theorem hok : prm.ok = true := by decide +kernel",
@@ -263,7 +287,7 @@ def emit(p, chunks, buckets, out, flags):
     L.append(f"theorem qa0 : QAll prm PM NM 0 := QAll.zero prm PM NM")
     for bk in buckets:
         r = bk['r']
-        L.append(f"theorem qa{r + 1} : QAll prm PM NM {r + 1} := qa{r}.succ (q2_of (PM := PM) (NM := NM) p2_{r})")
+        L.append(f"theorem qa{r + 1} : QAll prm PM NM {r + 1} :=\n  qa{r}.succ (q2_ofT (p := prm) (PM := PM) (NM := NM) (QC := QC) (QN := QN) (r := {r}) hT hTN rfl p2_{r})")
     i3 = f"((2 ^ ({p.W} + 1) + 1) / 3)"
     L.append(f"theorem hN : RangeCond3 prm.N prm.B prm.N (prm.N + 1) :=\n"
              f"  rangeOK3_sound (N := {p.N}) (B := {p.B}) (E1 := {p.E1}) (W := {p.W}) (i3 := {i3}) (k := {p.N})\n"
@@ -272,7 +296,7 @@ def emit(p, chunks, buckets, out, flags):
              f"theorem threeRiseBound_{p.N}_{p.B} : Collatz.ThreeRiseBound {p.N} {p.B} :=\n"
              f"  pesf_final hok hlen pa{C} cv{C - 1} qa{p.R} hN")
     L.append(f"#print axioms threeRiseBound_{p.N}_{p.B}")
-    open(f"{out}/All.lean", "w").write(hdr([f"{mod}.{m}" for m in qmods] + ["MCycles.PESF.Glue"]).replace(
+    open(f"{out}/All.lean", "w").write(hdr([f"{mod}.Mat", f"{mod}.T"] + [f"{mod}.{m}" for m in qmods] + ["MCycles.PESF.Tr"]).replace(
         "open MCycles.PESF\n", "open MCycles.PESF MCycles.Join3 Collatz.ThreeRise\n") + "\n\n".join(L) + f"\n\nend {ns}\n")
     mods.append("All")
     open(f"{out}/modules.txt", "w").write("\n".join(mods) + "\n")
