@@ -12,6 +12,7 @@ on:
     branches: [research/loop]
     paths:
       - .github/workflows/t0006-pesf.yml
+      - research/loop/T0006-pes-formal/run.txt
 
 permissions:
   contents: read

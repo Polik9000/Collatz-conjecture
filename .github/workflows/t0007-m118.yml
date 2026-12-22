@@ -8,12 +8,12 @@ name: t0007-m118
 # compiles MCycles/NoRhin118.lean and the facade MCycles118, and prints the axioms (scripts/Audit118.lean).
 
 on:
-  workflow_dispatch:
-    inputs:
-      run_final:
-        description: "run the final job (needs the base of t0007-base.yml; false: only the certificates)"
-        type: boolean
-        default: true
+  # workflow_dispatch needs the workflow on the default branch; runs start by a push of run.txt instead
+  # (its line run_final=true|false says whether the final job runs; false: only the certificates)
+  push:
+    branches: [research/loop]
+    paths:
+      - research/loop/T0007-m118/run.txt
 
 permissions:
   contents: read
@@ -27,6 +27,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  cfg:
+    runs-on: ubuntu-latest
+    outputs:
+      run_final: ${{ steps.r.outputs.run_final }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: r
+        run: |
+          cat research/loop/T0007-m118/run.txt
+          if grep -qx 'run_final=true' research/loop/T0007-m118/run.txt; then v=true; else v=false; fi
+          echo "run_final=$v" >> "$GITHUB_OUTPUT"
   forbidden:
     runs-on: ubuntu-latest
     steps:
@@ -158,8 +169,8 @@ jobs:
           path: ${{ runner.temp }}/logs*
 
   final:
-    needs: [pesf3499, pesfrows]
-    if: ${{ inputs.run_final }}
+    needs: [cfg, pesf3499, pesfrows]
+    if: needs.cfg.outputs.run_final == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:

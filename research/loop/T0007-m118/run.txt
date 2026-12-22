@@ -1,0 +1,2 @@
+run_final=false
+# 2026-12-22: certificates only (the base of t0007-base.yml is still building)
