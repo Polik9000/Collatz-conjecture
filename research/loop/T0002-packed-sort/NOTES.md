@@ -159,7 +159,7 @@ direct formulas in Python, and end to end against brute force, see below).
   again by plain iteration of T). So B3(845) = 866 is reproduced.
 * Tampering: flipping one value bit of one certified piece (N = 845, `p3_100`) makes pass 1 of that
   chunk fail.
-* `#print axioms` on every generated theorem: N = 845 (292), 1371 (335), 2141 (395), 3499 (837):
+* `#print axioms` on every generated theorem (`axioms.sh OUTDIR PES.N<N>B<B>`): N = 845 (292), 1371 (335), 2141 (395), 3499 (837):
   all `[propext]` only.
 
 ## 5. Measurements
