@@ -1,0 +1,33 @@
+$ python3 quasi.py N 4  (N = 1000, 10000, 30000)
+N=1000 k0=4: T-steps 986, breaks 13 (log_{log2 3} N = 15.0), all 999 steps satisfy x_(t+1) <= T(x_t), 1000 distinct states, max bits 561
+   D=    10 (ceil(log2 N)): marked 883/1000 = 0.88300
+   D=    32 (ceil(sqrt N)): marked 727/1000 = 0.72700
+   D=    10 (N/100): marked 883/1000 = 0.88300
+   bits of min_{u>=t} x_u at t = [0, 100, 250, 500, 750] : [4, 49, 132, 274, 418]
+N=10000 k0=4: T-steps 9981, breaks 18 (log_{log2 3} N = 20.0), all 9999 steps satisfy x_(t+1) <= T(x_t), 10000 distinct states, max bits 5816
+   D=    14 (ceil(log2 N)): marked 9779/10000 = 0.97790
+   D=   100 (ceil(sqrt N)): marked 8933/10000 = 0.89330
+   D=   100 (N/100): marked 8933/10000 = 0.89330
+   bits of min_{u>=t} x_u at t = [0, 1000, 2500, 5000, 7500] : [4, 562, 1436, 2896, 4357]
+N=30000 k0=4: T-steps 29979, breaks 20 (log_{log2 3} N = 22.4), all 29999 steps satisfy x_(t+1) <= T(x_t), 30000 distinct states, max bits 17511
+   D=    15 (ceil(log2 N)): marked 29736/30000 = 0.99120
+   D=   174 (ceil(sqrt N)): marked 28026/30000 = 0.93420
+   D=   300 (N/100): marked 26971/30000 = 0.89903
+   bits of min_{u>=t} x_u at t = [0, 3000, 7500, 15000, 22500] : [4, 1728, 4357, 8739, 13126]
+
+$ python3 quasi.py 1000 2   (k0 = 2: must fail, the run length does not grow)
+AssertionError: states not distinct
+
+$ python3 shares.py
+limits: 0.3690702464285426 0.22629438553091683
+s= 0 k_s=      4 N=       5 max share=0.800000 sum sq=0.640000 ratio k_s/k_(s-1)=nan
+s= 3 k_s=      8 N=      27 max share=0.296296 sum sq=0.193416 ratio k_s/k_(s-1)=1.33333
+s= 6 k_s=     24 N=      81 max share=0.296296 sum sq=0.166743 ratio k_s/k_(s-1)=1.50000
+s= 9 k_s=     89 N=     267 max share=0.333333 sum sq=0.191236 ratio k_s/k_(s-1)=1.56140
+s=12 k_s=    347 N=     977 max share=0.355169 sum sq=0.211667 ratio k_s/k_(s-1)=1.57727
+s=15 k_s=   1373 N=    3768 max share=0.364384 sum sq=0.221102 ratio k_s/k_(s-1)=1.58362
+s=18 k_s=   5460 N=   14852 max share=0.367627 sum sq=0.224662 ratio k_s/k_(s-1)=1.58445
+s=21 k_s=  21732 N=   58951 max share=0.368645 sum sq=0.225802 ratio k_s/k_(s-1)=1.58489
+s=24 k_s=  86520 N=  234506 max share=0.368946 sum sq=0.226150 ratio k_s/k_(s-1)=1.58493
+s=25 k_s= 137129 N=  371636 max share=0.368987 sum sq=0.226199 ratio k_s/k_(s-1)=1.58494
+Python 3.13.18
