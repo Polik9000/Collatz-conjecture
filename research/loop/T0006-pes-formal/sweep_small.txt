@@ -1,0 +1,76 @@
+N=3 B=5 w=5 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N3B5.threeRiseBound_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=2 B=3 w=4 e=3 b=2 | pair tests: 0 failing | failed: [All.time ] | 'PESF.N2B3.threeRiseBound_2_3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+N=2 B=4 w=5 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N2B4.threeRiseBound_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=3 B=5 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N3B5.threeRiseBound_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=2 B=3 w=3 e=1 b=1 | pair tests: 0 failing | failed: [All.time ] | 'PESF.N2B3.threeRiseBound_2_3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+N=2 B=4 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N2B4.threeRiseBound_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=3 B=4 w=4 e=3 b=2 | pair tests: 0 failing | failed: [All.time ] | 'PESF.N3B4.threeRiseBound_3_4' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+N=4 B=6 w=5 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N4B6.threeRiseBound_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=4 B=5 w=4 e=3 b=2 | pair tests: 0 failing | failed: [All.time ] | 'PESF.N4B5.threeRiseBound_4_5' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+N=3 B=4 w=3 e=1 b=1 | pair tests: 0 failing | failed: [All.time ] | 'PESF.N3B4.threeRiseBound_3_4' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+N=4 B=6 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N4B6.threeRiseBound_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=4 B=5 w=3 e=1 b=1 | pair tests: 0 failing | failed: [All.time ] | 'PESF.N4B5.threeRiseBound_4_5' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+N=5 B=7 w=5 e=3 b=2 | pair tests: 0 failing | failed: [All.time C0.time Mat.time Q0.time ] | NO THEOREM
+N=5 B=8 w=6 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N5B8.threeRiseBound_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=6 B=11 w=8 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N6B11.threeRiseBound_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=5 B=7 w=3 e=1 b=1 | pair tests: 0 failing | failed: [All.time C0.time Mat.time Q0.time ] | NO THEOREM
+N=5 B=8 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N5B8.threeRiseBound_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=6 B=11 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N6B11.threeRiseBound_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=6 B=10 w=7 e=3 b=2 | pair tests: 0 failing | failed: [All.time ] | 'PESF.N6B10.threeRiseBound_6_10' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+N=7 B=11 w=7 e=3 b=2 | pair tests: 1 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=7 B=12 w=8 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N7B12.threeRiseBound_7_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=6 B=10 w=3 e=1 b=1 | pair tests: 0 failing | failed: [All.time ] | 'PESF.N6B10.threeRiseBound_6_10' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+N=7 B=11 w=3 e=1 b=1 | pair tests: 2 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=7 B=12 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N7B12.threeRiseBound_7_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=8 B=12 w=7 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N8B12.threeRiseBound_8_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=8 B=11 w=6 e=3 b=2 | pair tests: 2 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=9 B=12 w=6 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N9B12.threeRiseBound_9_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=8 B=12 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N8B12.threeRiseBound_8_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=8 B=11 w=3 e=1 b=1 | pair tests: 4 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=9 B=12 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N9B12.threeRiseBound_9_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=9 B=11 w=5 e=3 b=2 | pair tests: 3 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=10 B=15 w=8 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N10B15.threeRiseBound_10_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=10 B=14 w=7 e=3 b=2 | pair tests: 1 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=9 B=11 w=3 e=1 b=1 | pair tests: 6 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=10 B=14 w=3 e=1 b=1 | pair tests: 1 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=10 B=15 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N10B15.threeRiseBound_10_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=11 B=18 w=10 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N11B18.threeRiseBound_11_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=11 B=17 w=9 e=3 b=2 | pair tests: 0 failing | failed: [All.time ] | 'PESF.N11B17.threeRiseBound_11_17' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+N=12 B=21 w=12 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N12B21.threeRiseBound_12_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=11 B=18 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N11B18.threeRiseBound_11_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=11 B=17 w=3 e=1 b=1 | pair tests: 0 failing | failed: [All.time ] | 'PESF.N11B17.threeRiseBound_11_17' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+N=12 B=21 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N12B21.threeRiseBound_12_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=12 B=20 w=11 e=3 b=2 | pair tests: 0 failing | failed: [All.time ] | 'PESF.N12B20.threeRiseBound_12_20' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+N=13 B=20 w=10 e=3 b=2 | pair tests: 0 failing | failed: [All.time C0.time Mat.time Q0.time ] | NO THEOREM
+N=13 B=21 w=11 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N13B21.threeRiseBound_13_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=13 B=20 w=3 e=1 b=1 | pair tests: 0 failing | failed: [All.time C0.time Mat.time Q0.time ] | NO THEOREM
+N=12 B=20 w=3 e=1 b=1 | pair tests: 0 failing | failed: [All.time ] | 'PESF.N12B20.threeRiseBound_12_20' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+N=13 B=21 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N13B21.threeRiseBound_13_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=14 B=20 w=9 e=3 b=2 | pair tests: 0 failing | failed: [All.time C0.time Mat.time Q0.time ] | NO THEOREM
+N=14 B=21 w=10 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N14B21.threeRiseBound_14_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=14 B=20 w=3 e=1 b=1 | pair tests: 0 failing | failed: [All.time C0.time Mat.time Q0.time ] | NO THEOREM
+N=15 B=21 w=9 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N15B21.threeRiseBound_15_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=14 B=21 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N14B21.threeRiseBound_14_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=15 B=20 w=8 e=3 b=2 | pair tests: 0 failing | failed: [All.time C0.time Mat.time Q0.time ] | NO THEOREM
+N=15 B=21 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N15B21.threeRiseBound_15_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=15 B=20 w=3 e=1 b=1 | pair tests: 0 failing | failed: [All.time C0.time Mat.time Q0.time ] | NO THEOREM
+N=16 B=22 w=9 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N16B22.threeRiseBound_16_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=16 B=21 w=8 e=3 b=2 | pair tests: 0 failing | failed: [All.time C0.time Mat.time Q0.time ] | NO THEOREM
+N=17 B=22 w=8 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N17B22.threeRiseBound_17_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=16 B=22 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N16B22.threeRiseBound_16_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=16 B=21 w=3 e=1 b=1 | pair tests: 0 failing | failed: [All.time C0.time Mat.time Q0.time ] | NO THEOREM
+N=17 B=21 w=7 e=3 b=2 | pair tests: 2 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=17 B=22 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N17B22.threeRiseBound_17_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=18 B=24 w=9 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N18B24.threeRiseBound_18_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=17 B=21 w=3 e=1 b=1 | pair tests: 3 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=18 B=23 w=8 e=3 b=2 | pair tests: 1 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=18 B=24 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N18B24.threeRiseBound_18_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=19 B=24 w=8 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N19B24.threeRiseBound_19_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=18 B=23 w=3 e=1 b=1 | pair tests: 4 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=19 B=23 w=7 e=3 b=2 | pair tests: 3 failing | failed: [All.time C0.time C1.time Mat.time Q0.time ] | NO THEOREM
+N=19 B=23 w=3 e=1 b=1 | pair tests: 8 failing | failed: [All.time C0.time C1.time Mat.time Q0.time ] | NO THEOREM
+N=20 B=26 w=9 e=3 b=2 | pair tests: 0 failing | failed: [] | 'PESF.N20B26.threeRiseBound_20_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=19 B=24 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N19B24.threeRiseBound_19_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=20 B=25 w=8 e=3 b=2 | pair tests: 1 failing | failed: [All.time Q0.time ] | NO THEOREM
+N=20 B=26 w=3 e=1 b=1 | pair tests: 0 failing | failed: [] | 'PESF.N20B26.threeRiseBound_20_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+N=20 B=25 w=3 e=1 b=1 | pair tests: 6 failing | failed: [All.time Q0.time ] | NO THEOREM
