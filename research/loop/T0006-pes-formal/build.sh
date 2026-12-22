@@ -8,6 +8,7 @@ D=MCycles/PESF/$NAME; OUT=.lake/build/lib/lean/$D; LOG=${LOGDIR:-logs/$NAME}
 mkdir -p $D $OUT $LOG; cp $SRC/*.lean $D/
 one() {
   m=$1
+  if [ "${RESUME:-0}" = 1 ] && grep -qs 'rc=0' $LOG/$m.time; then cat $LOG/$m.time; return; fi
   python3 - "$m" "$D" "$OUT" "$LOG" <<'PY'
 import sys, subprocess, time, resource
 m, D, OUT, LOG = sys.argv[1:]
@@ -21,7 +22,7 @@ open(f"{LOG}/{m}.time", "w").write(line + "\n"); print(line, flush=True)
 PY
 }
 export -f one; export D OUT LOG
-rm -f $LOG/*.time
+[ "${RESUME:-0}" = 1 ] || rm -f $LOG/*.time
 one Prm
 grep -E '^C[0-9]+$' $SRC/modules.txt | xargs -P $PAR -I{} bash -c 'one {}'
 one Mat

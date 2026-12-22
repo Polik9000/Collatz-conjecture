@@ -236,15 +236,14 @@ def emit(p, chunks, buckets, out, flags):
         open(f"{out}/{name}.lean", "w").write(hdr([f"{mod}.Prm"]) + "\n\n".join(L) + f"\n\nend {ns}\n")
     open(f"{out}/Mat.lean", "w").write(hdr([f"{mod}.{g}" for g in groups1]) +
         f"def PM : List (List Nat) := {lst([f'pc{ci}' for ci in range(C)])}\n"
-        f"def NM : List (List Nat) := {lst([f'nc{ci}' for ci in range(C)])}\n"
-        f"def MM : List (List Nat) := {lst([lst(bk['ms']) for bk in buckets])}\n\nend {ns}\n")
+        f"def NM : List (List Nat) := {lst([f'nc{ci}' for ci in range(C)])}\n\nend {ns}\n")
     mods.append("Mat")
     for g0 in range(0, len(buckets), G2):
         L = []
         for bk in buckets[g0:g0 + G2]:
             r = bk['r']; r1 = (r + 1) % p.R
             L.append(f"theorem p2_{r} : pass2 prm {r} {bk['d']} (col {r} PM) (col {r} NM) (col {r1} PM) (col {r1} NM)\n"
-                     f"    (nthL MM {r}) {lst([lst(Li) for Li in bk['lists']])} = true := by decide +kernel")
+                     f"    {lst(bk['ms'])}\n    {lst([lst(Li) for Li in bk['lists']])} = true := by decide +kernel")
         name = f"Q{g0 // G2}"; mods.append(name)
         open(f"{out}/{name}.lean", "w").write(hdr([f"{mod}.Mat"]) + "\n\n".join(L) + f"\n\nend {ns}\n")
     # assembly: chain the chunk and bucket theorems into the final bound
