@@ -26,7 +26,7 @@ concurrency:
 jobs:
   pesf:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - name: Machine
@@ -49,17 +49,43 @@ jobs:
           lake exe cache get
           lake build MCycles.PESF.Glue
           lake env lean MCycles/PESF/Glue.lean 2>&1 | grep -E 'error|sorry' && exit 1 || true
-      - name: PESF certificates (generate, compile, axioms)
+      - name: PESF N = 845 (generate, compile, axioms)
         working-directory: lean
         run: |
           set -euo pipefail
           MIR=.lake/packages/collatz/research/scripts/mcycle105
           G=../research/loop/T0006-pes-formal
-          for cfg in "845 866 24 10 5 6 16384" "3499 3519 23 10 5 9 16384"; do
+          for cfg in "845 866 24 10 5 6 16384"; do
             set -- $cfg
             d=$RUNNER_TEMP/pesf$1; name=N$1B$2
             /usr/bin/time -f "gen $1: %e s wall, %U+%S s CPU, %M kB" python3 $G/pesf.py $MIR $1 $2 $3 $4 $5 $6 $7 $d
-            LOGDIR=$RUNNER_TEMP/logs$1 bash $G/build.sh $d $name 2 > $d.run
+            LOGDIR=$RUNNER_TEMP/logs$1 bash $G/build.sh $d $name 2 1 > $d.run
+            tail -4 $d.run
+            if grep -v 'rc=0' $d.run | grep -q 'rc='; then grep -v 'rc=0' $d.run; echo "PESF $1 FAILED" >&2; exit 1; fi
+            if ! grep -q "threeRiseBound_$1_$2' depends on axioms: \[propext, Classical.choice, Quot.sound\]" $RUNNER_TEMP/logs$1/All.log; then
+              echo "PESF $1: final theorem or axioms not as expected" >&2; exit 1
+            fi
+            echo "PESF $1 modules: $(grep -c 'rc=0' $d.run), total CPU s: $(sed 's/.*user=\([0-9.]*\)s sys=\([0-9.]*\)s.*/\1+\2/' $RUNNER_TEMP/logs$1/*.time | paste -sd+ | bc), max RSS kB: $(sed 's/.*maxrss=\([0-9]*\)kB.*/\1/' $RUNNER_TEMP/logs$1/*.time | sort -n | tail -1)"
+          done
+      - name: Join3 base (not timed)
+        working-directory: lean
+        run: lake build MCycles.Join3
+      - name: Join3 J845 on the same runner (timed, for the >= 10x comparison)
+        working-directory: lean
+        run: |
+          set -o pipefail
+          /usr/bin/time -v lake build MCycles.J845.All 2>&1 | tail -25
+      - name: PESF N = 3499 (generate, compile, axioms)
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          MIR=.lake/packages/collatz/research/scripts/mcycle105
+          G=../research/loop/T0006-pes-formal
+          for cfg in "3499 3519 23 10 5 9 16384"; do
+            set -- $cfg
+            d=$RUNNER_TEMP/pesf$1; name=N$1B$2
+            /usr/bin/time -f "gen $1: %e s wall, %U+%S s CPU, %M kB" python3 $G/pesf.py $MIR $1 $2 $3 $4 $5 $6 $7 $d
+            LOGDIR=$RUNNER_TEMP/logs$1 bash $G/build.sh $d $name 2 1 > $d.run
             tail -4 $d.run
             if grep -v 'rc=0' $d.run | grep -q 'rc='; then grep -v 'rc=0' $d.run; echo "PESF $1 FAILED" >&2; exit 1; fi
             if ! grep -q "threeRiseBound_$1_$2' depends on axioms: \[propext, Classical.choice, Quot.sound\]" $RUNNER_TEMP/logs$1/All.log; then

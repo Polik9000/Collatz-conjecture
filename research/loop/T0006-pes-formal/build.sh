@@ -1,8 +1,8 @@
 #!/bin/bash
-# build.sh SRC_DIR NAME PAR : copy generated modules to lean/MCycles/PESF/NAME and compile them in order
+# build.sh SRC_DIR NAME PAR [QPAR] : copy generated modules to lean/MCycles/PESF/NAME and compile them in order
 # (Prm; chunk groups C* in parallel; Mat; bucket groups Q* in parallel).  Run from lean/.
 set -u
-SRC=$1; NAME=$2; PAR=${3:-2}
+SRC=$1; NAME=$2; PAR=${3:-2}; QPAR=${4:-$PAR}
 export LEAN_NAT_MAX_SIZE=${LEAN_NAT_MAX_SIZE:-2147483648}
 D=MCycles/PESF/$NAME; OUT=.lake/build/lib/lean/$D; LOG=${LOGDIR:-logs/$NAME}
 mkdir -p $D $OUT $LOG; cp $SRC/*.lean $D/
@@ -26,6 +26,6 @@ export -f one; export D OUT LOG
 one Prm
 grep -E '^C[0-9]+$' $SRC/modules.txt | xargs -P $PAR -I{} bash -c 'one {}'
 one Mat
-grep -E '^Q[0-9]+$' $SRC/modules.txt | xargs -P $PAR -I{} bash -c 'one {}'
+grep -E '^Q[0-9]+$' $SRC/modules.txt | xargs -P $QPAR -I{} bash -c 'one {}'
 one All; grep -A3 "axioms" $LOG/All.log
 fail=$(grep -L 'rc=0' $LOG/*.time | wc -l); echo "failed: $fail"
