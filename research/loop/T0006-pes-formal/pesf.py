@@ -247,6 +247,35 @@ def emit(p, chunks, buckets, out, flags):
                      f"    (nthL MM {r}) {lst([lst(Li) for Li in bk['lists']])} = true := by decide +kernel")
         name = f"Q{g0 // G2}"; mods.append(name)
         open(f"{out}/{name}.lean", "w").write(hdr([f"{mod}.Mat"]) + "\n\n".join(L) + f"\n\nend {ns}\n")
+    # assembly: chain the chunk and bucket theorems into the final bound
+    qmods = [m for m in mods if m.startswith("Q")]
+    L = [f"theorem hok : prm.ok = true := by decide +kernel",
+         f"theorem hlen : NM.length = PM.length := rfl",
+         f"theorem pa0 : PAll prm PM NM 0 := PAll.zero prm PM NM"]
+    for ci in range(C):
+        L.append(f"theorem pa{ci + 1} : PAll prm PM NM {ci + 1} := pa{ci}.succ (chunk_pieces (PM := PM) (NM := NM) (c := {ci}) p1_{ci})")
+    hi = 1
+    for ci, ch in enumerate(chunks):
+        assert ch['k'] == hi
+        hi = ch['k'] + ch['cnt']
+        t = f"chunk_cov (PM := PM) (NM := NM) (c := {ci}) p1_{ci} (by decide)"
+        L.append(f"theorem cv{ci} : CovR prm PM NM 1 {hi} := " + (t if ci == 0 else f"cv{ci - 1}.trans ({t})"))
+    assert hi == p.N
+    L.append(f"theorem qa0 : QAll prm PM NM 0 := QAll.zero prm PM NM")
+    for bk in buckets:
+        r = bk['r']
+        L.append(f"theorem qa{r + 1} : QAll prm PM NM {r + 1} := qa{r}.succ (q2_of (PM := PM) (NM := NM) p2_{r})")
+    i3 = f"((2 ^ ({p.W} + 1) + 1) / 3)"
+    L.append(f"theorem hN : RangeCond3 prm.N prm.B prm.N (prm.N + 1) :=\n"
+             f"  rangeOK3_sound (N := {p.N}) (B := {p.B}) (E1 := {p.E1}) (W := {p.W}) (i3 := {i3}) (k := {p.N})\n"
+             f"    (c0 := (Collatz.TwoRise.powMod (2 ^ {p.W}) 64 {i3} {p.N - 1} 1)) (cnt := 1) (by decide +kernel)")
+    L.append(f"/-- **The three-rise bound `B3({p.N}) ≤ {p.B}`**, checked by PESF. -/\n"
+             f"theorem threeRiseBound_{p.N}_{p.B} : Collatz.ThreeRiseBound {p.N} {p.B} :=\n"
+             f"  pesf_final hok hlen pa{C} cv{C - 1} qa{p.R} hN")
+    L.append(f"#print axioms threeRiseBound_{p.N}_{p.B}")
+    open(f"{out}/All.lean", "w").write(hdr([f"{mod}.{m}" for m in qmods] + ["MCycles.PESF.Glue"]).replace(
+        "open MCycles.PESF\n", "open MCycles.PESF MCycles.Join3 Collatz.ThreeRise\n") + "\n\n".join(L) + f"\n\nend {ns}\n")
+    mods.append("All")
     open(f"{out}/modules.txt", "w").write("\n".join(mods) + "\n")
 
 if __name__ == "__main__":

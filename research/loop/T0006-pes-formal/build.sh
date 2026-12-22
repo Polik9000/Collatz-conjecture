@@ -26,4 +26,5 @@ one Prm
 grep -E '^C[0-9]+$' $SRC/modules.txt | xargs -P $PAR -I{} bash -c 'one {}'
 one Mat
 grep -E '^Q[0-9]+$' $SRC/modules.txt | xargs -P $PAR -I{} bash -c 'one {}'
+one All; grep -A3 "axioms" $LOG/All.log
 fail=$(grep -L 'rc=0' $LOG/*.time | wc -l); echo "failed: $fail"
