@@ -35,7 +35,7 @@ curl -sSL https://www.proofatlas.ai/formalizations/positive-lower-density-collat
 
 - arXiv 2607.24844, "Christoffel words as extremal structures in Collatz dynamics" (not read yet; found by search).
 - arXiv 2601.12772, Dhiman and Pandey, 2-adic "ghost cycles" as an obstruction for parity-vector, modular and automaton methods (abstract only).
-- stgoa/collatz, `areas/cycles/results/short-rotation-mismatch-growth/README.md` at commit 07b4465 of that repo is cited in `research/astra-review/06-synthesis/ROTATIONS.md`. Not read in this session (attaching that repository was not allowed here).
+- stgoa/collatz, `areas/cycles/results/short-rotation-mismatch-growth/README.md` at commit 07a0b5f8 of that repository is cited in `research/astra-review/06-synthesis/ROTATIONS.md`. Not read in this session (attaching that repository was not allowed here).
 
 ## 4. Internal documents read
 
