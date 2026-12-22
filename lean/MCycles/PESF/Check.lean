@@ -303,7 +303,7 @@ def pass1 (p : Prm) (k cnt d : Nat) (ps ns sc : List Nat) : Bool :=
         p.ok && Nat.beq (Nat.mod (Nat.mul (Nat.pow 3 (Nat.sub p.N 1)) cN) (Nat.pow 2 p.W)) 1 &&
         Nat.beq (Nat.mod (Nat.mul (Nat.pow 3 (Nat.sub k 1)) cs) (Nat.pow 2 p.W)) 1 && Nat.ble 1 k &&
         r.2.2 && Nat.ble r.2.1 (Nat.pow 2 d) &&
-        Nat.beq ps.length (Nat.pow 2 p.b) && cat.2.2 &&
+        Nat.beq ps.length (Nat.pow 2 p.b) && cat.2.2 && Nat.ble cat.2.1 (Nat.pow 2 d) &&
         Nat.beq Xs (Nat.lor cat.1 (Nat.shiftLeft (Nat.mul p.P (onesK p.S (Nat.sub (Nat.pow 2 d) cat.2.1)))
           (Nat.mul p.S cat.2.1))) &&
         Nat.beq (Nat.land Xs (guards p.S (Nat.pow 2 d))) 0 &&
