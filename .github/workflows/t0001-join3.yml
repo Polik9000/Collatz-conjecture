@@ -55,7 +55,7 @@ jobs:
       - name: Generate (every kernel test mirrored in Python first)
         run: |
           set -euo pipefail; set -a; . $CFG; set +a
-          /usr/bin/time -v python3 -u research/loop/T0001-h1/genj.py gen lean/scripts $RUNNER_TEMP/marshall $WIN $N $B $RUNNER_TEMP/j.pkl 2>&1 | grep -vE '^\s+(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)'
+          /usr/bin/time -v python3 -u research/loop/T0001-h1/genj.py gen lean/scripts $RUNNER_TEMP/marshall $WIN $N $B $RUNNER_TEMP/j.pkl $TOK 2>&1 | grep -vE '^\s+(Page size|Exit status|Socket|Signals|Swaps|File system|Average|Voluntary|Involuntary|Minor|Major)'
           python3 -u research/loop/T0001-h1/genj.py write lean/scripts $RUNNER_TEMP/marshall $RUNNER_TEMP/j.pkl $BUDGET $CMODS lean
           ls lean/MCycles/J$N | wc -l; du -sh lean/MCycles/J$N
           sed "s/@N@/$N/g; s/@B@/$B/g" research/loop/T0001-h1/H.lean.in > lean/MCycles/J$N/H.lean.txt
@@ -94,7 +94,7 @@ jobs:
           ../research/loop/T0001-h1/build_mods.sh $N $PAR $ys
           ../research/loop/T0001-h1/build_mods.sh $N 1 YAll
           cat logs/*.time | awk '{for(i=1;i<=NF;i++){if($i~/^user=/){sub("user=","",$i);sub("s","",$i);u+=$i} if($i~/^sys=/){sub("sys=","",$i);sub("s","",$i);s+=$i}}} END {print "Data+Y CPU s:", u+s}'
-          sort -t= -k6 -n logs/*.time | tail -3
+          echo "max RSS kB: $(grep -h maxrss logs/*.time | sed 's/.*maxrss=//; s/kB//' | sort -n | tail -1)"
       - uses: actions/upload-artifact@v4
         with:
           name: ydeps
