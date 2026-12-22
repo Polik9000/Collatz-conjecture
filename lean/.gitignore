@@ -1,1 +1,4 @@
 .lake/
+# generated PESF certificates (research/loop/T0006-pes-formal/pesf.py); built in CI, never committed
+MCycles/PESF/N*B*/
+MCycles/PESF/Prof/

@@ -39,6 +39,14 @@ name = "MCyclesR2"
 [[lean_lib]]
 name = "MCycles117"
 
+# Research loop T0007: no_118_cycle_barina_only (only hX). Needs Marshall's two-rise grid and the
+# generated PESF certificates MCycles/PESF/N<N>B<B> (built by .github/workflows/t0007-m118.yml).
+[[lean_lib]]
+name = "MCycles118"
+
+[[lean_lib]]
+name = "MCycles118Base"
+
 # Everything: m <= 113, m <= 114 (historical) and m <= 117 (Round 2 K), for one clean build.
 [[lean_lib]]
 name = "MCyclesAll"

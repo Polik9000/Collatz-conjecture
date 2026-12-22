@@ -1,0 +1,438 @@
+name: t0007-m118
+
+# Research loop T0007: `Collatz.no_118_cycle_barina_only` (every nontrivial positive cycle has >= 119
+# local minima, only hX). The base (Marshall's two-rise grid, round 2 R2 modules, the PESF proof library;
+# target MCycles118Base) is built in chained stages with actions/cache, as in lean-m-cycles.yml. In
+# parallel, two jobs generate and kernel-check the PESF certificates of the 8 three-rise rows of G and of
+# H1 (research/loop/T0006-pes-formal). The final job checks every generated file against a whitelist
+# (research/loop/T0007-m118/check_generated.py; also greps the forbidden constructs), compiles
+# MCycles/NoRhin118.lean and the facade MCycles118, and prints the axioms (scripts/Audit118.lean).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/loop]
+    paths:
+      - .github/workflows/t0007-m118.yml
+
+permissions:
+  contents: read
+
+env:
+  LEAN_NAT_MAX_SIZE: "2147483648"
+  CP: t0007-v1
+
+concurrency:
+  group: t0007-m118-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  forbidden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No sorry, axiom, native_decide, implemented_by, unsafe, extern or kernel-check bypass in lean/
+        run: |
+          set -euo pipefail
+          if grep -rnE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b|skipKernelTC|\brun_cmd\b|\baddDecl' --include=*.lean lean; then
+            echo "forbidden construct found" >&2; exit 1
+          fi
+          echo "clean"
+
+  stage1:
+    name: base stage 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    needs: forbidden
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the base build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s1
+          restore-keys: ${{ env.CP }}-
+      - name: Mathlib cache (with retries)
+        working-directory: lean
+        run: |
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
+      - name: Build MCycles118Base (at most 170 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "170"
+        run: bash research/loop/T0007-m118/stage.sh
+      - name: Save the base build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s1
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: exit 1
+
+  stage2:
+    name: base stage 2
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    needs: stage1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the base build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s2
+          restore-keys: ${{ env.CP }}-
+      - name: Mathlib cache (with retries)
+        working-directory: lean
+        run: |
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
+      - name: Build MCycles118Base (at most 170 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "170"
+        run: bash research/loop/T0007-m118/stage.sh
+      - name: Save the base build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s2
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: exit 1
+
+  stage3:
+    name: base stage 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    needs: stage2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the base build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s3
+          restore-keys: ${{ env.CP }}-
+      - name: Mathlib cache (with retries)
+        working-directory: lean
+        run: |
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
+      - name: Build MCycles118Base (at most 170 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "170"
+        run: bash research/loop/T0007-m118/stage.sh
+      - name: Save the base build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s3
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: exit 1
+
+  stage4:
+    name: base stage 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    needs: stage3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the base build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s4
+          restore-keys: ${{ env.CP }}-
+      - name: Mathlib cache (with retries)
+        working-directory: lean
+        run: |
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
+      - name: Build MCycles118Base (at most 170 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "170"
+        run: bash research/loop/T0007-m118/stage.sh
+      - name: Save the base build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s4
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: exit 1
+
+  pesf3499:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    needs: forbidden
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse the certificates of an earlier run with the same generator and checker
+        id: c
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/pesf3499.tar
+          key: t0007-pesf3499-${{ hashFiles('research/loop/T0006-pes-formal/pesf.py', 'research/loop/T0006-pes-formal/build.sh', 'research/loop/T0007-m118/rows.sh', 'lean/MCycles/PESF/*.lean', 'lean/lean-toolchain', 'lean/lake-manifest.json') }}
+      - name: Machine
+        run: nproc; free -g; lscpu | grep -E 'Model name|^CPU\(s\)'
+      - name: Install elan
+        if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache (with retries)
+        if: steps.c.outputs.cache-hit != 'true'
+        working-directory: lean
+        run: |
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
+      - name: Swap (Q modules of N = 3499 peak at ~9 GB)
+        if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          sudo fallocate -l 16G /mnt/swapt7 && sudo chmod 600 /mnt/swapt7 && sudo mkswap /mnt/swapt7 >/dev/null && sudo swapon /mnt/swapt7 || true
+          swapon --show; free -m
+      - name: PESF library (not timed)
+        if: steps.c.outputs.cache-hit != 'true'
+        working-directory: lean
+        run: lake build MCycles.PESF.Glue
+      - name: Generate and kernel-check the PESF certificates
+        if: steps.c.outputs.cache-hit != 'true'
+        working-directory: lean
+        run: bash ../research/loop/T0007-m118/rows.sh $RUNNER_TEMP/pesf3499.tar 1 "3499 3519 23 10 5 12 32"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pesf3499
+          path: ${{ runner.temp }}/pesf3499.tar
+          retention-days: 30
+      - name: Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pesf3499-logs
+          path: ${{ runner.temp }}/logs*
+
+  pesfrows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    needs: forbidden
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reuse the certificates of an earlier run with the same generator and checker
+        id: c
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/pesfrows.tar
+          key: t0007-pesfrows-${{ hashFiles('research/loop/T0006-pes-formal/pesf.py', 'research/loop/T0006-pes-formal/build.sh', 'research/loop/T0007-m118/rows.sh', 'lean/MCycles/PESF/*.lean', 'lean/lean-toolchain', 'lean/lake-manifest.json') }}
+      - name: Machine
+        run: nproc; free -g; lscpu | grep -E 'Model name|^CPU\(s\)'
+      - name: Install elan
+        if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache (with retries)
+        if: steps.c.outputs.cache-hit != 'true'
+        working-directory: lean
+        run: |
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
+      - name: Swap (Q modules of N = 3499 peak at ~9 GB)
+        if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          sudo fallocate -l 16G /mnt/swapt7 && sudo chmod 600 /mnt/swapt7 && sudo mkswap /mnt/swapt7 >/dev/null && sudo swapon /mnt/swapt7 || true
+          swapon --show; free -m
+      - name: PESF library (not timed)
+        if: steps.c.outputs.cache-hit != 'true'
+        working-directory: lean
+        run: lake build MCycles.PESF.Glue
+      - name: Generate and kernel-check the PESF certificates
+        if: steps.c.outputs.cache-hit != 'true'
+        working-directory: lean
+        run: bash ../research/loop/T0007-m118/rows.sh $RUNNER_TEMP/pesfrows.tar 2 "79 88 12 10 5 6" "122 135 16 10 5 6" "203 216 16 10 5 6" "325 340 18 10 5 6" "522 539 20 10 5 6" "845 866 24 10 5 6" "1371 1390 22 10 5 8" "2141 2159 21 10 5 8"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pesfrows
+          path: ${{ runner.temp }}/pesfrows.tar
+          retention-days: 30
+      - name: Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pesfrows-logs
+          path: ${{ runner.temp }}/logs*
+
+  final:
+    needs: [stage4, pesf3499, pesfrows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-none
+          restore-keys: ${{ env.CP }}-
+      - name: Mathlib cache (with retries)
+        working-directory: lean
+        run: |
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
+      - name: The base build is complete
+        working-directory: lean
+        run: lake build --no-build MCycles118Base
+      - uses: actions/download-artifact@v4
+        with:
+          name: pesf3499
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: pesfrows
+          path: ${{ runner.temp }}
+      - name: Unpack the PESF certificates (sources and oleans)
+        working-directory: lean
+        run: |
+          tar xf $RUNNER_TEMP/pesf3499.tar; tar xf $RUNNER_TEMP/pesfrows.tar
+          ls -d MCycles/PESF/N*B*; du -sh MCycles/PESF .lake/build/lib/lean/MCycles/PESF
+      - name: Whitelist and forbidden-construct check of EVERY generated file
+        working-directory: lean
+        run: python3 ../research/loop/T0007-m118/check_generated.py MCycles/PESF/N*B*
+      - name: No forbidden constructs in lean/ (all sources now present) and in the pinned dependency
+        run: |
+          set -euo pipefail
+          if grep -rnE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b|skipKernelTC|\brun_cmd\b|\baddDecl' --include=*.lean lean/MCycles lean/MCycles118.lean lean/MCycles118Base.lean lean/scripts/Audit118.lean; then
+            echo "forbidden construct found" >&2; exit 1
+          fi
+          git -C lean/.lake/packages/collatz rev-parse HEAD
+          if grep -rnE '(^|[^`])\bsorry\b|(^|[^`])native_decide|ofReduceBool|implemented_by|^\s*(private\s+)?axiom\b|\bunsafe\b|skipKernelTC|\brun_cmd\b|\baddDecl' lean/.lake/packages/collatz/Collatz lean/.lake/packages/collatz/Collatz.lean; then
+            echo "forbidden construct found in the dependency" >&2; exit 1
+          fi
+          echo clean
+      - name: NoRhin118, facade, audit
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          /usr/bin/time -f "NoRhin118: %e s, %M kB" lake env lean -o .lake/build/lib/lean/MCycles/NoRhin118.olean MCycles/NoRhin118.lean
+          lake env lean -o .lake/build/lib/lean/MCycles118.olean MCycles118.lean
+          lake env lean scripts/Audit118.lean | tee audit.out
+          if grep -q sorryAx audit.out; then echo "sorryAx" >&2; exit 1; fi
+          grep -q "'Collatz.no_118_cycle_barina_only' depends on axioms: \[propext, Classical.choice, Quot.sound\]" audit.out
+          python3 - <<'PY'
+          import re
+          t = open("audit.out").read()
+          ok = {"propext", "Classical.choice", "Quot.sound"}
+          for name, ax in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", t):
+              s = {a.strip() for a in ax.split(",") if a.strip()}
+              assert s <= ok, (name, s)
+              print("ok", name, sorted(s))
+          PY
