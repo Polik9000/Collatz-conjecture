@@ -309,8 +309,9 @@ def geP (G x y : Nat) : Nat := Nat.land (Nat.sub (Nat.lor x G) y) G
 
 /-- offsets t = 1, 2, …: relevant-pair masks must match the certificate lists; at the end no close pair.
     Vp: wide values, Vh: their top w bits, Qm/Fm: query/field guards, Sq: queries with l0 ≤ e -/
-def offL (N B w W JB TB S cnt Z Kp Vp Vh Qm Fm Sq G O : Nat) : List (List Nat) → List (List Nat) → Nat → Bool
-  | [], [], t => Nat.beq (Nat.land (Nat.sub G (geP G
+def offL (N B w W JB TB S cnt Z Kp Vp Vh Qm Fm Sq G O : Nat) (last : Bool) :
+    List (List Nat) → List (List Nat) → Nat → Bool
+  | [], [], t => !last || Nat.beq (Nat.land (Nat.sub G (geP G
         (Nat.land (Nat.sub (Nat.lor (Nat.shiftRight Vh (Nat.mul t S)) G) Vh) (Nat.sub G O)) (Nat.mul 4 O)))
       (guards S (Nat.sub cnt t))) 0
   | is :: iss, cs :: css, t =>
@@ -318,7 +319,7 @@ def offL (N B w W JB TB S cnt Z Kp Vp Vh Qm Fm Sq G O : Nat) : List (List Nat) �
       (fun closeL le2L closeS le1S kgt klt =>
         (fun rel rm =>
           rm.2 && Nat.beq rel rm.1 && pairTests N B w W JB TB S Z t is cs &&
-          offL N B w W JB TB S cnt Z Kp Vp Vh Qm Fm Sq G O iss css (Nat.add t 1))
+          offL N B w W JB TB S cnt Z Kp Vp Vh Qm Fm Sq G O last iss css (Nat.add t 1))
         (Nat.land (Nat.lor
             (Nat.land (Nat.land (Nat.land Qm Ft) kgt)
               (Nat.lor (Nat.land Sq le2L) (Nat.land (Nat.sub Qm Sq) le1S)))
@@ -335,7 +336,9 @@ def offL (N B w W JB TB S cnt Z Kp Vp Vh Qm Fm Sq G O : Nat) : List (List Nat) �
     (Nat.land (Nat.sub (Nat.lor (Nat.shiftRight Vh (Nat.mul t S)) G) Vh) (Nat.sub G O))
   | _, _, _ => false
 
-def pass2 (N B w e W JB TB S b rr d r : Nat) (ps ns os ms ips ims : List Nat) (rel css : List (List Nat)) : Bool :=
+/-- bucket r, offsets t1, t1+1, … (one list per offset); `last`: no close pair after the last offset -/
+def pass2 (N B w e W JB TB S b rr d r t1 : Nat) (last : Bool) (ps ns os ms ips ims : List Nat)
+    (rel css : List (List Nat)) : Bool :=
   (fun wv cat =>
     (fun cnt =>
       (fun Y0 =>
@@ -344,14 +347,14 @@ def pass2 (N B w e W JB TB S b rr d r : Nat) (ps ns os ms ips ims : List Nat) (r
             (fun Jp Kp Vp Vh =>
               (fun Sm =>
                 (fun Qm =>
-                  paramsOK N w e W JB TB S b rr && Nat.blt r (P2 b) &&
+                  paramsOK N w e W JB TB S b rr && Nat.blt r (P2 b) && Nat.ble 1 t1 &&
                   Nat.beq (List.length ns) (List.length ims) &&
                   prefOK S wv TB (Nat.add (Nat.shiftLeft r (Nat.sub wv b)) (Nat.mul 4 (P2 e))) ps ns ips ims &&
                   cat.2.2 && Nat.ble cnt (P2 d) && sortedP S (P2 d) (padSort S d Y0 cnt) &&
                   offL N B w W JB TB S cnt Z Kp Vp Vh Qm
                     (Nat.sub G (geP G Sm (Nat.mul (Nat.sub (Nat.add N w) 1) O)))
                     (Nat.sub Qm (geP G Sm (Nat.mul (Nat.add (Nat.add N w) e) O)))
-                    G O rel css 1)
+                    G O last rel css t1)
                 (geP G Sm (Nat.mul (Nat.add N w) O)))
               (Nat.add Jp Kp))
             (Nat.land Z (Nat.mul (Nat.sub (P2 JB) 1) O))

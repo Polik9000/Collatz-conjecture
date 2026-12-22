@@ -69,7 +69,7 @@ def main():
         open(f"{out}/D{ci}.lean", "w").write("\n".join(L) + "\n")
         mods.append(f"D{ci}")
     hdr = lambda imps: "\n".join(["import PES"] + [f"import {m}" for m in imps]) + \
-        f"\nnamespace {ns_}\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n"
+        f"\nnamespace {ns_}\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nset_option Elab.async false\n"
     common = f"{N} {B} {w} {e} {P.W} {P.JB} {P.TB} {P.S} {b} {rr}"
     for ci, cc in enumerate(C):
         ps = lst([f"p{ci}_{r}" for r in range(R)])
@@ -86,35 +86,40 @@ end {ns_}
         open(f"{out}/P1_{ci}.lean", "w").write(t)
         mods.append(f"P1_{ci}")
     dmods = [f"D{ci}" for ci in range(len(C))] + ["Ci"]
-    for g0 in range(0, R, group):
-        t = hdr(dmods)
-        for r in range(g0, min(R, g0 + group)):
-            rm = (r - 1) % R
-            ps = lst([f"p{ci}_{r}" for ci in range(len(C))])
-            ns = lst([len(cc['pieces'][r]) for cc in C])
-            os_ = lst([f"o{ci}_{r}" for ci in range(len(C))])
-            ms = lst([len(cc['over'][r]) for cc in C])
-            ips = lst([f"o{ci}_{rm}" for ci in range(len(C))])
-            ims = lst([len(cc['over'][rm]) for cc in C])
-            rel = "[" + ", ".join(lst(x) for x in Bk[r]['rel']) + "]"
-            Y = Y_all[r]
-            css = []
-            for tt, lst_ in enumerate(Bk[r]['rel'], start=1):
-                cs = []
-                for i in lst_:
-                    kq, kf = cpair(Y[i], Y[i + tt])
-                    cs += [f"ci{kq}", f"ci{kf}"]
-                css.append(lst(cs))
-            css = "[" + ", ".join(css) + "]"
-            assert Bk[r]['cnt'] <= 1 << d2, (r, Bk[r]['cnt'])
-            t += f"""theorem pass2_{r} : PES.pass2 {common} {d2} {r}
+    TP = int(os.environ.get("PES_TP", "96"))          # offsets per pass-2 theorem
+    thms = []
+    for r in range(R):
+        rm = (r - 1) % R
+        ps = lst([f"p{ci}_{r}" for ci in range(len(C))])
+        ns = lst([len(cc['pieces'][r]) for cc in C])
+        os_ = lst([f"o{ci}_{r}" for ci in range(len(C))])
+        ms = lst([len(cc['over'][r]) for cc in C])
+        ips = lst([f"o{ci}_{rm}" for ci in range(len(C))])
+        ims = lst([len(cc['over'][rm]) for cc in C])
+        assert Bk[r]['cnt'] <= 1 << d2, (r, Bk[r]['cnt'])
+        Y = Y_all[r]
+        css_all = []
+        for tt, lst_ in enumerate(Bk[r]['rel'], start=1):
+            cs = []
+            for i in lst_:
+                kq, kf = cpair(Y[i], Y[i + tt])
+                cs += [f"ci{kq}", f"ci{kf}"]
+            css_all.append(lst(cs))
+        T = Bk[r]['T']
+        starts = list(range(1, T + 1, TP)) or [1]
+        for pi, t1 in enumerate(starts):
+            last = (pi == len(starts) - 1)
+            rel = "[" + ", ".join(lst(x) for x in Bk[r]['rel'][t1 - 1:t1 - 1 + TP]) + "]"
+            css = "[" + ", ".join(css_all[t1 - 1:t1 - 1 + TP]) + "]"
+            thms.append(f"""theorem pass2_{r}_{pi} : PES.pass2 {common} {d2} {r} {t1} {'true' if last else 'false'}
     {ps} {ns}
     {os_} {ms}
     {ips} {ims}
     {rel}
     {css} = true := by decide +kernel
-"""
-        t += f"end {ns_}\n"
+""")
+    for g0 in range(0, len(thms), group):
+        t = hdr(dmods) + "".join(thms[g0:g0 + group]) + f"end {ns_}\n"
         open(f"{out}/P2_{g0 // group}.lean", "w").write(t)
         mods.append(f"P2_{g0 // group}")
     open(f"{out}/Top.lean", "w").write(hdr([]) + f"theorem top : PES.top {N} {B} = true := by decide +kernel\nend {ns_}\n")
