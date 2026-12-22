@@ -30,8 +30,7 @@ export -f one; export D OUT LOG
 one Prm
 grep -E '^[CD][0-9]+$' $SRC/modules.txt | xargs -P $PAR -I{} bash -c 'one {}'
 one Mat
-one QD
-one T
+if grep -qx QD $SRC/modules.txt; then one QD; one T; fi
 grep -E '^Q[0-9]+$' $SRC/modules.txt | xargs -P $QPAR -I{} bash -c 'one {}'
 one All; grep -A3 "axioms" $LOG/All.log
 fail=$(grep -L 'rc=0' $LOG/*.time | wc -l); echo "failed: $fail"

@@ -9,6 +9,11 @@ name: t0007-m118
 
 on:
   workflow_dispatch:
+    inputs:
+      run_final:
+        description: "run the final job (needs the base of t0007-base.yml; false: only the certificates)"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -68,7 +73,7 @@ jobs:
             sleep $((60 * i))
           done
           exit 1
-      - name: Swap (Q modules of N = 3499 peak at ~9 GB)
+      - name: Swap (the largest Q module of N = 3499 peaks at ~12.6 GB)
         if: steps.c.outputs.cache-hit != 'true'
         run: |
           sudo fallocate -l 16G /mnt/swapt7 && sudo chmod 600 /mnt/swapt7 && sudo mkswap /mnt/swapt7 >/dev/null && sudo swapon /mnt/swapt7 || true
@@ -80,7 +85,7 @@ jobs:
       - name: Generate and kernel-check the PESF certificates
         if: steps.c.outputs.cache-hit != 'true'
         working-directory: lean
-        run: bash ../research/loop/T0007-m118/rows.sh $RUNNER_TEMP/pesf3499.tar 1 "3499 3519 23 10 5 12 32"
+        run: bash ../research/loop/T0007-m118/rows.sh $RUNNER_TEMP/pesf3499.tar 1 "3499 3519 23 10 5 9"
       - uses: actions/upload-artifact@v4
         with:
           name: pesf3499
@@ -127,7 +132,7 @@ jobs:
             sleep $((60 * i))
           done
           exit 1
-      - name: Swap (Q modules of N = 3499 peak at ~9 GB)
+      - name: Swap (the largest Q module of N = 3499 peaks at ~12.6 GB)
         if: steps.c.outputs.cache-hit != 'true'
         run: |
           sudo fallocate -l 16G /mnt/swapt7 && sudo chmod 600 /mnt/swapt7 && sudo mkswap /mnt/swapt7 >/dev/null && sudo swapon /mnt/swapt7 || true
@@ -154,6 +159,7 @@ jobs:
 
   final:
     needs: [pesf3499, pesfrows]
+    if: ${{ inputs.run_final }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
