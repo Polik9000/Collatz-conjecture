@@ -43,25 +43,27 @@ jobs:
           pip install gmpy2
       - name: Default toolchain (same as lean/)
         run: elan default "$(cat lean/lean-toolchain)"
-      - name: PES N = 845, 1371, 2141 (sequential, one process at a time)
+      - name: PES (sequential, one process at a time)
         working-directory: research/loop/T0002-packed-sort
         run: |
           set -euo pipefail
-          for cfg in "845 866 24 12" "1371 1390 22 13" "2141 2159 21 14"; do
+          # run 1 (commit 33e46b7): 845 866 / 1371 1390 / 2141 2159 measured; run 2: 3499 3539
+          for cfg in "3499 3539 43 9 0 8"; do
             set -- $cfg
             d=$RUNNER_TEMP/pes$1
-            /usr/bin/time -f "gen $1: %e s wall, %U+%S s CPU" python3 gen_lean.py $1 $2 $3 10 8 16 $4 $d 8
-            ./run_lean.sh $d 1 | tee $d.run
-            if grep -v 'rc=0' $d.run | grep -q 'rc='; then echo "PES $1 FAILED" >&2; exit 1; fi
-            echo "PES $1 total CPU s: $(grep -h 'user=' $d/*.log | sed 's/.*user=\([0-9.]*\)s sys=\([0-9.]*\)s.*/\1+\2/' | paste -sd+ | bc)"
+            /usr/bin/time -f "gen $1: %e s wall, %U+%S s CPU, %M kB" python3 gen_lean.py $1 $2 $3 10 $4 16 $5 $d $6
+            ./run_lean.sh $d 2 > $d.run
+            tail -5 $d.run
+            if grep -v 'rc=0' $d.run | grep -q 'rc='; then grep -v 'rc=0' $d.run; echo "PES $1 FAILED" >&2; exit 1; fi
+            echo "PES $1 modules: $(grep -c 'rc=0' $d.run), total CPU s: $(grep -h 'user=' $d/*.log | sed 's/.*user=\([0-9.]*\)s sys=\([0-9.]*\)s.*/\1+\2/' | paste -sd+ | bc), max RSS: $(sed 's/.*maxrss=//' $d.run | sort -n | tail -1)"
           done
       - name: Mathlib cache and Join3 base (not timed)
         working-directory: lean
         run: |
           lake exe cache get
           lake build MCycles.Join3
-      - name: Join3 N = 845 (timed)
+      - name: Join3 N = 1371 (timed; run 1 measured N = 845)
         working-directory: lean
         run: |
           set -o pipefail
-          /usr/bin/time -v lake build MCycles.J845.All 2>&1 | tail -40
+          /usr/bin/time -v lake build MCycles.J1371.All 2>&1 | tail -40

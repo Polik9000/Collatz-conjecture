@@ -31,6 +31,8 @@ def main():
     group = int(sys.argv[9]) if len(sys.argv) > 9 else 16
     os.makedirs(out, exist_ok=True)
     P, C, Bk = pescert.make_cert(N, B, w, b, d1, e)
+    if d2 == 0:
+        d2 = max(1, (max(bk['cnt'] for bk in Bk) - 1).bit_length())
     R = 1 << b
     rr = (P.W - 1).bit_length()
     ns_ = f"PES.N{N}B{B}"
@@ -59,12 +61,12 @@ def main():
             x = 0
             for i, s in enumerate(cc['pieces'][r]):
                 x |= s << (i * P.S)
-            L.append(f"noncomputable def p{ci}_{r} : Nat := {lit(x)}")
+            if x: L.append(f"noncomputable def p{ci}_{r} : Nat := {lit(x)}")
         for r in range(R):
             x = 0
             for i, s in enumerate(cc['over'][r]):
                 x |= s << (i * P.S)
-            L.append(f"noncomputable def o{ci}_{r} : Nat := {lit(x)}")
+            if x: L.append(f"noncomputable def o{ci}_{r} : Nat := {lit(x)}")
         L.append(f"end {ns_}")
         open(f"{out}/D{ci}.lean", "w").write("\n".join(L) + "\n")
         mods.append(f"D{ci}")
@@ -72,7 +74,7 @@ def main():
         f"\nnamespace {ns_}\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nset_option Elab.async false\n"
     common = f"{N} {B} {w} {e} {P.W} {P.JB} {P.TB} {P.S} {b} {rr}"
     for ci, cc in enumerate(C):
-        ps = lst([f"p{ci}_{r}" for r in range(R)])
+        ps = lst([f"p{ci}_{r}" if cc['pieces'][r] else "0" for r in range(R)])
         ns = lst([len(cc['pieces'][r]) for r in range(R)])
         hits = "[" + ", ".join(lst([v for l0 in h for v in [l0] + exps(pescert.side_candidate(P, k, l0))])
                                for k, h in zip(range(cc['ka'], cc['ka'] + cc['cnt']), cc['hits'])) + "]"
@@ -90,11 +92,11 @@ end {ns_}
     thms = []
     for r in range(R):
         rm = (r - 1) % R
-        ps = lst([f"p{ci}_{r}" for ci in range(len(C))])
+        ps = lst([f"p{ci}_{r}" if C[ci]['pieces'][r] else "0" for ci in range(len(C))])
         ns = lst([len(cc['pieces'][r]) for cc in C])
-        os_ = lst([f"o{ci}_{r}" for ci in range(len(C))])
+        os_ = lst([f"o{ci}_{r}" if C[ci]['over'][r] else "0" for ci in range(len(C))])
         ms = lst([len(cc['over'][r]) for cc in C])
-        ips = lst([f"o{ci}_{rm}" for ci in range(len(C))])
+        ips = lst([f"o{ci}_{rm}" if C[ci]['over'][rm] else "0" for ci in range(len(C))])
         ims = lst([len(cc['over'][rm]) for cc in C])
         assert Bk[r]['cnt'] <= 1 << d2, (r, Bk[r]['cnt'])
         Y = Y_all[r]
