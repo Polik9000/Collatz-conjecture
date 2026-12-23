@@ -1,0 +1,367 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Odd}{\mathcal{O}}
+
+\title{Syracuse trajectories that first meet after few exponent changes\\
+have summable harmonic weight}
+\author{Research loop T0005 (computer-assisted write-up; not yet checked by a human)}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the Syracuse map $U(x)=(3x+1)/2^{v_2(3x+1)}$ on odd positive integers we consider ordered pairs $(q,r)$
+whose trajectories meet for the first time at the same time $t$, and we count the times $i<t$ at which the two
+trajectories use different powers of two. We prove: if there are only $d$ such changes, then
+$t<\log_2(1+\max(q,r))\cdot(\alpha^d-1)/(\alpha-1)$ with $\alpha=\log_2 3$; and the total harmonic weight
+$\sum 1/(qr)$ of pairs that first meet at time $t$ after at most $(1-\varepsilon)\log_\alpha t$ changes is at most
+$\exp(-t^{\varepsilon}/10)$ for all large $t$. For a fixed number of changes the bound is exponentially small in $t$.
+All arguments are elementary (2-adic divisibility, a growth bound and counting). We also show that the statement is
+insensitive to the ``$+1$'' (it holds for every map $3x+d$), so on its own it says nothing about cycles or divergent
+orbits. The lemmas were tested by an exhaustive computer search over all pairs of odd numbers below $2^{16}$.
+\end{abstract}
+
+\section{Statement}
+
+Throughout, $\Odd=\{1,3,5,\dots\}$ is the set of odd positive integers. For $x\in\Odd$ let
+\[
+  a(x)=v_2(3x+1)\ \ (\text{the exponent of the largest power of $2$ dividing $3x+1$}),\qquad
+  U(x)=\frac{3x+1}{2^{a(x)}} .
+\]
+Then $a(x)\ge 1$ and $U(x)\in\Odd$. We write $U^0(x)=x$ and $U^{i+1}(x)=U(U^i(x))$.
+For example $U(1)=1$, $U(3)=5$, $U(5)=1$, $U(7)=11$.
+
+\begin{definition}\label{def:tau}
+For an ordered pair $(q,r)\in\Odd^2$ let
+\[
+  \tau(q,r)=\min\{t\ge 0:\ U^t(q)=U^t(r)\}\in\{0,1,2,\dots\}\cup\{\infty\}
+\]
+be the time of the \emph{first synchronous meeting}. (``Synchronous'' means: after the same number of steps of $U$.)
+If $\tau(q,r)=t<\infty$, put $x_i=U^i(q)$, $y_i=U^i(r)$ and let
+\[
+  D(q,r)=\#\{\,0\le i<t:\ a(x_i)\ne a(y_i)\,\}
+\]
+be the number of \emph{exponent changes} before the meeting. For integers $t\ge 1$, $d\ge 0$ let
+\[
+  S(t,d)=\sum_{\substack{(q,r)\in\Odd^2\\ \tau(q,r)=t,\ D(q,r)\le d}}\frac{1}{qr}\ \in[0,\infty].
+\]
+Finally $\alpha=\log_2 3=1.58496\ldots$ and $H(q,r)=\log_2\bigl(1+\max(q,r)\bigr)$.
+\end{definition}
+
+Note that $\tau(q,r)=0$ if and only if $q=r$; we only consider $t\ge 1$, so the diagonal never contributes.
+Nothing is assumed about the Collatz conjecture: pairs whose trajectories never meet simply do not occur in $S(t,d)$.
+
+\begin{theorem}[Separation]\label{thm:sep}
+Let $(q,r)\in\Odd^2$ with $\tau(q,r)=t\ge 1$ and $D(q,r)=d$. Then $d\ge 1$ and
+\[
+  t\ <\ H(q,r)\,\frac{\alpha^d-1}{\alpha-1}.
+\]
+\end{theorem}
+
+\begin{theorem}[Layer bound]\label{thm:layer}
+For all integers $t\ge 1$ and $d\ge 1$,
+\[
+  S(t,d)\ \le\ \sum_{\substack{k\ge 0\\ k+1>(\alpha-1)t/(\alpha^d-1)}}
+  2\bigl(1+(k+1)\ln 2\bigr)\,2^{-k}\sum_{j=1}^{d}\binom{t}{j}\binom{k+1+2t}{j}.
+\]
+In particular $S(t,d)<\infty$.
+\end{theorem}
+
+\begin{theorem}[Sparse changes have summable weight]\label{thm:M1}
+\begin{enumerate}
+\item[(a)] For every $0<\varepsilon<1$ there is an explicit $t_\varepsilon$ such that for all $t\ge t_\varepsilon$
+\[
+   S\bigl(t,\lfloor(1-\varepsilon)\log_\alpha t\rfloor\bigr)\ \le\ 16\exp\!\Bigl(-\tfrac{(\alpha-1)\ln 2}{4}\,t^{\varepsilon}\Bigr)
+   \ \le\ 16\,e^{-t^{\varepsilon}/10}.
+\]
+\item[(b)] For every fixed $d\ge 1$ there is an explicit $t_d$ such that for all $t\ge t_d$
+\[
+   S(t,d)\ \le\ 16\exp\!\Bigl(-\tfrac{(\alpha-1)\ln 2}{4\alpha^{d}}\,t\Bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:window}
+For every $0<\varepsilon<1$ and $0<\eta\le 1$,
+\[
+  \sum_{\eta K\le t\le K} S\bigl(t,\lfloor(1-\varepsilon)\log_\alpha t\rfloor\bigr)\ \longrightarrow\ 0\qquad(K\to\infty),
+\]
+and $\sum_{t\ge 1}S(t,\lfloor(1-\varepsilon)\log_\alpha t\rfloor)<\infty$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:M1}(a), for $\eta K\ge t_\varepsilon$ the sum is at most $16(K+1)\exp(-(\eta K)^{\varepsilon}/10)\to 0$.
+Each single term is finite by Theorem~\ref{thm:layer} (or is $0$ when the change bound is $0$, see Lemma~\ref{lem:last}),
+and the tail $\sum_{t\ge t_\varepsilon}16e^{-t^\varepsilon/10}$ converges.
+\end{proof}
+
+\paragraph{What the result does \emph{not} say.}
+It is a statement about a thin class of pairs (fewer than $\log_\alpha t$ changes in $t$ steps); typical pairs have
+about $2t/3$ changes. It gives no information about the Collatz conjecture: by Remark~\ref{rem:3xd}
+the same theorem, with other constants, holds for every map $x\mapsto (3x+d)/2^{v_2(3x+d)}$ with $d$ odd, and for such
+maps nontrivial cycles exist (e.g.\ $d=5$: $19\to 31\to 49\to 19$). The condition that $t$ is the \emph{first} meeting
+time is essential (Remark~\ref{rem:first}).
+
+\section{Elementary facts about $U$}
+
+\begin{lemma}[Growth]\label{lem:growth}
+For $x\in\Odd$: $U(x)+1\le \tfrac32(x+1)$. Hence $U^i(x)+1\le (3/2)^i(x+1)$ for all $i\ge 0$.
+\end{lemma}
+\begin{proof}
+$a(x)\ge 1$ gives $U(x)\le (3x+1)/2$, so $U(x)+1\le (3x+3)/2$. Induction on $i$.
+\end{proof}
+
+\begin{lemma}[One branch is injective]\label{lem:branch}
+If $x,y\in\Odd$ and $a(x)=a(y)=e$, then $U(x)-U(y)=3(x-y)/2^{e}$. In particular $U(x)=U(y)$ implies $x=y$.
+\end{lemma}
+\begin{proof}
+$U(x)-U(y)=\bigl((3x+1)-(3y+1)\bigr)/2^e$.
+\end{proof}
+
+\begin{lemma}[Exponent sum]\label{lem:expsum}
+For $x\in\Odd$ and $t\ge 0$, $\sum_{i<t}a(U^i x)\le 2t+\log_2 x$.
+\end{lemma}
+\begin{proof}
+With $x_i=U^i(x)$ we have $2^{a(x_i)}=(3x_i+1)/x_{i+1}\le 4x_i/x_{i+1}$. Multiplying over $i<t$ gives
+$2^{\sum a(x_i)}\le 4^t x_0/x_t\le 4^t x$ because $x_t\ge 1$.
+\end{proof}
+
+\begin{lemma}[Backward uniqueness]\label{lem:back}
+Let $z\in\Odd$ and $(b_0,\dots,b_{t-1})$ positive integers. There is at most one $r\in\Odd$ with $U^t(r)=z$ and
+$a(U^i r)=b_i$ for all $i<t$.
+\end{lemma}
+\begin{proof}
+If $y_{i+1}=U(y_i)$ and $a(y_i)=b_i$ then $y_i=(2^{b_i}y_{i+1}-1)/3$. So $y_t=z$ and the word determine
+$y_{t-1},\dots,y_0=r$ one after another.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:sep}}
+
+Fix $(q,r)$ with $\tau(q,r)=t\ge 1$, write $x_i=U^i(q)$, $y_i=U^i(r)$, $M=\max(q,r)$ and $H=\log_2(M+1)$.
+By definition of $\tau$, $x_i\ne y_i$ for $0\le i<t$ and $x_t=y_t$.
+
+\begin{lemma}[The last step is a change]\label{lem:last}
+$a(x_{t-1})\ne a(y_{t-1})$. In particular $D(q,r)\ge 1$, and $S(t,0)=0$.
+\end{lemma}
+\begin{proof}
+Otherwise Lemma~\ref{lem:branch} and $U(x_{t-1})=U(y_{t-1})$ would give $x_{t-1}=y_{t-1}$.
+\end{proof}
+
+Let $c_1<c_2<\dots<c_d$ be the change times ($a(x_{c})\ne a(y_{c})$), so $d=D(q,r)$ and $c_d=t-1$ by
+Lemma~\ref{lem:last}. Put $s_0=0$ and $s_j=c_j+1$ for $1\le j\le d$; thus $s_d=t$. Between two changes the
+exponents agree: for $s_{j-1}\le i<c_j$ we have $a(x_i)=a(y_i)$. We call $[s_{j-1},c_j)$ an \emph{agreement run};
+its length $l_j=c_j-s_{j-1}$ may be $0$.
+
+\begin{lemma}[2-adic separation]\label{lem:run}
+Let $i=s_{j-1}$, $l=l_j$ and $A=\sum_{i\le m<i+l}a(x_m)$ (so $A\ge l$). Then $2^{A+1}$ divides $x_i-y_i$, and
+\[
+   s_j\ <\ \alpha\, s_{j-1}+H .
+\]
+\end{lemma}
+\begin{proof}
+Applying Lemma~\ref{lem:branch} $l$ times,
+$x_{i+l}-y_{i+l}=3^{l}(x_i-y_i)/2^{A}$. The left side is an integer, so $2^A$ divides $3^l(x_i-y_i)$ and hence
+$x_i-y_i$. Moreover $i+l=c_j\le t-1$, so $x_{i+l}\ne y_{i+l}$; both are odd, so their difference is a nonzero even
+number and $2^{A+1}\mid x_i-y_i$. As $x_i\ne y_i$ are positive,
+\[
+  2^{l+1}\le 2^{A+1}\le |x_i-y_i|<\max(x_i,y_i)+1\le (3/2)^{i}(M+1)=(3/2)^i2^{H},
+\]
+using Lemma~\ref{lem:growth}. Taking $\log_2$: $l+1<(\alpha-1)i+H$, i.e.\ $s_j=i+l+1<\alpha i+H$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sep}]
+$d\ge1$ is Lemma~\ref{lem:last}. From $s_0=0$ and Lemma~\ref{lem:run}, by induction on $j$,
+$s_j<H(1+\alpha+\dots+\alpha^{j-1})$: indeed $s_1<H$, and if $s_{j-1}<H(1+\dots+\alpha^{j-2})$ then
+$s_j<\alpha s_{j-1}+H<H(1+\alpha+\dots+\alpha^{j-1})$. For $j=d$ this is $t<H(\alpha^d-1)/(\alpha-1)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:layer}}
+
+Fix $t\ge 1$, $d\ge 1$. Split the ordered pairs with $\tau=t$, $D\le d$ according to the \emph{layer}
+$k\ge 0$ defined by $2^k\le\max(q,r)<2^{k+1}$. Then $H(q,r)\le k+1$, so by Theorem~\ref{thm:sep} only layers with
+$k+1>(\alpha-1)t/(\alpha^d-1)$ can contain such a pair. Since $q\ne r$, every pair has a smaller and a larger entry,
+and exchanging them maps the pairs with $q<r$ bijectively onto those with $q>r$ (both $\tau$ and $D$ are symmetric).
+Hence the layer-$k$ part of $S(t,d)$ equals $2\Sigma_k$ with
+\[
+  \Sigma_k=\sum_{\substack{q<r,\ 2^k\le r<2^{k+1}\\ \tau(q,r)=t,\ D(q,r)\le d}}\frac1{qr}.
+\]
+
+\begin{lemma}[Counting partners]\label{lem:count}
+Fix $q\in\Odd$, $k\ge0$ and $1\le j\le t$. The number of $r\in\Odd$ with $2^k\le r<2^{k+1}$, $\tau(q,r)=t$ and
+$D(q,r)=j$ is at most $\binom{t}{j}\binom{k+1+2t}{j}$.
+\end{lemma}
+\begin{proof}
+The word $(a(x_i))_{i<t}$ of $q$ and the meeting point $z=U^t(q)$ are determined by $q$. For an admissible $r$
+with word $b_i=a(y_i)$, the set $P=\{i<t: b_i\ne a(x_i)\}$ has $j$ elements, and $b$ is determined by $P$ and the
+values $(b_i)_{i\in P}$. These are $j$ positive integers with sum at most $\sum_{i<t}b_i\le 2t+\log_2 r<k+1+2t$
+(Lemma~\ref{lem:expsum}), hence at most $k+1+2t$. By Lemma~\ref{lem:back} the pair $(z,b)$ determines $r$. So the
+number of $r$ is at most the number of choices of $P$ (that is $\binom{t}{j}$) times the number of $j$-tuples of positive
+integers with sum at most $N=k+1+2t$. The latter is $\binom{N}{j}$: such tuples $(b'_1,\dots,b'_j)$ correspond
+bijectively to the $j$-element subsets $\{b'_1,\ b'_1+b'_2,\ \dots,\ b'_1+\dots+b'_j\}$ of $\{1,\dots,N\}$.
+\end{proof}
+
+\begin{lemma}[Harmonic sum]\label{lem:harm}
+$\sum_{q\in\Odd,\ q<2^{k+1}}1/q\le 1+(k+1)\ln 2$.
+\end{lemma}
+\begin{proof}
+$\sum_{n=1}^{m}1/n\le 1+\int_1^m dx/x=1+\ln m$, applied with $m=2^{k+1}$, and the odd terms are a subset.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:layer}]
+In $\Sigma_k$ each $r$ satisfies $1/r\le 2^{-k}$ and $q<r<2^{k+1}$. Grouping by $q$ and by the exact value
+$j=D(q,r)\in\{1,\dots,d\}$ (by Lemma~\ref{lem:last}, $j\ge1$; also $j\le t$, and $\binom{t}{j}=0$ for $j>t$) and
+using Lemmas~\ref{lem:count} and~\ref{lem:harm},
+\[
+ \Sigma_k\le\sum_{q<2^{k+1}}\frac1q\cdot 2^{-k}\sum_{j=1}^{d}\binom tj\binom{k+1+2t}{j}
+ \le \bigl(1+(k+1)\ln 2\bigr)2^{-k}\sum_{j=1}^{d}\binom tj\binom{k+1+2t}{j}.
+\]
+Multiply by $2$ and sum over the admissible layers. The series converges because the inner sum is a polynomial
+in $k$ of degree $d$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:M1}}
+
+\begin{lemma}\label{lem:tail}
+For an integer $k_1\ge 40$: $\displaystyle\sum_{k\ge k_1}2\bigl(1+(k+1)\ln2\bigr)2^{-k/2}\le 13\cdot 2^{-k_1/4}$.
+\end{lemma}
+\begin{proof}
+$1+(k+1)\ln 2\le k+2$, and $(k+2)2^{-k/4}\le 1$ for $k\ge 40$ (the left side decreases for $k\ge 4/\ln 2$ and equals
+$42/1024$ at $k=40$). So the sum is at most $2\sum_{k\ge k_1}2^{-k/4}=2\cdot 2^{-k_1/4}/(1-2^{-1/4})<13\cdot2^{-k_1/4}$.
+\end{proof}
+
+\begin{lemma}\label{lem:poly}
+Let $t\ge 2$, $1\le d\le\log_2 t$ and $k\ge 1$. Then
+$\log_2\sum_{j=1}^{d}\binom tj\binom{k+1+2t}{j}\le L(3+2L+\log_2 k)$ with $L=\log_2 t$.
+\end{lemma}
+\begin{proof}
+$\binom{n}{j}\le n^j$ and $k+1+2t\le 4tk$ (as $4tk\ge 2t+2k\ge 2t+k+1$). So each term is at most
+$(4t^2k)^j\le(4t^2k)^d$ and the sum is at most $d(4t^2k)^d\le t(4t^2k)^d$. Take $\log_2$ and use $d\le L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:M1}(a)]
+Let $d=\lfloor(1-\varepsilon)\log_\alpha t\rfloor$. If $d=0$ then $S(t,0)=0$. Otherwise
+$\alpha^d\le t^{1-\varepsilon}$, so $(\alpha-1)t/(\alpha^d-1)>(\alpha-1)t/\alpha^d\ge\kappa:=(\alpha-1)t^\varepsilon$.
+By Theorem~\ref{thm:layer} only layers with $k>\kappa-1$ occur. Also $d\le\log_\alpha t\le\log_2 t=L$.
+Choose $t_\varepsilon$ such that for all $t\ge t_\varepsilon$:
+\begin{equation}\label{eq:teps}
+ \kappa-1\ge 40,\qquad \kappa-1\ge \tfrac{2}{\ln 2}L,\qquad \tfrac12(\kappa-1)\ge L\bigl(3+2L+\log_2\kappa\bigr).
+\end{equation}
+(Each condition compares $c\,2^{\varepsilon L}$ with a polynomial in $L$, so it holds for all large $t$; the script
+\texttt{teps.py} computes the least such $t$ and checks that the conditions stay true.)
+For $k\ge\kappa-1$ the function $g(k)=k/2-L(3+2L+\log_2 k)$ is nondecreasing (its derivative is
+$1/2-L/(k\ln2)\ge0$) and $g(\kappa-1)\ge0$ by \eqref{eq:teps}, since $\log_2(\kappa-1)<\log_2\kappa$. By
+Lemma~\ref{lem:poly} the inner sum of Theorem~\ref{thm:layer} is at most $2^{k/2}$ on every occurring layer, so each
+layer term is at most $2(1+(k+1)\ln2)2^{-k/2}$. With $k_1=\lceil\kappa-1\rceil\ge 40$ and Lemma~\ref{lem:tail},
+\[
+ S(t,d)\le 13\cdot 2^{-(\kappa-1)/4}\le 16\cdot 2^{-\kappa/4}=16\exp\!\Bigl(-\tfrac{(\alpha-1)\ln 2}{4}t^\varepsilon\Bigr).
+\]
+Finally $(\alpha-1)\ln2/4=0.1014\ldots>1/10$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:M1}(b)]
+Identical, with $\kappa=(\alpha-1)t/\alpha^d$ (now $(\alpha-1)t/(\alpha^d-1)>\kappa$ directly), for
+$t\ge 2^d$ (so that $d\le\log_2 t$ and Lemma~\ref{lem:poly} applies) and $t$ so large that \eqref{eq:teps} holds; this
+is true for all large $t$ because $\kappa$ is linear in $t$.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}[The first meeting is essential]\label{rem:first}
+If in the definition of $S(t,d)$ the condition $\tau(q,r)=t$ were replaced by ``$U^t q=U^t r$'', the sum would not tend
+to $0$: the diagonal pairs $(q,q)$ alone contribute $\sum_{q}q^{-2}=\pi^2/8$ for every $t$, and also off the diagonal,
+the pair $(1,5)$ ($U(1)=U(5)=1$, one change) would be counted for every $t\ge1$. The proof uses the first meeting twice:
+Lemma~\ref{lem:last} and $x_i\neq y_i$ for $i<t$ in Lemma~\ref{lem:run}.
+\end{remark}
+
+\begin{remark}[Insensitivity to the $+1$]\label{rem:3xd}
+Let $d_0\ge1$ be odd with $3\nmid d_0$, or $d_0=-1$, and $U_{d_0}(x)=(3x+d_0)/2^{v_2(3x+d_0)}$ on odd positive $x$
+(the value is again odd and positive).
+Lemma~\ref{lem:branch} holds verbatim, Lemma~\ref{lem:growth} becomes $U_{d_0}(x)+|d_0|\le\frac32(x+|d_0|)$, and
+Lemma~\ref{lem:expsum} becomes $\sum a\le t\log_2(3+|d_0|)+\log_2 x$. The proofs above then give the same theorems with
+$H=\log_2(\max(q,r)+|d_0|)$ and changed constants. So the result cannot distinguish $3x+1$ from maps with nontrivial
+cycles, and it cannot by itself exclude cycles or divergent orbits.
+\end{remark}
+
+\begin{remark}[A 3-adic refinement of the last run]\label{rem:3adic}
+In the notation of Section~3 let $l=l_d$ be the length of the agreement run immediately before the final change,
+and $\{a,b\}=\{a(x_{t-1}),a(y_{t-1})\}$. Then $2\cdot3^{l}$ divides $|a-b|$.
+Indeed $x_{t-1}-y_{t-1}=3^l(x_{t-1-l}-y_{t-1-l})/2^A$ is divisible by $3^l$; and with $z=x_t=y_t$,
+$3(x_{t-1}-y_{t-1})=(2^{a(x_{t-1})}-2^{a(y_{t-1})})z$ where $3\nmid z$ (because $z\equiv 2^{-a}\pmod 3$). So
+$3^{l+1}\mid 2^{|a-b|}-1$, and the multiplicative order of $2$ modulo $3^{l+1}$ is $2\cdot 3^l$. Consequently
+$\max(a,b)\ge 2\cdot 3^l+1$ and, by Lemma~\ref{lem:growth},
+$H(q,r)>2\cdot3^l+1-\alpha-(t-1)(\alpha-1)$. For one change ($d=1$, $l=t-1$) this gives
+$H>2\cdot 3^{t-1}-(\alpha-1)(t-1)+1-\alpha$, much stronger than Theorem~\ref{thm:sep}; for $d\ge2$ it only
+constrains the last run. This remark is not used above.
+\end{remark}
+
+\section{Computer check}
+
+\paragraph{Formal proof.} Theorem~\ref{thm:sep} (with Lemmas~\ref{lem:growth}--\ref{lem:run}) is proved in
+Lean~4 with Mathlib in \texttt{Separation.lean} (theorem \texttt{T0005.separation}); the kernel reports only the
+standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Theorems~\ref{thm:layer}
+and~\ref{thm:M1} are not formalised.
+
+\paragraph{Exhaustive search.}
+The program \texttt{check\_m1.c} (in the same directory) takes all unordered pairs of odd $q<r<2^{16}$
+($5.4\cdot10^{8}$ pairs; all of them reach $1$, which the program verifies, so $\tau<\infty$) and checks with exact
+integer arithmetic: Lemma~\ref{lem:last}; the divisibility $2^{A+1}\mid x_i-y_i$ of Lemma~\ref{lem:run} on every
+agreement run; Lemma~\ref{lem:expsum} for both words; the count of Lemma~\ref{lem:count} for every $(q,t,j,k)$;
+Remark~\ref{rem:3adic}; and, in floating point with the margin printed, Theorem~\ref{thm:sep} and the layer bound of
+Theorem~\ref{thm:layer} on all complete layers $k\le 15$. No pair is filtered out (pairs containing $1$, pairs that
+meet on the trivial cycle and $t=1$ are all included). Every check passed (output in \texttt{check\_m1.out},
+6 minutes on one core). The largest value of $t(\alpha-1)/(H(\alpha^D-1))$ is $0.387$, attained by $(1,3)$
+($t=2$, $D=2$); empirically, for $D=2$ the smallest $H$ is close to $t$, while Theorem~\ref{thm:sep} only gives
+$H>t/(1+\alpha)$. The thresholds $t_\varepsilon$, $t_d$ of Theorem~\ref{thm:M1} (from \eqref{eq:teps}) are computed by
+\texttt{teps.py}: for example $t_{1/2}\approx 2^{24.8}$, $t_{1/10}\approx2^{178}$, $t_1\approx 2077$, $t_4\approx 11747$.
+The explicit bound of Theorem~\ref{thm:layer} is weak for small $t$ (it drops below $1$ at $t\approx 20$ for $d=1$ and
+$t\approx 100$ for $d=2$), but it is valid for every $t$.
+
+\section{Related work}
+
+The basic fact behind Lemma~\ref{lem:run}, that the first $l$ parities of a trajectory determine the starting value
+modulo $2^l$ and conversely, goes back to Terras \cite{Terras} and Everett \cite{Everett}; see Lagarias's survey and
+annotated bibliographies \cite{Lag85,LagBib1,LagBib2}. The heuristic that the exponents $a(U^ix)$ behave like
+independent geometric variables is made precise by Kontorovich and Sinai \cite{KS} and is the starting point of Tao's
+work \cite{Tao}. Coalescence of trajectories of nearby integers has a separate literature (Garner's question on
+consecutive integers, \cite{ET}); recent preprints give sharp quantitative ``synchronisation'' rates for pairs
+$(x,x+c)$ with a fixed offset $c$ under 2-adic Haar measure or natural density, of order $n^{-1/2}$ for the
+probability of not having merged after $n$ steps \cite{Leen1,Leen2,PT}. Those results concern a fixed offset and
+typical pairs; the statement here concerns the harmonic weight of \emph{all} pairs with a prescribed, atypically
+small number of exponent changes, and is much more elementary. We did not find Theorems~\ref{thm:sep}--\ref{thm:M1}
+stated in the literature; this does not mean they are new, and their proofs use only standard tools.
+
+\begin{thebibliography}{99}
+\bibitem{Everett} C.~J.~Everett, Iteration of the number-theoretic function $f(2n)=n$, $f(2n+1)=3n+2$,
+  \emph{Adv.\ Math.} 25 (1977), 42--45.
+\bibitem{Terras} R.~Terras, A stopping time problem on the positive integers, \emph{Acta Arith.} 30 (1976), 241--252.
+\bibitem{Lag85} J.~C.~Lagarias, The $3x+1$ problem and its generalizations, \emph{Amer.\ Math.\ Monthly} 92 (1985), 3--23.
+\bibitem{LagBib1} J.~C.~Lagarias, The $3x+1$ problem: an annotated bibliography (1963--1999), arXiv:math/0309224.
+\bibitem{LagBib2} J.~C.~Lagarias, The $3x+1$ problem: an annotated bibliography, II (2000--2009), arXiv:math/0608208.
+\bibitem{KS} A.~V.~Kontorovich, Ya.~G.~Sinai, Structure theorem for $(d,g,h)$-maps, \emph{Bull.\ Braz.\ Math.\ Soc.}
+  33 (2002), 213--224.
+\bibitem{Tao} T.~Tao, Almost all orbits of the Collatz map attain almost bounded values, \emph{Forum Math.\ Pi} 10
+  (2022), e12; arXiv:1909.03562.
+\bibitem{ET} P.~Elia, J.~Tucker, Consecutive integers and the Collatz conjecture, arXiv:1511.09141.
+\bibitem{Leen1} D.~Leen, Quantitative synchronization of Collatz trajectories, preprint, Zenodo (2026),
+  doi:10.5281/zenodo.23268755.
+\bibitem{Leen2} D.~Leen, Exact rates in Collatz synchronization, preprint, Zenodo (2026), doi:10.5281/zenodo.23268751.
+\bibitem{PT} A.~Petojevi\'c, S.~Tamura, Coalescence of orbits, natural density of invariant sets and primes for
+  Collatz-type maps, arXiv:2611.39424 (2026).
+\end{thebibliography}
+
+\end{document}

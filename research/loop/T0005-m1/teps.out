@@ -1,0 +1,22 @@
+(a) eps=0.9: conditions hold for all log2 t >= 11.66  (t_eps ~ 2^11.7)
+(a) eps=0.75: conditions hold for all log2 t >= 14.78  (t_eps ~ 2^14.8)
+(a) eps=0.5: conditions hold for all log2 t >= 24.83  (t_eps ~ 2^24.8)
+(a) eps=0.25: conditions hold for all log2 t >= 58.92  (t_eps ~ 2^58.9)
+(a) eps=0.1: conditions hold for all log2 t >= 178.05  (t_eps ~ 2^178.0)
+(b) d=1: conditions hold for all log2 t >= 11.02  (t_d ~ 2^11.0, about 2077)
+(b) d=2: conditions hold for all log2 t >= 11.87  (t_d ~ 2^11.9, about 3743)
+(b) d=3: conditions hold for all log2 t >= 12.70  (t_d ~ 2^12.7, about 6654)
+(b) d=4: conditions hold for all log2 t >= 13.52  (t_d ~ 2^13.5, about 11747)
+(b) d=5: conditions hold for all log2 t >= 14.33  (t_d ~ 2^14.3, about 20595)
+(b) d=6: conditions hold for all log2 t >= 15.13  (t_d ~ 2^15.1, about 35858)
+
+Theorem 2 bound (sum over j <= d replaced by d * max term, so slightly larger):
+   t    d=1         d=2         d=3         d=4         d=6     
+   5  6.304e+01  1.051e+04  7.974e+04  1.419e+05  2.128e+05
+  10  1.170e+01  6.211e+04  4.255e+06  5.195e+07  1.248e+09
+  20  7.697e-02  1.020e+05  1.112e+08  1.038e+10  1.317e+13
+  50  1.000e-09  2.114e+03  8.832e+08  3.514e+12  8.666e+17
+ 100  6.833e-24  1.187e-01  1.023e+08  2.564e+13  1.545e+21
+ 200  4.226e-53  6.726e-12  1.198e+04  5.782e+12  7.030e+23
+ 500 3.202e-142  7.722e-45  1.220e-11  2.394e+06  2.326e+25
+1000 7.795e-292 1.951e-101  4.851e-39  3.319e-08  1.751e+23
