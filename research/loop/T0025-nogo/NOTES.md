@@ -132,3 +132,12 @@ As δ → 1, β → α. So the constant in D2 (c(k) ≥ (1 − o(1)) log_α k) i
 
 - t25.py: Part 1 checks all constants at 50 digits; Part 2 is the exact construction for c ≤ 19.
 - t25.out: its output (21 s).
+
+## Red team of the proof (check25.py, < 2 s)
+
+The word is rebuilt independently from the statement above for c = 9…16. On the exact cycle (60 digits):
+
+- the identity (P2) holds to < 10⁻⁵⁷;
+- φ(w*) ≤ δ ln 2 ≤ ψ(w*) in every case. These are exactly the two bounds used in (P3) and (P4).
+
+Output: check25.out.
