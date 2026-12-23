@@ -1,0 +1,2 @@
+cycles 13492, (cycle, shift) pairs 457346, violations 0
+max u/B = 0.125, max nu/log2 max(x_k,x_k+h) = 1.000, max (log2 M - F3 bound) = -0.019, max x_r/(F6 bound) = 0.748
