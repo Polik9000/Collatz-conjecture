@@ -50,3 +50,9 @@ name = "MCycles118Base"
 # Everything: m <= 113, m <= 114 (historical) and m <= 117 (Round 2 K), for one clean build.
 [[lean_lib]]
 name = "MCyclesAll"
+
+# Research loop T0019: no Syracuse cycle with exponent word a^p b^q (a != b), unconditional.
+# Needs Marshall's Gelfond/MidRange modules (via MCycles.Gelfond100), not the m-cycle grids.
+[[lean_lib]]
+name = "Cycles"
+globs = ["Cycles.+"]

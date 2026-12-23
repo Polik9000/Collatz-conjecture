@@ -1,0 +1,69 @@
+name: t0019-tworuns
+
+# Research loop T0019: kernel check of `Cycles.TwoRuns.no_two_run_syr_cycle(_odd)` (no Syracuse cycle with
+# exponent word a^p b^q, a != b), unconditional. Builds the `Cycles` library (Marshall's Gelfond/MidRange
+# modules come along through MCycles.Gelfond100) and prints the axioms (lean/Cycles/TwoRunsAudit.lean).
+# Started by a push of research/loop/T0019-lean/run.txt.
+
+on:
+  push:
+    branches: [research/loop]
+    paths:
+      - research/loop/T0019-lean/run.txt
+
+permissions:
+  contents: read
+
+concurrency:
+  group: t0019-tworuns-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  forbidden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No sorry, axiom, native_decide, implemented_by, unsafe, extern or kernel-check bypass in lean/Cycles
+        run: |
+          set -euo pipefail
+          if grep -rnE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b|skipKernelTC|\brun_cmd\b|\baddDecl' --include=*.lean lean/Cycles; then
+            echo "forbidden construct found" >&2; exit 1
+          fi
+          echo "clean"
+  build:
+    needs: forbidden
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - name: Machine
+        run: nproc; free -g
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache (with retries)
+        working-directory: lean
+        run: |
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
+      - name: Build Cycles (T0019)
+        working-directory: lean
+        run: /usr/bin/time -v lake build Cycles 2>&1 | tail -40
+      - name: Axioms
+        working-directory: lean
+        run: lake env lean Cycles/TwoRunsAudit.lean 2>&1 | tee $RUNNER_TEMP/audit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: t0019-audit
+          path: ${{ runner.temp }}/audit.txt
