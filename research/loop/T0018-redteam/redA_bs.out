@@ -1,0 +1,4 @@
+bs1500.txt: Theorem A tested on 254808 decompositions; least log2(RHS/u) = 2.3415 at d, u, n, xmin = (37, 3, 6, 31), blocks (h, e, q) = [(0, 0, 3)]
+  least over decompositions with some periodic part (e >= 1): 2.5106 at (431, 4, 9, 383, [(1, 2, 2)])
+  least over decompositions with >= 2 blocks and some e >= 1: 3.8268 at (8588340269, 13, 33, 8905183, [(2, 2, 4), (2, 1, 3)])
+  Theorem H tested on 1500 positive cycles of T_d; least Q - (longest repeat) = 7.0821 at (d, u, k, xmin, Lrep, Q) = (37, 3, 6, 31, 2, 9.082093637782515)
