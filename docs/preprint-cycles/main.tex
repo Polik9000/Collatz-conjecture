@@ -1,0 +1,544 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{proposition}{Proposition}[section]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\setlength{\emergencystretch}{3em}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\lt}{\log_2}
+
+\title{Effective exclusion of structured cycles in the $3x+1$ problem:\\ blocks, runs of the letter~1, two-run words and repeated factors}
+\author{TODO(owner): authors\thanks{Draft written inside an AI-assisted research loop. The proofs were checked by an adversarial AI review and by exact computation. The two-run theorem (Section~\ref{sec:tworuns}) is checked by the Lean kernel. No human referee has read this text.}}
+\date{Draft, 23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the Syracuse maps $U_d(x)=(3x+d)/2^{v_2(3x+d)}$ we prove four effective statements about cycles whose exponent word has a structure. None of them bounds the size of the letters or the number $m$ of local minima of the $T$-orbit, the quantity controlled by Simons--de~Weger and Hercher.
+\begin{itemize}
+\item \emph{Block theorem} (Theorem~\ref{thm:A}). If the cyclic word splits into $k$ blocks, each a power of a period of length $\le h$ followed by an arbitrary window of length $\le q$, then $u\le(\lambda+q)(\alpha^k-1)/(\alpha-1)$ with an explicit $\lambda=O(h+q+\log u+\log k+\log|d|)$. Here $\alpha=\lt 3$.
+\item \emph{Runs of the letter~$1$} (Theorem~\ref{thm:L}). A cycle with $c$ maximal runs of the letter~$1$ has $x_{\min}(e^\Lambda-1)\le 2cde^\Lambda$ and $u\le L(\alpha^c-1)/((\alpha-1)(2-\alpha))+O(\Lambda)$ with $L=\lt(x_{\min}e^\Lambda+d)$. Descents cost nothing. Consequently every nontrivial positive cycle of $3x+1$ has at least $31$ local minima in its odd orbit, by our own verification of all $n<2^{34}$, and at least $81$ given Ba\v{r}ina's verification to $2^{71}$. Assuming a Rhin-type irrationality measure, the number of such minima is at least $(\ln u-\ln\ln u-O(1))/\ln\alpha$, an explicit form of Luca's theorem.
+\item \emph{Two runs} (Theorem~\ref{thm:two}). No positive cycle of $3x+1$ has exponent word $a^pb^q$ with $a\ne b$. The proof is elementary up to a weak (exponential) irrationality measure of $\lt 3$. It is formalised in Lean~4 without any hypothesis: the axioms are only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\item \emph{Repeated factors} (Theorem~\ref{thm:H}). Every cyclic factor of the parity word of length at least $H^*+\varepsilon+\lt(du/(3\Lambda))$ is unique, where $H^*$ is the range of the logarithmic walk of the word. Hence explicit infinite families of low-complexity words are excluded, among them images of Christoffel words under arbitrary substitutions with blocks of length $\le 268$.
+\end{itemize}
+For each result we state exactly where $d=1$ is used. We also prove that the block method cannot remove the factor $\alpha^k$.
+\end{abstract}
+
+\tableofcontents
+
+%=============================================================================================
+\section{Introduction}\label{sec:intro}
+
+\paragraph{Setting.} Let $d$ be odd with $3\nmid d$. On odd integers put $U_d(x)=(3x+d)/2^{a(x)}$ with $a(x)=v_2(3x+d)$; for $d=1$ this is the Syracuse form of the $3x+1$ map. A cycle of $U_d$ consists of distinct odd integers $x_0,\dots,x_{u-1}$ with $x_{i+1}=U_d(x_i)$, indices taken mod~$u$. Its \emph{exponent word} is $a_0\cdots a_{u-1}$ with $a_i=a(x_i)\ge 1$. Put
+\[
+ n=\sum a_i,\qquad D=2^n-3^u,\qquad \mu=3^u/2^n,\qquad \Lambda=|n\ln 2-u\ln 3|,\qquad \alpha=\lt 3 .
+\]
+The $T$-orbit, with $T_d(y)=(3y+d)/2$ for odd~$y$ and $y/2$ for even~$y$, has length~$n$. Its parity word has $u$ ones.
+
+\paragraph{What is known.} Simons and de~Weger \cite{simonsdeweger2005} and Hercher \cite{hercher2023} exclude nontrivial positive cycles of $3x+1$ with at most $m$ local minima of the $T$-orbit, for $m\le 68$ and $m\le 91$ respectively; Marshall's Lean development \cite{marshall111} formalises $m\le 111$. In our language $m$ is the number of letters $\ge 2$. Steiner \cite{steiner1978} excluded cycles with one circuit. Ba\v{r}ina \cite{barina2025} verified convergence for all $n\le 2^{71}$. From the annotated bibliographies \cite{lagariasbib1,lagariasbib2} we know of further qualitative results; \emph{we have read only the summaries}:
+\begin{itemize}
+\item Mimuro \cite{mimuro2001}: finitely many cycles with word $1^i(j+1)^k$;
+\item Luca \cite{luca2005}: at least $C_1\log n$ maximal runs of the letter~$1$ in every cycle;
+\item Brox \cite{brox2000}: finitely many cycles with few descents;
+\item Belaga \cite{belaga2003}: $x_{\min}\le d/(2^{n/u}-3)$.
+\end{itemize}
+Knight \cite{knight2026} excluded cycles whose parity word is a Christoffel word.
+
+\paragraph{What is new here.} All results below exclude infinite classes of cycles in which neither $m$ nor the letters are bounded.
+\begin{enumerate}
+\item Theorem~\ref{thm:A} (blocks) and its corollaries: an effective version, with no condition on the letters, of the statement ``few mismatches of a short shift force a short cycle''.
+\item Theorem~\ref{thm:L} (runs of the letter~1): an effective and complete version of Luca's finiteness theorem.
+\item Theorem~\ref{thm:two} (two runs): the complete, unconditional and machine-checked exclusion of words $a^pb^q$. Mimuro and Luca imply finiteness of this class.
+\item Theorem~\ref{thm:H} (repeated factors) and its corollaries: unique factors in terms of the walk range.
+\end{enumerate}
+Section~\ref{sec:3xd} records, for each result, where the hypothesis $d=1$ enters. Section~\ref{sec:nogo} proves that the methods cannot go further without new input. Section~\ref{sec:lit} compares with the literature. ``Not found in the sources we could read'' is not a claim of novelty.
+
+%=============================================================================================
+\section{Notation and inputs}\label{sec:inputs}
+
+\paragraph{Affine maps of words.} For a word $z=z_0\cdots z_{r-1}$ of positive letters put $S(z)=\sum z_i$ and
+\[
+ c_z=\sum_{i<r}3^{r-1-i}2^{z_0+\dots+z_{i-1}},\qquad F_z(x)=\frac{3^rx+dc_z}{2^{S(z)}} .
+\]
+If the first $r$ exponents of an odd $x$ are exactly $z$, then $F_z(x)=U_d^r(x)$, and we say that $x$ \emph{follows}~$z$. We have $c_{zz'}=3^{|z'|}c_z+2^{S(z)}c_{z'}$.
+
+\paragraph{Cycle equation (B\"ohm--Sontacchi).} For a cycle,
+\begin{equation}\label{eq:cycle}
+ x_0\,(2^n-3^u)=d\,c_{a_0\cdots a_{u-1}}, \qquad\text{equivalently}\qquad x_0\Bigl(\frac{2^n}{3^u}-1\Bigr)=\frac d3\sum_{j<u}2^{-H_j},
+\end{equation}
+where $H_j=j\alpha-(a_0+\dots+a_{j-1})$ is the \emph{height}. Moreover
+\begin{equation}\label{eq:height}
+ x_j=x_0\,2^{H_j}\prod_{k<j}\Bigl(1+\frac{d}{3x_k}\Bigr),\qquad \prod_{k<u}\Bigl(1+\frac d{3x_k}\Bigr)=\frac{2^n}{3^u}.
+\end{equation}
+For a positive cycle with $d>0$ this gives $2^n>3^u$, so $\Lambda=n\ln2-u\ln3>0$ and $\mu=e^{-\Lambda}<1$. Also $\Lambda\le\sum_k d/(3x_k)$.
+
+\paragraph{Input R (Rhin-type measure).} By Lagarias \cite[Lemma~2.2(1), (2.4)]{lagarias2009}, which rests on Rhin \cite{rhin1987}, for all $q\ge1$ and all integers~$p$:
+\[
+|\log_3 2-p/q|\ge 1/(1200\,q^{14.3}).
+\]
+We read this in the original. With $p/q=u/n$ it gives
+\begin{equation}\label{eq:rhin}
+ 1/\Lambda\le (1200/\ln 3)\,n^{13.3}=1092.3\,n^{13.3}\qquad(n\ge1).
+\end{equation}
+Only Theorems~\ref{thm:A} and~\ref{thm:H} and the asymptotic part of Section~\ref{sec:L} use~\eqref{eq:rhin}. Theorem~\ref{thm:two} and the complete exclusions of Section~\ref{sec:L} do not.
+
+\paragraph{Input E (formal exponential measure).} Marshall \cite{marshall111} proves in Lean, by Gelfond's method and without hypotheses (\texttt{effMeasure\_of\_100 Gelfond.effMeasure100}):
+\begin{equation}\label{eq:eff}
+ |p\ln2-K\ln 3|>\exp(-K/2^{80})\qquad (p\in\mathbb N,\ K\ge 10^{36}).
+\end{equation}
+
+\paragraph{Input F (one-sided Farey lemma).} Consider the upper records $n_k/u_k>\alpha$ of the Stern--Brocot walk towards~$\alpha$. These are the mediants that land above~$\alpha$. Put $\Lambda_k=n_k\ln2-u_k\ln3$; this sequence is decreasing. Every $n/u>\alpha$ with $u<u_{k+1}$ satisfies $n\ln2-u\ln3\ge\Lambda_k$.
+
+\emph{Proof.} Let $p'/q'<\alpha<n_k/u_k$ be the Farey neighbours just before the next upper record, $n_{k+1}/u_{k+1}=(p'+n_k)/(q'+u_k)$. A fraction strictly between Farey neighbours has denominator at least the sum of theirs. So $n/u\in(\alpha,n_k/u_k)$ forces $u\ge u_{k+1}$. If $n/u\ge n_k/u_k$ and $u\ge u_k$, then $n-u\alpha\ge u_k(n_k/u_k-\alpha)$. If $u<u_k$, use induction. \qed
+
+The same statement in Lean is \texttt{farey\_den\_bound\_div} \cite{marshall111}.
+
+\paragraph{Input M (minimum of a cycle).} By our own computation, \texttt{minbound.c} in \cite{thisrepo}, every $2\le n<2^{34}$ has a $T$-iterate smaller than~$n$. The run used exact \texttt{\_\_int128} arithmetic with an overflow guard and took 2~min~39~s on 4~threads. Hence every nontrivial positive cycle of $3x+1$ has $x_{\min}\ge2^{34}$. Externally, Ba\v{r}ina \cite{barina2025} gives $x_{\min}>2^{71}$, and Hercher \cite{hercher2023} gives $u>1.375\cdot10^{11}$. We use these only in the columns marked ``external'' and did not recompute them.
+
+From $\Lambda\le\sum1/(3x_k)\le u/(3x_{\min})$ and $x_{\min}\ge2^{34}$, the fraction $n/u$ lies in $(\alpha,\alpha+1/(3\cdot2^{34}\ln2)]$. The first Stern--Brocot fraction in this interval is $301994/190537$. So $u\ge190537$ and $n\ge301994$ for every nontrivial positive cycle of $3x+1$, computed with \texttt{mpmath} at 150 digits.
+
+%=============================================================================================
+\section{The block theorem}\label{sec:A}
+
+A \emph{block decomposition} of the cyclic exponent word is a factorisation $B_1B_2\cdots B_k$ ($k\ge1$) of a rotation, with $B_j=v_j^{e_j}w_j$, $e_j\ge0$, $|v_j|<u$ whenever $e_j\ge1$. The \emph{windows} $w_j$ are arbitrary and may contain huge letters. Put $h=\max\{|v_j|:e_j\ge1\}$ and $q=\max|w_j|$, all lengths counted in odd steps.
+
+For a period $v$ with $|v|=h_v$, $P=S(v)$ and $D_v=2^P-3^{h_v}\ne0$, the fixed point is $\rho_v=dc_v/D_v$, so $F_v(\rho_v)=\rho_v$. For $e_j=0$ put $\rho_j=0$.
+
+\begin{theorem}[Block theorem]\label{thm:A}
+For every cycle of $U_d$ and every block decomposition,
+\[
+ u\le(\lambda+q)\,\frac{\alpha^k-1}{\alpha-1},
+\]
+where
+\[
+\lambda=\alpha h+2.17h+0.585q+\lt\tfrac1{|1-\mu|}+\lt\max(1,\mu)+\lt k+\lt|d|+2.33+1.71\,\lt\max(1,\tfrac1\mu).
+\]
+The constants are rounded up: $2.17>\lt4.5$, $0.585>\alpha-1$, $2.33>\lt5$, $1.71>1/(\alpha-1)$. The size of the letters does not enter.
+\end{theorem}
+
+For a positive cycle of $3x+1$:
+\begin{itemize}
+\item $\max(1,\mu)=1$;
+\item $1/(1-\mu)\le1+1/\Lambda\le1+1092.3\,n^{13.3}$ by~\eqref{eq:rhin};
+\item $\lt(1/\mu)=\Lambda/\ln2\le(1+\ln u)/(3\ln2)$, because the $x_i$ are distinct positive integers.
+\end{itemize}
+So all terms except $3.76h+0.585q$ are $O(\log u+\log k)$.
+
+\begin{proof}
+\emph{L1 (affine maps).} Since the remaining letters are $\ge1$, $2^{z_0+\dots+z_{i-1}}\le2^{S(z)-(r-i)}$. Hence $0\le c_z/2^{S(z)}\le(3/2)^r-1$. For $W=F_w$ with $r=|w|$ this gives $|W(x)|\le(3/2)^r(|x|+|d|)$, and the slope is $3^r/2^{S(w)}\le(3/2)^r$.
+
+\emph{L2 (fixed points are small).} We claim $|\rho_v|\le2|d|\,4.5^{h_v}$ whatever $P$ is.
+\begin{itemize}
+\item If $P\ge\alpha h_v+1$, then $|D_v|\ge2^{P-1}$ and $|\rho_v|\le2|d|((3/2)^{h_v}-1)$.
+\item If $P\le\alpha h_v-1$, then $|D_v|\ge3^{h_v}/2$ and $2^{P+1}\le3^{h_v}$, so $|\rho_v|\le|d|(3/2)^{h_v}$.
+\item If $|P-\alpha h_v|<1$, then $|D_v|\ge1$ and $c_v\le2^P(3/2)^{h_v}<2\cdot4.5^{h_v}$.
+\end{itemize}
+
+\emph{L3 (2-adic condition of a periodic stretch).} Suppose an odd $y$ follows $v^e$. Then
+\[
+3^{h_ve}(D_vy-dc_v)=2^{Pe}(D_vF_{v^e}(y)-dc_v).
+\]
+Both brackets are integers and $3$ is odd, so $2^{Pe}\mid D_vy-dc_v$. If $y\ne\rho_v$ the right side is a nonzero integer, and $|y-\rho_v|\ge2^{Pe}/|D_v|$. The case $y_j=\rho_j$ at the start of a stretch with $e_j\ge1$ is impossible: it would give $U_d^{h_j}(y_j)=y_j$, so $u\mid h_j<u$.
+
+\emph{L4 (cyclic identity).} Let $y_j$ be the state at the start of block~$j$ and $E_j=y_j-\rho_j$. Let $M_j=3^{\mathrm{odd}_j}/2^{\mathrm{bits}_j}$ be the multiplier of the whole block and $\kappa_j=W_j(\rho_j)-\rho_{j+1}$ with $W_j=F_{w_j}$. Since $F_{v^e}(y)=\rho+(3^{he}/2^{Pe})(y-\rho)$, we get $E_{j+1}=\kappa_j+M_jE_j$. One full turn has $\prod_jM_j=\mu$. Unrolling it,
+\[
+E_i(1-\mu)=\sum_{r=1}^k\Bigl(\prod_{t=1}^{r-1}M_{i-t}\Bigr)\kappa_{i-r}.
+\]
+By L1 and L2, $|\kappa_j|\le(3/2)^{|w_j|}(|\rho_j|+|d|)+|\rho_{j+1}|\le5|d|(3/2)^q4.5^h$.
+
+\emph{L5 (potential).} Put $\Psi_0=1$ and $\Psi_{j+1}=\Psi_jM_j$ for $j\le k-2$. Let $j^*$ minimise $\Psi$, and put $H_j=\lt(\Psi_j/\Psi_{j^*})\ge0$. Take a cyclically contiguous product of multipliers that ends before block~$i$. It is at most $\max(1,\mu)\,2^{H_i}$: its start has $\Psi\ge\Psi_{j^*}$, and wrapping around the end of the turn contributes the factor~$\mu$. Hence
+\[
+|E_i|\,|1-\mu|\le k\,\max_j|\kappa_j|\,\max(1,\mu)\,2^{H_i}.
+\]
+
+\emph{L6 (stretch inequality).} For $e_i\ge1$, L3 and L5 give
+\[
+P_ie_i\le\lt|D_{v_i}|+\lt\tfrac1{|1-\mu|}+\lt\max(1,\mu)+\lt(k\kappa_{\max})+H_i .
+\]
+Here $\lt|D_{v_i}|<\max(P_i,\alpha h_i)$. Use $h_i\le P_i$ and consider the two cases $P_i\ge\alpha h_i$ and $P_i<\alpha h_i$. In both,
+\[
+h_ie_i\le\lambda_0+H_i,
+\]
+where
+\[
+\lambda_0=\alpha h+\lt\tfrac1{|1-\mu|}+\lt\max(1,\mu)+\lt k+\lt|d|+0.585q+2.17h+2.33 .
+\]
+For $e_i=0$ the inequality is trivial.
+
+\emph{L7 (recursion of heights).} Run through the blocks cyclically starting at~$j^*$, and let $G_t$ be the height of the $t$-th block, so $G_1=0$. A step without wrap-around changes the height by $\lt M=\alpha\cdot\mathrm{odd}-\mathrm{bits}\le(\alpha-1)\,\mathrm{odd}$, since every letter is $\ge1$. The single wrap-around step adds at most $\lt\max(1,1/\mu)$. With L6,
+\[
+G_{t+1}\le G_t+(\alpha-1)(\lambda_0+G_t+q)+[\text{wrap}]\lt\max(1,\tfrac1\mu)\le\alpha G_t+(\alpha-1)(\lambda+q).
+\]
+The last step uses $1.71(\alpha-1)\ge1$. By induction, $G_t\le(\lambda+q)(\alpha^{t-1}-1)$.
+
+\emph{Conclusion.}
+\[
+u=\sum_j(h_je_j+|w_j|)\le\sum_t(\lambda_0+G_t+q)\le(\lambda+q)\sum_{t=1}^k\alpha^{t-1}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}
+We checked the following special cases: $e_j=0$ for some or all~$j$, wrap-around, $\mu>2$, $k=1$, and $y=\rho_v$ (excluded by primitivity).
+
+An earlier draft had the coefficient $0.82$ in front of $\ln u$ in Corollary~\ref{cor:A1}. The correct value is $1.71/(3\ln2)=0.8223$, which we round to $0.823$. The tables were always computed with exact constants.
+\end{remark}
+
+\subsection{Corollaries}
+
+For a shift $h$ let $d_u(h)=\#\{i:a_i\ne a_{i+h}\}$ be the number of mismatches.
+
+\begin{corollary}[few mismatches of a short shift]\label{cor:A1}
+Split the word at the $s=d_u(h)$ mismatches. Then $k=s$ and $q\le h-1$. For a positive cycle of $3x+1$ (with $n\le2u$),
+\[
+ u\le\bigl(5.34h+\lt(1+1092.3\,n^{13.3})+\lt s+0.823(1+\ln u)+0.75\bigr)\frac{\alpha^s-1}{\alpha-1}.
+\]
+Hence $d_u(h)\ge\log_\alpha\bigl(1+0.585u/(5.34h+13.3\lt n+\lt s+0.823\ln u+12)\bigr)$. For $h\le u^{1-\varepsilon}$ this is about $1.505\,\varepsilon\lt u$. No condition is put on the largest letter.
+\end{corollary}
+
+\begin{corollary}[mismatches in few windows]\label{cor:A2}
+Suppose all mismatches of the shift $h$ lie in at most $W$ cyclic windows of at most $\ell$ letters each. Then
+\[
+u\le(\lambda+h-1+\ell)(\alpha^W-1)/(\alpha-1),
+\]
+however many mismatches the windows contain. For $W=2$ and $3x+1$:
+\[
+u\le2.585(5.34h+1.585\ell+13.3\lt(2u)+0.823\ln u+12.7).
+\]
+\end{corollary}
+
+\begin{corollary}[explicit exclusion]\label{cor:A3}
+Use $u\ge190537$ from Input~M. No nontrivial positive cycle of $3x+1$ has $d_u(h)\le s$ with $h\le H(s)$, where $H(s)$ is given in the table below. It is computed by \texttt{table15.py}, which uses that the bound divided by $u$ is decreasing for $u\ge U_0$.
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+$s$ & $H(s)$, own ($u\ge190537$) & $H(s)$, external ($u>1.375\cdot10^{11}$) \\
+\midrule
+2 & 13\,755 & 9\,961\,377\,276\\
+5 & 2\,269 & 1\,673\,222\,226\\
+10 & 161 & 152\,080\,790\\
+13 & 3 & 37\,909\,260\\
+20 & 0 & 1\,505\,002\\
+40 & 0 & 52\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{corollary}
+
+Two-run words $a^pb^q$ have $d_u(1)=2$. Theorem~\ref{thm:A} with $s=2$, $h=1$ and only the harmonic bound on~$\Lambda$ gives $u\le389$. An independent red-team recomputation with a narrower range of $n$ gives $u\le376$. An exhaustive exact search of all $427\,918$ words with $u\le400$ found no cycle. Section~\ref{sec:tworuns} replaces this by a proof that needs neither~\eqref{eq:rhin} nor a search.
+
+%=============================================================================================
+\section{Runs of the letter 1: an effective Luca theorem}\label{sec:L}
+
+Let $c$ be the number of maximal cyclic runs of the letter~$1$ in the exponent word. For $3x+1$ and $x>1$ we have $x_{i+1}>x_i$ exactly when $a_i=1$. So $c$ is the number of local minima of the \emph{odd} orbit, and $c\le m$ since each run of $1$s is followed by its own letter $\ge2$. The class $\{c\le C\}$ contains words such as $1^pw$ with $w$ an arbitrary word over $\{2,3,\dots\}$, so $m$ is unbounded in it. Theorem~\ref{thm:A} does not apply usefully, because the windows (the runs of letters $\ge2$) can be as long as~$u$.
+
+\begin{theorem}\label{thm:L}
+Let $d\ge1$ be odd. Consider a positive cycle of $U_d$ with $x_{\min}>d$, and let $L=\lt(x_{\min}e^\Lambda+d)$.
+\begin{description}\item[(L0)] The letter at $x_{\min}$ is $1$ and the letter before it is $\ge2$; in particular $c\ge1$.
+\item[(L1)] $x_{\min}(e^\Lambda-1)\le2cd\,e^\Lambda$. Hence $x_{\min}<2cde^\Lambda/\Lambda$ and $1-e^{-\Lambda}\le2cd/x_{\min}$.
+\item[(L2)] A run of $1$s of length $r$ starting at height $v$, measured from $x_{\min}$, has $r\le v^++L$.
+\item[(L3)] $u\le L\,\dfrac{\alpha^c-1}{(\alpha-1)(2-\alpha)}+\dfrac{\Lambda}{(2-\alpha)\ln2}$.
+\end{description}
+\end{theorem}
+
+\begin{proof}
+Index the cycle from $x_0=x_{\min}$.
+
+(L0) For $a\ge2$ and $x>d$ we have $(3x+d)/2^a<x$. So the letter at $x_0$ is $1$. If the letter before it were $1$, then $x_0=(3x_{-1}+d)/2>x_{-1}$, which is impossible.
+
+(L1) By~\eqref{eq:height} and $x_j\ge x_0$, $2^{-H_j}\le e^\Lambda$ for all $j\le u$. Cut the cycle into $c$ blocks, each a run of $1$s followed by a gap of letters $\ge2$; the first block starts at~$x_0$.
+\begin{itemize}
+\item Inside a run, $2^{-H}$ is multiplied by $2/3$ at every step. The run contributes at most $3\cdot2^{-v}\le3e^\Lambda$ to $\sum2^{-H_j}$.
+\item Inside a gap, $2^{-H_j}\le\frac34\,2^{-H_{j+1}}$. The gap ends just before the next run, or at $j=u$, where $2^{-H}\le e^\Lambda$. The gap contributes at most $e^\Lambda\sum_{i\ge1}(3/4)^i=3e^\Lambda$.
+\end{itemize}
+Now apply~\eqref{eq:cycle}.
+
+(L2) For $a_k=1$ we have $2(x_{k+1}+d)=3(x_k+d)$. Hence $2^r(x_{i+r}+d)=3^r(x_i+d)$ and $2^r\mid x_i+d$. By~\eqref{eq:height}, $x_i+d\le x_0e^\Lambda2^{H_i}+d\le2^{H_i^+}(x_0e^\Lambda+d)$.
+
+(L3) Let $v_j$ be the height at the start of run~$j$, so $v_1=0$. Then $v_{j+1}\le v_j+(\alpha-1)r_j-(2-\alpha)$. With (L2), $v_{j+1}^++L\le\alpha(v_j^++L)$, so $r_j\le\alpha^{j-1}L$ and $R:=\sum r_j\le L(\alpha^c-1)/(\alpha-1)$. The height balance over one turn reads
+\[
+-\Lambda/\ln2=H_u\le(\alpha-1)R-(2-\alpha)(u-R),
+\]
+so $u\le R/(2-\alpha)+\Lambda/((2-\alpha)\ln2)$.
+\end{proof}
+
+We checked the following edge cases: $c=0$ is impossible by (L0); a word of only $1$s gives $\Lambda<0$; the last gap ends at $j=u$; gaps of length~$1$ are allowed.
+
+\paragraph{Numerical red team.} \texttt{thmL20.py} \cite{thisrepo} recomputed all positive cycles of $U_d$ with $x_{\min}>d$: 805 cycles for $|d|\le1001$ (starts up to $20\,000$) and 1\,834 cycles for $|d|\le5001$ (starts up to $3\,000$), with $c\le32$ and $u\le126$. No inequality (L1)--(L3) is violated. The smallest margins are:
+\begin{itemize}
+\item (L3): $1.72$ bits;
+\item (L1): $0.37$ bits;
+\item (L2): $1.52$.
+\end{itemize}
+
+\begin{corollary}[complete exclusion]\label{cor:L}
+No nontrivial positive cycle of $3x+1$ has at most $30$ maximal runs of the letter~$1$. If $x_{\min}>2^{71}$ \cite{barina2025}, none has at most $80$.
+\end{corollary}
+
+\begin{proof}
+Let $x_{\min}\ge X$. By (L1), $\Lambda<\Lambda_{\max}=-\ln(1-2c/X)$. By (L3), $u\le B(c,\Lambda)$, where
+\[
+B(c,\Lambda)=K_c\lt\bigl(1+2ce^{2\Lambda}/(e^\Lambda-1)\bigr)+\Lambda_{\max}/((2-\alpha)\ln2),\qquad K_c=(\alpha^c-1)/((\alpha-1)(2-\alpha)).
+\]
+The function $B$ is decreasing in $\Lambda$ on $(0,\ln2)$. Walk the upper records of Input~F.
+\begin{itemize}
+\item On $[u_k,u_{k+1})$ we have $\Lambda\ge\Lambda_k$. Either $\Lambda_k\ge\Lambda_{\max}$, and the segment is empty, or $u_k>B(c,\Lambda_k)$, and the segment is excluded.
+\item For $u\ge10^{36}$, \eqref{eq:eff} gives $B<K_c(\lt(3c)+u/(2^{80}\ln2))+1<u$.
+\end{itemize}
+\texttt{table20.py} runs this check in under a second, with exact integers $n_k,u_k$, mpmath at 150 digits and a relative safety margin $10^{-20}$. For $X=2^{34}$ (Input~M) it succeeds for $c\le30$; the tightest case has $u_k/B=1.19$, and the first failure is $c=31$ at $u_k=171\,928\,773$. For $X=2^{71}$ it succeeds for $c\le80$, with tightest $u_k/B=1.55$.
+\end{proof}
+
+This is incomparable with Hercher's $m\le91$. It implies only $m\ge31$ (respectively $m\ge81$), but it excludes every cycle with few minima of the odd orbit, whatever~$m$.
+
+\begin{corollary}[explicit Luca bound]\label{cor:Luca}
+Assume~\eqref{eq:rhin}. Every nontrivial positive cycle of $3x+1$ satisfies
+\[
+\alpha^c\ge1+0.2427\,(u-1)/(13.3\lt u+\lt c+24.4).
+\]
+Hence $c\ge(\ln u-\ln\ln u-O(1))/\ln\alpha$, which is Luca's theorem \cite{luca2005} with explicit constant $C_1\to1/\ln\alpha\approx2.17$.
+\end{corollary}
+
+Numerically (\texttt{luca20.py}): $u=10^{20}$ forces $c\ge83$ and $u=10^{100}$ forces $c\ge479$. Without~\eqref{eq:rhin}, using only Inputs~M and~F, $u=10^{9}$ forces $c\ge34$ and $u=10^{20}$ forces $c\ge88$.
+
+%=============================================================================================
+\section{Two-run words}\label{sec:tworuns}
+
+\begin{theorem}\label{thm:two}
+Let $a,b,p,q\ge1$ with $a\ne b$. There is no sequence of positive integers $y_0,\dots,y_{p+q}=y_0$ with $3y_i+1=2^ay_{i+1}$ for $i<p$ and $3y_i+1=2^by_{i+1}$ for $p\le i<p+q$. In particular no positive cycle of the $3x+1$ map has exponent word $a^pb^q$.
+\end{theorem}
+
+The oddness of the $y_i$ is not assumed. The theorem is proved in Lean~4 \cite{lean4,mathlib2020} as \texttt{Cycles.TwoRuns.no\_two\_run\_cycle}, together with two Syracuse forms: \texttt{no\_two\_run\_syr\_cycle} for Marshall's \texttt{Collatz.syr}, and \texttt{no\_two\_run\_syr\_cycle\_odd}, which derives $a,b\ge1$ from oddness. \texttt{\#print axioms} lists only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No \texttt{sorry}, \texttt{native\_decide} or added axiom occurs, and \texttt{leanchecker} replays the module. A clean build on a GitHub runner takes 3~min~17~s.
+
+\begin{proof}
+\emph{Step 1 (run identities).} Put $A=2^a-3$ and $E_i=Ay_i-1$. Then $2^aE_{i+1}=3E_i$ along the first run, so $2^{ap}E_p=3^pE_0$. Since $\gcd(2,3)=1$, there is $s\in\Z$ with $Ay_0-1=2^{ap}s$ and $Ay_p-1=3^ps$. Likewise, with $B=2^b-3$, there is $t\in\Z$ with $By_p-1=2^{bq}t$ and $By_0-1=3^qt$.
+
+\emph{Step 2 (elimination).} Put $N=2^{ap+bq}-3^{p+q}$. Eliminating $y_0$ and $y_p$ from the four equations gives
+\[
+ ANt=(A-B)(3^p-2^{ap}),\qquad BNs=(A-B)(2^{bq}-3^q).
+\]
+
+\emph{Step 3 (signs).} The substitution $(a,p,y_0,s)\leftrightarrow(b,q,y_p,t)$ is a symmetry, so we may assume $a>b$; then $a\ge2$ and $A\ge1$. From $y_0\ge1$ and $2^{bq}\ne3^q$ we get $s\ge1$. Next $N>0$, by~\eqref{eq:height} with $d=1$. Then $t\le-1$ from the first identity. Hence
+\begin{align*}
+&(\mathrm T)\quad AN\le(2^a-2^b)(2^{ap}-3^p),\\
+&(\mathrm S)\quad |B|N\le(2^a-2^b)\,|2^{bq}-3^q|.
+\end{align*}
+
+\emph{Step 4 ($b\ge2$).} From $2\cdot3^p3^q\le8^p4^q$ we get $2N\ge2^{ap+bq}$.
+\begin{itemize}
+\item If $p=1$: (T) gives $N\le2^a-2^b<2^a$, but $2N\ge4\cdot2^a$.
+\item If $p\ge2$: (T) and (S) give $N<4\cdot2^{ap}$ and $2^bN<4\cdot2^a2^{bq}$. Hence $2^bN<32\cdot2^a$ and $2^{b+ap+bq}<64\cdot2^a$, that is, $a(p-1)+b(q+1)<6$. This contradicts $a\ge3$, $p\ge2$, $b\ge2$, $q\ge1$.
+\end{itemize}
+
+\emph{Step 5 ($b=1$).} Put $W=2^a$, $P=W^p$, $R=3^p$, $Q=2^q$, $S=3^q$, $M=RS$, $E=2^p$, so that $N+M=PQ$. From (T) and (S): $N<2P$, $N<WS$, and, after a short case analysis, $N<M$. Suppose $N^2EQ\ge32M^2$. Then:
+\begin{enumerate}\renewcommand{\labelenumi}{(\roman{enumi})}
+\item $NQ<4M$;
+\item $8M<NE$;
+\item $(NR)^pN<8RM^{p+1}$, using $NR<WM$, $PQ<2M$ and $S\le Q^2$;
+\item combining (ii) and (iii): $8^pR^p<RE^{p+1}$.
+\end{enumerate}
+But $RE^{p+1}\le R\cdot R^{p-1}4^p\le8^pR^p$. Hence
+\[
+ N^2\,2^{p+q}<32\cdot9^{p+q},\qquad\text{so}\qquad \Lambda^2\,2^u<32\quad(u=p+q),
+\]
+where $\Lambda=\ln(1+N/M)\le N/M$.
+
+\emph{Step 6 ($u\ge12$).} Here $\Lambda^2\,2^u\ge32$, by five Farey pairs (Input~F) for $12\le u<10^{36}$ and by~\eqref{eq:eff} above. The pairs $(p_1/q_1,p_2/q_2)$, with $p_1/q_1<\alpha<p_2/q_2$ and $p_2q_1-p_1q_2=1$, are $(19/12,8/5)$, $(19/12,27/17)$, $(84/53,401/253)$ and two pairs with denominators of order $10^{24}$ and $10^{37}$. Each pair covers the range $[L,q_1+q_2)$, where $L$ is the end of the previous range and the first range starts at $L=12$. On this range $n/u>\alpha$ forces $n/u\ge p_2/q_2$. Hence $\Lambda\ge0.6931471803\,L\,(p_2/q_2-\delta^+)$, where $\delta^+$ is Marshall's 80-digit upper enclosure of~$\alpha$. The kernel checks $(\cdot)^22^{\min(L,1024)}\ge32$ by \texttt{decide}. The pairs are generated by \texttt{gen\_segs.py}.
+
+\emph{Step 7 ($u<12$).} From $N<3M$, $2^{ap+q}<4^{u+1}$, so $a<15$. The kernel checks, by \texttt{decide}, that $AN\nmid(A+1)(2^{ap}-3^p)$ for all $1\le p,q$, $p+q<12$, $2\le a<15$ with $3^u<2^{ap+q}$. The divisibility is the first identity of Step~2 with $B=-1$. The second identity alone would leave $(a,p,q)=(3,1,2)$ and $(4,1,4)$.
+\end{proof}
+
+\begin{remark}
+For the words $a^pb^q$ an \emph{exponentially weak} measure $\Lambda\gg2^{-u/2}$ suffices. Neither a polynomial bound of Rhin type nor a search is needed. Mimuro~\cite{mimuro2001} and Luca~\cite{luca2005} imply finiteness of the class; we know them only from summaries. Brute force for $u<70$ gives $\max N^22^u/M^2=0.274$.
+\end{remark}
+
+%=============================================================================================
+\section{Repeated factors of the parity word}\label{sec:H}
+
+In this section we work with the $T_d$-orbit $X_0,\dots,X_{n-1}$ and its parity word $w$ of length~$n$, which has $u$ ones. Put $\varepsilon=n-\alpha u$; for a positive cycle with $d>0$, $\varepsilon=\Lambda/\ln2>0$. The \emph{walk} is $S(t)=\alpha\cdot\#\{\text{ones in }w_0\cdots w_{t-1}\}-t$, its \emph{range} is $H^*=\max S-\min S$, and $p_w(L)$ is the number of distinct cyclic factors of length~$L$.
+
+\begin{lemma}[Terras, Everett]\label{lem:T}
+If $y,y'$ have the same first $L$ parities under $T_d$, then $y\equiv y'\pmod{2^L}$.
+\end{lemma}
+This is in \cite{terras1976,everett1977}. For odd $d$ the proof is the same: $3^o(y-y')=2^L(T_d^Ly-T_d^Ly')$.
+
+\begin{lemma}[walk]\label{lem:V}
+For a positive cycle with $d>0$ and $0\le s\le t\le n-1$,
+\[
+0\le[\lt X_t-\lt X_s]-[S(t)-S(s)]\le\varepsilon.
+\]
+Hence $\lt(X_{\max}/X_{\min})\le H^*+\varepsilon$.
+\end{lemma}
+\begin{proof}
+Each odd step adds $\alpha-1+\lt(1+d/(3X_j))$ and each even step adds $-1$. The positive terms $\lt(1+d/(3X_j))$ sum to $\varepsilon$ over one turn.
+\end{proof}
+
+\begin{lemma}[minimum]\label{lem:M}
+$\Lambda=\sum\ln(1+d/(3X_i))\le du/(3X_{\min})$, that is, $X_{\min}\le du/(3\Lambda)$.
+\end{lemma}
+Belaga \cite{belaga2003} has the sharper bound $X_{\min}\le d/(2^{n/u}-3)$; we use it only through the summary in \cite{lagariasbib2}. The weaker form suffices here.
+
+\begin{theorem}\label{thm:H}
+Let $w$ be the parity word of a positive cycle of $T_d$ with $d\ge1$, and put $R=X_{\max}-X_{\min}$. Then:
+\begin{enumerate}
+\item $p_w(L)(1+R/2^L)\ge n$ for every~$L$;
+\item if $2^L>R$, then $p_w(L)=n$;
+\item $R<X_{\max}\le(du/(3\Lambda))\,2^{H^*+\varepsilon}$.
+\end{enumerate}
+Consequently every cyclic factor of length at least $Q:=H^*+\varepsilon+\lt(du/(3\Lambda))$ occurs only once. For $d=1$, by~\eqref{eq:rhin}, $Q\le H^*+\varepsilon+\lt(u/3)+10.093+13.3\lt n$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:T}, elements followed by the same factor of length~$L$ are distinct and congruent mod $2^L$, so $r$ of them span at least $(r-1)2^L\le R$. The number of classes is $p_w(L)$. This gives parts~1 and~2. Part~3 follows from Lemmas~\ref{lem:V} and~\ref{lem:M}.
+\end{proof}
+
+\paragraph{Window lemma.} Let a factor $P$ of length $L$, with $y$ ones and $p_0$ zeros, occur at $r\ge2$ positions. Let the remainders $Z_i$ (each of length $n-L$, with $z=u-y\ge1$ ones) be such that $\mathrm{rot}_{s_i}w=PZ_i$. Put $g(w)=\sum_{w_i=1}3^{\#\{\text{ones after }i\}}2^i$, so that $X_s=d\,g(\mathrm{rot}_sw)/D$, and $D'=|D|/\gcd(D,d)$. Then:
+\begin{itemize}
+\item the $g(Z_i)$ are distinct and lie in one class mod~$D'$;
+\item $(r-1)D'\le\max g-\min g\le(2^{n-L-z}-1)(3^z-2^z)$;
+\item hence $\alpha y+p_0<(n-u)+\lt(3^u|d|/|D|)-\lt(r-1)$.
+\end{itemize}
+For $d=1$, $\lt(3^u/D)\le\lt(1/\Lambda)\le10.093+13.3\lt n$. Therefore every factor of length $\ge(n-u)+10.093+13.3\lt n$ is unique, which is about $0.369\,n$; here $0.369=1-1/\alpha$. Theorem~\ref{thm:H} contains this bound up to $\lt(u/3)+\varepsilon$, because $H^*\le n-u$. But it adapts to the word: for words of small range, unique factors start at length $O(\log n)$.
+
+\begin{corollary}[linear complexity]\label{cor:HA}
+A parity word of a positive cycle of $3x+1$ has $p_w(n_0)=n$ for $n_0=\lceil(n-u)+10.093+13.3\lt n\rceil$. Hence a word with $p_w(\ell)\le c\ell+C$ for all $\ell$ is excluded whenever $cn_0+C<n$. Using $n\ge301\,994$ (own) or $n\ge217\,932\,343\,851$ (external):
+\begin{center}\small
+\begin{tabular}{rrr}
+\toprule
+$c$ & $C\le$ (own) & $C\le$ (external)\\
+\midrule
+1 & 190\,283 & 137\,499\,999\,489\\
+2 & 78\,573 & 57\,067\,655\,127\\
+2.5 & 22\,718 & 16\,851\,482\,946\\
+2.7 & 376 & 765\,014\,073\\
+\bottomrule
+\end{tabular}
+\end{center}
+The limit is $c<1/(1-1/\alpha)=2.7095$.
+\end{corollary}
+
+\begin{corollary}[block-Christoffel words]\label{cor:HB}
+Let $C$ be a primitive balanced cyclic word over $\{a,b\}$, that is, a conjugate of a Christoffel word. Let $\varphi(a)=X$ and $\varphi(b)=Y$ be arbitrary nonempty binary words.
+\begin{itemize}
+\item No word $\varphi(C)$ with $1\le|X|,|Y|\le268$ is the parity word of a positive cycle of $3x+1$.
+\item The same holds for $|X|=|Y|\le48\,902$.
+\item With the external bounds the limits are $262\,115$ and $35\,321\,716\,755$.
+\end{itemize}
+\end{corollary}
+\begin{proof}[Proof sketch]
+Let $\lambda'$ and $\mu'$ be the largest and smallest block lengths.
+\begin{itemize}
+\item Lemma~K: $p_w(\ell)\le\lambda'(\lceil(\ell-1)/\mu'\rceil+2)$. A factor is determined by an offset and a factor of $C$, and a balanced word has $p_C(\ell)\le\ell+1$ \cite{lothaire2002,borelreutenauer2006}. The script \texttt{phi16.py} checks this for every $C$ used.
+\item Lemma~O: $H^*\le R^++R^-+|\sigma_a-\sigma_b|+|\varepsilon|$, where $\sigma$ is the end value of the walk of a block and $R^\pm$ are the within-block excursions. This follows from balance and from $N_a\sigma_a+N_b\sigma_b=-\varepsilon$, where $N_a,N_b$ count the letters of~$C$.
+\end{itemize}
+Theorem~\ref{thm:H} then requires $\lambda'(\lceil(n^*-1)/\mu'\rceil+2)\ge n$, with
+\[
+n^*=\lceil R^++R^-+|\sigma_a-\sigma_b|+2\varepsilon+\lt(u/3)+10.093+13.3\lt n\rceil .
+\]
+This fails for the stated lengths at $n=n_{\min}$, and for all larger $n$ because the bound grows with slope $<1$ (\texttt{table16.py}).
+\end{proof}
+
+For $X=1$, $Y=0$ we have $\varphi(C)=C$. This gives a new proof of Knight's theorem \cite{knight2026}: it covers $n\ge301\,994$, that is, every cycle. The class contains words with arbitrarily many runs.
+
+\begin{corollary}[bounded range]\label{cor:HC}
+If $H^*\le B$ and $p_w(\ell)\le c\ell+C$ for all~$\ell$, then $w$ is not the parity word of a positive cycle of $3x+1$ once
+\[
+c\lceil B+2\varepsilon+\lt(u/3)+10.093+13.3\lt n\rceil+C<n .
+\]
+\end{corollary}
+
+%=============================================================================================
+\section{The $3x+d$ test}\label{sec:3xd}
+
+Every argument that excludes cycles of $3x+1$ must fail for some $3x+d$ that has cycles of the same shape. For each result we list where $d$ enters and where $d=1$ is used.
+
+\begin{center}\small
+\begin{tabular}{P{2.6cm}P{5.4cm}P{6.2cm}}
+\toprule
+Result & how $d$ enters & where $d=1$ is used / consistency\\
+\midrule
+Thm.~\ref{thm:A} & $\lt|d|$ in $\lambda$ (L1, L2) & $\Lambda\le(1+\ln u)/3$ (generally $|d|(1+\ln u)/3$); Input~M. Holds on all 636 cycles of $U_d$, $|d|\le101$, and on 8\,386 cycles with $|d|\le1001$ (1\,715\,144 decompositions, smallest margin for $k\ge2$: 1.72 bits).\\
+Thm.~\ref{thm:L} & $2cd$, $\lt(\dots+d)$ & Input~M ($2^{34}$, $2^{71}$ concern $3x+1$). There are cycles with $c=1$ for $d>1$, e.g.\ $U_5$: $19\to31\to49$ (word $1,1,3$) and $U_7$: $5\to11$ (word $1,3$).\\
+Thm.~\ref{thm:two} & the ``$-1$'' in $Ay-1$ becomes $-d$; Step~5 becomes $\Lambda^22^u<32d^2$ & the constant $32$ and the finite check $u<12$. For $d\le1001$ there are 420 positive two-run cycles, e.g.\ the two above.\\
+Thm.~\ref{thm:H} & $\lt(3^u|d|/|D|)$, $\lt d$ in $Q$ & Input~M. B\"ohm--Sontacchi cycles have $|d|$ huge and the condition of Cor.~\ref{cor:HB} fails for all 3\,829 of them with $n\le600$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+None of the classes is defined by the parity word alone without using $d=1$. The Farey step (Input~F) and the irrationality measures do not depend on~$d$.
+
+%=============================================================================================
+\section{Limits of the methods}\label{sec:nogo}
+
+\begin{proposition}[the factor $\alpha^k$ is optimal for the inputs of Theorem~\ref{thm:A}]\label{prop:N1}
+Take the profile $G_1=0$, $he_t=\lambda+G_t$, $G_{t+1}=G_t+(\alpha-1)(he_t+q)$, closed by one huge letter in the last window. It meets all inputs of the proof (L3, L5, the growth of the potential) with equality and has $u=(\lambda+q)(\alpha^k-1)/(\alpha-1)$. So no argument that uses only these inputs block by block can remove~$\alpha^k$.
+\end{proposition}
+
+Removing the factor would need information on three or more blocks at once, such as a 2-adic condition $v_2(K_0+K_1 3^{x_1}+T3^{x_1+x_2})\ge Pe$. For two terms effective 2-adic bounds for linear forms in two logarithms exist. For three or more terms with free exponents only the ineffective $p$-adic subspace theorem is available, to our knowledge. The same geometric loss appears in Theorem~\ref{thm:L}, in the recursion $v_{j+1}^++L\le\alpha(v_j^++L)$.
+
+\begin{proposition}[the residue method is pigeonhole]\label{prop:N2}
+Parts~1 and~2 of Theorem~\ref{thm:H} hold for \emph{any} $n$ distinct integers of range~$R$ and are sharp for consecutive integers. Since $R\ge n-1$, they give uniqueness only for $L>\lt(n-1)$, so by themselves they never give a contradiction. Moreover $R\ge M_0(2^{H^*-\varepsilon}-1)$ for a lower bound $M_0$ of the minimum. Hence the method excludes $w$ only if $p_w(L)(2^L+M_0(2^{H^*-\varepsilon}-1))<n2^L$ for some~$L$.
+\end{proposition}
+
+A typical word has range of order $\sqrt n$ and all factors of length $\gtrsim83$ distinct, for $n\approx2^{37.7}$ (heuristic). So it is out of reach even with an optimal Baker bound.
+
+%=============================================================================================
+\section{Computations and reproducibility}\label{sec:repro}
+
+All scripts are in \cite{thisrepo}, branch \texttt{research/loop}. Nothing is filtered silently: cases outside a hypothesis are counted and reported.
+
+\begin{center}\small
+\begin{tabular}{P{4.2cm}P{6.6cm}P{3.6cm}}
+\toprule
+script & what & commit, time\\
+\midrule
+\texttt{T0015-blocks/minbound.c} & every $2\le n<2^{34}$ has a smaller iterate & \texttt{9adccf1}, 2 min 39 s (4 thr.)\\
+\texttt{check15.py} & every step of Theorem~\ref{thm:A}, exactly, on 636 cycles and 3\,311 words (67\,180 decompositions) & \texttt{9adccf1}, 180 s\\
+\texttt{table15.py} & Corollary~\ref{cor:A3}, $u\ge190537$, two runs to $u=400$ & \texttt{9adccf1}, 3 s\\
+\texttt{T0016-repeats/check16.py} & Theorem~\ref{thm:H} and the window lemma, exactly (665\,698 repeated factors) & \texttt{02e8c95}, 92 s\\
+\texttt{phi16.py}, \texttt{table16.py} & Lemmas K, O on 4\,000 words $\varphi(C)$; Cor.~\ref{cor:HA}, \ref{cor:HB} & \texttt{02e8c95}, 303 s\\
+\texttt{T0018-redteam/*} & independent re-implementation from the statements only & \texttt{b40dfaf}, $<1$ min\\
+\texttt{lean/Cycles/*.lean} & Theorem~\ref{thm:two} (731 lines), audit \texttt{TwoRunsAudit.lean} & \texttt{b77bb25}, 3 min 17 s CI\\
+\texttt{T0020-luca/table20.py}, \texttt{luca20.py}, \texttt{thmL20.py} & Corollaries~\ref{cor:L}, \ref{cor:Luca}; red team of Theorem~\ref{thm:L} & \texttt{cf4bc67}, $<1$ s each\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=============================================================================================
+\section{Comparison with the literature}\label{sec:lit}
+
+The table follows the red-team audit of the research loop. ``Summary'' means that only the summary in \cite{lagariasbib1,lagariasbib2} was read.
+
+\begin{center}\small
+\begin{tabular}{P{3.4cm}P{6cm}P{4.8cm}}
+\toprule
+statement & closest known & what is added\\
+\midrule
+Thm.~\ref{thm:A} for $v=1$ ($m$-cycles) & Steiner 1978 \cite{steiner1978}; Rozier 1990 \cite{rozier1990}; Brox 2000 \cite{brox2000}; Simons--de Weger 2005; Hercher 2023 (summaries for the first three) & only an explicit form, nothing essential\\
+Thm.~\ref{thm:A} for $h\ge2$, Cor.~\ref{cor:A1} without bound on letters & Luca, Brox only $h=1$ (summary) & not found\\
+Thm.~\ref{thm:L}, Cor.~\ref{cor:L} & Luca 2005 (summary): $\ge C_1\log n$ runs of $1$, finiteness for bounded $c$ & explicit constants; complete exclusion $c\le30$ / $c\le80$: not found\\
+Thm.~\ref{thm:two} & Mimuro 2001 ($1^i(j+1)^k$, finitely many; summary); Luca 2005 & complete, unconditional, machine-checked: not found\\
+Thm.~\ref{thm:H}, Cor.~\ref{cor:HA} & Terras/Everett (Lemma~\ref{lem:T}); Belaga 2003 (minimum) & not found\\
+Cor.~\ref{cor:HB} & Knight 2026 ($C$ itself); Luca 2005 qualitatively for $\varphi(C)$ with few runs of 1 & complete exclusion for $\varphi(C)$ with many runs: not found\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We could not read the original papers of Steiner, Rozier, Brox, Mimuro, Luca and Belaga, nor the source of Simons--de Weger's Lemma~12. A related project (stgoa) was not accessible to us either; according to the notes we could see, it contains explicit logarithmic bounds for short shifts. ``Not found'' therefore means only ``not found in the sources we could read''.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
