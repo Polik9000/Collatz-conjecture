@@ -1,0 +1,16 @@
+own: min >= 2^34, x >= 190537: k >= 301994
+  (A) n0(kmin) = 111710 = 0.3699 k   (limit 1 - 1/alpha = 0.3691)
+      p(n) <= 1 n + C excluded for all C <= 190283
+      p(n) <= 2 n + C excluded for all C <= 78573
+      p(n) <= 2.5 n + C excluded for all C <= 22718
+      p(n) <= 2.7 n + C excluded for all C <= 376
+  (B) every phi(C) with 1 <= |X|,|Y| <= 268 excluded;  every phi(C) with |X| = |Y| <= 48902 excluded
+      (at kmin: n* = 1118 for lam = 268; n* = 155284 for lam = 48902)
+external: min >= 2^71, x > 1.375e11: k >= 217932343851
+  (A) n0(kmin) = 80432344361 = 0.3691 k   (limit 1 - 1/alpha = 0.3691)
+      p(n) <= 1 n + C excluded for all C <= 137499999489
+      p(n) <= 2 n + C excluded for all C <= 57067655127
+      p(n) <= 2.5 n + C excluded for all C <= 16851482946
+      p(n) <= 2.7 n + C excluded for all C <= 765014073
+  (B) every phi(C) with 1 <= |X|,|Y| <= 262115 excluded;  every phi(C) with |X| = |Y| <= 35321716755 excluded
+      (at kmin: n* = 831432 for lam = 262115; n* = 111967193582 for lam = 35321716755)
