@@ -22,7 +22,7 @@ jobs:
       - name: Install TeX Live (apt)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended latexmk
+          sudo apt-get install -y -qq --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern latexmk
       - name: Build PDF
         working-directory: docs/preprint-cycles
         run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
