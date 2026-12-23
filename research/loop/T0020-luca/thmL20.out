@@ -1,0 +1,8 @@
+../T0018-redteam/cyc1001.txt: 805 positive cycles with x_min > d, c >= 1; max c = 32, max u = 126
+  Theorem L: least log2(bound/u) = 1.7190 at (d, u, n, xmin, c, Lambda, bound) = (499, 10, 16, 5005, 1, 0.10423200227802804, 32.92)
+  x_min bound: least log2(bound/x_min) = 0.3723 at (499, 10, 7789, 1)
+  run bound r_j <= v_j^+ + L: least slack 1.5714 at (437, 19, 587, 9)
+cyc5001.txt: 1834 positive cycles with x_min > d, c >= 1; max c = 23, max u = 102
+  Theorem L: least log2(bound/u) = 1.8318 at (d, u, n, xmin, c, Lambda, bound) = (4759, 12, 21, 5353, 1, 1.3727433277415353, 42.72)
+  x_min bound: least log2(bound/x_min) = 0.7758 at (233, 8, 1367, 1)
+  run bound r_j <= v_j^+ + L: least slack 1.5246 at (2495, 40, 13889, 13)

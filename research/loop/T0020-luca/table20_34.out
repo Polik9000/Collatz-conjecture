@@ -1,0 +1,33 @@
+X = 2^34; records below 10^37: 200
+c =   1: excluded; K_c = 2.409; tightest segment u_k/B = 4.834e+06 at u_k = 397573379; tail K_c/(2^80 ln2) = 2.88e-24
+c =   2: excluded; K_c = 6.228; tightest segment u_k/B = 1.817e+06 at u_k = 397573379; tail K_c/(2^80 ln2) = 7.43e-24
+c =   3: excluded; K_c = 12.28; tightest segment u_k/B = 9.062e+05 at u_k = 397573379; tail K_c/(2^80 ln2) = 1.47e-23
+c =   4: excluded; K_c = 21.87; tightest segment u_k/B = 5.03e+05 at u_k = 397573379; tail K_c/(2^80 ln2) = 2.61e-23
+c =   5: excluded; K_c = 37.08; tightest segment u_k/B = 2.941e+05 at u_k = 397573379; tail K_c/(2^80 ln2) = 4.42e-23
+c =   6: excluded; K_c = 61.18; tightest segment u_k/B = 1.77e+05 at u_k = 397573379; tail K_c/(2^80 ln2) = 7.3e-23
+c =   7: excluded; K_c = 99.38; tightest segment u_k/B = 1.083e+05 at u_k = 397573379; tail K_c/(2^80 ln2) = 1.19e-22
+c =   8: excluded; K_c = 159.9; tightest segment u_k/B = 6.694e+04 at u_k = 397573379; tail K_c/(2^80 ln2) = 1.91e-22
+c =   9: excluded; K_c = 255.9; tightest segment u_k/B = 4.165e+04 at u_k = 397573379; tail K_c/(2^80 ln2) = 3.05e-22
+c =  10: excluded; K_c = 408; tightest segment u_k/B = 2.602e+04 at u_k = 397573379; tail K_c/(2^80 ln2) = 4.87e-22
+c =  11: excluded; K_c = 649; tightest segment u_k/B = 1.629e+04 at u_k = 397573379; tail K_c/(2^80 ln2) = 7.74e-22
+c =  12: excluded; K_c = 1031; tightest segment u_k/B = 1.022e+04 at u_k = 397573379; tail K_c/(2^80 ln2) = 1.23e-21
+c =  13: excluded; K_c = 1637; tightest segment u_k/B = 6420 at u_k = 397573379; tail K_c/(2^80 ln2) = 1.95e-21
+c =  14: excluded; K_c = 2596; tightest segment u_k/B = 4036 at u_k = 397573379; tail K_c/(2^80 ln2) = 3.1e-21
+c =  15: excluded; K_c = 4118; tightest segment u_k/B = 2538 at u_k = 397573379; tail K_c/(2^80 ln2) = 4.91e-21
+c =  16: excluded; K_c = 6529; tightest segment u_k/B = 773.2 at u_k = 171928773; tail K_c/(2^80 ln2) = 7.79e-21
+c =  17: excluded; K_c = 1.035e+04; tightest segment u_k/B = 486.5 at u_k = 171928773; tail K_c/(2^80 ln2) = 1.24e-20
+c =  18: excluded; K_c = 1.641e+04; tightest segment u_k/B = 306.2 at u_k = 171928773; tail K_c/(2^80 ln2) = 1.96e-20
+c =  19: excluded; K_c = 2.601e+04; tightest segment u_k/B = 192.7 at u_k = 171928773; tail K_c/(2^80 ln2) = 3.1e-20
+c =  20: excluded; K_c = 4.122e+04; tightest segment u_k/B = 121.3 at u_k = 171928773; tail K_c/(2^80 ln2) = 4.92e-20
+c =  21: excluded; K_c = 6.534e+04; tightest segment u_k/B = 76.38 at u_k = 171928773; tail K_c/(2^80 ln2) = 7.8e-20
+c =  22: excluded; K_c = 1.036e+05; tightest segment u_k/B = 48.1 at u_k = 171928773; tail K_c/(2^80 ln2) = 1.24e-19
+c =  23: excluded; K_c = 1.641e+05; tightest segment u_k/B = 30.29 at u_k = 171928773; tail K_c/(2^80 ln2) = 1.96e-19
+c =  24: excluded; K_c = 2.602e+05; tightest segment u_k/B = 19.08 at u_k = 171928773; tail K_c/(2^80 ln2) = 3.1e-19
+c =  25: excluded; K_c = 4.123e+05; tightest segment u_k/B = 12.02 at u_k = 171928773; tail K_c/(2^80 ln2) = 4.92e-19
+c =  26: excluded; K_c = 6.535e+05; tightest segment u_k/B = 7.569 at u_k = 171928773; tail K_c/(2^80 ln2) = 7.8e-19
+c =  27: excluded; K_c = 1.036e+06; tightest segment u_k/B = 4.768 at u_k = 171928773; tail K_c/(2^80 ln2) = 1.24e-18
+c =  28: excluded; K_c = 1.642e+06; tightest segment u_k/B = 3.004 at u_k = 171928773; tail K_c/(2^80 ln2) = 1.96e-18
+c =  29: excluded; K_c = 2.602e+06; tightest segment u_k/B = 1.892 at u_k = 171928773; tail K_c/(2^80 ln2) = 3.11e-18
+c =  30: excluded; K_c = 4.124e+06; tightest segment u_k/B = 1.192 at u_k = 171928773; tail K_c/(2^80 ln2) = 4.92e-18
+c =  31: NOT excluded by this method, first failing segment/tail: (171928773, 228872053.58726195)
+RESULT X=2^34: no nontrivial positive 3x+1 cycle with at most 30 runs of the letter 1 (given x_min >= X)
