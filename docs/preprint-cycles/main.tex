@@ -58,12 +58,12 @@ The $T$-orbit, with $T_d(y)=(3y+d)/2$ for odd~$y$ and $y/2$ for even~$y$, has le
 \item Brox \cite{brox2000}: finitely many cycles with few descents;
 \item Belaga \cite{belaga2003}: $x_{\min}\le d/(2^{n/u}-3)$.
 \end{itemize}
-Knight \cite{knight2026} excluded cycles whose parity word is a Christoffel word.
+Knight \cite{knight2026} excluded cycles whose parity word is a Christoffel word (the journal version of a preprint from 2023).
 
-\paragraph{What is new here.} All results below exclude infinite classes of cycles in which neither $m$ nor the letters are bounded.
+\paragraph{What this note adds.} All results below exclude infinite classes of cycles in which neither $m$ nor the letters are bounded. We were unable to find the explicit forms below in the sources we could read; for Mimuro, Luca and Brox these were only summaries \cite{lagariasbib1,lagariasbib2}, so the comparison with their originals is open.
 \begin{enumerate}
 \item Theorem~\ref{thm:A} (blocks) and its corollaries: an effective version, with no condition on the letters, of the statement ``few mismatches of a short shift force a short cycle''.
-\item Theorem~\ref{thm:L} (runs of the letter~1): an effective and complete version of Luca's finiteness theorem.
+\item Theorem~\ref{thm:L} (runs of the letter~1): an effective and complete version of Luca's finiteness theorem, as far as we can tell from its summary.
 \item Theorem~\ref{thm:two} (two runs): the complete, unconditional and machine-checked exclusion of words $a^pb^q$. Mimuro and Luca imply finiteness of this class.
 \item Theorem~\ref{thm:H} (repeated factors) and its corollaries: unique factors in terms of the walk range.
 \end{enumerate}
@@ -451,7 +451,7 @@ n^*=\lceil R^++R^-+|\sigma_a-\sigma_b|+2\varepsilon+\lt(u/3)+10.093+13.3\lt n\rc
 This fails for the stated lengths at $n=n_{\min}$, and for all larger $n$ because the bound grows with slope $<1$ (\texttt{table16.py}).
 \end{proof}
 
-For $X=1$, $Y=0$ we have $\varphi(C)=C$. This gives a new proof of Knight's theorem \cite{knight2026}: it covers $n\ge301\,994$, that is, every cycle. The class contains words with arbitrarily many runs.
+For $X=1$, $Y=0$ we have $\varphi(C)=C$. This gives another proof of Knight's theorem \cite{knight2026}: it covers $n\ge301\,994$, that is, every cycle. The class contains words with arbitrarily many runs.
 
 \begin{corollary}[bounded range]\label{cor:HC}
 If $H^*\le B$ and $p_w(\ell)\le c\ell+C$ for all~$\ell$, then $w$ is not the parity word of a positive cycle of $3x+1$ once
@@ -528,16 +528,16 @@ The table follows the red-team audit of the research loop. ``Summary'' means tha
 statement & closest known & what is added\\
 \midrule
 Thm.~\ref{thm:A} for $v=1$ ($m$-cycles) & Steiner 1978 \cite{steiner1978}; Rozier 1990 \cite{rozier1990}; Brox 2000 \cite{brox2000}; Simons--de Weger 2005; Hercher 2023 (summaries for the first three) & only an explicit form, nothing essential\\
-Thm.~\ref{thm:A} for $h\ge2$, Cor.~\ref{cor:A1} without bound on letters & Luca, Brox only $h=1$ (summary) & not found\\
-Thm.~\ref{thm:L}, Cor.~\ref{cor:L} & Luca 2005 (summary): $\ge C_1\log n$ runs of $1$, finiteness for bounded $c$ & explicit constants; complete exclusion $c\le30$ / $c\le80$: not found\\
-Thm.~\ref{thm:two} & Mimuro 2001 ($1^i(j+1)^k$, finitely many; summary); Luca 2005 & complete, unconditional, machine-checked: not found\\
-Thm.~\ref{thm:H}, Cor.~\ref{cor:HA} & Terras/Everett (Lemma~\ref{lem:T}); Belaga 2003 (minimum) & not found\\
-Cor.~\ref{cor:HB} & Knight 2026 ($C$ itself); Luca 2005 qualitatively for $\varphi(C)$ with few runs of 1 & complete exclusion for $\varphi(C)$ with many runs: not found\\
+Thm.~\ref{thm:A} for $h\ge2$, Cor.~\ref{cor:A1} without bound on letters & Luca, Brox only $h=1$ (summary) & we were unable to find it\\
+Thm.~\ref{thm:L}, Cor.~\ref{cor:L} & Luca 2005 (summary): $\ge C_1\log n$ runs of $1$, finiteness for bounded $c$ & explicit constants; complete exclusion $c\le30$ / $c\le80$: we were unable to find it\\
+Thm.~\ref{thm:two} & Mimuro 2001 ($1^i(j+1)^k$, finitely many; summary); Luca 2005 & complete, unconditional, machine-checked: we were unable to find it\\
+Thm.~\ref{thm:H}, Cor.~\ref{cor:HA} & Terras/Everett (Lemma~\ref{lem:T}); Belaga 2003 (minimum) & we were unable to find it\\
+Cor.~\ref{cor:HB} & Knight 2026 ($C$ itself); Luca 2005 qualitatively for $\varphi(C)$ with few runs of 1 & complete exclusion for $\varphi(C)$ with many runs: we were unable to find it\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-We could not read the original papers of Steiner, Rozier, Brox, Mimuro, Luca and Belaga, nor the source of Simons--de Weger's Lemma~12. A related project (stgoa) was not accessible to us either; according to the notes we could see, it contains explicit logarithmic bounds for short shifts. ``Not found'' therefore means only ``not found in the sources we could read''.
+We could not read the original papers of Steiner, Rozier, Brox, Mimuro, Luca and Belaga, nor the source of Simons--de Weger's Lemma~12. A related project (stgoa) was not accessible to us either; according to the notes we could see, it contains explicit logarithmic bounds for short shifts. ``We were unable to find it'' therefore means only ``not found in the sources we could read'', not ``new''.
 
 \bibliographystyle{plain}
 \bibliography{refs}
