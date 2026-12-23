@@ -1,0 +1,5 @@
+K=34: every 2 <= n < 2^34 has an iterate < n (T steps until below n: max 547 at n=12235060455; largest value seen has 64 bits)
+
+real	2m38.880s
+user	10m32.183s
+sys	0m0.076s
