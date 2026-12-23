@@ -56,11 +56,14 @@ Důkaz: v (3.6) nahradíme hrubou mez Cauchyovou–Schwarzovou nerovností
 G_m). Tedy 2/3 ≤ (4/3)√(33RK_mU) + 1/3, U ≥ 1/(528RK_m), P(a)(Y) ≥ Y/(16896R²K_m), a m ~ (RC)^{1/6}. ∎
 Obecněji s Hölderem: ⟨ρ_m^p⟩ ≤ K_p(1+m)^B dává θ = p/(p−1) + B/(6(p−1)).
 
-**Výpočet k hypotéze (VÝPOČET, mu13.py 14, 4 s).** Přesné zákony µ_m pro m ≤ 14 (FFT v diskrétním logaritmu,
-2 je primitivní kořen mod 3^m): ⟨ρ_m²⟩ = 0,741; 0,952; …; 3,441 pro m = 1…14, přírůstky 0,207–0,209
-(**lineární růst, tj. B = 1 vypadá správně**; omezené L² to není). max µ_m = 1,4619·2^{−m} (m ≥ 10, ostře pod
-Mazurovou mezí (2/3)^m). ⟨ρ_m³⟩ roste geometricky (×1,34 na úroveň). Do m = 14 tedy data odpovídají
-θ = 2 + 1/6 v U2. To je HEURISTIKA pro všechna m.
+**Výpočet k hypotéze (VÝPOČET, mu13.py 16, 54 s; mu13.py 14, 4 s).** Přesné zákony µ_m pro m ≤ 16 (FFT
+v diskrétním logaritmu, 2 je primitivní kořen mod 3^m): ⟨ρ_m²⟩ = 0,7407; 0,9524; …; 3,8600 pro m = 1…16.
+Přírůstky rostou jen pomalu (0,20689 → 0,20949 pro m = 7…16) a jejich druhé diference klesají
+(0,00035 → 0,00023). Data odpovídají **lineárnímu růstu se sklonem ≈ 0,21 (B = 1)**, ale pomalejší
+superlineární růst nevylučují. Omezené L² to není. Vysvětlení lineárního členu: v rekurzi pro
+3^m·P(Y_m = Y′_m) má diagonála B = B′ váhu přesně 3·Σ_a 4^{−a} = 1 (kritický případ τ_sim(2) = 1 = q − 1).
+max µ_m = 1,4619·2^{−m} (m ≥ 10, ostře pod Mazurovou mezí (2/3)^m). ⟨ρ_m³⟩ roste geometricky (×1,3 na
+úroveň). Do m = 16 tedy data odpovídají θ = 2 + 1/6 v U2. Pro všechna m je to HEURISTIKA.
 
 **No-go N1 (DOKÁZÁNO, zde): počítací krok [P] §4 nedá lepší exponent než θ = log₂3.** Krok převádí váhovou
 nerovnost (3.6) na počet zdrojů jen pomocí (a) v_w ≤ R/X, (b) různosti zdrojů v [X, 32X), (c) kapacity tříd
@@ -98,6 +101,7 @@ není dokončen. Uniformní explicitní mez (ani exp(−Ka^{1/6})) jsem v těcht
 ```
 python3 seed13.py 1000 3 > seed13.out          # lemma S s malými q, B0 (0,8 s)
 python3 mu13.py 14 > mu14.out                  # zákony mu_m, m <= 14 (4 s, numpy)
+python3 mu13.py 16 > mu16.out                  # m <= 16 (54 s, ~2 GB RAM)
 gcc -O2 -o pred pred.c && ./pred 10000 1000000000 > pred_A10000_N1e9.txt   # 24 s, 2 GB RAM
 python3 pred_summary.py pred_A10000_N1e9.txt 1e9 > pred.out
 ```

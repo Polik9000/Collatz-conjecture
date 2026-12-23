@@ -45,7 +45,7 @@ def main():
         lp = {p: float(np.mean(rho**p)) for p in (1.5, 2, 3)}
         lift = mu[np.arange(NM) % N] / 3**(M-m)
         l1 = float(np.abs(top - lift).sum())
-        print(f"{m:2d}  {mx:.4e}  {2.0**-m:.4e}  {(2/3)**m:.4e}  {lp[1.5]:9.4f}  {lp[2]:9.4f}  {lp[3]:10.4f}   {l1:.3e}")
+        print(f"{m:2d}  {mx:.4e}  {2.0**-m:.4e}  {(2/3)**m:.4e}  {lp[1.5]:9.4f}  {lp[2]:11.7f}  {lp[3]:10.4f}   {l1:.3e}")
     srt = np.sort(top)[::-1]; cs = np.cumsum(srt)
     print(" j   Phi_M(3^-j) = top mu_M-mass on 3^-j of G_M     log_3(1/Phi)/j")
     for j in range(1, M+1):
