@@ -1,0 +1,22 @@
+(A) x0 < 200001: 512852 prefixes with x_k >= x0, violations 0, min(R - bound) = 0.984, min(c a^c z0 - R) = 0.585
+(B) model word, x0 = 2^40 - 1 (z0 = 39):
+    margin delta        k      c(k)  log_alpha k   z_k     D2 lower bound for c(k)
+       0  0.90        113        2      10.26       90.1        1
+       0  0.90       1530        7      15.92      742.0        4
+       0  0.90      13237       12      20.61     6141.1        7
+       0  0.90      30939       14      22.45    14308.2        9
+       0  0.50        153        2      10.92       64.5        1
+       0  0.50       1120        7      15.24      229.2        3
+       0  0.50      10154       15      20.03     1777.7        7
+       0  0.50      37152       20      22.85     6408.5        9
+       2  0.90        107        2      10.15       87.6        1
+       2  0.90       1450        7      15.81      706.2        4
+       2  0.90      12564       12      20.49     5831.5        7
+       2  0.90      44865       15      23.26    20734.3        9
+(C) integer orbits realizing prefixes of the (0, 0.9) model word:
+    k =    50: A_k =     56, x0 has     57 bits, Syracuse orbit of x0 starts with the prefix: True
+    k =   200: A_k =    215, x0 has    216 bits, Syracuse orbit of x0 starts with the prefix: True
+    k =  1000: A_k =   1123, x0 has   1124 bits, Syracuse orbit of x0 starts with the prefix: True
+    k =  3000: A_k =   3297, x0 has   3297 bits, Syracuse orbit of x0 starts with the prefix: True
+(D) 5x+1, x0 = 7, 20000 steps: log2 x = 6185; runs of 1: c = 4981 (c/k = 0.249), 2^(r+1) | 3x_s+1 failures 0, max (r+1)/log2(3x_s+1) = 0.464;
+    up-runs (letters 1,2): c' = 3738 (c'/k = 0.187), max (sum+1)/log2(3x_s+1) = 5.158
