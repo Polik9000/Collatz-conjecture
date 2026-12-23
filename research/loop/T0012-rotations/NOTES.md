@@ -81,9 +81,9 @@ Uniformní verze pro rostoucí d (např. log d = o(u^{1−ε})) z tohoto důkazu
 - každé písmeno neshody ≥ 2 je samostatný díl;
 - jedničky jsou zdarma.
 
-Pak k ≤ 2d, B ≤ d(h+1)·a_max a log H = log m = O(log u). Bod cyklu nemůže ležet na cyklu slova délky ≤ h < u, protože dráha racionálního bodu je jednoznačná. Věta 9 tedy dává
+Pak k ≤ 2d+1 (+1 za řez oběhu v minimu), B ≤ d(h+1)·a_max a log H = log m = O(log u). Bod cyklu nemůže ležet na cyklu slova délky ≤ h < u, protože dráha racionálního bodu je jednoznačná. Věta 9 tedy dává
 
-  u + 1 ≤ exp(K(2d+1)/log(2d+2))·(O(log u) + d(h+1)·a_max + 1).
+  u + 1 ≤ exp(K(2d+2)/log(2d+3))·(O(log u) + d(h+1)·a_max + 1).
 
 - **Efektivní verze (PODMÍNĚNĚ na větě 9).** Je-li h·a_max ≤ u^{1−ε}, pak d_u(h) ≥ c(ε)·log u·log log u od efektivního u_0(ε), s c(ε) ≍ ε/K. To je silnější než ω(log u) a efektivní, ale jen při malých exponentech.
 - **Co Weaver nepokrývá.** Je to přesně případ, kdy nějaké písmeno (nebo součet h písmen) je ≥ u^{1−ε}. Rozpočet B pak spolkne velké písmeno. R3 ukazuje, že při omezeném d velké písmeno (Ω_d(u)) skutečně existuje. Tento režim pokrývá jen R2, protože v R1 mají volné díly v D koeficient 1 a délka dělení se nepočítá.
