@@ -1,2 +1,2 @@
-run_final=false
-# 2026-12-22: certificates only (the base of t0007-base.yml is still building)
+run_final=true
+# 2026-12-23T07:28Z: base (run 51129787876) and certificates (run 51142997310) succeeded; full run with the final job
