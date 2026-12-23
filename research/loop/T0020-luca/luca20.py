@@ -30,7 +30,7 @@ def cmin_uncond(u):
     # least c with Lam_max(c) > lam (Lam_max increasing in c): smaller c leave no admissible n for any u' <= u
     lo = int(mp.floor((1 - mp.exp(-lam))*X/2))
     c = max(1, lo - 2)
-    while not (-mp.log(1 - mp.mpf(2*c)/X) > lam): c += 1
+    while not (-mp.log(1 - mp.mpf(2*c)/X) >= lam): c += 1
     while c <= u // 2:
         lammax = -mp.log(1 - mp.mpf(2*c)/X)
         if B(c, lam) + lammax/((2 - AL)*ln2) >= u: return c

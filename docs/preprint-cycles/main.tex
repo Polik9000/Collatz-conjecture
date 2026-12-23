@@ -290,13 +290,13 @@ No nontrivial positive cycle of $3x+1$ has at most $30$ maximal runs of the lett
 \end{corollary}
 
 \begin{proof}
-Let $x_{\min}\ge X$. By (L1), $\Lambda<\Lambda_{\max}=-\ln(1-2c/X)$. By (L3), $u\le B(c,\Lambda)$, where
+Let $x_{\min}\ge X$. By (L1), $\Lambda\le\Lambda_{\max}=-\ln(1-2c/X)$. By (L3), $u\le B(c,\Lambda)$, where
 \[
 B(c,\Lambda)=K_c\lt\bigl(1+2ce^{2\Lambda}/(e^\Lambda-1)\bigr)+\Lambda_{\max}/((2-\alpha)\ln2),\qquad K_c=(\alpha^c-1)/((\alpha-1)(2-\alpha)).
 \]
 The function $B$ is decreasing in $\Lambda$ on $(0,\ln2)$. Walk the upper records of Input~F.
 \begin{itemize}
-\item On $[u_k,u_{k+1})$ we have $\Lambda\ge\Lambda_k$. Either $\Lambda_k\ge\Lambda_{\max}$, and the segment is empty, or $u_k>B(c,\Lambda_k)$, and the segment is excluded.
+\item On $[u_k,u_{k+1})$ we have $\Lambda\ge\Lambda_k$. Either $\Lambda_k>\Lambda_{\max}$, and the segment is empty, or $u_k>B(c,\Lambda_k)$, and the segment is excluded.
 \item For $u\ge10^{36}$, \eqref{eq:eff} gives $B<K_c(\lt(3c)+u/(2^{80}\ln2))+1<u$.
 \end{itemize}
 \texttt{table20.py} runs this check in under a second, with exact integers $n_k,u_k$, mpmath at 150 digits and a relative safety margin $10^{-20}$. For $X=2^{34}$ (Input~M) it succeeds for $c\le30$; the tightest case has $u_k/B=1.19$, and the first failure is $c=31$ at $u_k=171\,928\,773$. For $X=2^{71}$ it succeeds for $c\le80$, with tightest $u_k/B=1.55$.
@@ -305,7 +305,7 @@ The function $B$ is decreasing in $\Lambda$ on $(0,\ln2)$. Walk the upper record
 This is incomparable with Hercher's $m\le91$. It implies only $m\ge31$ (respectively $m\ge81$), but it excludes every cycle with few minima of the odd orbit, whatever~$m$.
 
 \begin{corollary}[explicit Luca bound]\label{cor:Luca}
-Assume~\eqref{eq:rhin}. Every nontrivial positive cycle of $3x+1$ satisfies
+Assume~\eqref{eq:rhin}, and use Input~M to bound $e^{2\Lambda}\le1+10^{-9}$. Every nontrivial positive cycle of $3x+1$ satisfies
 \[
 \alpha^c\ge1+0.2427\,(u-1)/(13.3\lt u+\lt c+24.4).
 \]
@@ -331,7 +331,7 @@ The oddness of the $y_i$ is not assumed. The theorem is proved in Lean~4 \cite{l
  ANt=(A-B)(3^p-2^{ap}),\qquad BNs=(A-B)(2^{bq}-3^q).
 \]
 
-\emph{Step 3 (signs).} The substitution $(a,p,y_0,s)\leftrightarrow(b,q,y_p,t)$ is a symmetry, so we may assume $a>b$; then $a\ge2$ and $A\ge1$. From $y_0\ge1$ and $2^{bq}\ne3^q$ we get $s\ge1$. Next $N>0$, by~\eqref{eq:height} with $d=1$. Then $t\le-1$ from the first identity. Hence
+\emph{Step 3 (signs).} The substitution $(a,p,y_0,s)\leftrightarrow(b,q,y_p,t)$ is a symmetry, so we may assume $a>b$; then $a\ge2$ and $A\ge1$. From $y_0\ge1$ we get $s\ge0$. If $s=0$, then $Ay_0=1$, so $A=y_0=1$; then $y_p=1$, so $(2^{bq}-3^q)t=0$, $t=0$ and $B=1$, i.e.\ $a=b=2$. Hence $s\ge1$. Next $N>0$, by~\eqref{eq:height} with $d=1$. Then $t\le-1$ from the first identity. Hence
 \begin{align*}
 &(\mathrm T)\quad AN\le(2^a-2^b)(2^{ap}-3^p),\\
 &(\mathrm S)\quad |B|N\le(2^a-2^b)\,|2^{bq}-3^q|.

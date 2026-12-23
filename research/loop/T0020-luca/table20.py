@@ -34,7 +34,7 @@ def check(c, X):
     for k, (n, u) in enumerate(REC):
         if u >= 10**36: break
         lam = n*ln2 - u*ln3
-        if lam >= lammax: continue              # empty segment
+        if lam > lammax: continue               # empty segment (L1 gives Lam <= LamMax)
         b = B(c, lam, lammax)
         if not u > b*(1 + mp.mpf(10)**-20): return False, (u, float(b)), None
         m = u/b
