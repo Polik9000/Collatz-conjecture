@@ -23,7 +23,7 @@
 \newcommand{\lt}{\log_2}
 
 \title{Effective exclusion of structured cycles in the $3x+1$ problem:\\ blocks, runs of the letter~1, two-run words and repeated factors}
-\author{TODO(owner): authors\thanks{Draft written inside an AI-assisted research loop. The proofs were checked by an adversarial AI review and by exact computation. The two-run theorem (Section~\ref{sec:tworuns}) is checked by the Lean kernel. No human referee has read this text.}}
+\author{TODO(owner): authors\thanks{Draft written inside an AI-assisted research loop. The proofs were checked by an adversarial AI review and by exact computation. The two-run theorem (Section~\ref{sec:tworuns}) and Theorem~\ref{thm:L} with its corollary for $X=2^{71}$ (Section~\ref{sec:L}) are checked by the Lean kernel. No human referee has read this text.}}
 \date{Draft, 23 December 2026}
 
 \begin{document}
@@ -33,11 +33,11 @@
 For the Syracuse maps $U_d(x)=(3x+d)/2^{v_2(3x+d)}$ we prove four effective statements about cycles whose exponent word has a structure. None of them bounds the size of the letters or the number $m$ of local minima of the $T$-orbit, the quantity controlled by Simons--de~Weger and Hercher.
 \begin{itemize}
 \item \emph{Block theorem} (Theorem~\ref{thm:A}). If the cyclic word splits into $k$ blocks, each a power of a period of length $\le h$ followed by an arbitrary window of length $\le q$, then $u\le(\lambda+q)(\alpha^k-1)/(\alpha-1)$ with an explicit $\lambda=O(h+q+\log u+\log k+\log|d|)$. Here $\alpha=\lt 3$.
-\item \emph{Runs of the letter~$1$} (Theorem~\ref{thm:L}). A cycle with $c$ maximal runs of the letter~$1$ has $x_{\min}(e^\Lambda-1)\le 2cde^\Lambda$ and $u\le L(\alpha^c-1)/((\alpha-1)(2-\alpha))+O(\Lambda)$ with $L=\lt(x_{\min}e^\Lambda+d)$. Descents cost nothing. Consequently every nontrivial positive cycle of $3x+1$ has at least $31$ local minima in its odd orbit, by our own verification of all $n<2^{34}$, and at least $81$ given Ba\v{r}ina's verification to $2^{71}$. Assuming a Rhin-type irrationality measure, the number of such minima is at least $(\ln u-\ln\ln u-O(1))/\ln\alpha$, an explicit form of Luca's theorem.
+\item \emph{Runs of the letter~$1$} (Theorem~\ref{thm:L}). A cycle with $c$ maximal runs of the letter~$1$ has $x_{\min}(e^\Lambda-1)\le 2cde^\Lambda$ and $u\le L(\alpha^c-1)/((\alpha-1)(2-\alpha))+O(\Lambda)$ with $L=\lt(x_{\min}e^\Lambda+d)$. Descents cost nothing. Consequently every nontrivial positive cycle of $3x+1$ has at least $31$ local minima in its odd orbit, by our own verification of all $n<2^{34}$, and at least $81$ given Ba\v{r}ina's verification to $2^{71}$. The case $d=1$, including the bound $81$ (with the verification bound as an explicit hypothesis), is formalised in Lean~4. Assuming a Rhin-type irrationality measure, the number of such minima is at least $(\ln u-\ln\ln u-O(1))/\ln\alpha$, an explicit form of Luca's theorem.
 \item \emph{Two runs} (Theorem~\ref{thm:two}). No positive cycle of $3x+1$ has exponent word $a^pb^q$ with $a\ne b$. The proof is elementary up to a weak (exponential) irrationality measure of $\lt 3$. It is formalised in Lean~4 without any hypothesis: the axioms are only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 \item \emph{Repeated factors} (Theorem~\ref{thm:H}). Every cyclic factor of the parity word of length at least $H^*+\varepsilon+\lt(du/(3\Lambda))$ is unique, where $H^*$ is the range of the logarithmic walk of the word. Hence explicit infinite families of low-complexity words are excluded, among them images of Christoffel words under arbitrary substitutions with blocks of length $\le 268$.
 \end{itemize}
-For each result we state exactly where $d=1$ is used. We also prove that the block method cannot remove the factor $\alpha^k$.
+For each result we state exactly where $d=1$ is used. We also prove that the block method cannot remove the factor $\alpha^k$, and that the base $\alpha$ in Theorem~\ref{thm:L} is optimal for its inputs: rational cycles satisfy every inequality used in its proof and reach a constant fraction of the bound for every~$c$.
 \end{abstract}
 
 \tableofcontents
@@ -63,7 +63,7 @@ Knight \cite{knight2026} excluded cycles whose parity word is a Christoffel word
 \paragraph{What this note adds.} All results below exclude infinite classes of cycles in which neither $m$ nor the letters are bounded. We were unable to find the explicit forms below in the sources we could read; for Mimuro, Luca and Brox these were only summaries \cite{lagariasbib1,lagariasbib2}, so the comparison with their originals is open.
 \begin{enumerate}
 \item Theorem~\ref{thm:A} (blocks) and its corollaries: an effective version, with no condition on the letters, of the statement ``few mismatches of a short shift force a short cycle''.
-\item Theorem~\ref{thm:L} (runs of the letter~1): an effective and complete version of Luca's finiteness theorem, as far as we can tell from its summary.
+\item Theorem~\ref{thm:L} (runs of the letter~1): an effective and complete version of Luca's finiteness theorem, as far as we can tell from its summary, machine-checked for $d=1$.
 \item Theorem~\ref{thm:two} (two runs): the complete, unconditional and machine-checked exclusion of words $a^pb^q$. Mimuro and Luca imply finiteness of this class.
 \item Theorem~\ref{thm:H} (repeated factors) and its corollaries: unique factors in terms of the walk range.
 \end{enumerate}
@@ -303,6 +303,8 @@ The function $B$ is decreasing in $\Lambda$ on $(0,\ln2)$. Walk the upper record
 \texttt{table20.py} runs this check in under a second, with exact integers $n_k,u_k$, mpmath at 150 digits and a relative safety margin $10^{-20}$. For $X=2^{34}$ (Input~M) it succeeds for $c\le30$; the tightest case has $u_k/B=1.19$, and the first failure is $c=31$ at $u_k=171\,928\,773$. For $X=2^{71}$ it succeeds for $c\le80$, with tightest $u_k/B=1.55$.
 \end{proof}
 
+\paragraph{Formal verification.} Theorem~\ref{thm:L} for $d=1$ and the case $X=2^{71}$ of Corollary~\ref{cor:L} are checked in Lean~4 (\texttt{lean/Cycles/RunsOneCore.lean}, \texttt{RunsOneLam.lean}, \texttt{RunsOne.lean} in \cite{thisrepo}). The main theorem \texttt{no\_cycle\_le\_80\_runs} takes the verification bound (every $n\le2^{71}$ reaches~$1$) as an explicit hypothesis, not as an axiom, and \texttt{\#print axioms} lists only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formal proof writes (L1) as a summation by parts for $\tau_k=2^{A_k}/3^k$ and (L3) as a potential argument with $\nu_k=v_2(x_k+1)$, and the Farey segments and the tail $u\ge10^{36}$ are checked by the kernel. It found no gap in the proof above.
+
 This is incomparable with Hercher's $m\le91$. It implies only $m\ge31$ (respectively $m\ge81$), but it excludes every cycle with few minima of the odd orbit, whatever~$m$.
 
 \begin{corollary}[explicit Luca bound]\label{cor:Luca}
@@ -487,7 +489,18 @@ None of the classes is defined by the parity word alone without using $d=1$. The
 Take the profile $G_1=0$, $he_t=\lambda+G_t$, $G_{t+1}=G_t+(\alpha-1)(he_t+q)$, closed by one huge letter in the last window. It meets all inputs of the proof (L3, L5, the growth of the potential) with equality and has $u=(\lambda+q)(\alpha^k-1)/(\alpha-1)$. So no argument that uses only these inputs block by block can remove~$\alpha^k$.
 \end{proposition}
 
-Removing the factor would need information on three or more blocks at once, such as a 2-adic condition $v_2(K_0+K_1 3^{x_1}+T3^{x_1+x_2})\ge Pe$. For two terms effective 2-adic bounds for linear forms in two logarithms exist. For three or more terms with free exponents only the ineffective $p$-adic subspace theorem is available, to our knowledge. The same geometric loss appears in Theorem~\ref{thm:L}, in the recursion $v_{j+1}^++L\le\alpha(v_j^++L)$.
+Removing the factor would need information on three or more blocks at once, such as a 2-adic condition $v_2(K_0+K_1 3^{x_1}+T3^{x_1+x_2})\ge Pe$. For two terms effective 2-adic bounds for linear forms in two logarithms exist. For three or more terms with free exponents only the ineffective $p$-adic subspace theorem is available, to our knowledge. The same geometric loss appears in Theorem~\ref{thm:L}, in the recursion $v_{j+1}^++L\le\alpha(v_j^++L)$, and there it is provably unavoidable:
+
+\begin{proposition}[the base $\alpha$ of Theorem~\ref{thm:L} is optimal for its inputs]\label{prop:N3}
+For every $c\ge1$ there is an exponent word with exactly $c$ runs of~$1$ whose \emph{rational} cycle $x_0=S_0/(2^n-3^u)$ of $x\mapsto(3x+1)/2^a$ satisfies $2^n>3^u$, (L0), (L1) and the strong form $2^{r+1}\le x_s+1$ of (L2) at every run start, and has
+\[u\ge0.297\Bigl(L\,\frac{\alpha^c-1}{(\alpha-1)(2-\alpha)}+\frac{\Lambda}{(2-\alpha)\ln2}\Bigr),\qquad L=\lt(x_0e^\Lambda+1)<7.52.\]
+\end{proposition}
+
+\begin{proof}[Sketch]
+Take runs $r_j=\lfloor\zeta_j\rfloor$ with $\zeta_1=5$, $\zeta_{j+1}=\zeta_j+(\alpha-1)r_j-(2-\alpha)$ (so $r=5,7,11,17,26,41,\dots$), a single letter $2$ between runs, and a final descent $3^t2^{D-t}$. Shifting $D$ by $5$ and by $41$ (convergents $8/5$, $65/41$ of $\alpha$) puts $\delta=n-\alpha u$ into $[0.02,0.0365)$ for $c\ge9$. Summing $\log_2$ of the factors $(x_{j+1}+1)/(x_j+1)$ over the cycle gives the identity $\delta\ln2=\sum_{a_j\ge2}\ln\bigl(1+(2^{a_j}-2)/(3(x_j+1))\bigr)$, which forces $64\le x_0+1\le170$. This gives (L0), the strong (L2) and (L1); the ratio is increasing in~$c$ and equals $0.297$ at $c=9$. For $c\le8$ an exhaustive search in exact arithmetic gives ratios between $0.445$ and $0.724$. Details and a 50-digit check of every constant are in \texttt{T0025-nogo} \cite{thisrepo}.
+\end{proof}
+
+(L3) and the height balance follow from (L0) and the strong (L2) by the proof of Theorem~\ref{thm:L}, which uses no integrality: for rationals with odd denominator, $v_2(x+1)$ behaves exactly as for integers. So any bound polynomial in~$c$, or with a base $\beta<\alpha$, must use the integrality of the $x_s$ beyond the size bound $2^{r+1}\le x_s+1$. Equivalently (an elementary reformulation), a bound $u\le P(c)L$ with $P$ polynomial holds for all cycles if and only if $\log_2(x_{\max}/x_{\min})\le P'(c)L$ for all cycles, with $P'$ polynomial.
 
 \begin{proposition}[the residue method is pigeonhole]\label{prop:N2}
 Parts~1 and~2 of Theorem~\ref{thm:H} hold for \emph{any} $n$ distinct integers of range~$R$ and are sharp for consecutive integers. Since $R\ge n-1$, they give uniqueness only for $L>\lt(n-1)$, so by themselves they never give a contradiction. Moreover $R\ge M_0(2^{H^*-\varepsilon}-1)$ for a lower bound $M_0$ of the minimum. Hence the method excludes $w$ only if $p_w(L)(2^L+M_0(2^{H^*-\varepsilon}-1))<n2^L$ for some~$L$.
@@ -513,6 +526,8 @@ script & what & commit, time\\
 \texttt{T0018-redteam/*} & independent re-implementation from the statements only & \texttt{b40dfaf}, $<1$ min\\
 \texttt{lean/Cycles/*.lean} & Theorem~\ref{thm:two} (731 lines), audit \texttt{TwoRunsAudit.lean} & \texttt{b77bb25}, 3 min 17 s CI\\
 \texttt{T0020-luca/table20.py}, \texttt{luca20.py}, \texttt{thmL20.py} & Corollaries~\ref{cor:L}, \ref{cor:Luca}; red team of Theorem~\ref{thm:L} & \texttt{cf4bc67}, $<1$ s each\\
+\texttt{lean/Cycles/RunsOne*.lean} & Theorem~\ref{thm:L} ($d=1$) and Corollary~\ref{cor:L} for $X=2^{71}$, audit \texttt{RunsOneAudit.lean} & \texttt{7e0f71c}, 3 min 28 s CI\\
+\texttt{T0025-nogo/t25.py} & Proposition~\ref{prop:N3}: constants (50 digits), exact construction for $c\le19$ & \texttt{3a398b6}, 21 s\\
 \bottomrule
 \end{tabular}
 \end{center}
