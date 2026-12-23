@@ -109,7 +109,7 @@ So c ≥ (ln u − ln ln u − O(1))/ln α. This is Luca's Theorem 1 with explic
 - u = 10²⁰ → c ≥ 83;
 - u = 10¹⁰⁰ → c ≥ 479.
 
-The unconditional column (only own data and Farey, u < 10³⁶) is slightly stronger. For instance u = 10⁹ → c ≥ 34, and no cycle at all has u = 10⁶.
+The unconditional column (only own data and Farey, u < 10³⁶) is slightly stronger. For instance u = 10⁹ → c ≥ 34, and u = 10⁶ → c ≥ 555.
 
 ## 3x+d test (mandatory)
 

@@ -27,11 +27,15 @@ def lam_lower(u):  # Lam >= Lam_k for every u' <= u (records)
     return best
 def cmin_uncond(u):
     lam = lam_lower(u)
-    for c in range(1, 400):
+    # least c with Lam_max(c) > lam (Lam_max increasing in c): smaller c leave no admissible n for any u' <= u
+    lo = int(mp.floor((1 - mp.exp(-lam))*X/2))
+    c = max(1, lo - 2)
+    while not (-mp.log(1 - mp.mpf(2*c)/X) > lam): c += 1
+    while c <= u // 2:
         lammax = -mp.log(1 - mp.mpf(2*c)/X)
-        if lam >= lammax: continue          # no n with Lam < Lam_max(c) for any u' <= u
         if B(c, lam) + lammax/((2 - AL)*ln2) >= u: return c
-    return 'no cycle (c<400)'
+        c += 1
+    return 'no cycle'
 def cmin_rhin(u):
     lam = 1/(mp.mpf('1092.3')*(2*mp.mpf(u))**mp.mpf('13.3'))
     for c in range(1, 8000):
