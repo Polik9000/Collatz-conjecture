@@ -59,7 +59,7 @@ Následující výsledky nejsou naše. „Nenašli jsme v literatuře“ nezname
 
 - Ověření do 2^71 (Bařina).
 - m-cykly: Simons–de Weger m ≤ 68, Hercher m ≤ 91, Marshall v Leanu m ≤ 111.
-- Délka cyklu: Eliahou 1993 má ≥ 17 087 915 kroků T z výpočtu x_min > 2^40. Naše T0046 (≥ 301 994) je slabší, ale formální a bez vnějšího výpočtu. 301 994 je první člen Eliahouovy mřížky délek.
+- Délka cyklu: Eliahou 1993 má ≥ 17 087 915 kroků T z výpočtu x_min > 2^40. Naše T0046 (≥ 301 994) je slabší, ale formální a bez vnějšího výpočtu. Číslo 301 994 (čitatel sblíženého zlomku log₂ 3) se objevuje i v Eliahouově vzorci pro možné délky. Znám ho jen ze souhrnů, originál jsem nečetl.
 - Christoffelova slova vyloučil Knight (2026, preprint 2023).
 - Konečnost cyklů a^p b^q (Mimuro 2001, Luca 2005). Naše je jen úplné explicitní a formální vyloučení.
 - „Skoro všechna“ čísla se zmenší (Tao 2019; v přirozené hustotě ProofAtlas/Mazur 2026, námi neověřeno).
