@@ -27,11 +27,13 @@
 
 ✓ = zelený CI běh (build z čisté cache, všechny výpisy axiomů standardní, nezávislé přehrání `leanchecker`). \* = běh v době psaní ještě nedoběhl, platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`, `T0042.md`, `T0043.md`, `T0044.md`, `T0045.md`.
 
+Řádky „mimo cykly“ jsou formální důkazy známých vět (Terras 1976, Everett 1977, Korec 1994). Marshallova knihovna je jen formuluje. K domněnce nic nepřidávají, protože platí i pro 3x+d, kde cykly existují.
+
 Pomocné formální výsledky: rychlý checker trojic vzestupů (T0002, T0006), jádro věty M1 o setkání dvou drah (T0005).
 
 ## 2. Co je dokázané jen na papíře
 
-Vše je v rukopisu `docs/preprint-cycles/main.pdf` (23 stran). **Nikam se neposílá.** Žádný člověk ho zatím nečetl, kontrolovali ho jen AI recenzent a počítačové testy.
+Vše je v rukopisu `docs/preprint-cycles/main.pdf` (24 stran). **Nikam se neposílá.** Žádný člověk ho zatím nečetl, kontrolovali ho jen AI recenzent a počítačové testy.
 
 - **Věta A (bloky)** a **Věta H (opakované faktory)**: efektivní meze pro slova složená z mocnin a pro slova s opakujícím se úsekem. Platí pro všechna 3x+d (T0015, T0016, T0018).
 - **Věta L (úseky jedniček)** pro obecné d. Spolu s naším vlastním ověřením do 2^34 dává aspoň 31 lokálních minim (T0020).
@@ -59,7 +61,7 @@ Následující výsledky nejsou naše. „Nenašli jsme v literatuře“ nezname
 - Christoffelova slova vyloučil Knight (2026, preprint 2023).
 - Konečnost cyklů a^p b^q (Mimuro 2001, Luca 2005). Naše je jen úplné explicitní a formální vyloučení.
 - „Skoro všechna“ čísla se zmenší (Tao 2019; v přirozené hustotě ProofAtlas/Mazur 2026, námi neověřeno).
-- Terrasova a Everettova kongruence (základ T0034 a T0036).
+- Terrasova a Everettova kongruence (základ T0034 a T0036). Věty o hustotě: Terras 1976, Everett 1977, Korec 1994. T0042–T0045 je pouze formalizují.
 
 Formální třídy z tabulky 1 a φ(C) s mnoha úseky jsme v literatuře nenašli.
 
