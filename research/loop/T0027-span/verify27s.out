@@ -1,0 +1,6 @@
+virt_s4_c7.txt: c=7 u=253 u/B=0.295 x0=397.7 L=8.64 n=401 delta=0.00449  differences: violations 0 (of 31878), sums: 0, partners: 0 (of 20999)  min-gap 103.320
+virt_s4_c8.txt: c=8 u=253 u/B=0.174 x0=548.8 L=9.11 n=401 delta=0.00449  differences: violations 0 (of 31878), sums: 0, partners: 0 (of 20999)  min-gap 61.659
+virt_s4_c9.txt: c=9 u=253 u/B=0.110 x0=502.5 L=8.98 n=401 delta=0.00449  differences: violations 0 (of 31878), sums: 0, partners: 0 (of 20999)  min-gap 131.693
+virt_s8_c10.txt: c=10 u=918 u/B=0.248 x0=535.8 L=9.07 n=1455 delta=0.00442  differences: violations 0 (of 420903), sums: 0, partners: 0 (of 76194)  min-gap 60.272
+virt_s14_c11.txt: c=11 u=918 u/B=0.158 x0=491.8 L=8.95 n=1455 delta=0.00442  differences: violations 0 (of 420903), sums: 0, partners: 0 (of 76194)  min-gap 128.808
+virt_s14_c12.txt: c=12 u=2248 u/B=0.249 x0=430.2 L=8.76 n=3563 delta=0.00430  differences: violations 0 (of 2525628), sums: 0, partners: 0 (of 186584)  min-gap 112.130
