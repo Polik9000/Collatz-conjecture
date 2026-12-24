@@ -8,6 +8,7 @@ import Cycles.Korec
 import Cycles.TerrasDist
 import Cycles.KappaSigma
 import Cycles.CycleLength
+import Cycles.CycleLengthC
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -148,3 +149,8 @@ example : Collatz.KorecTheorem := Cycles.Korec.korec
 #print axioms Cycles.CycleLength.big_cmp
 example : ∀ x p, 0 < x → 0 < p → Collatz.T^[p] x = x → x ≠ 1 → x ≠ 2 → 301994 ≤ p :=
   fun x p hx hp hc h1 h2 => (Cycles.CycleLength.cycle_length x p hx hp hc h1 h2).1
+
+-- T0047: C-cycles shorter than 492531 are trivial (bounded NoNontrivialCycles)
+#check @Cycles.CycleLengthC.no_short_C_cycle
+#print axioms Cycles.CycleLengthC.no_short_C_cycle
+#print axioms Cycles.CycleLengthC.C_cycle_length
