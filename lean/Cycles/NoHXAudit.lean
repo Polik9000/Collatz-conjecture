@@ -9,6 +9,7 @@ import Cycles.TerrasDist
 import Cycles.KappaSigma
 import Cycles.CycleLength
 import Cycles.CycleLengthC
+import Cycles.Crandall
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -154,3 +155,8 @@ example : ∀ x p, 0 < x → 0 < p → Collatz.T^[p] x = x → x ≠ 1 → x ≠
 #check @Cycles.CycleLengthC.no_short_C_cycle
 #print axioms Cycles.CycleLengthC.no_short_C_cycle
 #print axioms Cycles.CycleLengthC.C_cycle_length
+
+-- T0048: weak Krasikov-Lagarias bound (exponent 1/5, Crandall type; formalisation of a known result)
+#check @Cycles.Crandall.crandall
+#print axioms Cycles.Crandall.crandall
+#print axioms Cycles.Crandall.count_ge
