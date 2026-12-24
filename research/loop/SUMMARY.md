@@ -20,7 +20,7 @@
 | … není φ(C) s bloky ≤ 95 000; bloky kratší než ≈ 0,315 délky cyklu bez jakékoli meze; faktor delší než ≈ 0,369 délky se neopakuje | **žádná** | T0036; 51603846852 ✓ (φ(C)); 51608714631* (opakování faktoru) |
 | … nemá slovo nízké složitosti, p(L) ≤ cL + C, např. (2, 78 500), (2,7; 400) | **žádná** | T0039; 51608714631* |
 | … nemá nejvýš 29 lokálních minim; **Steinerova věta** (žádný netriviální kruh, všechna k, l) | **žádná** | T0040; 51608714631* |
-| … má délku aspoň 301 994 kroků T a aspoň 190 537 různých lichých čísel | **žádná** | T0046* |
+| … není kratší než 301 994 kroků T a nemá méně než 190 537 různých lichých čísel | **žádná** | T0046* |
 | (mimo cykly) **Terrasova věta**: skoro každé n (přirozená hustota 1) někdy klesne pod sebe | **žádná** | T0042* |
 | (mimo cykly) **Korecova věta**: pro θ > log 3/log 4 má skoro každé n iterát menší než n^θ | **žádná** | T0043* |
 | (mimo cykly) Terrasovo rozdělení: podíl n, která klesnou do k kroků, je přesně F(k) → 1; např. 115/128 do 7 kroků | **žádná** | T0044* |
@@ -59,6 +59,7 @@ Následující výsledky nejsou naše. „Nenašli jsme v literatuře“ nezname
 
 - Ověření do 2^71 (Bařina).
 - m-cykly: Simons–de Weger m ≤ 68, Hercher m ≤ 91, Marshall v Leanu m ≤ 111.
+- Délka cyklu: Eliahou 1993 má ≥ 17 087 915 kroků T z výpočtu x_min > 2^40. Naše T0046 (≥ 301 994) je slabší, ale formální a bez vnějšího výpočtu. 301 994 je první člen Eliahouovy mřížky délek.
 - Christoffelova slova vyloučil Knight (2026, preprint 2023).
 - Konečnost cyklů a^p b^q (Mimuro 2001, Luca 2005). Naše je jen úplné explicitní a formální vyloučení.
 - „Skoro všechna“ čísla se zmenší (Tao 2019; v přirozené hustotě ProofAtlas/Mazur 2026, námi neověřeno).
