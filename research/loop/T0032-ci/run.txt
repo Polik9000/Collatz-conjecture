@@ -15,3 +15,4 @@ run 2026-12-24T15:53Z (final audit incl. T0042-T0046; replaces pending 516182108
 run 2026-12-24T16:05Z (final audit incl. T0042-T0047; replaces pending 51619140251)
 run 2026-12-24T16:37Z (audit incl. T0048; 51621092735 still running for T0042-T0047)
 2026-12-24T19:24Z T0049 CoeffStop (kappa <= 3646) at 9dd00f2
+2026-12-24T19:31Z T0050 CoeffStopCycles at 15671e7 (51652407673 still running for T0049)
