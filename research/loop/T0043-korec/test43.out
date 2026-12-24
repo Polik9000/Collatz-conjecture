@@ -1,0 +1,5 @@
+k=20: #a>=0.6k = 263950 Chebyshev bound 1310720.0
+theta=4/5: beta=0.502372, delta=0.002372, gamma=0.002606, threshold k >= 480
+good_lt checked: 68
+n < 2^16 with a C-iterate below n^(4/5): 65534 of 65536
+FAILS: 0

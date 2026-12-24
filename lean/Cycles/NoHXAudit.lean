@@ -4,6 +4,7 @@ import Cycles.BlockChristoffelLong
 import Cycles.Complexity
 import Cycles.MCycle29
 import Cycles.Terras
+import Cycles.Korec
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -111,3 +112,12 @@ example : Cycles.BlockChristoffel.cplx 1 2 1 = 2 := by decide
 #print axioms Cycles.TerrasDensity.bad_card
 #print axioms Cycles.TerrasDensity.sum_two_pow_oddCount
 example : Collatz.TerrasTheorem := Cycles.TerrasDensity.terras
+
+-- T0043: Korec's theorem, exactly the library's statement
+#check (Cycles.Korec.korec : Collatz.KorecTheorem)
+#print Collatz.KorecTheorem
+#print axioms Cycles.Korec.korec
+#print axioms Cycles.Korec.variance
+#print axioms Cycles.Korec.many_card
+#print axioms Cycles.Korec.good_lt
+example : Collatz.KorecTheorem := Cycles.Korec.korec
