@@ -1,5 +1,5 @@
 import Cycles.RunsOneGen
-import Cycles.MinBound30
+import Cycles.MinBound30.Main
 
 /-!
 # Cycle theorems without Bařina's bound (T0034)

@@ -1,6 +1,6 @@
 import Cycles.RunsOneGen
 import Cycles.FrameK
-import Cycles.MinBound33
+import Cycles.MinBound33.Main
 
 /-!
 # Cycle theorems without Bařina's bound, with the kernel-checked `2³³` (T0034)

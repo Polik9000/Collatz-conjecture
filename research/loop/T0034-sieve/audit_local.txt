@@ -1,4 +1,4 @@
-# local audit 2026-12-24T13:42Z, lake env lean Cycles/NoHXAudit.lean
+# local audit 2026-12-24T14:22Z, lake env lean Cycles/NoHXAudit.lean
 Cycles.MinBound30.hX30 : ∀ (n : ℕ), 0 < n → n ≤ 2 ^ 30 → Collatz.Reaches Collatz.T n 1
 Cycles.MinBound33.hX33 : ∀ (n : ℕ), 0 < n → n ≤ 2 ^ 33 → Collatz.Reaches Collatz.T n 1
 Cycles.MinBound.hX_of_drops : ∀ (K : ℕ),
@@ -121,3 +121,55 @@ Cycles.NoHX33.frame33 : Frame 190537 (1 / 2 ^ 30 + 1 / 2 ^ (33 - 1)) 33
 'Cycles.NoHX33.no_repeat_syr_cycle_33' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cycles.NoHX33.no_11_powers_syr_cycle_33' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Cycles.NoHX33.no_near_square_syr_cycle_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cycles.BlockChristoffel.thm_long : ∀ {A m r lx ly x₀ lam : ℕ} {wX wY : ℕ → ℕ},
+  3 ≤ m →
+    1 ≤ lx →
+      1 ≤ ly →
+        lx ≤ lam →
+          ly ≤ lam →
+            Cycles.Repeats.Cyc x₀ (Cycles.BlockChristoffel.P A m r lx ly m) →
+              Cycles.BlockChristoffel.IsWord A m r lx ly x₀ wX wY →
+                0 < x₀ →
+                  ↑(Cycles.Repeats.ones x₀ 0 (Cycles.BlockChristoffel.P A m r lx ly m)) * Real.log 2 +
+                      Real.log
+                        (3 *
+                          (↑(Cycles.BlockChristoffel.P A m r lx ly m) * Real.log 2 -
+                            ↑(Cycles.Repeats.ones x₀ 0 (Cycles.BlockChristoffel.P A m r lx ly m)) * Real.log 3)) ≤
+                    2 * ↑lam * Real.log 2 +
+                      Real.log ↑(Cycles.Repeats.ones x₀ 0 (Cycles.BlockChristoffel.P A m r lx ly m))
+@Cycles.BlockChristoffel.no_long_block_christoffel_cycle_33 : ∀ {A m r lx ly x₀ : ℕ} {wX wY : ℕ → ℕ},
+  1 ≤ lx →
+    1 ≤ ly →
+      lx ≤ 95000 →
+        ly ≤ 95000 →
+          Cycles.Repeats.Cyc x₀ (Cycles.BlockChristoffel.P A m r lx ly m) →
+            Cycles.BlockChristoffel.IsWord A m r lx ly x₀ wX wY → 0 < x₀ → x₀ ≠ 1 → x₀ ≠ 2 → False
+Cycles.BlockChristoffel.no_long_block_christoffel_cycle : (∀ (n : ℕ),
+    0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ {A m r lx ly x₀ : ℕ} {wX wY : ℕ → ℕ},
+    1 ≤ lx →
+      1 ≤ ly →
+        lx ≤ 3000000000 →
+          ly ≤ 3000000000 →
+            Cycles.Repeats.Cyc x₀ (Cycles.BlockChristoffel.P A m r lx ly m) →
+              Cycles.BlockChristoffel.IsWord A m r lx ly x₀ wX wY → 0 < x₀ → x₀ ≠ 1 → x₀ ≠ 2 → False
+'Cycles.BlockChristoffel.blocks_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.BlockChristoffel.le_min_two_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.BlockChristoffel.thm_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.BlockChristoffel.log_lam_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.BlockChristoffel.no_long_block_christoffel_cycle_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.BlockChristoffel.no_long_block_christoffel_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cycles.BlockChristoffel.no_short_block_christoffel_cycle : ∀ {A m r lx ly x₀ lam : ℕ} {wX wY : ℕ → ℕ},
+  1 ≤ lx →
+    1 ≤ ly →
+      lx ≤ lam →
+        ly ≤ lam →
+          Cycles.Repeats.Cyc x₀ (Cycles.BlockChristoffel.P A m r lx ly m) →
+            Cycles.BlockChristoffel.IsWord A m r lx ly x₀ wX wY →
+              0 < x₀ →
+                2 * lam + Nat.log 2 (Cycles.Repeats.ones x₀ 0 (Cycles.BlockChristoffel.P A m r lx ly m)) +
+                        Cycles.Repeats.ones x₀ 0 (Cycles.BlockChristoffel.P A m r lx ly m) / 2 ^ 79 +
+                      200 ≤
+                    Cycles.Repeats.ones x₀ 0 (Cycles.BlockChristoffel.P A m r lx ly m) →
+                  False
+'Cycles.BlockChristoffel.no_short_block_christoffel_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -56,7 +56,9 @@ for k, p in enumerate(parts):
         for i in reversed(range(len(p))):
             term = f"fa_cons q{k}_{i} ({term})"
         f.write(f"\ntheorem part{k} : ∀ x ∈ plist{k}, Q x := by\n  unfold plist{k}\n  exact {term}\n\nend {ns}\n")
-with open(os.path.join(out, f"MinBound{K}.lean"), "w") as f:
+# the main file is the submodule `Main`, so that no checked module name is a prefix of another
+# (`leanchecker M` also replays every module below `M`)
+with open(os.path.join(dirp, "Main.lean"), "w") as f:
     f.write(hdr + "".join(f"import {ns}.P{k}\n" for k in range(len(parts))))
     app = f"plist{len(parts)-1}"
     for k in reversed(range(len(parts)-1)):

@@ -1,5 +1,6 @@
 import Cycles.NoHX30
 import Cycles.NoHX33
+import Cycles.BlockChristoffelLong
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -57,3 +58,15 @@ open Cycles.Shift Cycles.RunsOne
 #print axioms Cycles.NoHX33.no_repeat_syr_cycle_33
 #print axioms Cycles.NoHX33.no_11_powers_syr_cycle_33
 #print axioms Cycles.NoHX33.no_near_square_syr_cycle_33
+-- T0036: block-Christoffel words with long blocks
+#check @Cycles.BlockChristoffel.thm_long
+#check @Cycles.BlockChristoffel.no_long_block_christoffel_cycle_33
+#check @Cycles.BlockChristoffel.no_long_block_christoffel_cycle
+#print axioms Cycles.BlockChristoffel.blocks_long
+#print axioms Cycles.BlockChristoffel.le_min_two_pow
+#print axioms Cycles.BlockChristoffel.thm_long
+#print axioms Cycles.BlockChristoffel.log_lam_lower
+#print axioms Cycles.BlockChristoffel.no_long_block_christoffel_cycle_33
+#print axioms Cycles.BlockChristoffel.no_long_block_christoffel_cycle
+#check @Cycles.BlockChristoffel.no_short_block_christoffel_cycle
+#print axioms Cycles.BlockChristoffel.no_short_block_christoffel_cycle
