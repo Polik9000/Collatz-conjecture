@@ -2,6 +2,7 @@ import Cycles.NoHX30
 import Cycles.NoHX33
 import Cycles.BlockChristoffelLong
 import Cycles.Complexity
+import Cycles.MCycle29
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -84,3 +85,10 @@ open Cycles.Shift Cycles.RunsOne
 #print axioms Cycles.BlockChristoffel.no_cycle_cplx_le_2
 #print axioms Cycles.BlockChristoffel.no_cycle_cplx_le_5_2
 #print axioms Cycles.BlockChristoffel.no_cycle_cplx_le_27_10
+-- T0040
+#check @Cycles.MCyc.no_29_cycle
+#print axioms Cycles.MCyc.no_29_cycle
+example : (∀ x p, 0 < x → 0 < p → Collatz.T^[p] x = x → x ≠ 1 → x ≠ 2 →
+    30 ≤ Collatz.numLocalMin x p) := Cycles.MCyc.no_29_cycle
+#print axioms Cycles.MCyc.steiner
+example : Collatz.SteinerTheorem := Cycles.MCyc.steiner
