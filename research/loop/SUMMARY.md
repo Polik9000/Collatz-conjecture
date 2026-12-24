@@ -20,12 +20,13 @@
 | … není φ(C) s bloky ≤ 95 000; bloky kratší než ≈ 0,315 délky cyklu bez jakékoli meze; faktor delší než ≈ 0,369 délky se neopakuje | **žádná** | T0036; 51603846852 ✓ (φ(C)); 51608714631* (opakování faktoru) |
 | … nemá slovo nízké složitosti, p(L) ≤ cL + C, např. (2, 78 500), (2,7; 400) | **žádná** | T0039; 51608714631* |
 | … nemá nejvýš 29 lokálních minim; **Steinerova věta** (žádný netriviální kruh, všechna k, l) | **žádná** | T0040; 51608714631* |
+| … má délku aspoň 301 994 kroků T a aspoň 190 537 různých lichých čísel | **žádná** | T0046* |
 | (mimo cykly) **Terrasova věta**: skoro každé n (přirozená hustota 1) někdy klesne pod sebe | **žádná** | T0042* |
 | (mimo cykly) **Korecova věta**: pro θ > log 3/log 4 má skoro každé n iterát menší než n^θ | **žádná** | T0043* |
 | (mimo cykly) Terrasovo rozdělení: podíl n, která klesnou do k kroků, je přesně F(k) → 1; např. 115/128 do 7 kroků | **žádná** | T0044* |
 | (mimo cykly) pro skoro každé n je stopping time rovný koeficientovému (Terrasova domněnka κ = σ „skoro všude“) | **žádná** | T0045* |
 
-✓ = zelený CI běh (build z čisté cache, všechny výpisy axiomů standardní, nezávislé přehrání `leanchecker`). \* = běh v době psaní ještě nedoběhl, platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`, `T0042.md`, `T0043.md`, `T0044.md`, `T0045.md`.
+✓ = zelený CI běh (build z čisté cache, všechny výpisy axiomů standardní, nezávislé přehrání `leanchecker`). \* = běh v době psaní ještě nedoběhl, platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`, `T0042.md`, `T0043.md`, `T0044.md`, `T0045.md`, `T0046.md`.
 
 Řádky „mimo cykly“ jsou formální důkazy známých vět (Terras 1976, Everett 1977, Korec 1994). Marshallova knihovna je jen formuluje. K domněnce nic nepřidávají, protože platí i pro 3x+d, kde cykly existují.
 

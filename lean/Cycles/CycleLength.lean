@@ -9,7 +9,7 @@ distinct odd numbers. The only computation is `hX33` (all `n ≤ 2^33` reach `1`
 kernel, T0034); the bound on the number of odd steps is the frame `frame33` (Lemma M and a Farey
 chain), the length bound is `3^u < 2^p` for a cycle with `u` odd steps.
 
-For comparison: Eliahou (1993) has length `≥ 17 087 915` (Collatz steps) from the computational
+For comparison: Eliahou (1993) has length `≥ 17 087 915` from the computational
 bound `x_min > 2^40`; this is weaker but uses no external computation.
 -/
 
