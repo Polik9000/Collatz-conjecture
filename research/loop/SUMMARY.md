@@ -26,7 +26,7 @@
 | (mimo cykly) **Korecova věta**: pro θ > log 3/log 4 má skoro každé n iterát menší než n^θ | **žádná** | T0043; 51621092735 ✓ |
 | (mimo cykly) Terrasovo rozdělení: podíl n, která klesnou do k kroků, je přesně F(k) → 1; např. 115/128 do 7 kroků | **žádná** | T0044; 51621092735 ✓ |
 | (mimo cykly) pro skoro každé n je stopping time rovný koeficientovému (Terrasova domněnka κ = σ „skoro všude“) | **žádná** | T0045; 51621092735 ✓ |
-| (mimo cykly) pro velká x dojde aspoň x^{1/5} čísel n ≤ x k 1 (slabá verze Krasikova–Lagariase x^0,84, typ Crandall 1978) | **žádná** | T0048; 51626380689* |
+| (mimo cykly) pro velká x dojde aspoň x^{1/5} čísel n ≤ x k 1 (slabá verze Krasikova–Lagariase x^0,84, typ Crandall 1978) | **žádná** | T0048; 51626380689 ✓ |
 
 ✓ = zelený CI běh (build z čisté cache, všechny výpisy axiomů standardní, nezávislé přehrání `leanchecker`). \* = běh v době psaní ještě nedoběhl, platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`, `T0042.md`, `T0043.md`, `T0044.md`, `T0045.md`, `T0046.md`, `T0047.md`, `T0048.md`.
 
