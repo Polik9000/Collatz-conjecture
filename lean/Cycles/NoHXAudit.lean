@@ -7,6 +7,7 @@ import Cycles.Terras
 import Cycles.Korec
 import Cycles.TerrasDist
 import Cycles.KappaSigma
+import Cycles.CycleLength
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -140,3 +141,10 @@ example : Collatz.KorecTheorem := Cycles.Korec.korec
 #print Collatz.IsFirstCoeff
 #print axioms Cycles.KappaSigma.kappa_eq_sigma_ae
 #print axioms Cycles.KappaSigma.sigma_eq_kappa
+
+-- T0046: cycle length without hypotheses
+#check @Cycles.CycleLength.cycle_length
+#print axioms Cycles.CycleLength.cycle_length
+#print axioms Cycles.CycleLength.big_cmp
+example : ∀ x p, 0 < x → 0 < p → Collatz.T^[p] x = x → x ≠ 1 → x ≠ 2 → 301994 ≤ p :=
+  fun x p hx hp hc h1 h2 => (Cycles.CycleLength.cycle_length x p hx hp hc h1 h2).1
