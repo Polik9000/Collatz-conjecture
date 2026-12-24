@@ -46,7 +46,7 @@ For the Syracuse maps $U_d(x)=(3x+d)/2^{v_2(3x+d)}$ we prove four effective stat
 Without even the verification bound, a factor of the parity word longer than about $0.369\,n$ occurs only once, and words $\varphi(C)$ with blocks shorter than about $0.315\,n$ are excluded.
 Under Ba\v{r}ina's bound, taken as an explicit hypothesis, the same framework excludes, among others, words with fewer than $36$ breaks of a shift of length $\le10$.
 \end{itemize}
-For each result we state exactly where $d=1$ is used. We also prove that the block method cannot remove the factor $\alpha^k$, and that the base $\alpha$ in Theorem~\ref{thm:L} is optimal for its inputs: rational cycles satisfy every inequality used in its proof and reach a constant fraction of the bound for every~$c$. As a by-product outside cycles, we formalise the density theorems of Terras, Everett and Korec, which Marshall's library states without proof.
+For each result we state exactly where $d=1$ is used. We also prove that the block method cannot remove the factor $\alpha^k$, and that the base $\alpha$ in Theorem~\ref{thm:L} is optimal for its inputs: rational cycles satisfy every inequality used in its proof and reach a constant fraction of the bound for every~$c$. As a by-product outside cycles, we formalise known results that Marshall's library states without proof: the density theorems of Terras, Everett and Korec, and a weak form ($x^{1/5}$) of the Krasikov--Lagarias bound.
 \end{abstract}
 
 \tableofcontents
@@ -640,7 +640,9 @@ The same ingredients give Terras's theorem in its distributional form (\texttt{C
 
 \paragraph{Korec's theorem} (\texttt{Cycles.\allowbreak{}Korec}). In the same way we prove the library's \texttt{KorecTheorem}: for every $\theta>\log3/\log4$, almost every~$n$ (natural density) has a $C$-iterate below~$n^\theta$ \cite{korec1994}. Chebyshev's inequality replaces large deviations. The variance identity $\sum_{r<2^k}(2a_k(r)-k)^2=k\,2^k$ is again proved by pairing. It leaves at most $2^k/(4\delta^2k)$ residues with $a_k(r)\ge(\tfrac12+\delta)k$. For $x$ given, take $k=\lfloor\log_2x\rfloor-s$. Every $n\in[2^k,x)$ with $a_k(n)<\beta k$, where $\beta\log3<\theta\log2$, satisfies $T^k(n)<n^\theta$ once $k$ is large.
 
-Neither theorem says anything about cycles or divergent orbits, and both proofs work for every $3x+d$.
+\paragraph{Many integers reach $1$} (\texttt{Cycles.\allowbreak{}Crandall}). The library states \texttt{KrasikovLagariasTheorem}: eventually at least $x^{0.84}$ integers $n\le x$ reach~$1$ under~$C$. We prove the same statement with exponent $1/5$, a weak bound of the type first obtained by Crandall \cite{crandall1978}. For odd $m$ with $3\nmid m$, exactly two $j\in[1,6]$ have $2^jm\equiv4,7\pmod 9$, since $2$ generates $(\mathbb Z/9)^\times$. The children $(2^jm-1)/3$ are odd, prime to~$3$, at most $22m$, and reach~$1$ if $m$ does. A child determines its parent, the odd part of $3c+1$. So level~$k$ of the tree from~$1$ has $2^k$ elements $\le22^k$, and $22^{k+1}\le32^k$ for $k\ge9$.
+
+Neither theorem says anything about cycles or divergent orbits, and the proofs work for every $3x+d$.
 
 %=============================================================================================
 \section{The $3x+d$ test}\label{sec:3xd}
@@ -721,7 +723,7 @@ A typical word has range of order $\sqrt n$ and all factors of length $\gtrsim83
 %=============================================================================================
 \section{Computations and reproducibility}\label{sec:repro}
 
-All scripts are in \cite{thisrepo}, branch \texttt{research/\allowbreak{}loop}. Nothing is filtered silently: cases outside a hypothesis are counted and reported. The CI runs cited below (workflow \texttt{t0032-audit}: build from a clean cache, all axiom lists standard, independent replay with \texttt{leanchecker}) are green. The modules \texttt{Terras}, \texttt{Korec}, \texttt{TerrasDist}, \texttt{KappaSigma}, \texttt{CycleLength} and \texttt{CycleLengthC} were checked locally in the same way; their CI run 51621092735 had not finished when this version was written.
+All scripts are in \cite{thisrepo}, branch \texttt{research/\allowbreak{}loop}. Nothing is filtered silently: cases outside a hypothesis are counted and reported. The CI runs cited below (workflow \texttt{t0032-audit}: build from a clean cache, all axiom lists standard, independent replay with \texttt{leanchecker}) are green. The modules \texttt{Terras}, \texttt{Korec}, \texttt{TerrasDist}, \texttt{KappaSigma}, \texttt{CycleLength}, \texttt{CycleLengthC} and \texttt{Crandall} were checked locally in the same way; their CI run 51621092735 had not finished when this version was written.
 
 \begin{center}\footnotesize
 \begin{tabular}{P{4.2cm}P{6.6cm}P{3.6cm}}
@@ -751,6 +753,7 @@ script & what & commit, time\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}KappaSigma}; \texttt{T0045-kappa-sigma/\allowbreak{}test45.\allowbreak{}py} & \texttt{kappa\_\allowbreak{}eq\_\allowbreak{}sigma\_\allowbreak{}ae}; $\sigma=\kappa$ on $[2,2^{20})$ & \texttt{7a98100}; 1 s\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}CycleLength}; \texttt{T0046-cycle-length/\allowbreak{}test46.\allowbreak{}py} & \texttt{cycle\_\allowbreak{}length}; bridge facts on 15\,063 cycles of $U_d$ & \texttt{09be93a}; $<1$ s\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}CycleLengthC}; \texttt{T0047-c-cycles/\allowbreak{}test47.\allowbreak{}py} & \texttt{no\_\allowbreak{}short\_\allowbreak{}C\_\allowbreak{}cycle}; $C_d$-orbits of 15\,063 cycles, all starts $<2^{20}$ & \texttt{2e928f2}; 9 s\\
+\texttt{lean/\allowbreak{}Cycles/\allowbreak{}Crandall}; \texttt{T0048-crandall/\allowbreak{}test48.\allowbreak{}py} & \texttt{crandall}; tree levels $k\le14$, $22^{k+1}\le32^k$, the same tree for $3x+5$ & \texttt{62018d1}; $<1$ s\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -775,7 +778,7 @@ Thm.~\ref{thm:hx33} & Ba\v{r}ina 2025 ($2^{71}$, by a program outside a proof as
 Table~\ref{tab:formal} & Marshall \cite{marshall111} ($m\le111$ in Lean); Simons--de Weger, Hercher (external computation) & machine-checked shift, block and repeat classes: we were unable to find them\\
 \texttt{no\_\allowbreak{}29\_\allowbreak{}cycle}, \texttt{steiner} & Steiner 1978; Marshall's library: Steiner for $k,l<80$, $m\le111$ under $\mathrm{hX}(71)$ and Rhin's measure; a partial Lean version of Steiner with one odd step & $m\le29$ and Steiner for all $k,l$ in Lean with no hypothesis: we were unable to find it\\
 Prop.~\ref{prop:N4}, Lemma~\ref{lem:P} & Terras, Everett (Lemma~\ref{lem:T}) & the no-go: we were unable to find it\\
-\texttt{CycleLength}, \texttt{CycleLengthC}, \texttt{Terras}, \texttt{TerrasDist}, \texttt{KappaSigma}, \texttt{Korec} & Eliahou 1993; Terras 1976, Everett 1977, Korec 1994; Marshall's library states the targets & known results; only the hypothesis-free formalisation is ours\\
+\texttt{CycleLength}, \texttt{CycleLengthC}, \texttt{Terras}, \texttt{TerrasDist}, \texttt{KappaSigma}, \texttt{Korec}, \texttt{Crandall} & Eliahou 1993; Terras 1976, Everett 1977, Korec 1994; Crandall 1978 ($x^c$), Krasikov--Lagarias 2003 ($x^{0.84}$); Marshall's library states the targets & known results; only the hypothesis-free formalisation is ours\\
 \bottomrule
 \end{tabular}
 \end{center}
