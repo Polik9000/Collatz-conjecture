@@ -5,6 +5,7 @@ import Cycles.Complexity
 import Cycles.MCycle29
 import Cycles.Terras
 import Cycles.Korec
+import Cycles.TerrasDist
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -121,3 +122,11 @@ example : Collatz.TerrasTheorem := Cycles.TerrasDensity.terras
 #print axioms Cycles.Korec.many_card
 #print axioms Cycles.Korec.good_lt
 example : Collatz.KorecTheorem := Cycles.Korec.korec
+
+-- T0044: Terras's distribution theorem: the density of {σ ≤ k} is the library's F k, and F k → 1
+#check @Cycles.TerrasDist.terras_distribution
+#check @Cycles.TerrasDist.F_tendsto_one
+#check @Cycles.TerrasDist.drop_within_7
+#print axioms Cycles.TerrasDist.terras_distribution
+#print axioms Cycles.TerrasDist.F_tendsto_one
+#print axioms Cycles.TerrasDist.drop_within_7
