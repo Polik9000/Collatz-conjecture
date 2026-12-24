@@ -148,6 +148,53 @@ theorem thm_long {x₀ lam : ℕ} {wX wY : ℕ → ℕ} (hm3 : 3 ≤ m) (hlx : 1
     exact Real.log_le_log (by positivity) (by linarith)
   linarith
 
+/-- **Repeated parity factors (general form, no hypothesis).** If the parity word of a cycle of `T`
+(length `k`, `x` odd steps, `Λ = k log 2 − x log 3`) carries the same factor of length `L` at two
+distinct positions, then `L log 2 + x log 2 + log (3Λ) ≤ k log 2 + log x`. -/
+theorem repeat_parity_long {x₀ k p q L : ℕ} (hc : Cyc x₀ k) (hx₀ : 0 < x₀) (hp : p < k)
+    (hq : q < k) (hpq : p ≠ q) (hag : ∀ t < L, par x₀ (p + t) = par x₀ (q + t)) :
+    (L : ℝ) * Real.log 2 + (ones x₀ 0 k : ℝ) * Real.log 2 +
+        Real.log (3 * ((k : ℝ) * Real.log 2 - (ones x₀ 0 k : ℝ) * Real.log 3)) ≤
+      (k : ℝ) * Real.log 2 + Real.log (ones x₀ 0 k) := by
+  set x := ones x₀ 0 k with hxdef
+  set Λ := (k : ℝ) * Real.log 2 - (x : ℝ) * Real.log 3 with hΛdef
+  have hΛ : 0 < Λ := lam_pos hc hx₀
+  -- one of the two values is at least `2^L`
+  have hbig : ∃ s, s < k ∧ 2 ^ L ≤ T^[s] x₀ := by
+    by_contra hcon
+    push Not at hcon
+    have a1 := hcon p hp
+    have a2 := hcon q hq
+    have hdiv : (2 : ℤ) ^ L ∣ ((T^[p] x₀ : ℕ) : ℤ) - (T^[q] x₀ : ℕ) := by
+      apply terras
+      intro t ht
+      rw [← par_add, ← par_add]
+      exact hag t ht
+    have heq : T^[p] x₀ = T^[q] x₀ :=
+      eq_of_dvd_of_close (lo := 0) (hi := 2 ^ L - 1) (Nat.zero_le _) (by omega) (Nat.zero_le _)
+        (by omega) (by omega) hdiv
+    exact hpq (hc.inj p q hp hq heq)
+  obtain ⟨s, -, hs⟩ := hbig
+  obtain ⟨i0, _, hmin⟩ := exists_min_image (range k) (fun i => T^[i] x₀)
+    (nonempty_range_iff.mpr hc.pos.ne')
+  set Xmin := T^[i0] x₀ with hXmindef
+  have hminall : ∀ j, Xmin ≤ T^[j] x₀ := fun j => by
+    rw [hc.iter_mod j]; exact hmin _ (mem_range.mpr (Nat.mod_lt _ hc.pos))
+  have hXmin0 : 0 < Xmin := iter_pos hx₀ i0
+  have hM := lemmaM_real hc hx₀ hXmin0 hminall
+  have hup := le_min_two_pow hc i0 s
+  have hN : 2 ^ L * 2 ^ x ≤ Xmin * 2 ^ k := le_trans (Nat.mul_le_mul_right _ hs) hup
+  have hR : ((2 : ℝ) ^ L * 2 ^ x) ≤ (Xmin : ℝ) * 2 ^ k := by exact_mod_cast hN
+  have hl := Real.log_le_log (by positivity) hR
+  rw [Real.log_mul (by positivity) (by positivity),
+    Real.log_mul (by exact_mod_cast hXmin0.ne') (by positivity),
+    Real.log_pow, Real.log_pow, Real.log_pow] at hl
+  have hXR : (0 : ℝ) < Xmin := by exact_mod_cast hXmin0
+  have h4 : Real.log Xmin + Real.log (3 * Λ) ≤ Real.log x := by
+    rw [← Real.log_mul hXR.ne' (by positivity)]
+    exact Real.log_le_log (by positivity) (by linarith)
+  linarith
+
 /-- `log Λ ≥ −163 log 2 − x/2^80` for `Λ = k log 2 − x log 3 > 0`, `x ≥ 1` (T0022's Farey
 segments below `10^36`, Marshall's `EffMeasure` above). -/
 theorem log_lam_lower {k x : ℕ} (hx0 : 0 < x)
@@ -224,6 +271,52 @@ theorem no_short_block_christoffel_cycle {A m r lx ly x₀ lam : ℕ} {wX wY : �
   have hsR : 2 * (lam : ℝ) + N + q + 200 ≤ x := by exact_mod_cast hsmall
   have p1 := mul_le_mul_of_nonneg_right hsR hl2p.le
   have p2 := mul_le_mul_of_nonneg_right hq hl2p.le
+  have p3 : (x : ℝ) / 2 ^ 79 * 0.6931471803 ≤ (x : ℝ) / 2 ^ 79 * Real.log 2 :=
+    mul_le_mul_of_nonneg_left hl2.le (by positivity)
+  nlinarith
+
+/-- **Long factors of the parity word are unique (no hypothesis).** In the parity word of a cycle of
+`T` (length `k`, `x` odd steps), a factor of length `L` with
+`k + ⌊log₂ x⌋ + ⌊x/2^79⌋ + 200 ≤ L + x` occurs at only one position. (`k − x ≈ 0.369 k`.) -/
+theorem unique_long_parity_factor {x₀ k p q L : ℕ} (hc : Cyc x₀ k) (hx₀ : 0 < x₀) (hp : p < k)
+    (hq : q < k) (hag : ∀ t < L, par x₀ (p + t) = par x₀ (q + t))
+    (hL : k + Nat.log 2 (ones x₀ 0 k) + ones x₀ 0 k / 2 ^ 79 + 200 ≤ L + ones x₀ 0 k) :
+    p = q := by
+  by_contra hpq
+  set x := ones x₀ 0 k with hxdef
+  have hΛ := lam_pos hc hx₀
+  set Λ := (k : ℝ) * Real.log 2 - (x : ℝ) * Real.log 3 with hΛdef
+  have hx0 : 0 < x := by
+    have hM1 := lemmaM_real hc hx₀ (b := 1) one_pos (fun j => iter_pos hx₀ j)
+    have : (0 : ℝ) < x := by push_cast at hM1; linarith
+    exact_mod_cast this
+  have hT := repeat_parity_long hc hx₀ hp hq hpq hag
+  rw [← hxdef, ← hΛdef] at hT
+  have hlogΛ := log_lam_lower (k := k) hx0 hΛ
+  rw [← hΛdef] at hlogΛ
+  have hl3 : Real.log (3 * Λ) = Real.log 3 + Real.log Λ := Real.log_mul (by norm_num) hΛ.ne'
+  rw [hl3] at hT
+  have hlog3 : 0 ≤ Real.log 3 := Real.log_nonneg (by norm_num)
+  have hl2 := Real.log_two_gt_d9
+  have hl2p : 0 < Real.log 2 := by linarith
+  set N := Nat.log 2 x with hNdef
+  have hxN : x < 2 ^ (N + 1) := Nat.lt_pow_succ_log_self (by norm_num) x
+  have hxR : (0 : ℝ) < x := by exact_mod_cast hx0
+  have hlogx : Real.log x < ((N : ℝ) + 1) * Real.log 2 := by
+    have : (x : ℝ) < (2 : ℝ) ^ (N + 1) := by exact_mod_cast hxN
+    have := Real.log_lt_log hxR this
+    rw [Real.log_pow] at this; push_cast at this; linarith
+  set q' := x / 2 ^ 79 with hqdef
+  have hqx : q' * 2 ^ 79 + x % 2 ^ 79 = x := by rw [hqdef]; exact Nat.div_add_mod' x _
+  have hrem : x % 2 ^ 79 < 2 ^ 79 := Nat.mod_lt _ (by positivity)
+  have hq' : (x : ℝ) / 2 ^ 79 - 1 ≤ q' := by
+    have e : (q' : ℝ) * 2 ^ 79 + ((x % 2 ^ 79 : ℕ) : ℝ) = x := by exact_mod_cast hqx
+    have r : ((x % 2 ^ 79 : ℕ) : ℝ) < 2 ^ 79 := by exact_mod_cast hrem
+    rw [div_sub_one (by positivity), div_le_iff₀ (by positivity)]
+    linarith
+  have hLR : (k : ℝ) + N + q' + 200 ≤ L + x := by exact_mod_cast hL
+  have p1 := mul_le_mul_of_nonneg_right hLR hl2p.le
+  have p2 := mul_le_mul_of_nonneg_right hq' hl2p.le
   have p3 : (x : ℝ) / 2 ^ 79 * 0.6931471803 ≤ (x : ℝ) / 2 ^ 79 * Real.log 2 :=
     mul_le_mul_of_nonneg_left hl2.le (by positivity)
   nlinarith

@@ -70,3 +70,6 @@ open Cycles.Shift Cycles.RunsOne
 #print axioms Cycles.BlockChristoffel.no_long_block_christoffel_cycle
 #check @Cycles.BlockChristoffel.no_short_block_christoffel_cycle
 #print axioms Cycles.BlockChristoffel.no_short_block_christoffel_cycle
+#check @Cycles.BlockChristoffel.unique_long_parity_factor
+#print axioms Cycles.BlockChristoffel.repeat_parity_long
+#print axioms Cycles.BlockChristoffel.unique_long_parity_factor
