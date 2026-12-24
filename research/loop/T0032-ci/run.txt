@@ -17,3 +17,4 @@ run 2026-12-24T16:37Z (audit incl. T0048; 51621092735 still running for T0042-T0
 2026-12-24T19:24Z T0049 CoeffStop (kappa <= 3646) at 9dd00f2
 2026-12-24T19:31Z T0050 CoeffStopCycles at 15671e7 (51652407673 still running for T0049)
 2026-12-24T19:39Z T0049-T0051 (CoeffStop, CoeffStopCycles, TwoRunsConst) at 0434e53; replaces 51653333495
+2026-12-24T21:27Z T0052: CoeffExc (Marshall vs Terras form)

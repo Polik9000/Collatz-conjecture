@@ -725,7 +725,7 @@ A typical word has range of order $\sqrt n$ and all factors of length $\gtrsim83
 %=============================================================================================
 \section{Computations and reproducibility}\label{sec:repro}
 
-All scripts are in \cite{thisrepo}, branch \texttt{research/\allowbreak{}loop}. Nothing is filtered silently: cases outside a hypothesis are counted and reported. The CI runs cited below (workflow \texttt{t0032-audit}: build from a clean cache, all axiom lists standard, independent replay with \texttt{leanchecker}) are green. This includes run 51621092735 for \texttt{Terras}, \texttt{Korec}, \texttt{TerrasDist}, \texttt{KappaSigma}, \texttt{CycleLength} and \texttt{CycleLengthC}, run 51626380689 for \texttt{Crandall}, and run 51654561765 for \texttt{CoeffStop}, \texttt{CoeffStopCycles} and \texttt{TwoRunsConst}.
+All scripts are in \cite{thisrepo}, branch \texttt{research/\allowbreak{}loop}. Nothing is filtered silently: cases outside a hypothesis are counted and reported. The CI runs cited below (workflow \texttt{t0032-audit}: build from a clean cache, all axiom lists standard, independent replay with \texttt{leanchecker}) are green. This includes run 51621092735 for \texttt{Terras}, \texttt{Korec}, \texttt{TerrasDist}, \texttt{KappaSigma}, \texttt{CycleLength} and \texttt{CycleLengthC}, run 51626380689 for \texttt{Crandall}, and run 51654561765 for \texttt{CoeffStop}, \texttt{CoeffStopCycles} and \texttt{TwoRunsConst}. The module \texttt{CoeffExc} was checked locally in the same way; its CI run is cited in the repository.
 
 \begin{center}\footnotesize
 \begin{tabular}{P{4.2cm}P{6.6cm}P{3.6cm}}
@@ -768,6 +768,7 @@ script & what & commit, time\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}CycleLengthC}; \texttt{T0047-c-cycles/\allowbreak{}test47.\allowbreak{}py} & \texttt{no\_\allowbreak{}short\_\allowbreak{}C\_\allowbreak{}cycle}; $C_d$-orbits of 15\,063 cycles, all starts $<2^{20}$ & \texttt{2e928f2}; 9 s\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}Crandall}; \texttt{T0048-crandall/\allowbreak{}test48.\allowbreak{}py} & \texttt{crandall}; tree levels $k\le14$, $22^{k+1}\le32^k$, the same tree for $3x+5$ & \texttt{62018d1}; $<1$ s\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}CoeffStop}; \texttt{T0049-coeff-stop/\allowbreak{}test49.\allowbreak{}py} & \texttt{coeff\_\allowbreak{}stop\_\allowbreak{}3646}; $\rho$ bound, both checks, $\sigma=\kappa$ on $[2,590\,001]$, $3x+5$ & \texttt{a505f9d}; 2 s\\
+\texttt{lean/\allowbreak{}Cycles/\allowbreak{}CoeffExc}; \texttt{T0052-coeff-exc/\allowbreak{}test52.\allowbreak{}py} & \texttt{marshall\_\allowbreak{}iff}; exceptions and both forms per $n\le20\,000$, cycle minima, $3x+d$ for $d<200$ & \texttt{6fb7ea6}; 4 s\\
 \bottomrule
 \end{tabular}
 \end{center}
