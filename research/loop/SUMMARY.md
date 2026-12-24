@@ -12,7 +12,7 @@
 |---|---|---|
 | … nemá nejvýš 118 lokálních minim | hX | T0001, T0007; 51276276504 ✓ |
 | … nemá paritní slovo tvaru a^p b^q (dva úseky, Syracuse) | **žádná** | T0019; 51356883862 ✓ |
-| … nemá syrakusské slovo s nejvýš dvěma úseky exponentů, včetně konstantního a^u (doplněk případu a = b) | **žádná** | T0051; CI* |
+| … nemá syrakusské slovo s nejvýš dvěma úseky exponentů, včetně konstantního a^u (doplněk případu a = b) | **žádná** | T0051; 51654561765 ✓ |
 | … nemá nejvýš 80 úseků jedniček | hX | T0022; 51370015410 ✓ |
 | … není φ(C) s bloky ≤ 10⁴, téměř periodický, součin ≤ 34 mocnin krátkých slov | hX | T0028–T0031; 51564866878 ✓ |
 | sjednocená věta (opakování s řízenou výškou) | hX | T0033; 51576135515 ✓ |
@@ -28,10 +28,10 @@
 | (mimo cykly) Terrasovo rozdělení: podíl n, která klesnou do k kroků, je přesně F(k) → 1; např. 115/128 do 7 kroků | **žádná** | T0044; 51621092735 ✓ |
 | (mimo cykly) pro skoro každé n je stopping time rovný koeficientovému (Terrasova domněnka κ = σ „skoro všude“) | **žádná** | T0045; 51621092735 ✓ |
 | (mimo cykly) pro velká x dojde aspoň x^{1/5} čísel n ≤ x k 1 (slabá verze Krasikova–Lagariase x^0,84, typ Crandall 1978) | **žádná** | T0048; 51626380689 ✓ |
-| (mimo cykly) Terrasova domněnka κ = σ pro všechna n ≥ 2 s κ(n) ≤ 3646 (známé: Terras 1976 do 2593, Garner 1981 do 105 000) | **žádná** | T0049; CI* |
-| minimum každého netriviálního cyklu má κ > 3646 (prvních 3646 prefixů paritního slova má 3^a ≥ 2^j); Terrasův tvar κ = σ (i pro σ = ∞) by vyloučil všechny cykly, Marshallův tvar `CoefficientStoppingTimeConjecture` o σ = ∞ nic neříká | **žádná** | T0050; CI* |
+| (mimo cykly) Terrasova domněnka κ = σ pro všechna n ≥ 2 s κ(n) ≤ 3646 (známé: Terras 1976 do 2593, Garner 1981 do 105 000) | **žádná** | T0049; 51654561765 ✓ |
+| minimum každého netriviálního cyklu má κ > 3646 (prvních 3646 prefixů paritního slova má 3^a ≥ 2^j); Terrasův tvar κ = σ (i pro σ = ∞) by vyloučil všechny cykly, Marshallův tvar `CoefficientStoppingTimeConjecture` o σ = ∞ nic neříká | **žádná** | T0050; 51654561765 ✓ |
 
-✓ = zelený CI běh (build z čisté cache, všechny výpisy axiomů standardní, nezávislé přehrání `leanchecker`). \* = běh v době psaní ještě nedoběhl, platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`, `T0042.md`, `T0043.md`, `T0044.md`, `T0045.md`, `T0046.md`, `T0047.md`, `T0048.md`, `T0049.md`.
+✓ = zelený CI běh (build z čisté cache, všechny výpisy axiomů standardní, nezávislé přehrání `leanchecker`). Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`, `T0042.md`, `T0043.md`, `T0044.md`, `T0045.md`, `T0046.md`, `T0047.md`, `T0048.md`, `T0049.md`, `T0050.md`, `T0051.md`.
 
 Řádky T0042–T0049 jsou **formalizace známých výsledků**, ne nová matematika: Terras 1976, Everett 1977, Korec 1994, Crandall 1978, Garner 1981 a pro délku cyklu Eliahou 1993 (ten má silnější mez z vnějšího výpočtu). Hodnota je ve strojové kontrole bez hypotéz a v napojení na Marshallovy formulace (`TerrasTheorem`, `KorecTheorem`, `NoNontrivialCycles`, `KrasikovLagariasTheorem` s exponentem 1/5). Řádky „mimo cykly“ k domněnce nic nepřidávají, protože platí i pro 3x+d, kde cykly existují.
 
