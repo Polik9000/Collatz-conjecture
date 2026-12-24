@@ -40,8 +40,10 @@ For the Syracuse maps $U_d(x)=(3x+d)/2^{v_2(3x+d)}$ we prove four effective stat
 \begin{itemize}
 \item every nontrivial cycle has at least $30$ runs of the letter~$1$;
 \item every factor of the word that occurs twice is short, with the same constants as under Ba\v{r}ina's bound;
-\item no cycle word is a product of at most $11$ powers of words of length $\le10$.
+\item no cycle word is a product of at most $11$ powers of words of length $\le10$;
+\item no parity word is $\varphi(C)$, with $C$ a conjugate of a Christoffel word, for blocks of length $\le95\,000$.
 \end{itemize}
+Without even the verification bound, a factor of the parity word longer than about $0.369\,n$ occurs only once, and words $\varphi(C)$ with blocks shorter than about $0.315\,n$ are excluded.
 Under Ba\v{r}ina's bound, taken as an explicit hypothesis, the same framework excludes, among others, words with fewer than $36$ breaks of a shift of length $\le10$.
 \end{itemize}
 For each result we state exactly where $d=1$ is used. We also prove that the block method cannot remove the factor $\alpha^k$, and that the base $\alpha$ in Theorem~\ref{thm:L} is optimal for its inputs: rational cycles satisfy every inequality used in its proof and reach a constant fraction of the bound for every~$c$.
@@ -463,6 +465,8 @@ This fails for the stated lengths at $n=n_{\min}$, and for all larger $n$ becaus
 
 For $X=1$, $Y=0$ we have $\varphi(C)=C$. This gives another proof of Knight's theorem \cite{knight2026}: it covers $n\ge301\,994$, that is, every cycle. The class contains words with arbitrarily many runs.
 
+Section~\ref{sec:formalthm} proves a stronger form of Corollary~\ref{cor:HB} in Lean by a shorter route, which uses neither Lemma~K nor Lemma~O: blocks of length $\le95\,000$ with no hypothesis, and of length $\le3\cdot10^9$ under $\mathrm{hX}(71)$. It only uses that some factor of length $m-2$ of~$C$ occurs twice.
+
 \begin{corollary}[bounded range]\label{cor:HC}
 If $H^*\le B$ and $p_w(\ell)\le c\ell+C$ for all~$\ell$, then $w$ is not the parity word of a positive cycle of $3x+1$ once
 \[
@@ -553,9 +557,27 @@ This is Theorem~\ref{thm:A} for $d=1$ in the base $\alpha$, with other constants
 \item the bound reads $\#\{a_k=1\}\log2\le(\log(2x_0E^22^{D})+Q\log2)\sum_{j<m}\alpha^j$.
 \end{itemize}
 
-\paragraph{Consequences.} From the frame, a rational inequality decided by the kernel turns each of these into an exclusion. The block classes are counted in the Syracuse word $a_0\cdots a_{u-1}$, read from any point of the cycle. Table~\ref{tab:formal} lists the instances. Each instance is sharp for its numerical certificate: increasing the parameter by one makes the kernel reject the certificate. This is a property of the estimate, not of cycles.
+\paragraph{Long repeated factors of the parity word} (\texttt{BlockChristoffel.\allowbreak{}repeat\_\allowbreak{}parity\_\allowbreak{}long}). If the parity word of a cycle of~$T$ has the same factor of length~$L$ at two distinct positions, then
+\[
+L\ln2+u\ln2+\ln(3\Lambda)\le n\ln2+\ln u .
+\]
+The proof has three steps.
+\begin{itemize}
+\item By Lemma~\ref{lem:T}, one of the two values that start the factor is at least~$2^L$.
+\item Along at most one period, $x_j2^u\le x_{\min}2^n$ for every~$j$.
+\item By Lemma~\ref{lem:M}, $3x_{\min}\Lambda\le u$.
+\end{itemize}
+This is the window lemma with $r=2$, in the cruder form $\max X\le x_{\min}2^{n-u}$. With the bound on $\ln\Lambda$ of the frame it gives the following statement (\texttt{unique\_\allowbreak{}long\_\allowbreak{}parity\_\allowbreak{}factor}). Every factor of length $L$ with $n+\lfloor\lt u\rfloor+\lfloor u/2^{79}\rfloor+200\le L+u$ is unique. This uses no hypothesis at all; the window lemma instead used Rhin's measure, through $13.3\lt n$.
 
-\begin{table}[ht]
+\paragraph{Block-Christoffel words with long blocks} (\texttt{BlockChristoffel.\allowbreak{}no\_\allowbreak{}short\_\allowbreak{}block\_\allowbreak{}christoffel\_\allowbreak{}cycle}). Let $C$ be a rotated mechanical word of length $m\ge3$; for coprime parameters these are the conjugates of Christoffel words. Its factors of length $m-2$ are determined by one integer in a set of $m-1$ values, so one of them starts at two of the $m$ positions. In $\varphi(C)$ with blocks of length $\le\lambda$ the corresponding factor has length $\ge n-2\lambda$. The previous paragraph then gives
+\[
+u\ln2+\ln(3\Lambda)\le2\lambda\ln2+\ln u,
+\]
+and no cycle has parity word $\varphi(C)$ when $2\lambda+\lfloor\lt u\rfloor+\lfloor u/2^{79}\rfloor+200\le u$. Since $u>0.63\,n$ for every nontrivial cycle (Lemma~\ref{lem:M} and Theorem~\ref{thm:hx33}), this excludes blocks shorter than about $0.315\,n$. With the frames, every length is covered: $\lambda\le95\,000$ from \texttt{frame33} and $\lambda\le3\cdot10^9$ from \texttt{frame71} (\texttt{no\_\allowbreak{}long\_\allowbreak{}block\_\allowbreak{}christoffel\_\allowbreak{}cycle}, its \texttt{\_\allowbreak{}33} form). The test~$3x+d$: Lemma~\ref{lem:T} and the walk hold for every odd $d>0$, while Lemma~\ref{lem:M} reads $3x_{\min}\Lambda\le du$. For the B\"ohm--Sontacchi value $d=2^n-3^u$ every word is a cycle word, and then the inequality is empty.
+
+\paragraph{Consequences.} From the frame, a rational inequality decided by the kernel turns each of these into an exclusion. The block classes are counted in the Syracuse word $a_0\cdots a_{u-1}$, read from any point of the cycle. Table~\ref{tab:formal} lists the instances. For the shift, block and repeat rows, each instance is sharp for its numerical certificate: increasing the parameter by one makes the kernel reject the certificate. This is a property of the estimate, not of cycles. The two bounds for $\varphi(C)$ are round values below the limits $95\,160$ and $3.29\cdot10^9$ that the scale-free form gives at $u=U_0$.
+
+\begin{table}[!htbp]
 \centering\footnotesize
 \begin{tabular}{P{4.3cm}P{4.4cm}P{2.6cm}P{2.3cm}}
 \toprule
@@ -563,7 +585,9 @@ excluded words (Syracuse word, $d=1$) & Lean theorem & with $\mathrm{hX}(71)$ & 
 \midrule
 $a^pb^q$, $a\ne b$ (Thm.~\ref{thm:two}) & \texttt{TwoRuns.\allowbreak{}no\_\allowbreak{}two\_\allowbreak{}run\_\allowbreak{}cycle} & --- & all $p,q$\\
 at most $C$ runs of the letter $1$ (Cor.~\ref{cor:L}) & \texttt{RunsOne.\allowbreak{}no\_\allowbreak{}cycle\_\allowbreak{}le\_\allowbreak{}80\_\allowbreak{}runs}, \texttt{NoHX33.\allowbreak{}no\_\allowbreak{}cycle\_\allowbreak{}le\_\allowbreak{}29\_\allowbreak{}runs} & $C=80$ & $C=29$\\
-parity word $\varphi(C)$ (Cor.~\ref{cor:HB}) & \texttt{BlockChristoffel.\allowbreak{}} \texttt{no\_\allowbreak{}block\_\allowbreak{}christoffel\_\allowbreak{}cycle} & $|X|,|Y|\le10^4$ & ---\\
+parity word $\varphi(C)$ (Cor.~\ref{cor:HB}) & \texttt{BlockChristoffel.\allowbreak{}} \texttt{no\_\allowbreak{}long\_\allowbreak{}block\_\allowbreak{}christoffel\_\allowbreak{}cycle}, its \texttt{\_\allowbreak{}33} form & $|X|,|Y|\le3\cdot10^9$ & $|X|,|Y|\le95\,000$\\
+parity word $\varphi(C)$ with blocks $\le\lambda$, $2\lambda+\lfloor\lt u\rfloor+\lfloor u/2^{79}\rfloor+200\le u$ & \texttt{no\_\allowbreak{}short\_\allowbreak{}block\_\allowbreak{}christoffel\_\allowbreak{}cycle} & yes & yes, no bound on the minimum used\\
+a factor of the parity word of length $L$ at two positions, $n+\lfloor\lt u\rfloor+\lfloor u/2^{79}\rfloor+200\le L+u$ & \texttt{BlockChristoffel.\allowbreak{}} \texttt{unique\_\allowbreak{}long\_\allowbreak{}parity\_\allowbreak{}factor} & yes & yes, no bound on the minimum used\\
 fewer than $N$ mismatches with the shift by one $h\le H$ & \texttt{Shift.\allowbreak{}no\_\allowbreak{}near\_\allowbreak{}periodic\_\allowbreak{}syr\_\allowbreak{}cycle} & $(H,N)=(10,36)$, $(10^4,29)$, $(10^6,19)$ & ---\\
 fewer than $N$ breaks of a shift function with values $\le H$ & \texttt{Shift.\allowbreak{}no\_\allowbreak{}piecewise\_\allowbreak{}periodic\_\allowbreak{}syr\_\allowbreak{}cycle} & as above & ---\\
 $v_0^{e_0}w_0\cdots v_{r-1}^{e_{r-1}}w_{r-1}$, $|v_i|\le H$, $|w_i|\le q$ & \texttt{no\_\allowbreak{}block\_\allowbreak{}word\_\allowbreak{}syr\_\allowbreak{}cycle}, \texttt{no\_\allowbreak{}power\_\allowbreak{}blocks\_\allowbreak{}syr\_\allowbreak{}cycle} & $r\le34$ ($H=10$, $q=0$); $r\le24$ ($10^4$); $r\le14$ ($10^6$); $r\le30$ ($H=10$, $q=1000$) & $r\le11$ ($H=10$, $q=0$)\\
@@ -573,7 +597,7 @@ a repeated factor whose letter sum is at least $192+D+u/2^{29}$, where $3^{n_1}\
 near-squares $STSU$ with at most $Q$ letters $1$ in $T$, $U$ after their first letters and drifts $\le Q$ bits & \texttt{no\_\allowbreak{}near\_\allowbreak{}square\_\allowbreak{}syr\_\allowbreak{}cycle}, its \texttt{\_\allowbreak{}33} form in \texttt{NoHX33} & $Q=10^8$ & $Q=4000$\\
 \bottomrule
 \end{tabular}
-\caption{Machine-checked exclusions for nontrivial cycles of $3x+1$. The last column uses Theorem~\ref{thm:hx33} instead of $\mathrm{hX}(71)$. A dash means that the instance was not built: for $\varphi(C)$, the frame with $u\ge190\,537$ is too weak against the bound $|X|,|Y|\le10^4$.}\label{tab:formal}
+\caption{Machine-checked exclusions for nontrivial cycles of $3x+1$. The last column uses Theorem~\ref{thm:hx33} instead of $\mathrm{hX}(71)$. A dash means that the instance was not built. The first $\varphi(C)$ row replaces the bound $|X|,|Y|\le10^4$ of the earlier version \texttt{no\_\allowbreak{}block\_\allowbreak{}christoffel\_\allowbreak{}cycle}.}\label{tab:formal}
 \end{table}
 
 \paragraph{Why two rows lose nothing.}
@@ -608,7 +632,7 @@ Thm.~\ref{thm:A} & $\lt|d|$ in $\lambda$ (L1, L2) & $\Lambda\le(1+\ln u)/3$ (gen
 Thm.~\ref{thm:L} & $2cd$, $\lt(\dots+d)$ & Input~M ($2^{34}$, $2^{71}$ concern $3x+1$). There are cycles with $c=1$ for $d>1$, e.g.\ $U_5$: $19\to31\to49$ (word $1,1,3$) and $U_7$: $5\to11$ (word $1,3$).\\
 Thm.~\ref{thm:two} & the ``$-1$'' in $Ay-1$ becomes $-d$; Step~5 becomes $\Lambda^22^u<32d^2$ & the constant $32$ and the finite check $u<12$. For $d\le1001$ there are 420 positive two-run cycles, e.g.\ the two above.\\
 Thm.~\ref{thm:H} & $\lt(3^u|d|/|D|)$, $\lt d$ in $Q$ & Input~M. B\"ohm--Sontacchi cycles have $|d|$ huge and the condition of Cor.~\ref{cor:HB} fails for all 3\,829 of them with $n\le600$.\\
-Sec.~\ref{sec:formal} & formalised for $d=1$ only & Theorem~\ref{thm:hx33} is a computation with $T_1$; for $T_5$ the number $19$ lies on a cycle and the certificate fails. The frame uses $d=1$ in Lemma~M ($3x_0\Lambda\le u$, generally $\le du$). The red team of the block and unified theorems ran on 13\,492 and 12\,362 positive cycles of $U_d$ with no violation.\\
+Sec.~\ref{sec:formal} & formalised for $d=1$ only & Theorem~\ref{thm:hx33} is a computation with $T_1$; for $T_5$ the number $19$ lies on a cycle and the certificate fails. The frame uses $d=1$ in Lemma~M ($3x_0\Lambda\le u$, generally $\le du$). The red team of the block and unified theorems ran on 13\,492 and 12\,362 positive cycles of $U_d$ with no violation; that of the long-factor bound on 15\,063 cycles (smallest margin 1.21 bits).\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -693,7 +717,8 @@ script & what & commit, time\\
 \texttt{T0027-span/\allowbreak{}build27.\allowbreak{}py}, \texttt{verify27.\allowbreak{}py} & Proposition~\ref{prop:N4}, two implementations & \texttt{5b2119b}, 87 min ($c=13$)\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}BlockChristoffel*}, \texttt{Shift*}, \texttt{BlockA*} & rows of Table~\ref{tab:formal} with $\mathrm{hX}(71)$ for $\varphi(C)$, shifts, blocks & CI run 51564866878\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}BlockU*}; \texttt{T0031-blockA/\allowbreak{}test31.\allowbreak{}py}, \texttt{T0033-unified/\allowbreak{}test33*} & unified theorem, repeats, near-squares; red team (0 violations) & CI run 51576135515; 6 min\\
-\texttt{lean/\allowbreak{}Cycles/\allowbreak{}MinBound*}, \texttt{RunsOneGen}, \texttt{FrameK}, \texttt{NoHX30}, \texttt{NoHX33}; \texttt{T0034-sieve/\allowbreak{}gen34.\allowbreak{}py} & Theorem~\ref{thm:hx33}, last column of Table~\ref{tab:formal}, audit \texttt{NoHXAudit.\allowbreak{}lean} & \texttt{31d6fa2}, 23 min 44 s (4 cores); CI run 51597177807\\
+\texttt{lean/\allowbreak{}Cycles/\allowbreak{}MinBound*}, \texttt{RunsOneGen}, \texttt{FrameK}, \texttt{NoHX30}, \texttt{NoHX33}; \texttt{T0034-sieve/\allowbreak{}gen34.\allowbreak{}py} & Theorem~\ref{thm:hx33}, last column of Table~\ref{tab:formal}, audit \texttt{NoHXAudit.\allowbreak{}lean} & \texttt{31d6fa2}, 23 min 44 s (4 cores); CI run 51603846852\\
+\texttt{lean/\allowbreak{}Cycles/\allowbreak{}BlockChristoffelLong}; \texttt{T0036-phiC/\allowbreak{}test36.\allowbreak{}py} & long repeated factors, $\varphi(C)$ rows of Table~\ref{tab:formal}; red team on 15\,063 cycles of $U_d$ and 151\,264 words $\varphi(C)$ & \texttt{cbdccc0}; 1 min 56 s\\
 \bottomrule
 \end{tabular}
 \end{center}
