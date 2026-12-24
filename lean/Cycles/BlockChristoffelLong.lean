@@ -225,7 +225,8 @@ theorem log_le_lin {x : ℝ} (hx : 0 < x) (e : ℕ) :
   linarith
 
 /-- **Scale-free form, no hypothesis at all.** No cycle of `T` has parity word `φ(C)` with blocks
-of length `≤ λ` when `2λ + ⌊log₂ x⌋ + ⌊x/2^79⌋ + 200 ≤ x` (`x` = number of odd steps; `x > 0.63 k`).
+of length `≤ λ` when `2λ + ⌊log₂ x⌋ + ⌊x/2^79⌋ + 200 ≤ x` (`x` = number of odd steps; for a
+nontrivial cycle `x/k ∈ (0.6309, log 2 / log 3)` by Lemma M and `hX33`; not used here).
 So blocks shorter than about `x/2 ≈ 0.315 k` are excluded, with no minimum bound. -/
 theorem no_short_block_christoffel_cycle {A m r lx ly x₀ lam : ℕ} {wX wY : ℕ → ℕ}
     (hlx : 1 ≤ lx) (hly : 1 ≤ ly) (hlamx : lx ≤ lam) (hlamy : ly ≤ lam)
