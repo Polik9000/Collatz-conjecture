@@ -1,0 +1,6 @@
+d=1 k=10: bad=176, bad/2^k=0.1719, (243/256)^(k/5)=0.9010
+d=1 k=16: bad=6885, bad/2^k=0.1051, (243/256)^(k/5)=0.8464
+d=1 k=20: bad=137980, bad/2^k=0.1316, (243/256)^(k/5)=0.8118
+sieve survivors 2^16: 2114 (library: 2114); survivors not bad: 0 ; bad: 6885
+n < 2^18 without descent: [0, 1]
+FAILS: 0

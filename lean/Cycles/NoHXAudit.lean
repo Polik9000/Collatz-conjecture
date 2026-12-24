@@ -3,6 +3,7 @@ import Cycles.NoHX33
 import Cycles.BlockChristoffelLong
 import Cycles.Complexity
 import Cycles.MCycle29
+import Cycles.Terras
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -101,3 +102,12 @@ example : Cycles.Repeats.Cyc 1 2 := ⟨by norm_num, by decide, by
   · exact absurd h (by decide)
   · rfl⟩
 example : Cycles.BlockChristoffel.cplx 1 2 1 = 2 := by decide
+
+-- T0042: Terras's density theorem, exactly the library's statement
+#check (Cycles.TerrasDensity.terras : Collatz.TerrasTheorem)
+#print Collatz.TerrasTheorem
+#print Collatz.HasNatDensityOne
+#print axioms Cycles.TerrasDensity.terras
+#print axioms Cycles.TerrasDensity.bad_card
+#print axioms Cycles.TerrasDensity.sum_two_pow_oddCount
+example : Collatz.TerrasTheorem := Cycles.TerrasDensity.terras
