@@ -1,0 +1,9 @@
+positive cycles with u <= 400: 15054; members of the class (r <= 3, |w_i| <= 10): 10684; with u > 30: 11
+violations of breaks <= sum|w_i| on the found decompositions: 0
+longest member (d, u, sum|w_i|, [(block length, period)], breaks): (2839, 34, 26, [(16, 8), (8, 8), (10, 10)], 17)
+first members with u > 30 (d, u, x0, sum|w_i|, blocks):
+   (335, 32, 17, 26, [(12, 6), (10, 10), (10, 10)])
+   (1433, 32, 479, 25, [(14, 7), (8, 8), (10, 10)])
+   (1675, 32, 85, 26, [(12, 6), (10, 10), (10, 10)])
+   (2345, 32, 119, 26, [(12, 6), (10, 10), (10, 10)])
+   (2647, 32, 1705, 26, [(12, 6), (10, 10), (10, 10)])

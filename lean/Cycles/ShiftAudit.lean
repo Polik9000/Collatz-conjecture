@@ -1,9 +1,15 @@
-import Cycles.Shift
+import Cycles.ShiftPowers
 
 /-! Axiom audit and sanity checks for T0029 (`lake env lean Cycles/ShiftAudit.lean`). -/
 
 open Collatz Cycles.RunsOne Cycles.Shift
 
+#check @Cycles.Shift.no_three_powers_syr_cycle
+#print axioms Cycles.Shift.no_three_powers_syr_cycle
+#check @Cycles.Shift.no_power_product_28_syr_cycle
+#print axioms Cycles.Shift.no_power_product_28_syr_cycle
+#print axioms Cycles.Shift.no_power_product_syr_cycle
+#print axioms Cycles.Shift.brkc_le
 #check @Cycles.Shift.no_piecewise_periodic_syr_cycle
 #print axioms Cycles.Shift.no_piecewise_periodic_syr_cycle
 #check @Cycles.Shift.no_piecewise_periodic_cycle
@@ -57,3 +63,13 @@ example : shiftOK 1000000 20 = false := by decide +kernel
 hypothesis `x ≠ 1` cannot be dropped. -/
 example : misc (fun _ => 2) 5 7 = 0 := by decide
 example : Collatz.syr 1 = 1 := by decide
+
+/-! The block encoding on `(1 2)^3 (1 1 3)^2 (4)^2`: `ℓ = 2, 3, 1`, `e = 3, 2, 2`, `u = 14`.
+The block-periodicity hypothesis holds, and `bShift` has `5 ≤ Σ ℓ = 6` breaks (positions 5, 9, 10, 11, 13). -/
+def wEx : ℕ → ℕ := fun k => [1, 2, 1, 2, 1, 2, 1, 1, 3, 1, 1, 3, 4, 4].getD (k % 14) 0
+def lEx : ℕ → ℕ := fun i => [2, 3, 1].getD i 0
+def eEx : ℕ → ℕ := fun i => [3, 2, 2].getD i 0
+example : bP lEx eEx 3 = 14 := by decide
+example : ∀ i < 3, ∀ t < 14, t + lEx i < lEx i * eEx i →
+    wEx (bP lEx eEx i + t) = wEx (bP lEx eEx i + t + lEx i) := by decide
+example : brkc wEx (bShift lEx eEx 3 14) 14 = 5 := by decide
