@@ -8,3 +8,4 @@ run 2026-12-24T14:22Z (T0034/T0036: audit incl. certificate modules one by one, 
 run 2026-12-24T14:51Z (T0036 V6, T0039 Complexity, T0040 MCycle29/Steiner; queued behind 51603846852)
 run 2026-12-24T15:19Z (final audit incl. non-vacuity examples; queued behind 51608714631)
 run 2026-12-24T15:28Z (final audit incl. T0042 Terras; replaces pending 51613424409)
+run 2026-12-24T15:39Z (final audit incl. T0042 Terras, T0043 Korec; replaces pending 51614898480)
