@@ -1,0 +1,5 @@
+positive cycles 13492, (cycle, Hm, Q) tests 309025, block checks (u <= 120) 659800404
+violations: block inequalities 0, cover inequality 0
+tightest (1a) psi_p - len log 2 = 2.46 at (d,u,Hm,Q,p,h,L,g) = (2495, 40, 1, 10, 0, 1, 12, 10)
+tightest (1b) alpha psi_p - psi_next = 1.439 at (2495, 40, 1, 0, 0, 1, 12, 0)
+tightest (2) psi_0 G(m_min) / (u log 2) = 1.1637 at (d,u,Hm,Q,m_min,x_min) = (2495, 40, 1, 30, 1, 13889)
