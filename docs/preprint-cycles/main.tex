@@ -630,6 +630,14 @@ This agrees with the paper bound $c\le30$ for $x_{\min}\ge2^{34}$ (Corollary~\re
 \]
 the statement of Simons--de~Weger and Hercher with $30$ in place of $69$ and $92$, as a closed Lean theorem. A circuit of Steiner (odd steps followed by even steps) has one local minimum, so Steiner's theorem \cite{steiner1978} for all $k,l$ follows (\texttt{steiner}, stated in Marshall's library as \texttt{SteinerTheorem}, there proved for $k,l<80$). Simons--de~Weger and Hercher reach $m\le68$ and $m\le91$, but they use external computations; Marshall's formal $m\le111$ takes $\mathrm{hX}(71)$ and Rhin's measure as hypotheses. For $d=5$ the circuit $1\to4\to2\to1$ of $T_5$ shows where $d=1$ enters: only through Theorem~\ref{thm:hx33} and Theorem~\ref{thm:L}.
 
+\paragraph{Outside cycles: Terras's theorem} (\texttt{Cycles.\allowbreak{}Terras}). Marshall's library states, without proof, \texttt{TerrasTheorem}: the set $\{n:\exists k,\ T^k(n)<n\}$ has natural density~$1$ \cite{terras1976,everett1977}. We prove this statement. The proof uses the library's parity-vector theorem and affine form, together with three facts:
+\begin{itemize}
+\item the bound $2^kT^k(n)<3^{a_k}(n+2^k)$, so that $T^k(n)<n$ once $n>4^k$ and $3^{a_k}<2^k$;
+\item the identity $\sum_{r<2^k}2^{a_k(r)}=3^k$, proved by pairing $r$ with $2^k+r$;
+\item an integer Chernoff bound $B_k^5\,8^k\le243^k$ for the number $B_k$ of residues $r<2^k$ with $2^k\le3^{a_k(r)}$, since $2^k\le3^a$ forces $3k\le5a$.
+\end{itemize}
+The theorem says nothing about cycles or divergent orbits, and the same proof works for every $3x+d$.
+
 %=============================================================================================
 \section{The $3x+d$ test}\label{sec:3xd}
 
@@ -733,6 +741,7 @@ script & what & commit, time\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}BlockChristoffelLong}; \texttt{T0036-phiC/\allowbreak{}test36.\allowbreak{}py} & long repeated factors, $\varphi(C)$ rows of Table~\ref{tab:formal}; red team on 15\,063 cycles of $U_d$ and 151\,264 words $\varphi(C)$ & \texttt{cbdccc0}; 1 min 56 s; CI runs 51603846852, 51608714631\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}Complexity}; \texttt{T0039-complexity/\allowbreak{}test39.\allowbreak{}py} & linear complexity row of Table~\ref{tab:formal}; red team on 15\,063 cycles of $U_d$ & \texttt{9b83fc7}; 29 s; CI run 51608714631\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}MCycle29}; \texttt{T0040-mcycle/\allowbreak{}test40.\allowbreak{}py} & \texttt{no\_\allowbreak{}29\_\allowbreak{}cycle}, \texttt{steiner}; bridge checked on 15\,063 cycles of $U_d$ & \texttt{aaf0472}; $<1$ s; CI run 51608714631\\
+\texttt{lean/\allowbreak{}Cycles/\allowbreak{}Terras}; \texttt{T0042-terras/\allowbreak{}test42.\allowbreak{}py} & \texttt{terras : TerrasTheorem}; sum, Chernoff bound and descent checked exhaustively for $k\le20$ & \texttt{4515a8d}; 14 s; CI run 51614898480\\
 \bottomrule
 \end{tabular}
 \end{center}
