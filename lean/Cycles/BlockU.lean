@@ -18,7 +18,11 @@ Special cases (all assuming only `hX`):
 * `no_near_square_syr_cycle`: **no cycle has an exponent word `S T S U`** (cyclically) with
   `|T|, |U| ≥ 1`, at most `10⁸` letters `1` in `T` and in `U` beyond their first letter, and height
   drifts `σ(ST), σ(SU) ≤ 10⁸` bits. Here `|S|` is arbitrary and the shift `|ST|` is long, so this
-  class is outside the short-shift classes.
+  class is outside the short-shift classes;
+* `no_repeat_syr_cycle`: **no factor `F` of the cyclic word occurs at two different positions while
+  the rest of the word has at most `5·10⁸` letters `1`** (no height condition at all). This contains
+  the block-Christoffel class `φ(C)` of T0028 for blocks `|X|, |Y| ≤ 2.5·10⁸` (paper argument in
+  `results/T0033.md`; T0028 proves `|X|, |Y| ≤ 10⁴` formally).
 -/
 
 namespace Cycles.Shift
@@ -90,11 +94,11 @@ theorem no_unif_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
     (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
     (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
-    {Dn Q N : ℕ} (hok : unifOK Dn Q N = true) (bs : List Blk) (hc : CoverU a u Dn Q 0 bs)
+    {Dn Q N : ℕ} (hok : unifOK Dn Q N = true) (bs : List Blk) {q : ℕ} (hc : CoverU a u Dn Q q bs)
     (hl : blen bs = u) :
     N ≤ bs.length + 1 := by
   obtain ⟨hpa, hU, i0, hi0, HS, hφ⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
-  obtain ⟨bs', hc', hl', hlen'⟩ := coverU_rotate hpa hc hl hi0
+  obtain ⟨bs', hc', hl', hlen'⟩ := coverU_rotate' hpa hc hl hi0
   have hc'' : CoverU (fun j => a (i0 + j)) u Dn Q 0 bs' :=
     (coverU_shift a u Dn Q i0 bs' 0).mpr (by simpa using hc')
   have hmain := HS.coverU hc'' hl'
@@ -133,8 +137,8 @@ theorem no_unif_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
 theorem no_unif_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
     (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x)
-    {Dn Q N : ℕ} (hok : unifOK Dn Q N = true) (bs : List Blk)
-    (hc : CoverU (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) u Dn Q 0 bs)
+    {Dn Q N : ℕ} (hok : unifOK Dn Q N = true) (bs : List Blk) {q : ℕ}
+    (hc : CoverU (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) u Dn Q q bs)
     (hl : blen bs = u) :
     N ≤ bs.length + 1 := by
   obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
@@ -159,6 +163,94 @@ theorem no_block_cycle_U (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
   obtain ⟨_, hU, _⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
   exact no_unif_cycle hX x a u hu hrec hper hodd hnt hdist hok bs
     (cover_toU (letters_pos hrec hodd) (by omega) bs 0 hc) hl
+
+/-- The short-shift covers with the sharp drift `Dn` (`3^H ≤ 2^{H + Dn}`). -/
+theorem no_block_cycle_U' (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
+    (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
+    (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
+    {H Dn Q N : ℕ} (hok : unifOK Dn Q N = true) (hH : H < 6586818670)
+    (hD : 3 ^ H ≤ 2 ^ (H + Dn)) (bs : List Blk) (hc : Cover a H Q 0 bs) (hl : blen bs = u) :
+    N ≤ bs.length + 1 := by
+  obtain ⟨_, hU, _⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
+  exact no_unif_cycle hX x a u hu hrec hper hodd hnt hdist hok bs
+    (cover_toU' (letters_pos hrec hodd) (by omega) hD bs 0 hc) hl
+
+/-! ## One long repetition -/
+
+/-- **No long repetition** (abstract form). If a factor `F` of length `L < u` of the cyclic exponent
+word occurs at two different positions `P` and `P + h` (`1 ≤ h < u`, overlaps allowed), then the
+letters outside `F` contain more than `Q` letters `1` whenever `unifOK 0 Q 3`. No height condition:
+of the two directions `P → P + h` and `P + h → P + u` one has drift `≤ 0`, because their drifts add
+up to `−Λ < 0` (`cyc_three_pow_lt`). -/
+theorem no_repeat_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
+    (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
+    (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
+    {Q : ℕ} (hok : unifOK 0 Q 3 = true) {P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u) (hL : L < u)
+    (hag : ∀ j < L, a (P + j) = a (P + j + h)) (hQ : onesc a P u ≤ onesc a P L + Q) : False := by
+  obtain ⟨hpa, _⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
+  have hpos : ∀ k, 0 < x k := fun k => by have := hodd k; omega
+  have hlt := cyc_three_pow_lt hu hrec hper hpos P
+  have hsplit : ∑ j ∈ range u, a (P + j) =
+      ∑ j ∈ range h, a (P + j) + ∑ j ∈ range (u - h), a (P + h + j) := by
+    rw [show u = h + (u - h) by omega, sum_range_add]
+    simp only [add_assoc, show h + (u - h) - h = u - h by omega]
+  have hblen : blen [(⟨L, u - L - 1, h⟩ : Blk)] = u := by simp only [blen, Blk.len]; omega
+  have hblen' : blen [(⟨L, u - L - 1, u - h⟩ : Blk)] = u := by simp only [blen, Blk.len]; omega
+  -- the gap after `F` from `P`
+  have hg1 : onesc a (P + L + 1) (u - L - 1) ≤ Q := by
+    have e := onesc_add a P (L + 1) (u - L - 1)
+    rw [show L + 1 + (u - L - 1) = u by omega, show P + (L + 1) = P + L + 1 by omega] at e
+    have := onesc_mono a P (show L ≤ L + 1 by omega)
+    omega
+  have hcop : ∀ j < L, a (P + h + j) = a (P + j) := fun j hj => by
+    rw [hag j hj]; congr 1; omega
+  have hg2 : onesc a (P + h + L + 1) (u - L - 1) ≤ Q := by
+    have e := onesc_add a (P + h) (L + 1) (u - L - 1)
+    rw [show L + 1 + (u - L - 1) = u by omega, show P + h + (L + 1) = P + h + L + 1 by omega] at e
+    have := onesc_mono a (P + h) (show L ≤ L + 1 by omega)
+    have hf := onesc_full hpa P h
+    have hc := onesc_congr (p := P + h) (q := P) hcop
+    omega
+  by_cases hd : 3 ^ h ≤ 2 ^ (∑ j ∈ range h, a (P + j))
+  · have hc : CoverU a u 0 Q P [⟨L, u - L - 1, h⟩] := by
+      simp only [CoverU, and_true]
+      exact ⟨fun _ => ⟨hh1, hhu, by unfold HtOK; simpa using hd⟩, hg1, hag⟩
+    have := no_unif_cycle hX x a u hu hrec hper hodd hnt hdist hok _ hc hblen
+    simp at this
+  · have hd2 : 3 ^ (u - h) ≤ 2 ^ (∑ j ∈ range (u - h), a (P + h + j)) := by
+      by_contra hd2
+      push Not at hd hd2
+      have := Nat.mul_lt_mul'' hd hd2
+      rw [← pow_add, ← pow_add, show h + (u - h) = u by omega, ← hsplit] at this
+      omega
+    have hc : CoverU a u 0 Q (P + h) [⟨L, u - L - 1, u - h⟩] := by
+      simp only [CoverU, and_true]
+      refine ⟨fun _ => ⟨by omega, by omega, by unfold HtOK; simpa using hd2⟩, hg2, fun j hj => ?_⟩
+      rw [show P + h + j + (u - h) = (P + j) + u by omega, hpa]
+      exact hcop j hj
+    have := no_unif_cycle hX x a u hu hrec hper hodd hnt hdist hok _ hc hblen'
+    simp at this
+
+/-- `Q = 5·10⁸` letters `1` outside a repeated factor are still too few. -/
+theorem unifOK_repeat : unifOK 0 500000000 3 = true := by decide +kernel
+
+/-- **No long repetition** (Syracuse form). If the Syracuse orbit of an odd `x ≠ 1` has minimal
+period `u`, then no factor `F` (`|F| < u`) of its exponent word, read from `x` and cyclically,
+occurs at two different positions `P`, `P + h` (`1 ≤ h < u`) with at most `5·10⁸` letters `1`
+of the word outside `F` (i.e. `#ones(w) ≤ #ones(F) + 5·10⁸`). -/
+theorem no_repeat_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
+    (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x) {P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u)
+    (hL : L < u)
+    (hag : ∀ j < L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) =
+      padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1))
+    (hQ : onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) P u ≤
+      onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) P L + 500000000) : False := by
+  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
+  exact no_repeat_cycle hX (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1) h4
+    unifOK_repeat hh1 hhu hL hag hQ
 
 /-! ## Runs of the letter `1` -/
 

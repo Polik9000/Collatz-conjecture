@@ -230,6 +230,135 @@ theorem coverU_rotate {a : ℕ → ℕ} {u : ℕ} (hpa : ∀ j, a (j + u) = a j)
     · rw [blen_append, blen_append]; simp only [blen]; omega
     · simp only [List.length_append, List.length_cons, List.length_nil]; omega
 
+/-- Moving a cover by a period, in both directions. -/
+theorem coverU_per_iff {a : ℕ → ℕ} {u : ℕ} (hpa : ∀ j, a (j + u) = a j) (Dn Q : ℕ) (bs : List Blk)
+    (p : ℕ) : CoverU a u Dn Q (p + u) bs ↔ CoverU a u Dn Q p bs := by
+  have e1 := coverU_shift a u Dn Q (p + u) bs 0
+  have e2 := coverU_shift a u Dn Q p bs 0
+  have hf : (fun j => a (p + u + j)) = (fun j => a (p + j)) := by
+    funext j; rw [show p + u + j = (p + j) + u by omega, hpa]
+  rw [hf, add_zero] at e1
+  rw [add_zero] at e2
+  rw [← e1, e2]
+
+theorem coverU_mod {a : ℕ → ℕ} {u : ℕ} (hpa : ∀ j, a (j + u) = a j) (Dn Q : ℕ) (bs : List Blk)
+    (q : ℕ) (hc : CoverU a u Dn Q q bs) : CoverU a u Dn Q (q % u) bs := by
+  have key : ∀ k r, CoverU a u Dn Q (r + u * k) bs → CoverU a u Dn Q r bs := by
+    intro k
+    induction k with
+    | zero => intro r h; simpa using h
+    | succ k ih =>
+      intro r h
+      apply ih
+      rw [← coverU_per_iff hpa]
+      rw [show r + u * k + u = r + u * (k + 1) by ring]; exact h
+  apply key (q / u)
+  rw [Nat.mod_add_div]; exact hc
+
+/-- **Rotation from any start.** -/
+theorem coverU_rotate' {a : ℕ → ℕ} {u : ℕ} (hpa : ∀ j, a (j + u) = a j) {Dn Q : ℕ}
+    {bs : List Blk} {q : ℕ} (hc : CoverU a u Dn Q q bs) (hl : blen bs = u) {i : ℕ} (hi : i < u) :
+    ∃ bs' : List Blk, CoverU a u Dn Q i bs' ∧ blen bs' = u ∧ bs'.length ≤ bs.length + 1 := by
+  have hu : 0 < u := by omega
+  set r := q % u with hr
+  have hru : r < u := Nat.mod_lt _ hu
+  have h1 : CoverU a u Dn Q r bs := coverU_mod hpa Dn Q bs q hc
+  have h2 : CoverU (fun j => a (r + j)) u Dn Q 0 bs :=
+    (coverU_shift a u Dn Q r bs 0).mpr (by simpa using h1)
+  have hpa' : ∀ j, (fun j => a (r + j)) (j + u) = (fun j => a (r + j)) j := by
+    intro j; simp only; rw [show r + (j + u) = (r + j) + u by omega, hpa]
+  set i' := (i + u - r) % u
+  obtain ⟨bs', c', l', n'⟩ := coverU_rotate hpa' h2 hl (Nat.mod_lt _ hu)
+  have h3 : CoverU a u Dn Q (r + i') bs' := (coverU_shift a u Dn Q r bs' i').mp c'
+  have h4 := coverU_mod hpa Dn Q bs' _ h3
+  have e : (r + i') % u = i := by
+    rcases le_or_gt r i with hri | hri
+    · have : i' = i - r := by
+        show (i + u - r) % u = i - r
+        rw [show i + u - r = (i - r) + u by omega, Nat.add_mod_right, Nat.mod_eq_of_lt (by omega)]
+      rw [this, show r + (i - r) = i by omega, Nat.mod_eq_of_lt hi]
+    · have : i' = i + u - r := Nat.mod_eq_of_lt (by omega)
+      rw [this, show r + (i + u - r) = i + u by omega, Nat.add_mod_right, Nat.mod_eq_of_lt hi]
+  rw [e] at h4
+  exact ⟨bs', h4, l', n'⟩
+
+/-- Letters `1` over a full period do not depend on the start. -/
+theorem onesc_full {a : ℕ → ℕ} {u : ℕ} (hpa : ∀ j, a (j + u) = a j) (p : ℕ) :
+    ∀ h, onesc a (p + h) u = onesc a p u := by
+  intro h
+  induction h with
+  | zero => rfl
+  | succ h ih =>
+    rw [show p + (h + 1) = p + h + 1 by omega, ← ih]
+    have e1 := onesc_add a (p + h) 1 u
+    have e2 := onesc_succ a (p + h) u
+    have e3 := onesc_succ a (p + h) 0
+    have e0 : onesc a (p + h) 0 = 0 := by simp [onesc]
+    rw [hpa] at e2
+    simp only [e0, add_zero, zero_add] at e3
+    rw [show 1 + u = u + 1 by omega] at e1
+    omega
+
+theorem onesc_congr {a : ℕ → ℕ} {p q L : ℕ} (hag : ∀ j < L, a (p + j) = a (q + j)) :
+    onesc a p L = onesc a q L := by
+  unfold onesc
+  congr 1
+  apply filter_congr
+  intro j hj
+  rw [hag j (mem_range.mp hj)]
+
+/-- **A cycle has `3^u < 2^{a_P + ⋯ + a_{P+u−1}}`** (from any start `P`). -/
+theorem cyc_three_pow_lt {x a : ℕ → ℕ} {u : ℕ} (hu : 0 < u)
+    (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1)) (hper : ∀ k, x (k + u) = x k)
+    (hpos : ∀ k, 0 < x k) (P : ℕ) : 3 ^ u < 2 ^ (∑ j ∈ range u, a (P + j)) := by
+  set X := ∏ j ∈ range u, x (P + j) with hX
+  have hX0 : 0 < X := prod_pos (fun j _ => hpos _)
+  have hY : ∏ j ∈ range u, x (P + j + 1) = X := by
+    have e1 := prod_range_succ' (fun j => x (P + j)) u
+    have e2 := prod_range_succ (fun j => x (P + j)) u
+    rw [hper] at e2
+    simp only [add_zero] at e1
+    have e3 : ∏ j ∈ range u, x (P + (j + 1)) = ∏ j ∈ range u, x (P + j + 1) :=
+      prod_congr rfl (fun j _ => by rw [← add_assoc])
+    rw [e3] at e1
+    rw [← hX] at e2
+    have : (∏ j ∈ range u, x (P + j + 1)) * x P = X * x P := e1.symm.trans e2
+    exact Nat.eq_of_mul_eq_mul_right (hpos P) this
+  have hprod : ∏ j ∈ range u, (3 * x (P + j) + 1) = 2 ^ (∑ j ∈ range u, a (P + j)) * X := by
+    rw [prod_congr rfl (fun j _ => hrec (P + j)), prod_mul_distrib, prod_pow_eq_pow_sum, hY]
+  have hlt : ∏ j ∈ range u, (3 * x (P + j)) < ∏ j ∈ range u, (3 * x (P + j) + 1) :=
+    prod_lt_prod_of_nonempty₀ (fun j _ => by have := hpos (P + j); omega) (fun j _ => by omega)
+      (nonempty_range_iff.mpr (by omega))
+  rw [prod_mul_distrib, prod_const, card_range, hprod] at hlt
+  rw [← hX] at hlt
+  exact lt_of_mul_lt_mul_right hlt (Nat.zero_le X)
+
+/-- Short shifts with the sharp drift: if `3^H ≤ 2^{H + Dn}`, every shift `h ≤ H` has drift `≤ Dn`. -/
+theorem cover_toU' {a : ℕ → ℕ} (ha : ∀ k, 1 ≤ a k) {u Hm Q Dn : ℕ} (hHu : Hm < u)
+    (hD : 3 ^ Hm ≤ 2 ^ (Hm + Dn)) (bs : List Blk) :
+    ∀ p, Cover a Hm Q p bs → CoverU a u Dn Q p bs := by
+  induction bs with
+  | nil => intro p _; trivial
+  | cons b bs ih =>
+    intro p hc
+    simp only [Cover] at hc
+    simp only [CoverU]
+    obtain ⟨⟨h1, h2, h3, h4⟩, h5⟩ := hc
+    refine ⟨⟨fun _ => ⟨h1, by omega, ?_⟩, le_trans (onesc_le a _ _) h3, h4⟩, ih _ h5⟩
+    unfold HtOK
+    have hS : b.h ≤ ∑ j ∈ range b.h, a (p + j) := by
+      calc b.h = ∑ j ∈ range b.h, 1 := by simp
+        _ ≤ _ := sum_le_sum (fun j _ => ha (p + j))
+    -- `3^h · 3^{H−h} ≤ 2^{h+Dn} · 2^{H−h} ≤ 2^{h+Dn} · 3^{H−h}`
+    have k1 : 3 ^ b.h * 3 ^ (Hm - b.h) ≤ 2 ^ (b.h + Dn) * 3 ^ (Hm - b.h) := by
+      rw [← pow_add, show b.h + (Hm - b.h) = Hm by omega]
+      calc 3 ^ Hm ≤ 2 ^ (Hm + Dn) := hD
+        _ = 2 ^ (b.h + Dn) * 2 ^ (Hm - b.h) := by rw [← pow_add]; congr 1; omega
+        _ ≤ 2 ^ (b.h + Dn) * 3 ^ (Hm - b.h) :=
+          Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by norm_num) _)
+    have k2 : 3 ^ b.h ≤ 2 ^ (b.h + Dn) := Nat.le_of_mul_le_mul_right k1 (by positivity)
+    exact le_trans k2 (Nat.pow_le_pow_right (by norm_num) (by omega))
+
 /-- Short shifts are height-controlled: a cover of `BlockACore` is a `CoverU` with `Dn = Hm`. -/
 theorem cover_toU {a : ℕ → ℕ} (ha : ∀ k, 1 ≤ a k) {u Hm Q : ℕ} (hHu : Hm < u) (bs : List Blk) :
     ∀ p, Cover a Hm Q p bs → CoverU a u Hm Q p bs := by

@@ -15,6 +15,12 @@ open Cycles.Shift
 #check @no_32_runs_syr_cycle_U
 #check @no_near_square_cycle
 #check @no_near_square_syr_cycle
+#check @coverU_rotate'
+#check @cyc_three_pow_lt
+#check @cover_toU'
+#check @no_block_cycle_U'
+#check @no_repeat_cycle
+#check @no_repeat_syr_cycle
 
 #print axioms SHyp.coverU
 #print axioms SHyp.ones_bound
@@ -29,10 +35,31 @@ open Cycles.Shift
 #print axioms no_near_square_syr_cycle
 #print axioms unifOK_runs
 #print axioms unifOK_square
+#print axioms coverU_rotate'
+#print axioms cyc_three_pow_lt
+#print axioms cover_toU'
+#print axioms no_block_cycle_U'
+#print axioms no_repeat_cycle
+#print axioms no_repeat_syr_cycle
+#print axioms unifOK_repeat
 
 /-- The instances are sharp for the method: one more block fails the rational check. -/
 example : unifOK 1 0 35 = false := by decide +kernel
 example : unifOK 100000000 100000000 5 = false := by decide +kernel
+example : unifOK 0 536329751 3 = true := by decide +kernel
+example : unifOK 0 536329752 3 = false := by decide +kernel
+
+/-- The short-shift instances of `BlockA` through the unified theorem with the sharp drift
+`Dn = ⌈H log₂(3/2)⌉`: two blocks fewer than `blockOK` (letters `1` instead of all letters). -/
+example : 3 ^ 10 ≤ 2 ^ (10 + 6) := by decide
+example : unifOK 6 9 34 = true := by decide +kernel
+example : unifOK 6 9 35 = false := by decide +kernel
+example : 3 ^ 10000 ≤ 2 ^ (10000 + 5850) := by decide +kernel
+example : unifOK 5850 9999 24 = true := by decide +kernel
+example : unifOK 5850 9999 25 = false := by decide +kernel
+example : 3 ^ 1000000 ≤ 2 ^ (1000000 + 584963) := by decide +kernel
+example : unifOK 584963 999999 15 = true := by decide +kernel
+example : unifOK 584963 999999 16 = false := by decide +kernel
 
 /-- `onesc` and `HtOK` on a concrete word. -/
 def wU : ℕ → ℕ := fun k => [1, 1, 2, 1, 3, 1, 1, 2, 1, 4].getD (k % 10) 0
