@@ -1,0 +1,4 @@
+15063 positive cycles checked, 18311 lines skipped (d <= 0 or x0 <= 0)
+violations of runsOfOne <= numLocalMin: 0; numLocalMin != #(a_(k-1) >= 2): 0
+cycles with exactly one local minimum (circuits, incl. the trivial d = 1 cycle): 2625; smallest with d > 1: d = 5, x0 = 1, word [3]
+distribution of numLocalMin (first values): [(1, 2625), (2, 1171), (3, 1074), (4, 920), (5, 823), (6, 738), (7, 570), (8, 519), (9, 486), (10, 389), (11, 386), (12, 295)]
