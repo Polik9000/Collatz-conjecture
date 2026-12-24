@@ -1,0 +1,7 @@
+positive cycles (u <= 100): 12362
+(S) pairs 12705826, violations 0; tightest float margin 1.621 at (d,u,p,s,L,S) = (23, 26, 24, 16, 5, 7)
+(U) block checks 48935910, violations 0
+    tightest psi_p - (L+1+Q) log 2 = 2.46 at (d,u,D/log2,Q,p,L,end) = (2495, 40, 0, 10, 1, 12, 14)
+    tightest alpha psi_p - psi_end = 1.608 at (2495, 40, 1, 0, 0, 12, 13)
+    covers 247240, violations 0; tightest psi_0 G(m)/(sum (L_t+1+Q) log 2) = 1.2089 at (d,u,D,Q,m,x0) = (437, 19, 1, 10, 1, 587)
+    tightest (ones + Lambda/log 2)/(2 - alpha) - u = -6.217e-15 at (d,u,ones) = (233, 8, 3)
