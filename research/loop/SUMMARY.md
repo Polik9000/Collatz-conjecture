@@ -17,11 +17,11 @@
 | sjednocená věta (opakování s řízenou výškou) | hX | T0033; 51576135515 ✓ |
 | **všechna n ≤ 2^33 dojdou k 1**, ověřeno přímo v jádře Leanu | **žádná** | T0034; 51603846852 ✓ |
 | z toho: … nemá nejvýš 29 úseků jedniček; nesplňuje dlouhé opakování ani blízký čtverec; není součinem ≤ 11 mocnin slov délky ≤ 10 | **žádná** | T0034; 51603846852 ✓ |
-| … není φ(C) s bloky ≤ 95 000; bloky kratší než ≈ 0,315 délky cyklu bez jakékoli meze; faktor delší než ≈ 0,369 délky se neopakuje | **žádná** | T0036; 51603846852 ✓ (φ(C)); 51608714631* (opakování faktoru) |
-| … nemá slovo nízké složitosti, p(L) ≤ cL + C, např. (2, 78 500), (2,7; 400) | **žádná** | T0039; 51608714631* |
-| … nemá nejvýš 29 lokálních minim; **Steinerova věta** (žádný netriviální kruh, všechna k, l) | **žádná** | T0040; 51608714631* |
-| … není kratší než 301 994 kroků T a nemá méně než 190 537 různých lichých čísel | **žádná** | T0046* |
-| Marshallova otevřená `NoNontrivialCycles` pro cykly kratší než 492 531 kroků C (odd ↦ 3n+1): každý takový cyklus leží v {1, 2, 4} | **žádná** | T0047* |
+| … není φ(C) s bloky ≤ 95 000; bloky kratší než ≈ 0,315 délky cyklu bez jakékoli meze; faktor delší než ≈ 0,369 délky se neopakuje | **žádná** | T0036; 51603846852 ✓ (φ(C)); 51608714631 ✓ (opakování faktoru) |
+| … nemá slovo nízké složitosti, p(L) ≤ cL + C, např. (2, 78 500), (2,7; 400) | **žádná** | T0039; 51608714631 ✓ |
+| … nemá nejvýš 29 lokálních minim; **Steinerova věta** (žádný netriviální kruh, všechna k, l) | **žádná** | T0040; 51608714631 ✓ |
+| … není kratší než 301 994 kroků T a nemá méně než 190 537 různých lichých čísel (formalizace známého typu výsledku, číselně slabší než Eliahou 1993) | **žádná** | T0046* |
+| Marshallova otevřená `NoNontrivialCycles` pro cykly kratší než 492 531 kroků C (odd ↦ 3n+1): každý takový cyklus leží v {1, 2, 4} (důsledek T0046, formalizace známého typu výsledku) | **žádná** | T0047* |
 | (mimo cykly) **Terrasova věta**: skoro každé n (přirozená hustota 1) někdy klesne pod sebe | **žádná** | T0042* |
 | (mimo cykly) **Korecova věta**: pro θ > log 3/log 4 má skoro každé n iterát menší než n^θ | **žádná** | T0043* |
 | (mimo cykly) Terrasovo rozdělení: podíl n, která klesnou do k kroků, je přesně F(k) → 1; např. 115/128 do 7 kroků | **žádná** | T0044* |
@@ -29,7 +29,7 @@
 
 ✓ = zelený CI běh (build z čisté cache, všechny výpisy axiomů standardní, nezávislé přehrání `leanchecker`). \* = běh v době psaní ještě nedoběhl, platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`, `T0042.md`, `T0043.md`, `T0044.md`, `T0045.md`, `T0046.md`, `T0047.md`.
 
-Řádky „mimo cykly“ jsou formální důkazy známých vět (Terras 1976, Everett 1977, Korec 1994). Marshallova knihovna je jen formuluje. K domněnce nic nepřidávají, protože platí i pro 3x+d, kde cykly existují.
+Řádky T0042–T0047 jsou **formalizace známých výsledků**, ne nová matematika: Terras 1976, Everett 1977, Korec 1994 a pro délku cyklu Eliahou 1993 (ten má silnější mez z vnějšího výpočtu). Hodnota je ve strojové kontrole bez hypotéz a v napojení na Marshallovy formulace (`TerrasTheorem`, `KorecTheorem`, `NoNontrivialCycles`). Řádky „mimo cykly“ k domněnce nic nepřidávají, protože platí i pro 3x+d, kde cykly existují.
 
 Pomocné formální výsledky: rychlý checker trojic vzestupů (T0002, T0006), jádro věty M1 o setkání dvou drah (T0005).
 
