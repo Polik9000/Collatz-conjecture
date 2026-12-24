@@ -38,7 +38,7 @@ For the Syracuse maps $U_d(x)=(3x+d)/2^{v_2(3x+d)}$ we prove four effective stat
 \item \emph{Repeated factors} (Theorem~\ref{thm:H}). Every cyclic factor of the parity word of length at least $H^*+\varepsilon+\lt(du/(3\Lambda))$ is unique, where $H^*$ is the range of the logarithmic walk of the word. Hence explicit infinite families of low-complexity words are excluded, among them images of Christoffel words under arbitrary substitutions with blocks of length $\le 268$.
 \item \emph{Machine-checked classes} (Section~\ref{sec:formal}). We check in the Lean kernel that every $n\le2^{33}$ reaches~$1$. With this bound, the following hold for $3x+1$ as closed Lean theorems, with no external computation:
 \begin{itemize}
-\item every nontrivial cycle has at least $30$ runs of the letter~$1$;
+\item every nontrivial cycle has at least $30$ runs of the letter~$1$, hence at least $30$ local minima; in particular Steiner's theorem on circuits holds for all $k,l$;
 \item every factor of the word that occurs twice is short, with the same constants as under Ba\v{r}ina's bound;
 \item no cycle word is a product of at most $11$ powers of words of length $\le10$;
 \item no parity word is $\varphi(C)$, with $C$ a conjugate of a Christoffel word, for blocks of length $\le95\,000$.
@@ -624,7 +624,11 @@ $C$ & 24 & 24 & 26 & 29 & 30 & 31 & 36\\
 \bottomrule
 \end{tabular}
 \end{center}
-This agrees with the paper bound $c\le30$ for $x_{\min}\ge2^{34}$ (Corollary~\ref{cor:L}). Each run of letters $1$ is followed by its own letter $\ge2$, so $c\le m$. Hence no $m$-cycle with $m\le29$ exists, by a proof whose only computation is checked by the kernel. The inequality $c\le m$ is not formalised. Simons--de~Weger and Hercher reach $m\le68$ and $m\le91$, but they use external computations.
+This agrees with the paper bound $c\le30$ for $x_{\min}\ge2^{34}$ (Corollary~\ref{cor:L}). Each run of letters $1$ is followed by its own letter $\ge2$, so $c\le m$. Hence no $m$-cycle with $m\le29$ exists, by a proof whose only computation is checked by the kernel. The step $c\le m$ is formalised in \texttt{MCycle29} against Marshall's definition \texttt{numLocalMin} (odd elements of the $T$-cycle whose predecessor is even). The bridge from a $T$-cycle to its Syracuse word uses $T^j(z)=2^{a-j}U(z)$ for $1\le j\le a=v_2(3z+1)$, so the odd positions are the partial sums of the letters. The result is
+\[
+\texttt{no\_29\_cycle}:\ \forall x\,p,\ 0<x\to0<p\to T^p(x)=x\to x\ne1\to x\ne2\to30\le\texttt{numLocalMin}\,x\,p ,
+\]
+the statement of Simons--de~Weger and Hercher with $30$ in place of $69$ and $92$, as a closed Lean theorem. A circuit of Steiner (odd steps followed by even steps) has one local minimum, so Steiner's theorem \cite{steiner1978} for all $k,l$ follows (\texttt{steiner}, stated in Marshall's library as \texttt{SteinerTheorem}, there proved for $k,l<80$). Simons--de~Weger and Hercher reach $m\le68$ and $m\le91$, but they use external computations; Marshall's formal $m\le111$ takes $\mathrm{hX}(71)$ and Rhin's measure as hypotheses. For $d=5$ the circuit $1\to4\to2\to1$ of $T_5$ shows where $d=1$ enters: only through Theorem~\ref{thm:hx33} and Theorem~\ref{thm:L}.
 
 %=============================================================================================
 \section{The $3x+d$ test}\label{sec:3xd}
@@ -750,6 +754,7 @@ Thm.~\ref{thm:H}, Cor.~\ref{cor:HA} & Terras/Everett (Lemma~\ref{lem:T}); Belaga
 Cor.~\ref{cor:HB} & Knight 2026 ($C$ itself); Luca 2005 qualitatively for $\varphi(C)$ with few runs of 1 & complete exclusion for $\varphi(C)$ with many runs: we were unable to find it\\
 Thm.~\ref{thm:hx33} & Ba\v{r}ina 2025 ($2^{71}$, by a program outside a proof assistant); formalisations found by one web search take such a bound as an axiom or hypothesis & a kernel-checked bound: we were unable to find it\\
 Table~\ref{tab:formal} & Marshall \cite{marshall111} ($m\le111$ in Lean); Simons--de Weger, Hercher (external computation) & machine-checked shift, block and repeat classes: we were unable to find them\\
+\texttt{no\_\allowbreak{}29\_\allowbreak{}cycle}, \texttt{steiner} & Steiner 1978; Marshall's library: Steiner for $k,l<80$, $m\le111$ under $\mathrm{hX}(71)$ and Rhin's measure; a partial Lean version of Steiner with one odd step & $m\le29$ and Steiner for all $k,l$ in Lean with no hypothesis: we were unable to find it\\
 Prop.~\ref{prop:N4}, Lemma~\ref{lem:P} & Terras, Everett (Lemma~\ref{lem:T}) & the no-go: we were unable to find it\\
 \bottomrule
 \end{tabular}
