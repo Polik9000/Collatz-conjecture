@@ -2,6 +2,7 @@
 """T0034 simulation of the kernel check: depth-j sieve (closure: 3^c < 2^i, t <= r, (t < r or r <= 1)),
 then for each surviving class s mod 2^j the lanes n = s + 2^j m, m < 2^(K-j), start T^j(n) = t + 3^c m,
 run T with zeroing of lanes below their start until all lanes are zero.
+Lanes that could overflow uint64 are continued with Python integers.
 Prints #leaves, sum of batch steps (= kernel loop iterations), max batch steps, max lane value (bits)."""
 import sys, numpy as np, time
 K, j = int(sys.argv[1]), int(sys.argv[2])
@@ -30,7 +31,14 @@ for (s, t, c) in leaves:
     x[x < start] = 0
     steps = 0
     while x.any():
-        if (x > LIM).any(): print("overflow risk", s); sys.exit(1)
+        if (x > LIM).any():
+            x = [int(v) for v in x]; st = [int(v) for v in start]
+            while any(x):
+                mxv = max(mxv, max(x))
+                x = [((3*v+1)//2 if v & 1 else v//2) for v in x]
+                x = [v if v >= st[i] else 0 for i, v in enumerate(x)]
+                steps += 1
+            break
         mxv = max(mxv, int(x.max()))
         odd = (x & np.uint64(1)).astype(bool)
         x = np.where(odd, (np.uint64(3)*x + np.uint64(1)) >> np.uint64(1), x >> np.uint64(1))

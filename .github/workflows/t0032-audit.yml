@@ -2,7 +2,8 @@ name: t0032-audit
 
 # Research loop T0032: one CI audit of the formal results T0028-T0031 (lean/Cycles):
 # BlockChristoffel (T0028), Shift (T0029), ShiftPowers (T0030), BlockACore/BlockA (T0031),
-# BlockUCore/BlockU (T0033, added later),
+# BlockUCore/BlockU (T0033, added later), MinBoundCore/MinBound30/MinBound33/RunsOneGen/FrameK/
+# NoHX30/NoHX33 (T0034: kernel-checked minimum bounds 2^30 and 2^33 in place of Bařina's hypothesis),
 # together with the earlier TwoRuns (T0019) and RunsOne (T0022). Builds the `Cycles` library from the
 # Mathlib cache, prints the axioms of every main theorem (the *Audit.lean files), fails if any of them
 # depends on an axiom other than propext, Classical.choice, Quot.sound, and replays the modules with
@@ -69,7 +70,7 @@ jobs:
         run: |
           set -o pipefail
           : > $RUNNER_TEMP/audit.txt
-          for f in TwoRunsAudit RunsOneAudit BlockChristoffelAudit ShiftAudit BlockAAudit BlockUAudit; do
+          for f in TwoRunsAudit RunsOneAudit BlockChristoffelAudit ShiftAudit BlockAAudit BlockUAudit NoHXAudit; do
             echo "=== Cycles/$f.lean" | tee -a $RUNNER_TEMP/audit.txt
             lake env lean Cycles/$f.lean 2>&1 | tee -a $RUNNER_TEMP/audit.txt
           done
@@ -90,11 +91,23 @@ jobs:
         working-directory: lean
         run: |
           set -o pipefail
-          for m in Cycles.TwoRuns Cycles.RunsOne Cycles.BlockChristoffel Cycles.Shift Cycles.ShiftPowers Cycles.BlockA Cycles.BlockU; do
+          for m in Cycles.TwoRuns Cycles.RunsOne Cycles.BlockChristoffel Cycles.Shift Cycles.ShiftPowers Cycles.BlockA Cycles.BlockU \
+              Cycles.MinBoundCore Cycles.RunsOneGen Cycles.FrameK Cycles.MinBound30 Cycles.MinBound33 Cycles.NoHX30 Cycles.NoHX33; do
             echo "=== leanchecker $m" | tee -a $RUNNER_TEMP/audit.txt
             lake env leanchecker $m 2>&1 | tee -a $RUNNER_TEMP/audit.txt
             echo "exit 0: $m" | tee -a $RUNNER_TEMP/audit.txt
           done
+      - name: leanchecker of the T0034 certificate parts (4 in parallel)
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          ls Cycles/MinBound30/*.lean Cycles/MinBound33/*.lean | sed -e 's/\.lean$//' -e 's|/|.|g' > $RUNNER_TEMP/parts.txt
+          wc -l $RUNNER_TEMP/parts.txt
+          mkdir -p $RUNNER_TEMP/lc
+          xargs -P 4 -n 1 sh -c 'lake env leanchecker "$0" > "$RUNNER_TEMP/lc/$0.log" 2>&1 && echo "exit 0: $0" >> "$RUNNER_TEMP/lc/$0.log"' < $RUNNER_TEMP/parts.txt
+          n=$(cat $RUNNER_TEMP/lc/*.log | grep -c "^exit 0: ")
+          echo "leanchecker parts passed: $n of $(wc -l < $RUNNER_TEMP/parts.txt)" | tee -a $RUNNER_TEMP/audit.txt
+          test "$n" -eq "$(wc -l < $RUNNER_TEMP/parts.txt)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

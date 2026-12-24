@@ -1,0 +1,59 @@
+import Cycles.NoHX30
+import Cycles.NoHX33
+
+/-! # Audit of the results without Bařina's bound (T0034) -/
+
+open Cycles.Shift Cycles.RunsOne
+
+#check @Cycles.MinBound30.hX30
+#check @Cycles.MinBound33.hX33
+#check @Cycles.MinBound.hX_of_drops
+#check @Cycles.MinBound.drops_below
+#check @Cycles.NoHX30.no_syr_cycle_le_24_runs
+#check @Cycles.NoHX33.no_syr_cycle_le_29_runs
+#check @Cycles.NoHX33.frame33
+#check @Cycles.NoHX33.no_long_repeat_syr_cycle_33
+#check @Cycles.NoHX33.no_repeat_syr_cycle_33
+#check @Cycles.NoHX33.no_11_powers_syr_cycle_33
+#check @Cycles.NoHX33.no_near_square_syr_cycle_33
+
+#print axioms Cycles.MinBound.hX_of_drops
+#print axioms Cycles.MinBound.drops_below
+#print axioms Cycles.MinBound.leaf_sound
+#print axioms Cycles.MinBound.tree_sound
+#print axioms Cycles.MinBound.run_sound
+#print axioms Cycles.MinBound30.drops
+#print axioms Cycles.MinBound30.hX30
+#print axioms Cycles.MinBound33.drops
+#print axioms Cycles.MinBound33.hX33
+#print axioms Cycles.RunsOne.chainG_sound
+#print axioms Cycles.RunsOne.exclusionG
+#print axioms Cycles.RunsOne.no_cycle_le_runs_gen
+#print axioms Cycles.RunsOne.no_syr_cycle_le_runs_gen
+#print axioms Cycles.NoHX30.cert24
+#print axioms Cycles.NoHX30.no_cycle_le_24_runs
+#print axioms Cycles.NoHX30.no_syr_cycle_le_24_runs
+#print axioms Cycles.NoHX33.cert29
+#print axioms Cycles.NoHX33.no_cycle_le_29_runs
+#print axioms Cycles.NoHX33.no_syr_cycle_le_29_runs
+#print axioms cycle_frame_gen
+#print axioms cycle_frame
+#print axioms frame71
+#print axioms frame_gen
+#print axioms farey_gen
+#print axioms frame_of
+#print axioms Cycles.NoHX33.frame33
+#print axioms block_numeric_g
+#print axioms unif_numeric_g
+#print axioms no_block_cycle_F
+#print axioms no_power_blocks_syr_cycle_F
+#print axioms no_unif_cycle_F
+#print axioms no_repeat_syr_cycle_F
+#print axioms no_long_repeat_syr_cycle_F
+#print axioms no_long_repeat_ones_syr_cycle_F
+#print axioms no_near_square_cycle_F
+#print axioms Cycles.NoHX33.no_long_repeat_syr_cycle_33
+#print axioms Cycles.NoHX33.no_long_repeat_ones_syr_cycle_33
+#print axioms Cycles.NoHX33.no_repeat_syr_cycle_33
+#print axioms Cycles.NoHX33.no_11_powers_syr_cycle_33
+#print axioms Cycles.NoHX33.no_near_square_syr_cycle_33

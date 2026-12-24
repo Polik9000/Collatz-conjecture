@@ -1,0 +1,123 @@
+# local audit 2026-12-24T13:42Z, lake env lean Cycles/NoHXAudit.lean
+Cycles.MinBound30.hX30 : ∀ (n : ℕ), 0 < n → n ≤ 2 ^ 30 → Collatz.Reaches Collatz.T n 1
+Cycles.MinBound33.hX33 : ∀ (n : ℕ), 0 < n → n ≤ 2 ^ 33 → Collatz.Reaches Collatz.T n 1
+Cycles.MinBound.hX_of_drops : ∀ (K : ℕ),
+  1 ≤ K → (∀ n < 2 ^ K, Cycles.MinBound.Drops n) → ∀ (n : ℕ), 0 < n → n ≤ 2 ^ K → Collatz.Reaches Collatz.T n 1
+@Cycles.MinBound.drops_below : ∀ {S L ONES HH GG IDX : ℕ},
+  Cycles.MinBound.Consts S L ONES HH GG IDX →
+    ∀ (d0 d fuel : ℕ),
+      (∀ x ∈ Cycles.MinBound.opens d0 0 0 0 0,
+          Cycles.MinBound.tree (Cycles.MinBound.leafOK S (d0 + d) L ONES HH GG IDX fuel) d d0 x.1 x.2.1 x.2.2 = true) →
+        ∀ n < 2 ^ (d0 + d) * L, Cycles.MinBound.Drops n
+@Cycles.NoHX30.no_syr_cycle_le_24_runs : ∀ {x u : ℕ},
+  x % 2 = 1 →
+    x ≠ 1 → 0 < u → Collatz.syr^[u] x = x → 25 ≤ runsOfOne (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) u
+@Cycles.NoHX33.no_syr_cycle_le_29_runs : ∀ {x u : ℕ},
+  x % 2 = 1 →
+    x ≠ 1 → 0 < u → Collatz.syr^[u] x = x → 30 ≤ runsOfOne (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) u
+Cycles.NoHX33.frame33 : Frame 190537 (1 / 2 ^ 30 + 1 / 2 ^ (33 - 1)) 33
+@Cycles.NoHX33.no_long_repeat_syr_cycle_33 : ∀ {x u : ℕ},
+  x % 2 = 1 →
+    x ≠ 1 →
+      0 < u →
+        Collatz.syr^[u] x = x →
+          (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+            ∀ {D P h L : ℕ},
+              1 ≤ h →
+                h < u →
+                  (∀ j < L,
+                      padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) =
+                        padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1)) →
+                    (∀ (p k : ℕ), k < u → HtOK (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) D p k) →
+                      ↑(∑ j ∈ Finset.range L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1)) < 192 + ↑D + ↑u / 2 ^ 29
+@Cycles.NoHX33.no_repeat_syr_cycle_33 : ∀ {x u : ℕ},
+  x % 2 = 1 →
+    x ≠ 1 →
+      0 < u →
+        Collatz.syr^[u] x = x →
+          (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+            ∀ {P h L : ℕ},
+              1 ≤ h →
+                h < u →
+                  L < u →
+                    (∀ j < L,
+                        padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) =
+                          padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1)) →
+                      onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) P u ≤
+                          onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) P L + 15000 →
+                        False
+@Cycles.NoHX33.no_11_powers_syr_cycle_33 : ∀ {x u : ℕ},
+  x % 2 = 1 →
+    x ≠ 1 →
+      0 < u →
+        Collatz.syr^[u] x = x →
+          (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+            ∀ r ≤ 11,
+              ∀ (ℓ e : ℕ → ℕ),
+                (∀ i < r, 1 ≤ ℓ i) →
+                  (∀ i < r, ℓ i ≤ 10) →
+                    (∀ i < r, 1 ≤ e i) →
+                      bP ℓ e r = u →
+                        (∀ i < r,
+                            ∀ (t : ℕ),
+                              t + ℓ i < ℓ i * e i →
+                                padicValNat 2 (3 * Collatz.syr^[bP ℓ e i + t] x + 1) =
+                                  padicValNat 2 (3 * Collatz.syr^[bP ℓ e i + t + ℓ i] x + 1)) →
+                          False
+@Cycles.NoHX33.no_near_square_syr_cycle_33 : ∀ {x u : ℕ},
+  x % 2 = 1 →
+    x ≠ 1 →
+      0 < u →
+        Collatz.syr^[u] x = x →
+          (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+            ∀ {s t v : ℕ},
+              1 ≤ t →
+                1 ≤ v →
+                  2 * s + t + v = u →
+                    (∀ j < s,
+                        padicValNat 2 (3 * Collatz.syr^[j] x + 1) =
+                          padicValNat 2 (3 * Collatz.syr^[j + (s + t)] x + 1)) →
+                      onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) (s + 1) (t - 1) ≤ 4000 →
+                        onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) (2 * s + t + 1) (v - 1) ≤ 4000 →
+                          HtOK (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) 4000 0 (s + t) →
+                            HtOK (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) 4000 (s + t) (s + v) → False
+'Cycles.MinBound.hX_of_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.MinBound.drops_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.MinBound.leaf_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.MinBound.tree_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.MinBound.run_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.MinBound30.drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.MinBound30.hX30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.MinBound33.drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.MinBound33.hX33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.RunsOne.chainG_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.RunsOne.exclusionG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.RunsOne.no_cycle_le_runs_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.RunsOne.no_syr_cycle_le_runs_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.NoHX30.cert24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.NoHX30.no_cycle_le_24_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.NoHX30.no_syr_cycle_le_24_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.NoHX33.cert29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.NoHX33.no_cycle_le_29_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.NoHX33.no_syr_cycle_le_29_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.cycle_frame_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.cycle_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.frame71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.frame_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.farey_gen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.frame_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.NoHX33.frame33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.block_numeric_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.unif_numeric_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_block_cycle_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_power_blocks_syr_cycle_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_unif_cycle_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_repeat_syr_cycle_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_long_repeat_syr_cycle_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_long_repeat_ones_syr_cycle_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_near_square_cycle_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.NoHX33.no_long_repeat_syr_cycle_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.NoHX33.no_long_repeat_ones_syr_cycle_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.NoHX33.no_repeat_syr_cycle_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.NoHX33.no_11_powers_syr_cycle_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.NoHX33.no_near_square_syr_cycle_33' depends on axioms: [propext, Classical.choice, Quot.sound]

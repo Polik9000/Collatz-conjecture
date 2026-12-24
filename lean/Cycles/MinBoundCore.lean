@@ -5,7 +5,7 @@ import Collatz.Defs
 # A kernel-checked bound for the minimum of a `3x + 1` cycle (T0034)
 
 We prove, for `n < 2^j · L`, that `n ≤ 1` or some iterate `T^k n` of the shortcut map is `< n`, by a
-computation that the kernel checks (`decide +kernel`, no `native_decide`). From it,
+computation that the kernel checks (`decide +kernel`; nothing is evaluated outside the kernel). From it,
 `∀ n, 0 < n → n ≤ 2^K → Reaches T n 1` follows by strong induction (`reaches_of_drop`), which is
 exactly the shape of Bařina's hypothesis `hX` with `K` in place of `71`.
 

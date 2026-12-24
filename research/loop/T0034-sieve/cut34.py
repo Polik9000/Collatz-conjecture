@@ -16,7 +16,14 @@ tops = []; opens(d0, 0, 0, 0, 0, tops)
 L = 2**(K-j); m = np.arange(L, dtype=np.uint64)
 def batch(s, t, c):
     start = np.uint64(s) + np.uint64(2**j)*m; x = np.uint64(t) + np.uint64(3**c)*m; x[x < start] = 0; st = 0
+    LIM = np.uint64((2**64-1)//3 - 1)
     while x.any():
+        if (x > LIM).any():
+            xs = [int(v) for v in x]; ss = [int(v) for v in start]
+            while any(xs):
+                xs = [((3*v+1)//2 if v & 1 else v//2) for v in xs]
+                xs = [v if v >= ss[i] else 0 for i, v in enumerate(xs)]; st += 1
+            return st
         odd = (x & np.uint64(1)).astype(bool)
         x = np.where(odd, (np.uint64(3)*x + np.uint64(1)) >> np.uint64(1), x >> np.uint64(1)); x[x < start] = 0; st += 1
     return st

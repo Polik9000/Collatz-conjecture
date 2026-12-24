@@ -33,34 +33,37 @@ open Finset Collatz Cycles.RunsOne
 
 /-- The kernel-checked inequality: copies `≤ Dn` bits higher, `≤ Q` letters `1` per gap,
 `N - 1` blocks. -/
-def unifOK (Dn Q N : ℕ) : Bool :=
-  decide (slope * gsum (158497 / 100000) N + 1 / 2 ^ 72 < 41503 / 100000 * l2Lo ∧
+def unifOKg (U0 : ℕ) (sl : ℚ) (K : ℕ) (Dn Q N : ℕ) : Bool :=
+  decide (sl * gsum (158497 / 100000) N + 1 / 2 ^ (K + 1) < 41503 / 100000 * l2Lo ∧
     (193 + Dn + Q) * l2Hi * gsum (158497 / 100000) N <
-      6586818670 * (41503 / 100000 * l2Lo - slope * gsum (158497 / 100000) N - 1 / 2 ^ 72))
+      U0 * (41503 / 100000 * l2Lo - sl * gsum (158497 / 100000) N - 1 / 2 ^ (K + 1)))
 
-/-- The numerical step: `ψ g + Λ < 0.41503 u log 2` for `u ≥ 6 586 818 670`. -/
-theorem unif_numeric {Dn Q N : ℕ} (hok : unifOK Dn Q N = true) {u ψ g Λ : ℝ} (hu : 6586818670 ≤ u)
+/-- The inequality for Bařina's frame. -/
+def unifOK (Dn Q N : ℕ) : Bool := unifOKg 6586818670 slope 71 Dn Q N
+
+/-- The numerical step: `ψ g + Λ < 0.41503 u log 2` for `u ≥ U0`. -/
+theorem unif_numeric_g {U0 : ℕ} {sl : ℚ} {K : ℕ} {s1 : ℝ} (hs : ((sl : ℚ) : ℝ) = s1)
+    {Dn Q N : ℕ} (hok : unifOKg U0 sl K Dn Q N = true) {u ψ g Λ : ℝ} (hu : (U0 : ℝ) ≤ u)
     (hψ0 : 0 ≤ ψ) (hg0 : 0 ≤ g) (hg : g ≤ ((gsum (158497 / 100000) N : ℚ) : ℝ))
-    (hψ : ψ ≤ (193 + Dn + Q) * Real.log 2 + ((1 : ℝ) / 2 ^ 30 + 1 / 2 ^ 70) * u)
-    (hΛ : Λ ≤ u / 2 ^ 72) :
+    (hψ : ψ ≤ (193 + Dn + Q) * Real.log 2 + s1 * u)
+    (hΛ : Λ ≤ u / 2 ^ (K + 1)) :
     ψ * g + Λ < 41503 / 100000 * u * Real.log 2 := by
-  simp only [unifOK, decide_eq_true_eq] at hok
+  simp only [unifOKg, decide_eq_true_eq] at hok
   obtain ⟨hsl, hmain⟩ := hok
   set q := ((gsum (158497 / 100000) N : ℚ) : ℝ) with hq
-  have hslR : ((slope : ℚ) : ℝ) * q + 1 / 2 ^ 72 < 41503 / 100000 * ((l2Lo : ℚ) : ℝ) := by
+  have hslR : ((sl : ℚ) : ℝ) * q + 1 / 2 ^ (K + 1) < 41503 / 100000 * ((l2Lo : ℚ) : ℝ) := by
     have := (Rat.cast_lt (K := ℝ)).mpr hsl
     rw [hq]; push_cast at this ⊢; linarith
   have hmainR : ((193 : ℝ) + Dn + Q) * ((l2Hi : ℚ) : ℝ) * q <
-      6586818670 * (41503 / 100000 * ((l2Lo : ℚ) : ℝ) - ((slope : ℚ) : ℝ) * q - 1 / 2 ^ 72) := by
+      (U0 : ℝ) * (41503 / 100000 * ((l2Lo : ℚ) : ℝ) - ((sl : ℚ) : ℝ) * q - 1 / 2 ^ (K + 1)) := by
     have := (Rat.cast_lt (K := ℝ)).mpr hmain
     rw [hq]
     push_cast at this ⊢
     linarith
-  rw [slope_eq] at hslR hmainR
+  rw [hs] at hslR hmainR
   have hl2Lo := l2Lo_le
   have hl2Hi := l2Hi_ge
   set c := (193 : ℝ) + Dn + Q
-  set s1 := (1 : ℝ) / 2 ^ 30 + 1 / 2 ^ 70
   have hc0 : 0 ≤ c := by positivity
   have hq0 : 0 ≤ q := le_trans hg0 hg
   have k1 : ψ * g ≤ (c * Real.log 2 + s1 * u) * q := by
@@ -68,38 +71,53 @@ theorem unif_numeric {Dn Q N : ℕ} (hok : unifOK Dn Q N = true) {u ψ g Λ : �
       _ ≤ (c * Real.log 2 + s1 * u) * q := mul_le_mul_of_nonneg_right hψ hq0
   have k2 : c * Real.log 2 * q ≤ c * ((l2Hi : ℚ) : ℝ) * q :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hl2Hi hc0) hq0
-  have k3 : 6586818670 * (41503 / 100000 * ((l2Lo : ℚ) : ℝ) - s1 * q - 1 / 2 ^ 72) ≤
-      u * (41503 / 100000 * ((l2Lo : ℚ) : ℝ) - s1 * q - 1 / 2 ^ 72) :=
+  have hU0 : (0 : ℝ) ≤ U0 := Nat.cast_nonneg _
+  have k3 : (U0 : ℝ) * (41503 / 100000 * ((l2Lo : ℚ) : ℝ) - s1 * q - 1 / 2 ^ (K + 1)) ≤
+      u * (41503 / 100000 * ((l2Lo : ℚ) : ℝ) - s1 * q - 1 / 2 ^ (K + 1)) :=
     mul_le_mul_of_nonneg_right hu (by linarith)
   have k4 : u * ((l2Lo : ℚ) : ℝ) ≤ u * Real.log 2 :=
     mul_le_mul_of_nonneg_left hl2Lo (by linarith)
-  have e72 : u / 2 ^ 72 = u * (1 / 2 ^ 72) := by ring
+  have e72 : u / 2 ^ (K + 1) = u * (1 / 2 ^ (K + 1)) := by ring
   have k5 : ψ * g ≤ c * ((l2Hi : ℚ) : ℝ) * q + s1 * u * q := by
     have : (c * Real.log 2 + s1 * u) * q = c * Real.log 2 * q + s1 * u * q := by ring
     linarith
   have k6 : c * ((l2Hi : ℚ) : ℝ) * q + s1 * u * q <
-      u * (41503 / 100000 * ((l2Lo : ℚ) : ℝ)) - u * (1 / 2 ^ 72) := by
-    have : u * (41503 / 100000 * ((l2Lo : ℚ) : ℝ) - s1 * q - 1 / 2 ^ 72) =
-        u * (41503 / 100000 * ((l2Lo : ℚ) : ℝ)) - s1 * u * q - u * (1 / 2 ^ 72) := by ring
+      u * (41503 / 100000 * ((l2Lo : ℚ) : ℝ)) - u * (1 / 2 ^ (K + 1)) := by
+    have : u * (41503 / 100000 * ((l2Lo : ℚ) : ℝ) - s1 * q - 1 / 2 ^ (K + 1)) =
+        u * (41503 / 100000 * ((l2Lo : ℚ) : ℝ)) - s1 * u * q - u * (1 / 2 ^ (K + 1)) := by ring
     linarith
   have k7 : u * (41503 / 100000 * ((l2Lo : ℚ) : ℝ)) ≤ 41503 / 100000 * u * Real.log 2 := by
     have : u * (41503 / 100000 * ((l2Lo : ℚ) : ℝ)) = 41503 / 100000 * (u * ((l2Lo : ℚ) : ℝ)) := by
       ring
     rw [this, mul_assoc]
     exact mul_le_mul_of_nonneg_left k4 (by norm_num)
-  have hΛ' : Λ ≤ u * (1 / 2 ^ 72) := by rw [← e72]; exact hΛ
-  clear_value c s1 q
+  have hΛ' : Λ ≤ u * (1 / 2 ^ (K + 1)) := by rw [← e72]; exact hΛ
+  clear_value c q
   linarith [k5, k6, k7, hΛ']
 
+/-- The numerical step for Bařina's frame. -/
+theorem unif_numeric {Dn Q N : ℕ} (hok : unifOK Dn Q N = true) {u ψ g Λ : ℝ} (hu : 6586818670 ≤ u)
+    (hψ0 : 0 ≤ ψ) (hg0 : 0 ≤ g) (hg : g ≤ ((gsum (158497 / 100000) N : ℚ) : ℝ))
+    (hψ : ψ ≤ (193 + Dn + Q) * Real.log 2 + ((1 : ℝ) / 2 ^ 30 + 1 / 2 ^ 70) * u)
+    (hΛ : Λ ≤ u / 2 ^ 72) :
+    ψ * g + Λ < 41503 / 100000 * u * Real.log 2 :=
+  unif_numeric_g slope_eq hok (by exact_mod_cast hu) hψ0 hg0 hg hψ hΛ
+
+/-- Bařina's slope is below `log 2 / 2²⁹`. -/
+theorem slope71_le : ((1 : ℝ) / 2 ^ 30 + 1 / 2 ^ 70) ≤ Real.log 2 * (1 / 2 ^ 29) := by
+  have hl2 : (0.6931 : ℝ) < Real.log 2 := by
+    have := Real.log_two_gt_d9; linarith
+  norm_num; nlinarith
+
 /-- **No cycle made of few height-controlled blocks** (abstract form). -/
-theorem no_unif_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+theorem no_unif_cycle_F {U0 : ℕ} {s : ℝ} {K : ℕ} (hF : Frame U0 s K) {sl : ℚ} (hs : ((sl : ℚ) : ℝ) = s)
     (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
     (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
     (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
-    {Dn Q N : ℕ} (hok : unifOK Dn Q N = true) (bs : List Blk) {q : ℕ} (hc : CoverU a u Dn Q q bs)
+    {Dn Q N : ℕ} (hok : unifOKg U0 sl K Dn Q N = true) (bs : List Blk) {q : ℕ} (hc : CoverU a u Dn Q q bs)
     (hl : blen bs = u) :
     N ≤ bs.length + 1 := by
-  obtain ⟨hpa, hU, i0, hi0, HS, hφ⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
+  obtain ⟨hpa, hU, i0, hi0, HS, hφ⟩ := hF x a u hu hrec hper hodd hnt hdist
   obtain ⟨bs', hc', hl', hlen'⟩ := coverU_rotate' hpa hc hl hi0
   have hc'' : CoverU (fun j => a (i0 + j)) u Dn Q 0 bs' :=
     (coverU_shift a u Dn Q i0 bs' 0).mpr (by simpa using hc')
@@ -121,13 +139,13 @@ theorem no_unif_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
   have hQ0 : (0 : ℝ) ≤ Q * Real.log 2 := by positivity
   have hD0 : (0 : ℝ) ≤ Dn * Real.log 2 := by positivity
   have hψ : phiU (fun j => x (i0 + j)) (fun j => a (i0 + j)) u Dn 0 + Q * Real.log 2 ≤
-      (193 + Dn + Q) * Real.log 2 + ((1 : ℝ) / 2 ^ 30 + 1 / 2 ^ 70) * u := by
+      (193 + Dn + Q) * Real.log 2 + s * u := by
     rw [hphiU]; push_cast at hφ1; linarith
-  have huR : (6586818670 : ℝ) ≤ u := by exact_mod_cast hU
-  have hΛ' : Real.log (tau (fun j => a (i0 + j)) u) ≤ u / 2 ^ 72 := by
-    have : (u : ℝ) / 2 ^ 72 = (u : ℝ) / 2 ^ 71 / 2 := by ring
+  have huR : (U0 : ℝ) ≤ u := by exact_mod_cast hU
+  have hΛ' : Real.log (tau (fun j => a (i0 + j)) u) ≤ u / 2 ^ (K + 1) := by
+    have : (u : ℝ) / 2 ^ (K + 1) = (u : ℝ) / 2 ^ K / 2 := by rw [pow_succ]; ring
     linarith
-  have hfin := unif_numeric hok huR (by rw [hphiU]; linarith) hG0 hG hψ hΛ'
+  have hfin := unif_numeric_g hs hok huR (by rw [hphiU]; linarith) hG0 hG hψ hΛ'
   have hα := alpha_lt
   have hu0 : (0 : ℝ) ≤ u * Real.log 2 := by positivity
   have k : 41503 / 100000 * (u : ℝ) * Real.log 2 ≤ (2 - alpha) * u * Real.log 2 := by
@@ -135,17 +153,35 @@ theorem no_unif_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     nlinarith
   linarith
 
+theorem no_unif_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
+    (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
+    (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
+    {Dn Q N : ℕ} (hok : unifOK Dn Q N = true) (bs : List Blk) {q : ℕ} (hc : CoverU a u Dn Q q bs)
+    (hl : blen bs = u) :
+    N ≤ bs.length + 1 :=
+  no_unif_cycle_F (frame71 hX) slope_eq x a u hu hrec hper hodd hnt hdist hok bs hc hl
+
 /-- **No cycle made of few height-controlled blocks** (Syracuse form). -/
+theorem no_unif_syr_cycle_F {U0 : ℕ} {s : ℝ} {K : ℕ} (hF : Frame U0 s K) {sl : ℚ} (hs : ((sl : ℚ) : ℝ) = s)
+    {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
+    (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x)
+    {Dn Q N : ℕ} (hok : unifOKg U0 sl K Dn Q N = true) (bs : List Blk) {q : ℕ}
+    (hc : CoverU (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) u Dn Q q bs)
+    (hl : blen bs = u) :
+    N ≤ bs.length + 1 := by
+  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
+  exact no_unif_cycle_F hF hs (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1) h4
+    hok bs hc hl
+
 theorem no_unif_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
     (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x)
     {Dn Q N : ℕ} (hok : unifOK Dn Q N = true) (bs : List Blk) {q : ℕ}
     (hc : CoverU (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) u Dn Q q bs)
     (hl : blen bs = u) :
-    N ≤ bs.length + 1 := by
-  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
-  exact no_unif_cycle hX (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1) h4
-    hok bs hc hl
+    N ≤ bs.length + 1 :=
+  no_unif_syr_cycle_F (frame71 hX) slope_eq hx hx1 hu hcyc hmin hok bs hc hl
 
 theorem letters_pos {x a : ℕ → ℕ} (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
     (hodd : ∀ k, x k % 2 = 1) (k : ℕ) : 1 ≤ a k := by
@@ -155,28 +191,46 @@ theorem letters_pos {x a : ℕ → ℕ} (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x
   have := hodd k; have := hodd (k + 1); omega
 
 /-- The short-shift covers of `BlockA` are a special case (`Dn = H`). -/
+theorem no_block_cycle_U_F {U0 : ℕ} {s : ℝ} {K : ℕ} (hF : Frame U0 s K) {sl : ℚ} (hs : ((sl : ℚ) : ℝ) = s)
+    (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
+    (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
+    (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
+    {H Q N : ℕ} (hok : unifOKg U0 sl K H Q N = true) (hH : H < U0) (bs : List Blk)
+    (hc : Cover a H Q 0 bs) (hl : blen bs = u) :
+    N ≤ bs.length + 1 := by
+  obtain ⟨_, hU, _⟩ := hF x a u hu hrec hper hodd hnt hdist
+  exact no_unif_cycle_F hF hs x a u hu hrec hper hodd hnt hdist hok bs
+    (cover_toU (letters_pos hrec hodd) (by omega) bs 0 hc) hl
+
 theorem no_block_cycle_U (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
     (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
     (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
     {H Q N : ℕ} (hok : unifOK H Q N = true) (hH : H < 6586818670) (bs : List Blk)
     (hc : Cover a H Q 0 bs) (hl : blen bs = u) :
-    N ≤ bs.length + 1 := by
-  obtain ⟨_, hU, _⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
-  exact no_unif_cycle hX x a u hu hrec hper hodd hnt hdist hok bs
-    (cover_toU (letters_pos hrec hodd) (by omega) bs 0 hc) hl
+    N ≤ bs.length + 1 :=
+  no_block_cycle_U_F (frame71 hX) slope_eq x a u hu hrec hper hodd hnt hdist hok hH bs hc hl
 
 /-- The short-shift covers with the sharp drift `Dn` (`3^H ≤ 2^{H + Dn}`). -/
+theorem no_block_cycle_U'_F {U0 : ℕ} {s : ℝ} {K : ℕ} (hF : Frame U0 s K) {sl : ℚ} (hs : ((sl : ℚ) : ℝ) = s)
+    (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
+    (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
+    (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
+    {H Dn Q N : ℕ} (hok : unifOKg U0 sl K Dn Q N = true) (hH : H < U0)
+    (hD : 3 ^ H ≤ 2 ^ (H + Dn)) (bs : List Blk) (hc : Cover a H Q 0 bs) (hl : blen bs = u) :
+    N ≤ bs.length + 1 := by
+  obtain ⟨_, hU, _⟩ := hF x a u hu hrec hper hodd hnt hdist
+  exact no_unif_cycle_F hF hs x a u hu hrec hper hodd hnt hdist hok bs
+    (cover_toU' (letters_pos hrec hodd) (by omega) hD bs 0 hc) hl
+
 theorem no_block_cycle_U' (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
     (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
     (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
     {H Dn Q N : ℕ} (hok : unifOK Dn Q N = true) (hH : H < 6586818670)
     (hD : 3 ^ H ≤ 2 ^ (H + Dn)) (bs : List Blk) (hc : Cover a H Q 0 bs) (hl : blen bs = u) :
-    N ≤ bs.length + 1 := by
-  obtain ⟨_, hU, _⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
-  exact no_unif_cycle hX x a u hu hrec hper hodd hnt hdist hok bs
-    (cover_toU' (letters_pos hrec hodd) (by omega) hD bs 0 hc) hl
+    N ≤ bs.length + 1 :=
+  no_block_cycle_U'_F (frame71 hX) slope_eq x a u hu hrec hper hodd hnt hdist hok hH hD bs hc hl
 
 /-! ## One long repetition -/
 
@@ -185,13 +239,13 @@ word occurs at two different positions `P` and `P + h` (`1 ≤ h < u`, overlaps 
 letters outside `F` contain more than `Q` letters `1` whenever `unifOK 0 Q 3`. No height condition:
 of the two directions `P → P + h` and `P + h → P + u` one has drift `≤ 0`, because their drifts add
 up to `−Λ < 0` (`cyc_three_pow_lt`). -/
-theorem no_repeat_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+theorem no_repeat_cycle_F {U0 : ℕ} {s : ℝ} {K : ℕ} (hF : Frame U0 s K) {sl : ℚ} (hs : ((sl : ℚ) : ℝ) = s)
     (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
     (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
     (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
-    {Q : ℕ} (hok : unifOK 0 Q 3 = true) {P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u) (hL : L < u)
+    {Q : ℕ} (hok : unifOKg U0 sl K 0 Q 3 = true) {P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u) (hL : L < u)
     (hag : ∀ j < L, a (P + j) = a (P + j + h)) (hQ : onesc a P u ≤ onesc a P L + Q) : False := by
-  obtain ⟨hpa, _⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
+  obtain ⟨hpa, _⟩ := hF x a u hu hrec hper hodd hnt hdist
   have hpos : ∀ k, 0 < x k := fun k => by have := hodd k; omega
   have hlt := cyc_three_pow_lt hu hrec hper hpos P
   have hsplit : ∑ j ∈ range u, a (P + j) =
@@ -219,7 +273,7 @@ theorem no_repeat_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
   · have hc : CoverU a u 0 Q P [⟨L, u - L - 1, h⟩] := by
       simp only [CoverU, and_true]
       exact ⟨fun _ => ⟨hh1, hhu, by unfold HtOK; simpa using hd⟩, hg1, hag⟩
-    have := no_unif_cycle hX x a u hu hrec hper hodd hnt hdist hok _ hc hblen
+    have := no_unif_cycle_F hF hs x a u hu hrec hper hodd hnt hdist hok _ hc hblen
     simp at this
   · have hd2 : 3 ^ (u - h) ≤ 2 ^ (∑ j ∈ range (u - h), a (P + h + j)) := by
       by_contra hd2
@@ -232,8 +286,16 @@ theorem no_repeat_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
       refine ⟨fun _ => ⟨by omega, by omega, by unfold HtOK; simpa using hd2⟩, hg2, fun j hj => ?_⟩
       rw [show P + h + j + (u - h) = (P + j) + u by omega, hpa]
       exact hcop j hj
-    have := no_unif_cycle hX x a u hu hrec hper hodd hnt hdist hok _ hc hblen'
+    have := no_unif_cycle_F hF hs x a u hu hrec hper hodd hnt hdist hok _ hc hblen'
     simp at this
+
+theorem no_repeat_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
+    (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
+    (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
+    {Q : ℕ} (hok : unifOK 0 Q 3 = true) {P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u) (hL : L < u)
+    (hag : ∀ j < L, a (P + j) = a (P + j + h)) (hQ : onesc a P u ≤ onesc a P L + Q) : False :=
+  no_repeat_cycle_F (frame71 hX) slope_eq x a u hu hrec hper hodd hnt hdist hok hh1 hhu hL hag hQ
 
 /-- `Q = 5·10⁸` letters `1` outside a repeated factor are still too few. -/
 theorem unifOK_repeat : unifOK 0 500000000 3 = true := by decide +kernel
@@ -242,6 +304,18 @@ theorem unifOK_repeat : unifOK 0 500000000 3 = true := by decide +kernel
 period `u`, then no factor `F` (`|F| < u`) of its exponent word, read from `x` and cyclically,
 occurs at two different positions `P`, `P + h` (`1 ≤ h < u`) with at most `5·10⁸` letters `1`
 of the word outside `F` (i.e. `#ones(w) ≤ #ones(F) + 5·10⁸`). -/
+theorem no_repeat_syr_cycle_F {U0 : ℕ} {s : ℝ} {K : ℕ} (hF : Frame U0 s K) {sl : ℚ} (hs : ((sl : ℚ) : ℝ) = s) {Q : ℕ} (hok : unifOKg U0 sl K 0 Q 3 = true)
+    {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
+    (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x) {P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u)
+    (hL : L < u)
+    (hag : ∀ j < L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) =
+      padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1))
+    (hQ : onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) P u ≤
+      onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) P L + Q) : False := by
+  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
+  exact no_repeat_cycle_F hF hs (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1) h4
+    hok hh1 hhu hL hag hQ
+
 theorem no_repeat_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
     (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x) {P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u)
@@ -249,24 +323,22 @@ theorem no_repeat_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 
     (hag : ∀ j < L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) =
       padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1))
     (hQ : onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) P u ≤
-      onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) P L + 500000000) : False := by
-  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
-  exact no_repeat_cycle hX (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1) h4
-    unifOK_repeat hh1 hhu hL hag hQ
+      onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) P L + 500000000) : False :=
+  no_repeat_syr_cycle_F (frame71 hX) slope_eq unifOK_repeat hx hx1 hu hcyc hmin hh1 hhu hL hag hQ
 
 /-- **Repeated factors are short (T0016's Theorem H, formal).** If every forward height drift of
 the cyclic word over less than a period is at most `D` bits (`3^k ≤ 2^{a_p + ⋯ + a_{p+k−1} + D}` for
 all `p` and `k < u`: the height span is `≤ D` bits), then every factor occurring at two different positions `P`, `P + h`
 (`1 ≤ h < u`, overlaps allowed) has letter sum `< 192 + D + u / 2^29`. The letter sum is the length of
 the factor in the parity word. -/
-theorem no_long_repeat_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+theorem no_long_repeat_cycle_F {U0 : ℕ} {s : ℝ} {K : ℕ} (hF : Frame U0 s K) {e : ℕ} (hse : s ≤ Real.log 2 * (1 / 2 ^ e))
     (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
     (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
     (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
     {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u) (hag : ∀ j < L, a (P + j) = a (P + j + h))
     (hspan : ∀ p k, k < u → HtOK a D p k) :
-    ((∑ j ∈ range L, a (P + j) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 := by
-  obtain ⟨hpa, hU, i0, hi0, HS, hφ⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
+    ((∑ j ∈ range L, a (P + j) : ℕ) : ℝ) < 192 + D + u / 2 ^ e := by
+  obtain ⟨hpa, hU, i0, hi0, HS, hφ⟩ := hF x a u hu hrec hper hodd hnt hdist
   have hpos : ∀ k, 0 < x k := fun k => by have := hodd k; omega
   have hlt := cyc_three_pow_lt hu hrec hper hpos P
   have hsplit : ∑ j ∈ range u, a (P + j) =
@@ -339,30 +411,47 @@ theorem no_long_repeat_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n
     simp only [pow_zero, mul_one, hgt_zero, add_zero]
   have hl2 : (0.6931 : ℝ) < Real.log 2 := by
     have := Real.log_two_gt_d9; linarith
-  have hslope : ((1 : ℝ) / 2 ^ 30 + 1 / 2 ^ 70) * u ≤ Real.log 2 * (u / 2 ^ 29) := by
+  have hslope : s * u ≤ Real.log 2 * (u / 2 ^ e) := by
     have hu0 : (0 : ℝ) ≤ u := by positivity
-    have : ((1 : ℝ) / 2 ^ 30 + 1 / 2 ^ 70) ≤ Real.log 2 * (1 / 2 ^ 29) := by
-      norm_num; nlinarith
-    nlinarith
+    calc s * u ≤ Real.log 2 * (1 / 2 ^ e) * u := mul_le_mul_of_nonneg_right hse hu0
+      _ = Real.log 2 * (u / 2 ^ e) := by ring
   have key : ((∑ j ∈ range L, a (P + j) : ℕ) : ℝ) * Real.log 2 <
-      (192 + D + u / 2 ^ 29) * Real.log 2 := by
+      (192 + D + u / 2 ^ e) * Real.log 2 := by
     push_cast at hφ1 hseg ⊢
     nlinarith
   exact lt_of_mul_lt_mul_right key (by positivity)
 
+theorem no_long_repeat_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
+    (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
+    (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
+    {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u) (hag : ∀ j < L, a (P + j) = a (P + j + h))
+    (hspan : ∀ p k, k < u → HtOK a D p k) :
+    ((∑ j ∈ range L, a (P + j) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 :=
+  no_long_repeat_cycle_F (frame71 hX) slope71_le x a u hu hrec hper hodd hnt hdist hh1 hhu hag hspan
+
 /-- **Repeated factors are short** (Syracuse form). If the Syracuse orbit of an odd `x ≠ 1` has
 minimal period `u` and the height span of its exponent word is at most `D` bits, every factor occurring
 at two different positions has letter sum `< 192 + D + u / 2^29`. -/
+theorem no_long_repeat_syr_cycle_F {U0 : ℕ} {s : ℝ} {K : ℕ} (hF : Frame U0 s K) {e : ℕ} (hse : s ≤ Real.log 2 * (1 / 2 ^ e))
+    {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
+    (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x) {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u)
+    (hag : ∀ j < L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) =
+      padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1))
+    (hspan : ∀ p k, k < u → HtOK (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) D p k) :
+    ((∑ j ∈ range L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) : ℕ) : ℝ) < 192 + D + u / 2 ^ e := by
+  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
+  exact no_long_repeat_cycle_F hF hse (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1) h4
+    hh1 hhu hag hspan
+
 theorem no_long_repeat_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
     (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x) {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u)
     (hag : ∀ j < L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) =
       padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1))
     (hspan : ∀ p k, k < u → HtOK (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) D p k) :
-    ((∑ j ∈ range L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 := by
-  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
-  exact no_long_repeat_cycle hX (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1) h4
-    hh1 hhu hag hspan
+    ((∑ j ∈ range L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 :=
+  no_long_repeat_syr_cycle_F (frame71 hX) slope71_le hx hx1 hu hcyc hmin hh1 hhu hag hspan
 
 /-- A window of `k` letters with `o` letters `1`: `3^k 2^o ≤ 2^{Σ} 3^o`. -/
 theorem three_pow_two_pow_ones {a : ℕ → ℕ} (ha : ∀ k, 1 ≤ a k) (p : ℕ) : ∀ k,
@@ -391,16 +480,16 @@ theorem three_pow_two_pow_ones {a : ℕ → ℕ} (ha : ∀ k, 1 ≤ a k) (p : �
 /-- **Repeated factors are short, with the span bounded by the letters `1`.** If the cyclic word has
 `n₁` letters `1` and `3^{n₁} ≤ 2^{n₁ + D}` (so `D = ⌈n₁ log₂(3/2)⌉` works), every factor occurring
 at two different positions has letter sum `< 192 + D + u / 2^29`. -/
-theorem no_long_repeat_ones_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+theorem no_long_repeat_ones_cycle_F {U0 : ℕ} {s : ℝ} {K : ℕ} (hF : Frame U0 s K) {e : ℕ} (hse : s ≤ Real.log 2 * (1 / 2 ^ e))
     (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
     (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
     (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
     {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u) (hag : ∀ j < L, a (P + j) = a (P + j + h))
     (hD : 3 ^ onesc a 0 u ≤ 2 ^ (onesc a 0 u + D)) :
-    ((∑ j ∈ range L, a (P + j) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 := by
-  obtain ⟨hpa, _⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
+    ((∑ j ∈ range L, a (P + j) : ℕ) : ℝ) < 192 + D + u / 2 ^ e := by
+  obtain ⟨hpa, _⟩ := hF x a u hu hrec hper hodd hnt hdist
   have ha := letters_pos hrec hodd
-  refine no_long_repeat_cycle hX x a u hu hrec hper hodd hnt hdist hh1 hhu hag (fun p k hk => ?_)
+  refine no_long_repeat_cycle_F hF hse x a u hu hrec hper hodd hnt hdist hh1 hhu hag (fun p k hk => ?_)
   unfold HtOK
   set n1 := onesc a 0 u
   set o := onesc a p k
@@ -425,7 +514,28 @@ theorem no_long_repeat_ones_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reache
       _ = 2 ^ (∑ j ∈ range k, a (p + j) + D) * 2 ^ o := by rw [← pow_add, ← pow_add]; congr 1; omega
   exact Nat.le_of_mul_le_mul_right k5 (by positivity)
 
+theorem no_long_repeat_ones_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
+    (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
+    (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
+    {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u) (hag : ∀ j < L, a (P + j) = a (P + j + h))
+    (hD : 3 ^ onesc a 0 u ≤ 2 ^ (onesc a 0 u + D)) :
+    ((∑ j ∈ range L, a (P + j) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 :=
+  no_long_repeat_ones_cycle_F (frame71 hX) slope71_le x a u hu hrec hper hodd hnt hdist hh1 hhu hag hD
+
 /-- Syracuse form of `no_long_repeat_ones_cycle`. -/
+theorem no_long_repeat_ones_syr_cycle_F {U0 : ℕ} {s : ℝ} {K : ℕ} (hF : Frame U0 s K) {e : ℕ} (hse : s ≤ Real.log 2 * (1 / 2 ^ e))
+    {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
+    (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x) {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u)
+    (hag : ∀ j < L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) =
+      padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1))
+    (hD : 3 ^ onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) 0 u ≤
+      2 ^ (onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) 0 u + D)) :
+    ((∑ j ∈ range L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) : ℕ) : ℝ) < 192 + D + u / 2 ^ e := by
+  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
+  exact no_long_repeat_ones_cycle_F hF hse (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1)
+    h4 hh1 hhu hag hD
+
 theorem no_long_repeat_ones_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
     (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x) {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u)
@@ -433,10 +543,8 @@ theorem no_long_repeat_ones_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Re
       padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1))
     (hD : 3 ^ onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) 0 u ≤
       2 ^ (onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) 0 u + D)) :
-    ((∑ j ∈ range L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 := by
-  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
-  exact no_long_repeat_ones_cycle hX (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1)
-    h4 hh1 hhu hag hD
+    ((∑ j ∈ range L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 :=
+  no_long_repeat_ones_syr_cycle_F (frame71 hX) slope71_le hx hx1 hu hcyc hmin hh1 hhu hag hD
 
 /-! ## Runs of the letter `1` -/
 
@@ -488,6 +596,24 @@ theorem runBlocks_cover {a : ℕ → ℕ} {k d : ℕ → ℕ} {u : ℕ} (hu : 1 
 /-- **Runs of `1`** (Syracuse form; T0022's class through the unified theorem). If the exponent word
 of a nontrivial cycle, read from `x`, is `1^{k₀} D₀ ⋯ 1^{k_{r−1}} D_{r−1}` with `k_i ≥ 1` and words
 `D_i` without the letter `1`, then `N ≤ r + 1` whenever `unifOK 1 0 N`. -/
+theorem no_runs_syr_cycle_U_F {U0 : ℕ} {s : ℝ} {K : ℕ} (hF : Frame U0 s K) {sl : ℚ} (hs : ((sl : ℚ) : ℝ) = s) (hU2 : 2 ≤ U0)
+    {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
+    (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x)
+    {N : ℕ} (hok : unifOKg U0 sl K 1 0 N = true) (r : ℕ) (k d : ℕ → ℕ) (hk : ∀ i < r, 1 ≤ k i)
+    (hlen : rP k d r = u)
+    (hone : ∀ i < r, ∀ t < k i, padicValNat 2 (3 * Collatz.syr^[rP k d i + t] x + 1) = 1)
+    (hdesc : ∀ i < r, ∀ t < d i, padicValNat 2 (3 * Collatz.syr^[rP k d i + k i + t] x + 1) ≠ 1) :
+    N ≤ r + 1 := by
+  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
+  have hu1 : 1 < u := by
+    obtain ⟨_, hU, _⟩ := hF (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3
+      (by simpa using hx1) h4
+    omega
+  obtain ⟨hc, hl⟩ := runBlocks_cover (a := fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1))
+    hu1 r hk hone hdesc
+  have := no_unif_syr_cycle_F hF hs hx hx1 hu hcyc hmin hok _ hc (by rw [hl, hlen])
+  rwa [runBlocks_len] at this
+
 theorem no_runs_syr_cycle_U (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
     (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x)
@@ -495,16 +621,8 @@ theorem no_runs_syr_cycle_U (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 
     (hlen : rP k d r = u)
     (hone : ∀ i < r, ∀ t < k i, padicValNat 2 (3 * Collatz.syr^[rP k d i + t] x + 1) = 1)
     (hdesc : ∀ i < r, ∀ t < d i, padicValNat 2 (3 * Collatz.syr^[rP k d i + k i + t] x + 1) ≠ 1) :
-    N ≤ r + 1 := by
-  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
-  have hu1 : 1 < u := by
-    obtain ⟨_, hU, _⟩ := cycle_frame hX (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3
-      (by simpa using hx1) h4
-    omega
-  obtain ⟨hc, hl⟩ := runBlocks_cover (a := fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1))
-    hu1 r hk hone hdesc
-  have := no_unif_syr_cycle hX hx hx1 hu hcyc hmin hok _ hc (by rw [hl, hlen])
-  rwa [runBlocks_len] at this
+    N ≤ r + 1 :=
+  no_runs_syr_cycle_U_F (frame71 hX) slope_eq (by norm_num) hx hx1 hu hcyc hmin hok r k d hk hlen hone hdesc
 
 /-! ## Near-squares `S T S U` -/
 
@@ -512,16 +630,16 @@ theorem no_runs_syr_cycle_U (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 
 `|U| = v ≥ 1`, read from `x 0`) has at most `Q` letters `1` in `T` and in `U` after their first
 letters, and drifts `3^{s+t} ≤ 2^{Σ_{ST} + Dn}`, `3^{s+v} ≤ 2^{Σ_{SU} + Dn}`. Then `N ≤ 3` whenever
 `unifOK Dn Q N`. -/
-theorem no_near_square_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+theorem no_near_square_cycle_F {U0 : ℕ} {s : ℝ} {K : ℕ} (hF : Frame U0 s K) {sl : ℚ} (hs : ((sl : ℚ) : ℝ) = s)
     (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
     (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
     (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
-    {Dn Q N : ℕ} (hok : unifOK Dn Q N = true) {s t v : ℕ} (ht : 1 ≤ t) (hv : 1 ≤ v)
+    {Dn Q N : ℕ} (hok : unifOKg U0 sl K Dn Q N = true) {s t v : ℕ} (ht : 1 ≤ t) (hv : 1 ≤ v)
     (hlen : 2 * s + t + v = u) (hS : ∀ j < s, a j = a (j + (s + t)))
     (hT : onesc a (s + 1) (t - 1) ≤ Q) (hU : onesc a (2 * s + t + 1) (v - 1) ≤ Q)
     (hST : HtOK a Dn 0 (s + t)) (hSU : HtOK a Dn (s + t) (s + v)) :
     N ≤ 3 := by
-  obtain ⟨hpa, _⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
+  obtain ⟨hpa, _⟩ := hF x a u hu hrec hper hodd hnt hdist
   have hc : CoverU a u Dn Q 0 [⟨s, t - 1, s + t⟩, ⟨s, v - 1, s + v⟩] := by
     simp only [CoverU, Blk.len, and_true]
     refine ⟨⟨fun _ => ⟨by omega, by omega, hST⟩, by simpa using hT, fun j hj => by simpa using hS j hj⟩,
@@ -531,9 +649,20 @@ theorem no_near_square_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n
     · rw [show 0 + (s + 1 + (t - 1)) + j + (s + v) = j + u by omega, hpa,
         show 0 + (s + 1 + (t - 1)) + j = j + (s + t) by omega]
       exact (hS j hj).symm
-  have := no_unif_cycle hX x a u hu hrec hper hodd hnt hdist hok _ hc
+  have := no_unif_cycle_F hF hs x a u hu hrec hper hodd hnt hdist hok _ hc
     (by simp only [blen, Blk.len]; omega)
   simpa using this
+
+theorem no_near_square_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
+    (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
+    (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
+    {Dn Q N : ℕ} (hok : unifOK Dn Q N = true) {s t v : ℕ} (ht : 1 ≤ t) (hv : 1 ≤ v)
+    (hlen : 2 * s + t + v = u) (hS : ∀ j < s, a j = a (j + (s + t)))
+    (hT : onesc a (s + 1) (t - 1) ≤ Q) (hU : onesc a (2 * s + t + 1) (v - 1) ≤ Q)
+    (hST : HtOK a Dn 0 (s + t)) (hSU : HtOK a Dn (s + t) (s + v)) :
+    N ≤ 3 :=
+  no_near_square_cycle_F (frame71 hX) slope_eq x a u hu hrec hper hodd hnt hdist hok ht hv hlen hS hT hU hST hSU
 
 /-- **No cycle is a near-square** (Syracuse form). If the Syracuse orbit of an odd `x ≠ 1` has
 minimal period `u`, its exponent word read from `x` is not `S T S U` with `|T|, |U| ≥ 1`, at most
