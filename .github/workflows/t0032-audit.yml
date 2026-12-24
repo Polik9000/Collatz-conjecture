@@ -4,7 +4,7 @@ name: t0032-audit
 # BlockChristoffel (T0028), Shift (T0029), ShiftPowers (T0030), BlockACore/BlockA (T0031),
 # BlockUCore/BlockU (T0033, added later), MinBoundCore/MinBound30/MinBound33/RunsOneGen/FrameK/
 # NoHX30/NoHX33 (T0034: kernel-checked minimum bounds 2^30 and 2^33 in place of Bařina's hypothesis),
-# BlockChristoffelLong (T0036: phi(C) with long blocks), Complexity (T0039: linear factor complexity), MCycle29 (T0040: m-cycles, Steiner),
+# BlockChristoffelLong (T0036: phi(C) with long blocks), Complexity (T0039: linear factor complexity), MCycle29 (T0040: m-cycles, Steiner), Terras (T0042: Terras density theorem),
 # together with the earlier TwoRuns (T0019) and RunsOne (T0022). Builds the `Cycles` library from the
 # Mathlib cache, prints the axioms of every main theorem (the *Audit.lean files), fails if any of them
 # depends on an axiom other than propext, Classical.choice, Quot.sound, and replays the modules with
