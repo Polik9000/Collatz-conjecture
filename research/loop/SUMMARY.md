@@ -39,7 +39,7 @@ Pomocné formální výsledky: rychlý checker trojic vzestupů (T0002, T0006), 
 
 ## 2. Co je dokázané jen na papíře
 
-Vše je v rukopisu `docs/preprint-cycles/main.pdf` (24 stran). **Nikam se neposílá.** Žádný člověk ho zatím nečetl, kontrolovali ho jen AI recenzent a počítačové testy.
+Vše je v rukopisu `docs/preprint-cycles/main.pdf` (25 stran). **Nikam se neposílá.** Žádný člověk ho zatím nečetl, kontrolovali ho jen AI recenzent a počítačové testy.
 
 - **Věta A (bloky)** a **Věta H (opakované faktory)**: efektivní meze pro slova složená z mocnin a pro slova s opakujícím se úsekem. Platí pro všechna 3x+d (T0015, T0016, T0018).
 - **Věta L (úseky jedniček)** pro obecné d. Spolu s naším vlastním ověřením do 2^34 dává aspoň 31 lokálních minim (T0020).
