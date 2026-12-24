@@ -30,7 +30,8 @@ theorem cycle_frame (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
       SHyp (fun j => x (i0 + j)) (fun j => a (i0 + j)) u ∧ ∀ Hm : ℕ,
         0 ≤ phi (fun j => x (i0 + j)) (fun j => a (i0 + j)) u Hm 0 ∧
         phi (fun j => x (i0 + j)) (fun j => a (i0 + j)) u Hm 0 ≤
-          (193 + Hm * (58497 / 100000)) * Real.log 2 + ((1 : ℝ) / 2 ^ 30 + 1 / 2 ^ 70) * u := by
+          (193 + Hm * (58497 / 100000)) * Real.log 2 + ((1 : ℝ) / 2 ^ 30 + 1 / 2 ^ 70) * u ∧
+        2 * Real.log (tau (fun j => a (i0 + j)) u) ≤ (u : ℝ) / 2 ^ 71 := by
   have hxpos : ∀ k, 0 < x k := fun k => by have := hodd k; omega
   have ha1 : ∀ k, 1 ≤ a k := by
     intro k
@@ -202,7 +203,7 @@ theorem cycle_frame (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     have : (1 : ℝ) ≤ x' 0 * tau a' u ^ 2 := by nlinarith
     have : (1 : ℝ) ≤ x' 0 * tau a' u ^ 2 * (3 / 2) ^ Hm := by nlinarith
     nlinarith
-  exact ⟨hphi0, hphi⟩
+  exact ⟨hphi0, hphi, hΛu⟩
 
 /-- The kernel-checked inequality for shifts `≤ H`, gaps `≤ Q` and `N - 1` blocks. -/
 def blockOK (H Q N : ℕ) : Bool :=
@@ -271,7 +272,7 @@ theorem no_block_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
   have hG : G bs'.length ≤ ((gsum (158497 / 100000) N : ℚ) : ℝ) :=
     le_trans (G_mono (by omega)) (G_le_gsum N)
   have hG0 : 0 ≤ G bs'.length := G_nonneg _
-  obtain ⟨hφ0, hφ1⟩ := hφ H
+  obtain ⟨hφ0, hφ1, _⟩ := hφ H
   have hl2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
   have hQ0 : (0 : ℝ) ≤ Q * Real.log 2 := by positivity
   have hψ : phi (fun j => x (i0 + j)) (fun j => a (i0 + j)) u H 0 + Q * Real.log 2 ≤
