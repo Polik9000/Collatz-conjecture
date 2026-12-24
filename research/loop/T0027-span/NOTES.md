@@ -68,6 +68,7 @@ Výsledky: build27.out, verify27.out (viz results).
 | 12 | 3472 | 0,451 | 439 |
 
 - c = 4 nenalezeno.
+- c = 13: build27 našel u = 5520, u/B = 0,424 a silná kontrola prošla (0 porušení párů i partnerů, build27_b_snapshot.out, 09:53 UTC). Slovo ještě není zapsané a verify27 na něm neběželo. c = 14: první kandidáti silnou kontrolou neprošli, běh pokračuje (build27_c_snapshot.out).
 - Rozdíly i partneři mají 0 porušení. Součty (x_i + x_j) porušují 1–7 dvojic, přebytek 0,2–4 bity (sumloc27.out).
 
 ## 6. Součty (sums27.sh, sums27b.sh, words27s/, verify27s.out)
