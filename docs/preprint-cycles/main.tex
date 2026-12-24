@@ -441,6 +441,7 @@ $c$ & $C\le$ (own) & $C\le$ (external)\\
 \end{center}
 The limit is $c<1/(1-1/\alpha)=2.7095$.
 \end{corollary}
+A formal version without Rhin's measure, with slightly better constants, is in Section~\ref{sec:formalthm} (\texttt{no\_\allowbreak{}linear\_\allowbreak{}complexity\_\allowbreak{}cycle\_\allowbreak{}33}).
 
 \begin{corollary}[block-Christoffel words]\label{cor:HB}
 Let $C$ be a primitive balanced cyclic word over $\{a,b\}$, that is, a conjugate of a Christoffel word. Let $\varphi(a)=X$ and $\varphi(b)=Y$ be arbitrary nonempty binary words.
@@ -569,6 +570,12 @@ The proof has three steps.
 \end{itemize}
 This is the window lemma with $r=2$, in the cruder form $\max X\le x_{\min}2^{n-u}$. With the bound on $\ln\Lambda$ of the frame it gives the following statement (\texttt{unique\_\allowbreak{}long\_\allowbreak{}parity\_\allowbreak{}factor}). Every factor of length $L$ with $n+\lfloor\lt u\rfloor+\lfloor u/2^{79}\rfloor+200\le L+u$ is unique. This uses no hypothesis at all; the window lemma instead used Rhin's measure, through $13.3\lt n$.
 
+\paragraph{Linear complexity} (\texttt{Complexity}). Let $p(L)$ be the number of distinct cyclic factors of length~$L$. By pigeonhole, the previous statement gives $p(L)=n$ for $L\ge n-u+\lfloor\lt u\rfloor+\lfloor u/2^{79}\rfloor+200$. With Theorem~\ref{thm:hx33} and Lemma~\ref{lem:M} we also have $u\ge190\,537$ and $n\le u(\alpha+2^{-33})$. So no nontrivial cycle has $p(L)\le cL+C$ for all~$L$ when
+\[
+216c+C<190\,537\bigl(c-(c-1)(1.58496250073+2^{-33})-c/2^{16}-c/2^{79}\bigr).
+\]
+The instances are $(c,C)=(1,190\,000)$, $(2,78\,500)$, $(5/2,22\,500)$ and $(27/10,400)$; Corollary~\ref{cor:HA} had $190\,283$, $78\,573$, $22\,718$ and $376$. Among the 15\,063 positive cycles of $U_d$ with $d\le5001$ there are 1\,755 with $p(L)\le L+1$ for all~$L$, for instance $d=5$, $x_0=23$ with parity word $11010$; so the statement uses $d=1$.
+
 \paragraph{Block-Christoffel words with long blocks} (\texttt{BlockChristoffel.\allowbreak{}no\_\allowbreak{}short\_\allowbreak{}block\_\allowbreak{}christoffel\_\allowbreak{}cycle}). Let $C$ be a rotated mechanical word of length $m\ge3$; for coprime parameters these are the conjugates of Christoffel words. Its factors of length $m-2$ are determined by one integer in a set of $m-1$ values, so one of them starts at two of the $m$ positions. In $\varphi(C)$ with blocks of length $\le\lambda$ the corresponding factor has length $\ge n-2\lambda$. The previous paragraph then gives
 \[
 u\ln2+\ln(3\Lambda)\le2\lambda\ln2+\ln u,
@@ -588,6 +595,7 @@ at most $C$ runs of the letter $1$ (Cor.~\ref{cor:L}) & \texttt{RunsOne.\allowbr
 parity word $\varphi(C)$ (Cor.~\ref{cor:HB}) & \texttt{BlockChristoffel.\allowbreak{}} \texttt{no\_\allowbreak{}long\_\allowbreak{}block\_\allowbreak{}christoffel\_\allowbreak{}cycle}, its \texttt{\_\allowbreak{}33} form & $|X|,|Y|\le3\cdot10^9$ & $|X|,|Y|\le95\,000$\\
 parity word $\varphi(C)$ with blocks $\le\lambda$, $2\lambda+\lfloor\lt u\rfloor+\lfloor u/2^{79}\rfloor+200\le u$ & \texttt{no\_\allowbreak{}short\_\allowbreak{}block\_\allowbreak{}christoffel\_\allowbreak{}cycle} & yes & yes, no bound on the minimum used\\
 a factor of the parity word of length $L$ at two positions, $n+\lfloor\lt u\rfloor+\lfloor u/2^{79}\rfloor+200\le L+u$ & \texttt{BlockChristoffel.\allowbreak{}} \texttt{unique\_\allowbreak{}long\_\allowbreak{}parity\_\allowbreak{}factor} & yes & yes, no bound on the minimum used\\
+parity word with $p(L)\le cL+C$ for all $L$ (Cor.~\ref{cor:HA}) & \texttt{no\_\allowbreak{}linear\_\allowbreak{}complexity\_\allowbreak{}cycle\_\allowbreak{}33} & --- & $(c,C)=(1,190\,000)$, $(2,78\,500)$, $(5/2,22\,500)$, $(27/10,400)$\\
 fewer than $N$ mismatches with the shift by one $h\le H$ & \texttt{Shift.\allowbreak{}no\_\allowbreak{}near\_\allowbreak{}periodic\_\allowbreak{}syr\_\allowbreak{}cycle} & $(H,N)=(10,36)$, $(10^4,29)$, $(10^6,19)$ & ---\\
 fewer than $N$ breaks of a shift function with values $\le H$ & \texttt{Shift.\allowbreak{}no\_\allowbreak{}piecewise\_\allowbreak{}periodic\_\allowbreak{}syr\_\allowbreak{}cycle} & as above & ---\\
 $v_0^{e_0}w_0\cdots v_{r-1}^{e_{r-1}}w_{r-1}$, $|v_i|\le H$, $|w_i|\le q$ & \texttt{no\_\allowbreak{}block\_\allowbreak{}word\_\allowbreak{}syr\_\allowbreak{}cycle}, \texttt{no\_\allowbreak{}power\_\allowbreak{}blocks\_\allowbreak{}syr\_\allowbreak{}cycle} & $r\le34$ ($H=10$, $q=0$); $r\le24$ ($10^4$); $r\le14$ ($10^6$); $r\le30$ ($H=10$, $q=1000$) & $r\le11$ ($H=10$, $q=0$)\\
@@ -719,6 +727,7 @@ script & what & commit, time\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}BlockU*}; \texttt{T0031-blockA/\allowbreak{}test31.\allowbreak{}py}, \texttt{T0033-unified/\allowbreak{}test33*} & unified theorem, repeats, near-squares; red team (0 violations) & CI run 51576135515; 6 min\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}MinBound*}, \texttt{RunsOneGen}, \texttt{FrameK}, \texttt{NoHX30}, \texttt{NoHX33}; \texttt{T0034-sieve/\allowbreak{}gen34.\allowbreak{}py} & Theorem~\ref{thm:hx33}, last column of Table~\ref{tab:formal}, audit \texttt{NoHXAudit.\allowbreak{}lean} & \texttt{31d6fa2}, 23 min 44 s (4 cores); CI run 51603846852\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}BlockChristoffelLong}; \texttt{T0036-phiC/\allowbreak{}test36.\allowbreak{}py} & long repeated factors, $\varphi(C)$ rows of Table~\ref{tab:formal}; red team on 15\,063 cycles of $U_d$ and 151\,264 words $\varphi(C)$ & \texttt{cbdccc0}; 1 min 56 s\\
+\texttt{lean/\allowbreak{}Cycles/\allowbreak{}Complexity}; \texttt{T0039-complexity/\allowbreak{}test39.\allowbreak{}py} & linear complexity row of Table~\ref{tab:formal}; red team on 15\,063 cycles of $U_d$ & \texttt{9b83fc7}; 29 s\\
 \bottomrule
 \end{tabular}
 \end{center}
