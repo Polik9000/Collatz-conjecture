@@ -1,0 +1,64 @@
+# Výzkumná smyčka o Collatzově domněnce, 22.–24. 12. 2026: co víme
+
+**Úloha.** Vezmi kladné celé číslo. Je-li sudé, vyděl ho dvěma. Je-li liché, vynásob ho třemi a přičti jedna. Opakuj. Domněnka tvrdí, že každé číslo nakonec dojde k 1. Kdyby neplatila, existovalo by buď číslo, které roste nade všechny meze, nebo **cyklus**: číslo, které se po několika krocích vrátí samo na sebe a 1 nikdy nepotká.
+
+**Domněnku jsme nevyřešili.** Většina práce se týkala cyklů. Cyklus se dá zapsat jako slovo z nul a jedniček (paritní slovo: 1 = lichý krok, 0 = sudý). Pro mnoho nekonečných rodin takových slov jsme dokázali, že žádný cyklus takové slovo mít nemůže.
+
+## 1. Co ověřil počítač formálně (Lean, jádro)
+
+„Formálně“ znamená, že každý logický krok zkontroloval malý program, jádro Leanu. Nepoužili jsme sorry ani native_decide ani nové axiomy, jen standardní tři: propext, Classical.choice, Quot.sound. „hX“ je předpoklad, že všechna čísla do 2^71 dojdou k 1. To ověřil Bařina počítačem mimo Lean, takže hX vstupuje jako výslovná hypotéza.
+
+| výsledek (žádný netriviální cyklus …) | hypotéza | úloha, CI běh |
+|---|---|---|
+| … nemá nejvýš 118 lokálních minim | hX | T0001, T0007; 51276276504 |
+| … nemá paritní slovo tvaru a^p b^q (dva úseky, Syracuse) | **žádná** | T0019; 51356883862 |
+| … nemá nejvýš 80 úseků jedniček | hX | T0022; 51370015410 |
+| … není φ(C) s bloky ≤ 10⁴, téměř periodický, součin ≤ 34 mocnin krátkých slov | hX | T0028–T0031; 51564866878 |
+| sjednocená věta (opakování s řízenou výškou) | hX | T0033; 51576135515 |
+| **všechna n ≤ 2^33 dojdou k 1**, ověřeno přímo v jádře Leanu | **žádná** | T0034; 51603846852* |
+| z toho: … nemá nejvýš 29 úseků jedniček; nesplňuje dlouhé opakování ani blízký čtverec; není součinem ≤ 11 mocnin slov délky ≤ 10 | **žádná** | T0034; 51603846852* |
+| … není φ(C) s bloky ≤ 95 000; bloky kratší než ≈ 0,315 délky cyklu bez jakékoli meze; faktor delší než ≈ 0,369 délky se neopakuje | **žádná** | T0036; 51603846852* |
+
+\* Tento běh v době psaní ještě nedoběhl. Do zeleného CI platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`.
+
+Pomocné formální výsledky: rychlý checker trojic vzestupů (T0002, T0006), jádro věty M1 o setkání dvou drah (T0005).
+
+## 2. Co je dokázané jen na papíře
+
+Vše je v rukopisu `docs/preprint-cycles/main.pdf` (21 stran). **Nikam se neposílá.** Žádný člověk ho zatím nečetl, kontrolovali ho jen AI recenzent a počítačové testy.
+
+- **Věta A (bloky)** a **Věta H (opakované faktory)**: efektivní meze pro slova složená z mocnin a pro slova s opakujícím se úsekem. Platí pro všechna 3x+d (T0015, T0016, T0018).
+- **Věta L (úseky jedniček)** pro obecné d. Spolu s naším vlastním ověřením do 2^34 dává aspoň 31 lokálních minim (T0020).
+- **M1** (první setkání dvou drah) jako samostatný rukopis (T0005). Pro domněnku má malou hodnotu, protože platí pro všechna 3x+d.
+- Explicitní dolní mez hustoty pro všechna a (T0013, K1). Polynomiální verze platí jen za hypotézy.
+- Neefektivní konečnost téměř periodických cyklů (T0012). Původnost vůči stgoa jsme neověřili.
+
+## 3. Proč metody nestačí (no-go)
+
+Tyto výsledky jsou přesné. Neříkají, že domněnka neplatí. Říkají, že určitý typ argumentu nikdy nemůže stačit.
+
+- **Test 3x+d** (T0009). Pro d = 2^n − 3^u je *každé* slovo cyklem 3x+d (Böhm–Sontacchi). Žádnou třídu cyklů tedy nelze vyloučit jen podle tvaru slova, je nutné někde použít d = 1. U nás je to vždy Lemma M a ověření malých čísel.
+- **Lokální argumenty** (T0011, T0024). Každý konečný úsek „modelového“ slova je začátkem skutečné dráhy. Metoda, která vidí jen omezené okno, proto neodliší divergenci od nedivergence a nezvládne ani značené časy.
+- **Metoda zbytků je holubník** (T0016, N2).
+- **Exponenciální ztráta α^c je nevyhnutelná** (T0023, T0025, Věta N). Z nerovností Věty L samých ji nelze zlepšit, protože existují racionální „virtuální cykly“, které je všechny splňují.
+- **Párová celočíselnost nestačí** (T0027, Tvrzení 9.3). Virtuální cykly splňují i všechny podmínky mezi dvojicemi bodů. Chybějící vstup je *globální*: dělitelnost D | S přes prvočísla p ≥ 5, ekvivalentně x_max ≤ x_min^{poly(c)}.
+- **Indukce „dojdi k menšímu v omezené hloubce“** je jen přeformulovaná domněnka (5.37–5.39). Hustota předchůdců (T0017) nedala polynomiální mez.
+
+## 4. Co je známé z literatury
+
+Následující výsledky nejsou naše. „Nenašli jsme v literatuře“ neznamená „nové“.
+
+- Ověření do 2^71 (Bařina).
+- m-cykly: Simons–de Weger m ≤ 68, Hercher m ≤ 91, Marshall v Leanu m ≤ 111.
+- Christoffelova slova vyloučil Knight (2026, preprint 2023).
+- Konečnost cyklů a^p b^q (Mimuro 2001, Luca 2005). Naše je jen úplné explicitní a formální vyloučení.
+- „Skoro všechna“ čísla se zmenší (Tao 2019; v přirozené hustotě ProofAtlas/Mazur 2026, námi neověřeno).
+- Terrasova a Everettova kongruence (základ T0034 a T0036).
+
+Formální třídy z tabulky 1 a φ(C) s mnoha úseky jsme v literatuře nenašli.
+
+## 5. Tři nejrozumnější další kroky
+
+1. **Lidské čtení rukopisu.** Ať aspoň jeden matematik přečte Větu L, Větu H a oddíl 7 (formální třídy). Je to nejlevnější způsob, jak zjistit, zda je něco publikovatelné. Odeslání je rozhodnutí Tobiase.
+2. **Globální celočíselnost.** Jediný směr, který by obešel no-go z bodu 3: využít D | S pro p ≥ 5 v celém cyklu najednou. Potřebuje to nový nápad. Pro tři a více členů známe jen neefektivní p-adickou větu o podprostoru.
+3. **Formálně třídy podle složitosti slova.** Z T0036 krátce plyne: slovo, které má méně různých úseků délky ≈ 0,37 n než pozic, není cyklus, a to bez hypotéz. To je formální verze důsledku o lineární složitosti. Malý krok, ale uzavře celou rodinu slov s nízkou složitostí najednou.
