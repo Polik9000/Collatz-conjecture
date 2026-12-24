@@ -636,7 +636,7 @@ the statement of Simons--de~Weger and Hercher with $30$ in place of $69$ and $92
 \item the identity $\sum_{r<2^k}2^{a_k(r)}=3^k$, proved by pairing $r$ with $2^k+r$;
 \item an integer Chernoff bound $B_k^5\,8^k\le243^k$ for the number $B_k$ of residues $r<2^k$ with $2^k\le3^{a_k(r)}$, since $2^k\le3^a$ forces $3k\le5a$.
 \end{itemize}
-The same ingredients give Terras's theorem in its distributional form (\texttt{Cycles.\allowbreak{}TerrasDist}). For each $k$, the set $\{n:\exists j\le k,\ T^j(n)<n\}$ has natural density $F(k)$, where $F(k)$ is the library's \texttt{FCount}~$k/2^k$, and $F(k)\to1$. The library's values $F(1),\dots,F(11)$, computed by the kernel, are therefore densities. For example, exactly $115/128$ of all integers drop below themselves within $7$ steps.
+The same ingredients give Terras's theorem in its distributional form (\texttt{Cycles.\allowbreak{}TerrasDist}). For each $k$, the set $\{n:\exists j\le k,\ T^j(n)<n\}$ has natural density $F(k)$, where $F(k)$ is the library's \texttt{FCount}~$k/2^k$, and $F(k)\to1$. The library's values $F(1),\dots,F(11)$, computed by the kernel, are therefore densities. For example, exactly $115/128$ of all integers drop below themselves within $7$ steps. Finally, \texttt{Cycles.\allowbreak{}KappaSigma} shows that for almost every~$n$ the stopping time exists and equals the coefficient stopping time. This is the almost-everywhere form of Terras's coefficient stopping time conjecture, which the library states for all $n\ge2$ and which remains open.
 
 \paragraph{Korec's theorem} (\texttt{Cycles.\allowbreak{}Korec}). In the same way we prove the library's \texttt{KorecTheorem}: for every $\theta>\log3/\log4$, almost every~$n$ (natural density) has a $C$-iterate below~$n^\theta$ \cite{korec1994}. Chebyshev's inequality replaces large deviations. The variance identity $\sum_{r<2^k}(2a_k(r)-k)^2=k\,2^k$ is again proved by pairing. It leaves at most $2^k/(4\delta^2k)$ residues with $a_k(r)\ge(\tfrac12+\delta)k$. For $x$ given, take $k=\lfloor\log_2x\rfloor-s$. Every $n\in[2^k,x)$ with $a_k(n)<\beta k$, where $\beta\log3<\theta\log2$, satisfies $T^k(n)<n^\theta$ once $k$ is large.
 
@@ -748,6 +748,7 @@ script & what & commit, time\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}Terras}; \texttt{T0042-terras/\allowbreak{}test42.\allowbreak{}py} & \texttt{terras : TerrasTheorem}; sum, Chernoff bound and descent checked exhaustively for $k\le20$ & \texttt{4515a8d}; 14 s\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}Korec}; \texttt{T0043-korec/\allowbreak{}test43.\allowbreak{}py} & \texttt{korec : KorecTheorem}; variance identity and Chebyshev bound for $k\le20$, size estimate at $\theta=4/5$, $k\ge480$ & \texttt{4688947}; 56 s\\
 \texttt{lean/\allowbreak{}Cycles/\allowbreak{}TerrasDist}; \texttt{T0044-terras-dist/\allowbreak{}test44.\allowbreak{}py} & \texttt{terras\_\allowbreak{}distribution}, \texttt{F\_\allowbreak{}tendsto\_\allowbreak{}one}; $F(1..11)$ recomputed, densities below $2^{20}$ & \texttt{25cd1d2}; 3 s\\
+\texttt{lean/\allowbreak{}Cycles/\allowbreak{}KappaSigma}; \texttt{T0045-kappa-sigma/\allowbreak{}test45.\allowbreak{}py} & \texttt{kappa\_\allowbreak{}eq\_\allowbreak{}sigma\_\allowbreak{}ae}; $\sigma=\kappa$ on $[2,2^{20})$ & \texttt{7a98100}; 1 s\\
 \bottomrule
 \end{tabular}
 \end{center}
