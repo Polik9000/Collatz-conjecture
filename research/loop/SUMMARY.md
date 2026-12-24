@@ -28,6 +28,7 @@
 | (mimo cykly) pro skoro každé n je stopping time rovný koeficientovému (Terrasova domněnka κ = σ „skoro všude“) | **žádná** | T0045; 51621092735 ✓ |
 | (mimo cykly) pro velká x dojde aspoň x^{1/5} čísel n ≤ x k 1 (slabá verze Krasikova–Lagariase x^0,84, typ Crandall 1978) | **žádná** | T0048; 51626380689 ✓ |
 | (mimo cykly) Terrasova domněnka κ = σ pro všechna n ≥ 2 s κ(n) ≤ 3646 (známé: Terras 1976 do 2593, Garner 1981 do 105 000) | **žádná** | T0049; CI* |
+| minimum každého netriviálního cyklu má κ > 3646 (prvních 3646 prefixů paritního slova má 3^a ≥ 2^j); Terrasův tvar κ = σ (i pro σ = ∞) by vyloučil všechny cykly, Marshallův tvar `CoefficientStoppingTimeConjecture` o σ = ∞ nic neříká | **žádná** | T0050; CI* |
 
 ✓ = zelený CI běh (build z čisté cache, všechny výpisy axiomů standardní, nezávislé přehrání `leanchecker`). \* = běh v době psaní ještě nedoběhl, platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`, `T0042.md`, `T0043.md`, `T0044.md`, `T0045.md`, `T0046.md`, `T0047.md`, `T0048.md`, `T0049.md`.
 

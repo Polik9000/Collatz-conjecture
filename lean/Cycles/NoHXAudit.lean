@@ -11,6 +11,7 @@ import Cycles.CycleLength
 import Cycles.CycleLengthC
 import Cycles.Crandall
 import Cycles.CoeffStop
+import Cycles.CoeffStopCycles
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -169,3 +170,9 @@ example : ∀ x p, 0 < x → 0 < p → Collatz.T^[p] x = x → x ≠ 1 → x ≠
 #print axioms Cycles.CoeffStop.coeff_stop_3646
 #print axioms Cycles.CoeffStop.coeff_stop_kappa_3646
 #print axioms Cycles.CoeffStop.stopping_of_large
+
+-- T0050: Terras's form of the conjecture excludes cycles; cycle minima have kappa > 3646
+#check @Cycles.CoeffStopCycles.no_cycle_of_terrasForm_all
+#check @Cycles.CoeffStopCycles.cycle_min_kappa_gt_3646
+#print axioms Cycles.CoeffStopCycles.no_cycle_of_terrasForm_all
+#print axioms Cycles.CoeffStopCycles.cycle_min_kappa_gt_3646
