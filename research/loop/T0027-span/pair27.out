@@ -1,0 +1,7 @@
+   front-front pairs only: worst defic 43.7 at (113, 216, 168, 169), certain violations 158
+c=9 u=906 front=443: worst defic 632.4 at (i=502, j=503, l=403, m=806) [i in descent], certain violations 127024 of 819930
+   front-front pairs only: worst defic 67.5 at (179, 341, 264, 265), certain violations 244
+c=10 u=1571 front=699: worst defic 1313.9 at (i=737, j=738, l=833, m=1666) [i in descent], certain violations 546318 of 2466470
+   front-front pairs only: worst defic 106.7 at (282, 538, 417, 418), certain violations 380
+c=11 u=2436 front=1104: worst defic 1972.0 at (i=1187, j=1188, l=1248, m=2496) [i in descent], certain violations 1229440 of 5931660
+integer cycles: certain violations 0, worst defic -0.006 (must be <= 0)

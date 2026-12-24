@@ -30,11 +30,11 @@ def words(alpha, maxlen, first_last_min=None):
 # before it ends with an odd letter; the cycle minimum is preceded by an even letter F in {2, 4}.
 GAPS = [g for g in words([2, 3], 6) if g[-1] == 2]
 SEPS = [s for s in words([2, 3, 4], 6, first_last_min=3) if s[-1] == 3]
-def skeleton(c, zeta1, marg, zstop, gaps=None, seps=None):
+def skeleton(c, zeta1, marg, zstop, gaps=None, seps=None, slack=0):
     gaps = gaps or GAPS; seps = seps or SEPS
     front = []; z = zeta1; rs = []
     for j in range(c):
-        r = int(math.floor(z)); rs.append(r); front += [1] * r; z += r * (AL - 1)
+        r = int(math.floor(z)) - (slack if j < 2 else 0); rs.append(r); front += [1] * r; z += r * (AL - 1)
         if j < c - 1: g = gaps[j]; front += g; z -= cost(g)
     runs = []; i = 0
     while True:
@@ -96,6 +96,7 @@ def check_A(w, Dn, nums):
             worst = max(worst, m + 1 - (lg2(num) - lg2(Dn)) if num else 1e9)
     return nviol, worst
 quiet = False
+SUMS = os.environ.get('T27_SUMS') == '1'
 def report(c, w, Dn, nums, tag):
     u, n = len(w), sum(w); Lam = n * math.log(2) - u * math.log(3)
     x0 = 2 ** (lg2(nums[0]) - lg2(Dn)); L = math.log2(x0 * math.exp(Lam) + 1)
@@ -107,15 +108,20 @@ def report(c, w, Dn, nums, tag):
     return nvP == 0 and nvA == 0, u / B
 if __name__ == "__main__":
     quiet = True
+    if os.environ.get('T27_SEED'):          # randomised variant: shuffle the cheapest gap and separator words
+        import random
+        rng = random.Random(int(os.environ['T27_SEED']))
+        g = GAPS[:10]; rng.shuffle(g); GAPS[:10] = g
+        sp_ = SEPS[:10]; rng.shuffle(sp_); SEPS[:10] = sp_
     for c in range(int(sys.argv[1]), int(sys.argv[2]) + 1):
         best = None; tried = [0]
-        for gk in range(0, 4):
+        for gk in range(0, 6):
             gaps = GAPS[gk:] + GAPS[:gk]
-            for sk in range(0, 3):
+            for sk in range(0, 4):
                 seps = SEPS[sk:] + SEPS[:sk]
-                for zeta1 in (5.0, 4.5, 4.0):
+                for zeta1, slack in itertools.product((5.0, 4.5, 4.0, 5.5), (0, 1)):
                     for marg in (2, 4):
-                        front, runs, rs = skeleton(c, zeta1, marg, zeta1 + 3, gaps, seps)
+                        front, runs, rs = skeleton(c, zeta1, marg, zeta1 + 3, gaps, seps, slack)
                         if not runs: continue
                         seen = set()
                         for X, F in itertools.product((5, 7, 9, 11), (2, 4)):
@@ -126,12 +132,12 @@ if __name__ == "__main__":
                                 cy = cycle(w)
                                 if cy is None or not check_L(w, *cy): continue
                                 tried[0] += 1
-                                ok, ratio = report(c, w, *cy, "gk=%d sk=%d zeta1=%.1f marg=%d X=%d F=%d j=%d" % (gk, sk, zeta1, marg, X, F, j))
+                                ok, ratio = report(c, w, *cy, "gk=%d sk=%d zeta1=%.1f slack=%d marg=%d X=%d F=%d j=%d" % (gk, sk, zeta1, slack, marg, X, F, j))
                                 if ok:
-                                    sb, sp_ = strong(cy[1], cy[0], set(r for _, r in PART), early=True)
+                                    sb, sp_ = strong(cy[1], cy[0], set(r for _, r in PART), early=True, sums=SUMS)
                                     print("   strong exact check: pair violations %d, partner violations %d" % (sb, sp_), flush=True)
                                     ok = (sb == 0 and sp_ == 0)
-                                if ok and (best is None or ratio > best[0]): best = (ratio, gk, sk, zeta1, marg, (X, F), j, w, cy)
+                                if ok and (best is None or ratio > best[0]): best = (ratio, gk, sk, (zeta1, slack), marg, (X, F), j, w, cy)
                     if best: break
                 if best: break
             if best: break
@@ -140,6 +146,6 @@ if __name__ == "__main__":
         from math import gcd
         q = Dn // gcd(nums[0], Dn); sp = [p for p in range(5, 100000, 2) if q % p == 0 and all(p % t for t in range(3, int(p ** 0.5) + 1, 2))]
         S = nums[0]; L1 = S <= 2 * c * (1 << sum(w))
-        print("SUMMARY c=%2d u=%6d u/B=%.3f L1=%s gcd(q,6)=%d small primes of q (<1e5): %s  [params gk=%d sk=%d zeta1=%.1f marg=%d (X,F)=%s j=%d; %d candidates tried]"
+        print("SUMMARY c=%2d u=%6d u/B=%.3f L1=%s gcd(q,6)=%d small primes of q (<1e5): %s  [params gk=%d sk=%d (zeta1,slack)=%s marg=%d (X,F)=%s j=%d; %d candidates tried]"
               % (c, len(w), ratio, L1, gcd(q, 6), sp[:5], gk, sk, zeta1, marg, X, j, tried[0]), flush=True)
         if len(sys.argv) > 3: open(sys.argv[3] + "_c%d.txt" % c, "w").write("1 %d %d %d/%d %s\n" % (len(w), sum(w), nums[0], Dn, " ".join(map(str, w))))

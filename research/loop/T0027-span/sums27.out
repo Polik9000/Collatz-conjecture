@@ -1,0 +1,24 @@
+seed=1 c=6: no candidate satisfies all conditions (39 candidates passing min/L2s tried)
+seed=2 c=6: no candidate satisfies all conditions (25 candidates passing min/L2s tried)
+seed=3 c=6: no candidate satisfies all conditions (27 candidates passing min/L2s tried)
+seed=4 c=6: no candidate satisfies all conditions (32 candidates passing min/L2s tried)
+seed=5 c=6: no candidate satisfies all conditions (58 candidates passing min/L2s tried)
+seed=6 c=6: no candidate satisfies all conditions (55 candidates passing min/L2s tried)
+seed=7 c=6: no candidate satisfies all conditions (42 candidates passing min/L2s tried)
+seed=8 c=6: no candidate satisfies all conditions (49 candidates passing min/L2s tried)
+seed=1 c=7: no candidate satisfies all conditions (77 candidates passing min/L2s tried)
+seed=2 c=7: no candidate satisfies all conditions (61 candidates passing min/L2s tried)
+seed=3 c=7: no candidate satisfies all conditions (84 candidates passing min/L2s tried)
+seed=4 SUMMARY c= 7 u=   253 u/B=0.295 L1=True gcd(q,6)=1 small primes of q (<1e5): [53]  [params gk=2 sk=3 (zeta1,slack)=(5.5, 0) marg=4 (X,F)=(5, 4) j=12; 61 candidates tried]
+seed=1 c=8: no candidate satisfies all conditions (138 candidates passing min/L2s tried)
+seed=2 c=8: no candidate satisfies all conditions (118 candidates passing min/L2s tried)
+seed=3 c=8: no candidate satisfies all conditions (148 candidates passing min/L2s tried)
+seed=4 SUMMARY c= 8 u=   253 u/B=0.174 L1=True gcd(q,6)=1 small primes of q (<1e5): [53]  [params gk=1 sk=3 (zeta1,slack)=(4.5, 0) marg=4 (X,F)=(9, 4) j=19; 38 candidates tried]
+seed=1 c=9: no candidate satisfies all conditions (190 candidates passing min/L2s tried)
+seed=2 c=9: no candidate satisfies all conditions (165 candidates passing min/L2s tried)
+seed=3 c=9: no candidate satisfies all conditions (157 candidates passing min/L2s tried)
+seed=4 SUMMARY c= 9 u=   253 u/B=0.110 L1=True gcd(q,6)=1 small primes of q (<1e5): [53]  [params gk=2 sk=2 (zeta1,slack)=(4.0, 0) marg=4 (X,F)=(5, 4) j=10; 74 candidates tried]
+seed=1 c=10: no candidate satisfies all conditions (164 candidates passing min/L2s tried)
+seed=2 c=10: no candidate satisfies all conditions (201 candidates passing min/L2s tried)
+seed=3 c=10: no candidate satisfies all conditions (199 candidates passing min/L2s tried)
+seed=4 SUMMARY c=10 u=   559 u/B=0.161 L1=True gcd(q,6)=1 small primes of q (<1e5): [23]  [params gk=2 sk=1 (zeta1,slack)=(5.0, 1) marg=4 (X,F)=(11, 4) j=34; 56 candidates tried]

@@ -1,9 +1,0 @@
-c=4: no candidate satisfies all conditions (1 candidates passing min/L2s tried)
-SUMMARY c= 5 u=    94 u/B=0.336 L1=True gcd(q,6)=1 small primes of q (<1e5): [7, 30809]  [params gk=0 sk=2 zeta1=4.5 marg=4 (X,F)=(5, 2) j=11; 7 candidates tried]
-SUMMARY c= 6 u=   147 u/B=0.322 L1=True gcd(q,6)=1 small primes of q (<1e5): [5]  [params gk=0 sk=0 zeta1=4.5 marg=4 (X,F)=(7, 4) j=13; 3 candidates tried]
-SUMMARY c= 7 u=   253 u/B=0.279 L1=True gcd(q,6)=1 small primes of q (<1e5): [53]  [params gk=0 sk=0 zeta1=4.5 marg=2 (X,F)=(5, 2) j=5; 2 candidates tried]
-SUMMARY c= 8 u=   453 u/B=0.393 L1=True gcd(q,6)=1 small primes of q (<1e5): [47, 83, 6779]  [params gk=0 sk=0 zeta1=5.0 marg=4 (X,F)=(11, 4) j=22; 2 candidates tried]
-SUMMARY c= 9 u=   506 u/B=0.255 L1=True gcd(q,6)=1 small primes of q (<1e5): [5, 7, 53]  [params gk=0 sk=1 zeta1=4.0 marg=2 (X,F)=(5, 4) j=10; 8 candidates tried]
-SUMMARY c=10 u=  1171 u/B=0.375 L1=True gcd(q,6)=1 small primes of q (<1e5): [181]  [params gk=0 sk=0 zeta1=5.0 marg=4 (X,F)=(9, 4) j=28; 1 candidates tried]
-SUMMARY c=11 u=   918 u/B=0.157 L1=True gcd(q,6)=1 small primes of q (<1e5): [7, 929, 27457]  [params gk=1 sk=0 zeta1=4.0 marg=2 (X,F)=(7, 4) j=12; 15 candidates tried]
-c=12: no candidate satisfies all conditions (48 candidates passing min/L2s tried)

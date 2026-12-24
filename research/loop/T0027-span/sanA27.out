@@ -1,0 +1,5 @@
+pairs (position, partner) with m > 0: 5227188, violations 0, worst (m+1) - log2|numerator| = 0.000
+
+real	0m10.277s
+user	0m10.305s
+sys	0m0.012s
