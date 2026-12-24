@@ -12,6 +12,7 @@
 |---|---|---|
 | … nemá nejvýš 118 lokálních minim | hX | T0001, T0007; 51276276504 ✓ |
 | … nemá paritní slovo tvaru a^p b^q (dva úseky, Syracuse) | **žádná** | T0019; 51356883862 ✓ |
+| … nemá syrakusské slovo s nejvýš dvěma úseky exponentů, včetně konstantního a^u (doplněk případu a = b) | **žádná** | T0051; CI* |
 | … nemá nejvýš 80 úseků jedniček | hX | T0022; 51370015410 ✓ |
 | … není φ(C) s bloky ≤ 10⁴, téměř periodický, součin ≤ 34 mocnin krátkých slov | hX | T0028–T0031; 51564866878 ✓ |
 | sjednocená věta (opakování s řízenou výškou) | hX | T0033; 51576135515 ✓ |

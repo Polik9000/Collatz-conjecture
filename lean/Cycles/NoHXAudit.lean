@@ -12,6 +12,7 @@ import Cycles.CycleLengthC
 import Cycles.Crandall
 import Cycles.CoeffStop
 import Cycles.CoeffStopCycles
+import Cycles.TwoRunsConst
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -176,3 +177,8 @@ example : ∀ x p, 0 < x → 0 < p → Collatz.T^[p] x = x → x ≠ 1 → x ≠
 #check @Cycles.CoeffStopCycles.cycle_min_kappa_gt_3646
 #print axioms Cycles.CoeffStopCycles.no_cycle_of_terrasForm_all
 #print axioms Cycles.CoeffStopCycles.cycle_min_kappa_gt_3646
+
+-- T0051 follow-up: Syracuse cycles with at most two runs of exponents (a^p b^q, including a = b)
+#check @Cycles.TwoRuns.no_le_two_run_syr_cycle
+#print axioms Cycles.TwoRuns.no_const_run_cycle
+#print axioms Cycles.TwoRuns.no_le_two_run_syr_cycle
