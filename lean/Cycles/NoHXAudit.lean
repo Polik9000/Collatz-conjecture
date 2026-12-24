@@ -13,6 +13,7 @@ import Cycles.Crandall
 import Cycles.CoeffStop
 import Cycles.CoeffStopCycles
 import Cycles.TwoRunsConst
+import Cycles.CoeffExc
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -182,3 +183,13 @@ example : ∀ x p, 0 < x → 0 < p → Collatz.T^[p] x = x → x ≠ 1 → x ≠
 #check @Cycles.TwoRuns.no_le_two_run_syr_cycle
 #print axioms Cycles.TwoRuns.no_const_run_cycle
 #print axioms Cycles.TwoRuns.no_le_two_run_syr_cycle
+
+-- T0052: Marshall's form vs Terras's form; exceptions; the cycle minimum is the only exception
+#check @Cycles.CoeffExc.terras_iff
+#check @Cycles.CoeffExc.marshall_iff
+#check @Cycles.CoeffExc.marshall_cycle_unique_exc
+#print axioms Cycles.CoeffExc.terras_iff
+#print axioms Cycles.CoeffExc.marshall_iff
+#print axioms Cycles.CoeffExc.exc_bound
+#print axioms Cycles.CoeffExc.cycle_min_exc
+#print axioms Cycles.CoeffExc.marshall_cycle_unique_exc
