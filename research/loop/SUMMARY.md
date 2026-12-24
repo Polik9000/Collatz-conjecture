@@ -17,9 +17,11 @@
 | sjednocená věta (opakování s řízenou výškou) | hX | T0033; 51576135515 |
 | **všechna n ≤ 2^33 dojdou k 1**, ověřeno přímo v jádře Leanu | **žádná** | T0034; 51603846852* |
 | z toho: … nemá nejvýš 29 úseků jedniček; nesplňuje dlouhé opakování ani blízký čtverec; není součinem ≤ 11 mocnin slov délky ≤ 10 | **žádná** | T0034; 51603846852* |
-| … není φ(C) s bloky ≤ 95 000; bloky kratší než ≈ 0,315 délky cyklu bez jakékoli meze; faktor delší než ≈ 0,369 délky se neopakuje | **žádná** | T0036; 51603846852* |
+| … není φ(C) s bloky ≤ 95 000; bloky kratší než ≈ 0,315 délky cyklu bez jakékoli meze; faktor delší než ≈ 0,369 délky se neopakuje | **žádná** | T0036; 51603846852*, 51608714631* |
+| … nemá slovo nízké složitosti, p(L) ≤ cL + C, např. (2, 78 500), (2,7; 400) | **žádná** | T0039; 51608714631* |
+| … nemá nejvýš 29 lokálních minim; **Steinerova věta** (žádný netriviální kruh, všechna k, l) | **žádná** | T0040; 51608714631* |
 
-\* Tento běh v době psaní ještě nedoběhl. Do zeleného CI platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`.
+\* Tyto běhy v době psaní ještě nedoběhly. Do zeleného CI platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`.
 
 Pomocné formální výsledky: rychlý checker trojic vzestupů (T0002, T0006), jádro věty M1 o setkání dvou drah (T0005).
 
@@ -61,4 +63,4 @@ Formální třídy z tabulky 1 a φ(C) s mnoha úseky jsme v literatuře nenašl
 
 1. **Lidské čtení rukopisu.** Ať aspoň jeden matematik přečte Větu L, Větu H a oddíl 7 (formální třídy). Je to nejlevnější způsob, jak zjistit, zda je něco publikovatelné. Odeslání je rozhodnutí Tobiase.
 2. **Globální celočíselnost.** Jediný směr, který by obešel no-go z bodu 3: využít D | S pro p ≥ 5 v celém cyklu najednou. Potřebuje to nový nápad. Pro tři a více členů známe jen neefektivní p-adickou větu o podprostoru.
-3. **Formálně třídy podle složitosti slova.** Z T0036 krátce plyne: slovo, které má méně různých úseků délky ≈ 0,37 n než pozic, není cyklus, a to bez hypotéz. To je formální verze důsledku o lineární složitosti. Malý krok, ale uzavře celou rodinu slov s nízkou složitostí najednou.
+3. **Napojit formální třídy na syrakusské slovo a na řízenou výšku (T0033).** Formální verzi důsledku o lineární složitosti jsem mezitím udělal (T0039). Dalším krokem je měřit složitost jen na úsecích s řízenou výškou, kde už existuje formální věta U.
