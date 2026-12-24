@@ -1,2 +1,3 @@
 run 2026-12-24T10:23Z (T0032 CI audit of T0028-T0031)
 run 2026-12-24T10:54Z (T0033: CI audit incl. BlockUCore/BlockU)
+run 2026-12-24T11:06Z (T0033: CI audit incl. no_repeat_syr_cycle)
