@@ -23,8 +23,8 @@
 \newcommand{\lt}{\log_2}
 
 \title{Effective exclusion of structured cycles in the $3x+1$ problem:\\ blocks, runs of the letter~1, two-run words and repeated factors}
-\author{TODO(owner): authors\thanks{Draft written inside an AI-assisted research loop. The proofs were checked by an adversarial AI review and by exact computation. The two-run theorem (Section~\ref{sec:tworuns}) and Theorem~\ref{thm:L} with its corollary for $X=2^{71}$ (Section~\ref{sec:L}) are checked by the Lean kernel. No human referee has read this text.}}
-\date{Draft, 23 December 2026}
+\author{TODO(owner): authors\thanks{Draft written inside an AI-assisted research loop. The proofs were checked by an adversarial AI review and by exact computation. The two-run theorem (Section~\ref{sec:tworuns}), Theorem~\ref{thm:L} with its corollary (Section~\ref{sec:L}) and the statements of Section~\ref{sec:formal} are checked by the Lean kernel. No human referee has read this text.}}
+\date{Draft, 24 December 2026}
 
 \begin{document}
 \maketitle
@@ -33,9 +33,16 @@
 For the Syracuse maps $U_d(x)=(3x+d)/2^{v_2(3x+d)}$ we prove four effective statements about cycles whose exponent word has a structure. None of them bounds the size of the letters or the number $m$ of local minima of the $T$-orbit, the quantity controlled by Simons--de~Weger and Hercher.
 \begin{itemize}
 \item \emph{Block theorem} (Theorem~\ref{thm:A}). If the cyclic word splits into $k$ blocks, each a power of a period of length $\le h$ followed by an arbitrary window of length $\le q$, then $u\le(\lambda+q)(\alpha^k-1)/(\alpha-1)$ with an explicit $\lambda=O(h+q+\log u+\log k+\log|d|)$. Here $\alpha=\lt 3$.
-\item \emph{Runs of the letter~$1$} (Theorem~\ref{thm:L}). A cycle with $c$ maximal runs of the letter~$1$ has $x_{\min}(e^\Lambda-1)\le 2cde^\Lambda$ and $u\le L(\alpha^c-1)/((\alpha-1)(2-\alpha))+O(\Lambda)$ with $L=\lt(x_{\min}e^\Lambda+d)$. Descents cost nothing. Consequently every nontrivial positive cycle of $3x+1$ has at least $31$ local minima in its odd orbit, by our own verification of all $n<2^{34}$, and at least $81$ given Ba\v{r}ina's verification to $2^{71}$. The case $d=1$, including the bound $81$ (with the verification bound as an explicit hypothesis), is formalised in Lean~4. Assuming a Rhin-type irrationality measure, the number of such minima is at least $(\ln u-\ln\ln u-O(1))/\ln\alpha$, an explicit form of Luca's theorem.
-\item \emph{Two runs} (Theorem~\ref{thm:two}). No positive cycle of $3x+1$ has exponent word $a^pb^q$ with $a\ne b$. The proof is elementary up to a weak (exponential) irrationality measure of $\lt 3$. It is formalised in Lean~4 without any hypothesis: the axioms are only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+\item \emph{Runs of the letter~$1$} (Theorem~\ref{thm:L}). A cycle with $c$ maximal runs of the letter~$1$ has $x_{\min}(e^\Lambda-1)\le 2cde^\Lambda$ and $u\le L(\alpha^c-1)/((\alpha-1)(2-\alpha))+O(\Lambda)$ with $L=\lt(x_{\min}e^\Lambda+d)$. Descents cost nothing. Consequently every nontrivial positive cycle of $3x+1$ has at least $31$ local minima in its odd orbit, by our own verification of all $n<2^{34}$, and at least $81$ given Ba\v{r}ina's verification to $2^{71}$. The case $d=1$ is formalised in Lean~4: the bound $81$ with the verification bound as an explicit hypothesis, and the bound $30$ with no hypothesis at all. Assuming a Rhin-type irrationality measure, the number of such minima is at least $(\ln u-\ln\ln u-O(1))/\ln\alpha$, an explicit form of Luca's theorem.
+\item \emph{Two runs} (Theorem~\ref{thm:two}). No positive cycle of $3x+1$ has exponent word $a^pb^q$ with $a\ne b$. The proof is elementary up to a weak (exponential) irrationality measure of $\lt 3$. It is formalised in Lean~4 without any hypothesis: the axioms are only \texttt{propext}, \texttt{Classical.\allowbreak{}choice} and \texttt{Quot.\allowbreak{}sound}.
 \item \emph{Repeated factors} (Theorem~\ref{thm:H}). Every cyclic factor of the parity word of length at least $H^*+\varepsilon+\lt(du/(3\Lambda))$ is unique, where $H^*$ is the range of the logarithmic walk of the word. Hence explicit infinite families of low-complexity words are excluded, among them images of Christoffel words under arbitrary substitutions with blocks of length $\le 268$.
+\item \emph{Machine-checked classes} (Section~\ref{sec:formal}). We check in the Lean kernel that every $n\le2^{33}$ reaches~$1$. With this bound, the following hold for $3x+1$ as closed Lean theorems, with no external computation:
+\begin{itemize}
+\item every nontrivial cycle has at least $30$ runs of the letter~$1$;
+\item every factor of the word that occurs twice is short, with the same constants as under Ba\v{r}ina's bound;
+\item no cycle word is a product of at most $11$ powers of words of length $\le10$.
+\end{itemize}
+Under Ba\v{r}ina's bound, taken as an explicit hypothesis, the same framework excludes, among others, words with fewer than $36$ breaks of a shift of length $\le10$.
 \end{itemize}
 For each result we state exactly where $d=1$ is used. We also prove that the block method cannot remove the factor $\alpha^k$, and that the base $\alpha$ in Theorem~\ref{thm:L} is optimal for its inputs: rational cycles satisfy every inequality used in its proof and reach a constant fraction of the bound for every~$c$.
 \end{abstract}
@@ -66,8 +73,9 @@ Knight \cite{knight2026} excluded cycles whose parity word is a Christoffel word
 \item Theorem~\ref{thm:L} (runs of the letter~1): an effective and complete version of Luca's finiteness theorem, as far as we can tell from its summary, machine-checked for $d=1$.
 \item Theorem~\ref{thm:two} (two runs): the complete, unconditional and machine-checked exclusion of words $a^pb^q$. Mimuro and Luca imply finiteness of this class.
 \item Theorem~\ref{thm:H} (repeated factors) and its corollaries: unique factors in terms of the walk range.
+\item Section~\ref{sec:formal}: a kernel-checked verification of all $n\le2^{33}$, and machine-checked versions of the shift, block and repeated-factor arguments for $d=1$ (Table~\ref{tab:formal}). Some of them use no hypothesis, the others take Ba\v{r}ina's bound as an explicit hypothesis.
 \end{enumerate}
-Section~\ref{sec:3xd} records, for each result, where the hypothesis $d=1$ enters. Section~\ref{sec:nogo} proves that the methods cannot go further without new input. Section~\ref{sec:lit} compares with the literature. ``Not found in the sources we could read'' is not a claim of novelty.
+Section~\ref{sec:3xd} records, for each result, where the hypothesis $d=1$ enters. Section~\ref{sec:nogo} proves that the methods cannot go further without new input, and that pairwise integrality conditions do not suffice either (Proposition~\ref{prop:N4}). Section~\ref{sec:lit} compares with the literature. ``Not found in the sources we could read'' is not a claim of novelty.
 
 %=============================================================================================
 \section{Notation and inputs}\label{sec:inputs}
@@ -98,7 +106,7 @@ We read this in the original. With $p/q=u/n$ it gives
 \end{equation}
 Only Theorems~\ref{thm:A} and~\ref{thm:H} and the asymptotic part of Section~\ref{sec:L} use~\eqref{eq:rhin}. Theorem~\ref{thm:two} and the complete exclusions of Section~\ref{sec:L} do not.
 
-\paragraph{Input E (formal exponential measure).} Marshall \cite{marshall111} proves in Lean, by Gelfond's method and without hypotheses (\texttt{effMeasure\_of\_100 Gelfond.effMeasure100}):
+\paragraph{Input E (formal exponential measure).} Marshall \cite{marshall111} proves in Lean, by Gelfond's method and without hypotheses (\texttt{effMeasure\_\allowbreak{}of\_\allowbreak{}100 Gelfond.\allowbreak{}effMeasure100}):
 \begin{equation}\label{eq:eff}
  |p\ln2-K\ln 3|>\exp(-K/2^{80})\qquad (p\in\mathbb N,\ K\ge 10^{36}).
 \end{equation}
@@ -107,9 +115,9 @@ Only Theorems~\ref{thm:A} and~\ref{thm:H} and the asymptotic part of Section~\re
 
 \emph{Proof.} Let $p'/q'<\alpha<n_k/u_k$ be the Farey neighbours just before the next upper record, $n_{k+1}/u_{k+1}=(p'+n_k)/(q'+u_k)$. A fraction strictly between Farey neighbours has denominator at least the sum of theirs. So $n/u\in(\alpha,n_k/u_k)$ forces $u\ge u_{k+1}$. If $n/u\ge n_k/u_k$ and $u\ge u_k$, then $n-u\alpha\ge u_k(n_k/u_k-\alpha)$. If $u<u_k$, use induction. \qed
 
-The same statement in Lean is \texttt{farey\_den\_bound\_div} \cite{marshall111}.
+The same statement in Lean is \texttt{farey\_\allowbreak{}den\_\allowbreak{}bound\_\allowbreak{}div} \cite{marshall111}.
 
-\paragraph{Input M (minimum of a cycle).} By our own computation, \texttt{minbound.c} in \cite{thisrepo}, every $2\le n<2^{34}$ has a $T$-iterate smaller than~$n$. The run used exact \texttt{\_\_int128} arithmetic with an overflow guard and took 2~min~39~s on 4~threads. Hence every nontrivial positive cycle of $3x+1$ has $x_{\min}\ge2^{34}$. Externally, Ba\v{r}ina \cite{barina2025} gives $x_{\min}>2^{71}$, and Hercher \cite{hercher2023} gives $u>1.375\cdot10^{11}$. We use these only in the columns marked ``external'' and did not recompute them.
+\paragraph{Input M (minimum of a cycle).} By our own computation, \texttt{minbound.\allowbreak{}c} in \cite{thisrepo}, every $2\le n<2^{34}$ has a $T$-iterate smaller than~$n$. The run used exact \texttt{\_\allowbreak{}\_\allowbreak{}int128} arithmetic with an overflow guard and took 2~min~39~s on 4~threads. Hence every nontrivial positive cycle of $3x+1$ has $x_{\min}\ge2^{34}$. Externally, Ba\v{r}ina \cite{barina2025} gives $x_{\min}>2^{71}$, and Hercher \cite{hercher2023} gives $u>1.375\cdot10^{11}$. We use these only in the columns marked ``external'' and did not recompute them.
 
 From $\Lambda\le\sum1/(3x_k)\le u/(3x_{\min})$ and $x_{\min}\ge2^{34}$, the fraction $n/u$ lies in $(\alpha,\alpha+1/(3\cdot2^{34}\ln2)]$. The first Stern--Brocot fraction in this interval is $301994/190537$. So $u\ge190537$ and $n\ge301994$ for every nontrivial positive cycle of $3x+1$, computed with \texttt{mpmath} at 150 digits.
 
@@ -223,7 +231,7 @@ u\le2.585(5.34h+1.585\ell+13.3\lt(2u)+0.823\ln u+12.7).
 \end{corollary}
 
 \begin{corollary}[explicit exclusion]\label{cor:A3}
-Use $u\ge190537$ from Input~M. No nontrivial positive cycle of $3x+1$ has $d_u(h)\le s$ with $h\le H(s)$, where $H(s)$ is given in the table below. It is computed by \texttt{table15.py}, which uses that the bound divided by $u$ is decreasing for $u\ge U_0$.
+Use $u\ge190537$ from Input~M. No nontrivial positive cycle of $3x+1$ has $d_u(h)\le s$ with $h\le H(s)$, where $H(s)$ is given in the table below. It is computed by \texttt{table15.\allowbreak{}py}, which uses that the bound divided by $u$ is decreasing for $u\ge U_0$.
 \begin{center}\small
 \begin{tabular}{rrr}
 \toprule
@@ -279,7 +287,7 @@ so $u\le R/(2-\alpha)+\Lambda/((2-\alpha)\ln2)$.
 
 We checked the following edge cases: $c=0$ is impossible by (L0); a word of only $1$s gives $\Lambda<0$; the last gap ends at $j=u$; gaps of length~$1$ are allowed.
 
-\paragraph{Numerical red team.} \texttt{thmL20.py} \cite{thisrepo} recomputed all positive cycles of $U_d$ with $x_{\min}>d$: 805 cycles for $|d|\le1001$ (starts up to $20\,000$) and 1\,834 cycles for $|d|\le5001$ (starts up to $3\,000$), with $c\le32$ and $u\le126$. No inequality (L1)--(L3) is violated. The smallest margins are:
+\paragraph{Numerical red team.} \texttt{thmL20.\allowbreak{}py} \cite{thisrepo} recomputed all positive cycles of $U_d$ with $x_{\min}>d$: 805 cycles for $|d|\le1001$ (starts up to $20\,000$) and 1\,834 cycles for $|d|\le5001$ (starts up to $3\,000$), with $c\le32$ and $u\le126$. No inequality (L1)--(L3) is violated. The smallest margins are:
 \begin{itemize}
 \item (L3): $1.72$ bits;
 \item (L1): $0.37$ bits;
@@ -300,10 +308,10 @@ The function $B$ is decreasing in $\Lambda$ on $(0,\ln2)$. Walk the upper record
 \item On $[u_k,u_{k+1})$ we have $\Lambda\ge\Lambda_k$. Either $\Lambda_k>\Lambda_{\max}$, and the segment is empty, or $u_k>B(c,\Lambda_k)$, and the segment is excluded.
 \item For $u\ge10^{36}$, \eqref{eq:eff} gives $B<K_c(\lt(3c)+u/(2^{80}\ln2))+1<u$.
 \end{itemize}
-\texttt{table20.py} runs this check in under a second, with exact integers $n_k,u_k$, mpmath at 150 digits and a relative safety margin $10^{-20}$. For $X=2^{34}$ (Input~M) it succeeds for $c\le30$; the tightest case has $u_k/B=1.19$, and the first failure is $c=31$ at $u_k=171\,928\,773$. For $X=2^{71}$ it succeeds for $c\le80$, with tightest $u_k/B=1.55$.
+\texttt{table20.\allowbreak{}py} runs this check in under a second, with exact integers $n_k,u_k$, mpmath at 150 digits and a relative safety margin $10^{-20}$. For $X=2^{34}$ (Input~M) it succeeds for $c\le30$; the tightest case has $u_k/B=1.19$, and the first failure is $c=31$ at $u_k=171\,928\,773$. For $X=2^{71}$ it succeeds for $c\le80$, with tightest $u_k/B=1.55$.
 \end{proof}
 
-\paragraph{Formal verification.} Theorem~\ref{thm:L} for $d=1$ and the case $X=2^{71}$ of Corollary~\ref{cor:L} are checked in Lean~4 (\texttt{lean/Cycles/RunsOneCore.lean}, \texttt{RunsOneLam.lean}, \texttt{RunsOne.lean} in \cite{thisrepo}). The main theorem \texttt{no\_cycle\_le\_80\_runs} takes the verification bound (every $n\le2^{71}$ reaches~$1$) as an explicit hypothesis, not as an axiom, and \texttt{\#print axioms} lists only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The formal proof writes (L1) as a summation by parts for $\tau_k=2^{A_k}/3^k$ and (L3) as a potential argument with $\nu_k=v_2(x_k+1)$, and the Farey segments and the tail $u\ge10^{36}$ are checked by the kernel. It found no gap in the proof above.
+\paragraph{Formal verification.} Theorem~\ref{thm:L} for $d=1$ and the case $X=2^{71}$ of Corollary~\ref{cor:L} are checked in Lean~4 (\texttt{lean/\allowbreak{}Cycles/\allowbreak{}RunsOneCore.\allowbreak{}lean}, \texttt{RunsOneLam.\allowbreak{}lean}, \texttt{RunsOne.\allowbreak{}lean} in \cite{thisrepo}). The main theorem \texttt{no\_\allowbreak{}cycle\_\allowbreak{}le\_\allowbreak{}80\_\allowbreak{}runs} takes the verification bound (every $n\le2^{71}$ reaches~$1$) as an explicit hypothesis, not as an axiom, and \texttt{\#print axioms} lists only \texttt{propext}, \texttt{Classical.\allowbreak{}choice} and \texttt{Quot.\allowbreak{}sound}. The formal proof writes (L1) as a summation by parts for $\tau_k=2^{A_k}/3^k$ and (L3) as a potential argument with $\nu_k=v_2(x_k+1)$, and the Farey segments and the tail $u\ge10^{36}$ are checked by the kernel. It found no gap in the proof above. Section~\ref{sec:formal} removes the hypothesis at the price of a smaller bound: with the kernel-checked $\mathrm{hX}(33)$ of Theorem~\ref{thm:hx33}, \texttt{NoHX33.\allowbreak{}no\_\allowbreak{}cycle\_\allowbreak{}le\_\allowbreak{}29\_\allowbreak{}runs} excludes $c\le29$ with no hypothesis.
 
 This is incomparable with Hercher's $m\le91$. It implies only $m\ge31$ (respectively $m\ge81$), but it excludes every cycle with few minima of the odd orbit, whatever~$m$.
 
@@ -315,7 +323,7 @@ Assume~\eqref{eq:rhin}, and use Input~M to bound $e^{2\Lambda}\le1+10^{-9}$. Eve
 Hence $c\ge(\ln u-\ln\ln u-O(1))/\ln\alpha$, which is Luca's theorem \cite{luca2005} with explicit constant $C_1\to1/\ln\alpha\approx2.17$.
 \end{corollary}
 
-Numerically (\texttt{luca20.py}): $u=10^{20}$ forces $c\ge83$ and $u=10^{100}$ forces $c\ge479$. Without~\eqref{eq:rhin}, using only Inputs~M and~F, $u=10^{9}$ forces $c\ge34$ and $u=10^{20}$ forces $c\ge88$.
+Numerically (\texttt{luca20.\allowbreak{}py}): $u=10^{20}$ forces $c\ge83$ and $u=10^{100}$ forces $c\ge479$. Without~\eqref{eq:rhin}, using only Inputs~M and~F, $u=10^{9}$ forces $c\ge34$ and $u=10^{20}$ forces $c\ge88$.
 
 %=============================================================================================
 \section{Two-run words}\label{sec:tworuns}
@@ -324,7 +332,7 @@ Numerically (\texttt{luca20.py}): $u=10^{20}$ forces $c\ge83$ and $u=10^{100}$ f
 Let $a,b,p,q\ge1$ with $a\ne b$. There is no sequence of positive integers $y_0,\dots,y_{p+q}=y_0$ with $3y_i+1=2^ay_{i+1}$ for $i<p$ and $3y_i+1=2^by_{i+1}$ for $p\le i<p+q$. In particular no positive cycle of the $3x+1$ map has exponent word $a^pb^q$.
 \end{theorem}
 
-The oddness of the $y_i$ is not assumed. The theorem is proved in Lean~4 \cite{lean4,mathlib2020} as \texttt{Cycles.TwoRuns.no\_two\_run\_cycle}, together with two Syracuse forms: \texttt{no\_two\_run\_syr\_cycle} for Marshall's \texttt{Collatz.syr}, and \texttt{no\_two\_run\_syr\_cycle\_odd}, which derives $a,b\ge1$ from oddness. \texttt{\#print axioms} lists only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No \texttt{sorry}, \texttt{native\_decide} or added axiom occurs, and \texttt{leanchecker} replays the module. A clean build on a GitHub runner takes 3~min~17~s.
+The oddness of the $y_i$ is not assumed. The theorem is proved in Lean~4 \cite{lean4,mathlib2020} as \texttt{Cycles.\allowbreak{}TwoRuns.\allowbreak{}no\_\allowbreak{}two\_\allowbreak{}run\_\allowbreak{}cycle}, together with two Syracuse forms: \texttt{no\_\allowbreak{}two\_\allowbreak{}run\_\allowbreak{}syr\_\allowbreak{}cycle} for Marshall's \texttt{Collatz.\allowbreak{}syr}, and \texttt{no\_\allowbreak{}two\_\allowbreak{}run\_\allowbreak{}syr\_\allowbreak{}cycle\_\allowbreak{}odd}, which derives $a,b\ge1$ from oddness. \texttt{\#print axioms} lists only \texttt{propext}, \texttt{Classical.\allowbreak{}choice} and \texttt{Quot.\allowbreak{}sound}. No \texttt{sorry}, \texttt{native\_\allowbreak{}decide} or added axiom occurs, and \texttt{leanchecker} replays the module. A clean build on a GitHub runner takes 3~min~17~s.
 
 \begin{proof}
 \emph{Step 1 (run identities).} Put $A=2^a-3$ and $E_i=Ay_i-1$. Then $2^aE_{i+1}=3E_i$ along the first run, so $2^{ap}E_p=3^pE_0$. Since $\gcd(2,3)=1$, there is $s\in\Z$ with $Ay_0-1=2^{ap}s$ and $Ay_p-1=3^ps$. Likewise, with $B=2^b-3$, there is $t\in\Z$ with $By_p-1=2^{bq}t$ and $By_0-1=3^qt$.
@@ -359,7 +367,7 @@ But $RE^{p+1}\le R\cdot R^{p-1}4^p\le8^pR^p$. Hence
 \]
 where $\Lambda=\ln(1+N/M)\le N/M$.
 
-\emph{Step 6 ($u\ge12$).} Here $\Lambda^2\,2^u\ge32$, by five Farey pairs (Input~F) for $12\le u<10^{36}$ and by~\eqref{eq:eff} above. The pairs $(p_1/q_1,p_2/q_2)$, with $p_1/q_1<\alpha<p_2/q_2$ and $p_2q_1-p_1q_2=1$, are $(19/12,8/5)$, $(19/12,27/17)$, $(84/53,401/253)$ and two pairs with denominators of order $10^{24}$ and $10^{37}$. Each pair covers the range $[L,q_1+q_2)$, where $L$ is the end of the previous range and the first range starts at $L=12$. On this range $n/u>\alpha$ forces $n/u\ge p_2/q_2$. Hence $\Lambda\ge0.6931471803\,L\,(p_2/q_2-\delta^+)$, where $\delta^+$ is Marshall's 80-digit upper enclosure of~$\alpha$. The kernel checks $(\cdot)^22^{\min(L,1024)}\ge32$ by \texttt{decide}. The pairs are generated by \texttt{gen\_segs.py}.
+\emph{Step 6 ($u\ge12$).} Here $\Lambda^2\,2^u\ge32$, by five Farey pairs (Input~F) for $12\le u<10^{36}$ and by~\eqref{eq:eff} above. The pairs $(p_1/q_1,p_2/q_2)$, with $p_1/q_1<\alpha<p_2/q_2$ and $p_2q_1-p_1q_2=1$, are $(19/12,8/5)$, $(19/12,27/17)$, $(84/53,401/253)$ and two pairs with denominators of order $10^{24}$ and $10^{37}$. Each pair covers the range $[L,q_1+q_2)$, where $L$ is the end of the previous range and the first range starts at $L=12$. On this range $n/u>\alpha$ forces $n/u\ge p_2/q_2$. Hence $\Lambda\ge0.6931471803\,L\,(p_2/q_2-\delta^+)$, where $\delta^+$ is Marshall's 80-digit upper enclosure of~$\alpha$. The kernel checks $(\cdot)^22^{\min(L,1024)}\ge32$ by \texttt{decide}. The pairs are generated by \texttt{gen\_\allowbreak{}segs.\allowbreak{}py}.
 
 \emph{Step 7 ($u<12$).} From $N<3M$, $2^{ap+q}<4^{u+1}$, so $a<15$. The kernel checks, by \texttt{decide}, that $AN\nmid(A+1)(2^{ap}-3^p)$ for all $1\le p,q$, $p+q<12$, $2\le a<15$ with $3^u<2^{ap+q}$. The divisibility is the first identity of Step~2 with $B=-1$. The second identity alone would leave $(a,p,q)=(3,1,2)$ and $(4,1,4)$.
 \end{proof}
@@ -443,14 +451,14 @@ Let $C$ be a primitive balanced cyclic word over $\{a,b\}$, that is, a conjugate
 \begin{proof}[Proof sketch]
 Let $\lambda'$ and $\mu'$ be the largest and smallest block lengths.
 \begin{itemize}
-\item Lemma~K: $p_w(\ell)\le\lambda'(\lceil(\ell-1)/\mu'\rceil+2)$. A factor is determined by an offset and a factor of $C$, and a balanced word has $p_C(\ell)\le\ell+1$ \cite{lothaire2002,borelreutenauer2006}. The script \texttt{phi16.py} checks this for every $C$ used.
+\item Lemma~K: $p_w(\ell)\le\lambda'(\lceil(\ell-1)/\mu'\rceil+2)$. A factor is determined by an offset and a factor of $C$, and a balanced word has $p_C(\ell)\le\ell+1$ \cite{lothaire2002,borelreutenauer2006}. The script \texttt{phi16.\allowbreak{}py} checks this for every $C$ used.
 \item Lemma~O: $H^*\le R^++R^-+|\sigma_a-\sigma_b|+|\varepsilon|$, where $\sigma$ is the end value of the walk of a block and $R^\pm$ are the within-block excursions. This follows from balance and from $N_a\sigma_a+N_b\sigma_b=-\varepsilon$, where $N_a,N_b$ count the letters of~$C$.
 \end{itemize}
 Theorem~\ref{thm:H} then requires $\lambda'(\lceil(n^*-1)/\mu'\rceil+2)\ge n$, with
 \[
 n^*=\lceil R^++R^-+|\sigma_a-\sigma_b|+2\varepsilon+\lt(u/3)+10.093+13.3\lt n\rceil .
 \]
-This fails for the stated lengths at $n=n_{\min}$, and for all larger $n$ because the bound grows with slope $<1$ (\texttt{table16.py}).
+This fails for the stated lengths at $n=n_{\min}$, and for all larger $n$ because the bound grows with slope $<1$ (\texttt{table16.\allowbreak{}py}).
 \end{proof}
 
 For $X=1$, $Y=0$ we have $\varphi(C)=C$. This gives another proof of Knight's theorem \cite{knight2026}: it covers $n\ge301\,994$, that is, every cycle. The class contains words with arbitrarily many runs.
@@ -461,6 +469,130 @@ If $H^*\le B$ and $p_w(\ell)\le c\ell+C$ for all~$\ell$, then $w$ is not the par
 c\lceil B+2\varepsilon+\lt(u/3)+10.093+13.3\lt n\rceil+C<n .
 \]
 \end{corollary}
+
+%=============================================================================================
+\section{Machine-checked classes and a kernel-checked verification bound}\label{sec:formal}
+
+Everything in this section is proved in Lean~4 with Mathlib \cite{lean4,mathlib2020} and Marshall's development \cite{marshall111}, in the directory \texttt{lean/\allowbreak{}Cycles} of \cite{thisrepo}. For every theorem named below, \texttt{\#print axioms} lists only \texttt{propext}, \texttt{Classical.\allowbreak{}choice} and \texttt{Quot.\allowbreak{}sound}. No \texttt{sorry}, \texttt{native\_\allowbreak{}decide}, \texttt{implemented\_\allowbreak{}by} or added axiom occurs; a grep in the CI workflow enforces this, and \texttt{leanchecker} replays the modules. Every numerical inequality is a rational inequality decided by the kernel (\texttt{decide +kernel}). We write $\mathrm{hX}(K)$ for the statement
+\[
+\forall n,\ 0<n\le 2^K\ \Rightarrow\ \exists k,\ T^k(n)=1,\qquad T(n)=n/2\ (n\text{ even}),\ (3n+1)/2\ (n\text{ odd}),
+\]
+with $T$ and the iteration taken from \cite{marshall111}.
+Earlier versions of the theorems below took $\mathrm{hX}(71)$, Ba\v{r}ina's verification \cite{barina2025}, as an explicit hypothesis. Section~\ref{sec:hx33} removes it.
+
+\subsection{The kernel-checked bound $\mathrm{hX}(33)$}\label{sec:hx33}
+
+\begin{theorem}[\texttt{Cycles.\allowbreak{}MinBound33.\allowbreak{}hX33}]\label{thm:hx33}
+$\mathrm{hX}(33)$ holds, and it is a theorem of Lean checked by the kernel. The same holds for $\mathrm{hX}(30)$ (\texttt{Cycles.\allowbreak{}MinBound30.\allowbreak{}hX30}).
+\end{theorem}
+
+\paragraph{Method.} The proof (\texttt{MinBoundCore.\allowbreak{}lean}) has four parts.
+\begin{enumerate}
+\item \emph{Terras sieve.} A node $(i,r,t,c)$ is \emph{valid} if $r<2^i$ and $T^i(r+2^im)=t+3^cm$ for all $m\ge0$. The root is valid and the children of a valid node are valid. A node is \emph{closed} if $3^c<2^i$, $t\le r$ and ($t<r$ or $r\le1$); then every $n=r+2^im\ge2$ has an iterate below~$n$. A recursive function walks the tree to depth~$j$ and reports the open leaves.
+\item \emph{Lanes in one natural number.} For an open leaf, the $L=256$ numbers $n_\ell=r+2^j\ell$ are stored as $X=\sum_\ell 2^{S\ell}x_\ell$ with $S$ bits per lane. One step of $T$ in all lanes, the clearing of lanes that have dropped below their start, and an overflow test are expressed by \texttt{land}, multiplication and division of~$X$. Their semantics is proved (\texttt{step\_\allowbreak{}sem}, \texttt{zero\_\allowbreak{}sem}, \texttt{ovok\_\allowbreak{}sem}, \texttt{run\_\allowbreak{}sound}).
+\item \emph{Assembly.} \texttt{drops\_\allowbreak{}below} gives: every $n<2^jL$ has $n\le1$ or an iterate below~$n$. Strong induction (\texttt{hX\_\allowbreak{}of\_\allowbreak{}drops}) then gives $\mathrm{hX}(K)$ for $2^K\le 2^jL$.
+\item \emph{Certificate.} A script lists the open nodes at an intermediate depth~$d_0$ and splits them over files; each node is one theorem proved by \texttt{decide +kernel}. The equality of the list with the output of the sieve function is itself checked by the kernel, so the script is not trusted.
+\end{enumerate}
+
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$K$ & $j$ & $d_0$ & $S$ & fuel & nodes & files & build (4 cores)\\
+\midrule
+30 & 22 & 16 & 64 & 400 & 2\,114 & 22 & $\approx4$ min\\
+33 & 25 & 18 & 68 & 450 & 7\,495 & 75 & 23 min 44 s (83.5 CPU-min)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Trusted base.} The trusted base is the Lean kernel, including its GMP-accelerated operations on natural numbers, as for every \texttt{decide +kernel} proof. No compiled code is executed outside the kernel.
+
+\paragraph{Where $d=1$ enters.} The certificate is a computation with $T$. For $3x+5$ the analogous statement is false: $19\to31\to49\to76\to38\to19$ is a cycle of $T_5$ with minimum~$19$. So the node containing~$19$ never closes and the corresponding \texttt{decide} returns \texttt{false}. A certificate with too little fuel is also rejected by the kernel; we tested this for $K=20$.
+
+\paragraph{Not found.} One web search found only formalisations that take Ba\v{r}ina's bound as an axiom or a hypothesis. We did not find a kernel-checked bound of this form. This is not a claim of priority.
+
+\subsection{The cycle frame}\label{sec:frame}
+
+Consider a nontrivial cycle of the Syracuse map with minimal period~$u$, rotated to its minimum~$x_0$, and let $E=2^n/3^u=e^\Lambda$.
+\begin{itemize}
+\item Lemma~\ref{lem:M} in the Syracuse form gives $3x_0\Lambda\le u$ (\texttt{SHyp.\allowbreak{}lamM}).
+\item \emph{Pointwise Farey bound} (\texttt{farey\_\allowbreak{}gen}). Let $a/b<\alpha<c/d$ be Farey neighbours, so $cb-ad=1$. If $u<b+d$, then $n/u\ge c/d$, so $\Lambda\ge\lambda u$ with $\lambda=0.6931471803\,(c/d-\delta^+)$, where $\delta^+\ge\alpha$ is Marshall's rational upper bound for~$\alpha$.
+\item Together these give: if $x_0>2^K$ and $3\cdot2^K\lambda>1$, then $u\ge b+d$. For $u<b+d$ we would have $u<3\cdot2^K\lambda u\le3x_0\Lambda\le u$.
+\item The lower bound $\log\Lambda\ge-163\log2-u/2^{80}$ comes from the Farey chain of Section~\ref{sec:L} for $u<10^{36}$ and from~\eqref{eq:eff} for larger~$u$. It gives the potential bound
+\[
+\varphi_0\le(193+0.58497\,H)\log2+s\,u,\qquad s=2^{-30}+2^{-(K-1)} .
+\]
+\end{itemize}
+The resulting \emph{frame} is the Lean structure \texttt{Frame U0 s K}. Two instances are used:
+\begin{itemize}
+\item \texttt{frame71}: from $\mathrm{hX}(71)$, with $u\ge6\,586\,818\,670$;
+\item \texttt{frame33}: from Theorem~\ref{thm:hx33}, with no hypothesis, using the pair $176251/111202<\alpha<125743/79335$; this gives $u\ge190\,537$.
+\end{itemize}
+A uniform bound $\Lambda\ge\lambda$ for all $u<b+d$ would not suffice for $K=33$: $3\cdot2^{33}\Lambda(79335)\approx94\,439<190\,537$. The kernel rejected that version.
+
+\subsection{The theorems}\label{sec:formalthm}
+
+All results below are stated for $d=1$. The first three are proved without any hypothesis on the minimum.
+
+\paragraph{Shift theorem} (\texttt{Shift.\allowbreak{}SHyp.\allowbreak{}shiftV}). A \emph{break} of a shift function $h_s:\mathbb N\to[1,H]$, $H<u$, is a position $k$ with $a_k\ne a_{k+h_s(k)}$ or $h_s(k+1)\ne h_s(k)$. If there are $b$ breaks in $[0,u)$, then
+\[
+(u+1)\log2<\varphi_0\sum_{j\le b}\alpha^j,\qquad\varphi_0=\log\bigl(2x_0E^2(3/2)^H\bigr).
+\]
+The proof uses Lemma~\ref{lem:T} in the form ``$2^S$ divides $x_{p+h}-x_p\ne0$ on an agreeing segment with letter sum~$S$'', together with $x_k2^{-H_k}\le x_0E$ from~\eqref{eq:height}.
+
+\paragraph{Block theorem} (\texttt{Shift.\allowbreak{}SHyp.\allowbreak{}cover}). Consider a cover of $[0,u)$ by $m$ consecutive blocks. Each block is a segment agreeing with its shift by some $h\le H$, followed by $1+g$ arbitrary letters with $g\le Q$. For such a cover,
+\[
+u\log2\le(\varphi_0+Q\log2)\sum_{j<m}\alpha^j .
+\]
+This is Theorem~\ref{thm:A} for $d=1$ in the base $\alpha$, with other constants and one block lost to the rotation.
+
+\paragraph{Unified theorem} (\texttt{Shift.\allowbreak{}SHyp.\allowbreak{}coverU}). The cost $(3/2)^h$ of a shift is replaced by a drift condition. Write $\mathrm{HtOK}(D,p,h)$ for $3^h\le2^{a_p+\dots+a_{p+h-1}+D}$, which says that the copy is at most $D$ bits higher. Then:
+\begin{itemize}
+\item the shifts may be arbitrarily long;
+\item a gap may contain any number of letters $\ge2$ and at most $Q$ letters~$1$;
+\item the bound reads $\#\{a_k=1\}\log2\le(\log(2x_0E^22^{D})+Q\log2)\sum_{j<m}\alpha^j$.
+\end{itemize}
+
+\paragraph{Consequences.} From the frame, a rational inequality decided by the kernel turns each of these into an exclusion. The block classes are counted in the Syracuse word $a_0\cdots a_{u-1}$, read from any point of the cycle. Table~\ref{tab:formal} lists the instances. Each instance is sharp for its numerical certificate: increasing the parameter by one makes the kernel reject the certificate. This is a property of the estimate, not of cycles.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{P{4.3cm}P{4.4cm}P{2.6cm}P{2.3cm}}
+\toprule
+excluded words (Syracuse word, $d=1$) & Lean theorem & with $\mathrm{hX}(71)$ & without hypothesis\\
+\midrule
+$a^pb^q$, $a\ne b$ (Thm.~\ref{thm:two}) & \texttt{TwoRuns.\allowbreak{}no\_\allowbreak{}two\_\allowbreak{}run\_\allowbreak{}cycle} & --- & all $p,q$\\
+at most $C$ runs of the letter $1$ (Cor.~\ref{cor:L}) & \texttt{RunsOne.\allowbreak{}no\_\allowbreak{}cycle\_\allowbreak{}le\_\allowbreak{}80\_\allowbreak{}runs}, \texttt{NoHX33.\allowbreak{}no\_\allowbreak{}cycle\_\allowbreak{}le\_\allowbreak{}29\_\allowbreak{}runs} & $C=80$ & $C=29$\\
+parity word $\varphi(C)$ (Cor.~\ref{cor:HB}) & \texttt{BlockChristoffel.\allowbreak{}} \texttt{no\_\allowbreak{}block\_\allowbreak{}christoffel\_\allowbreak{}cycle} & $|X|,|Y|\le10^4$ & ---\\
+fewer than $N$ mismatches with the shift by one $h\le H$ & \texttt{Shift.\allowbreak{}no\_\allowbreak{}near\_\allowbreak{}periodic\_\allowbreak{}syr\_\allowbreak{}cycle} & $(H,N)=(10,36)$, $(10^4,29)$, $(10^6,19)$ & ---\\
+fewer than $N$ breaks of a shift function with values $\le H$ & \texttt{Shift.\allowbreak{}no\_\allowbreak{}piecewise\_\allowbreak{}periodic\_\allowbreak{}syr\_\allowbreak{}cycle} & as above & ---\\
+$v_0^{e_0}w_0\cdots v_{r-1}^{e_{r-1}}w_{r-1}$, $|v_i|\le H$, $|w_i|\le q$ & \texttt{no\_\allowbreak{}block\_\allowbreak{}word\_\allowbreak{}syr\_\allowbreak{}cycle}, \texttt{no\_\allowbreak{}power\_\allowbreak{}blocks\_\allowbreak{}syr\_\allowbreak{}cycle} & $r\le34$ ($H=10$, $q=0$); $r\le24$ ($10^4$); $r\le14$ ($10^6$); $r\le30$ ($H=10$, $q=1000$) & $r\le11$ ($H=10$, $q=0$)\\
+cover by $m$ blocks of the unified theorem with shifts $\le H$ and gaps $\le H-1$ & \texttt{no\_\allowbreak{}block\_\allowbreak{}cycle\_\allowbreak{}U'} & $m\le32$ ($H=10$); $22$ ($10^4$); $13$ ($10^6$) & ---\\
+a factor $F$, $|F|<u$, at two cyclic positions, with at most $Q$ letters $1$ outside~$F$ & \texttt{no\_\allowbreak{}repeat\_\allowbreak{}syr\_\allowbreak{}cycle}, \texttt{NoHX33.\allowbreak{}no\_\allowbreak{}repeat\_\allowbreak{}syr\_\allowbreak{}cycle\_\allowbreak{}33} & $Q=5\cdot10^8$ & $Q=15\,000$\\
+a repeated factor whose letter sum is at least $192+D+u/2^{29}$, where $3^{n_1}\le2^{n_1+D}$ and $n_1$ is the number of letters~$1$ & \texttt{no\_\allowbreak{}long\_\allowbreak{}repeat\_\allowbreak{}ones\_\allowbreak{}syr\_\allowbreak{}cycle}, its \texttt{\_\allowbreak{}33} form in \texttt{NoHX33} & yes & yes, same constants\\
+near-squares $STSU$ with at most $Q$ letters $1$ in $T$, $U$ after their first letters and drifts $\le Q$ bits & \texttt{no\_\allowbreak{}near\_\allowbreak{}square\_\allowbreak{}syr\_\allowbreak{}cycle}, its \texttt{\_\allowbreak{}33} form in \texttt{NoHX33} & $Q=10^8$ & $Q=4000$\\
+\bottomrule
+\end{tabular}
+\caption{Machine-checked exclusions for nontrivial cycles of $3x+1$. The last column uses Theorem~\ref{thm:hx33} instead of $\mathrm{hX}(71)$. A dash means that the instance was not built: for $\varphi(C)$, the frame with $u\ge190\,537$ is too weak against the bound $|X|,|Y|\le10^4$.}\label{tab:formal}
+\end{table}
+
+\paragraph{Why two rows lose nothing.}
+\begin{itemize}
+\item \emph{Repeated factors.} The repeated-factor row needs only the slope $s\le\log2/2^{29}$, not the period bound~$U_0$. For $K=33$ we have $s=2^{-30}+2^{-32}\approx1.164\cdot10^{-9}<\log2/2^{29}\approx1.291\cdot10^{-9}$.
+\item \emph{Runs of~$1$.} The runs row uses (L1) of Theorem~\ref{thm:L}, that is, $1-e^{-\Lambda}\le2c/x_{\min}$, instead of the weaker Lemma~M.
+\end{itemize}
+In the other rows the bottleneck is Lemma~M, through $U_0=190\,537$ instead of $6.59\cdot10^9$.
+
+\paragraph{Runs of $1$ and $m$-cycles.} The parameterised version \texttt{RunsOne.\allowbreak{}no\_\allowbreak{}cycle\_\allowbreak{}le\_\allowbreak{}runs\_\allowbreak{}gen} takes the bound $\mathrm{hX}(K)$ and a certificate checked by the kernel. Here $c$ counts the maximal cyclic runs of the letter~$1$ (\texttt{runsOfOne}). The largest $C$ accepted by our Farey chains is:
+\begin{center}\small
+\begin{tabular}{lccccccc}
+\toprule
+$K$ & 30 & 31 & 32 & 33 & 34--35 & 36--38 & 40\\
+$C$ & 24 & 24 & 26 & 29 & 30 & 31 & 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+This agrees with the paper bound $c\le30$ for $x_{\min}\ge2^{34}$ (Corollary~\ref{cor:L}). Each run of letters $1$ is followed by its own letter $\ge2$, so $c\le m$. Hence no $m$-cycle with $m\le29$ exists, by a proof whose only computation is checked by the kernel. The inequality $c\le m$ is not formalised. Simons--de~Weger and Hercher reach $m\le68$ and $m\le91$, but they use external computations.
 
 %=============================================================================================
 \section{The $3x+d$ test}\label{sec:3xd}
@@ -476,6 +608,7 @@ Thm.~\ref{thm:A} & $\lt|d|$ in $\lambda$ (L1, L2) & $\Lambda\le(1+\ln u)/3$ (gen
 Thm.~\ref{thm:L} & $2cd$, $\lt(\dots+d)$ & Input~M ($2^{34}$, $2^{71}$ concern $3x+1$). There are cycles with $c=1$ for $d>1$, e.g.\ $U_5$: $19\to31\to49$ (word $1,1,3$) and $U_7$: $5\to11$ (word $1,3$).\\
 Thm.~\ref{thm:two} & the ``$-1$'' in $Ay-1$ becomes $-d$; Step~5 becomes $\Lambda^22^u<32d^2$ & the constant $32$ and the finite check $u<12$. For $d\le1001$ there are 420 positive two-run cycles, e.g.\ the two above.\\
 Thm.~\ref{thm:H} & $\lt(3^u|d|/|D|)$, $\lt d$ in $Q$ & Input~M. B\"ohm--Sontacchi cycles have $|d|$ huge and the condition of Cor.~\ref{cor:HB} fails for all 3\,829 of them with $n\le600$.\\
+Sec.~\ref{sec:formal} & formalised for $d=1$ only & Theorem~\ref{thm:hx33} is a computation with $T_1$; for $T_5$ the number $19$ lies on a cycle and the certificate fails. The frame uses $d=1$ in Lemma~M ($3x_0\Lambda\le u$, generally $\le du$). The red team of the block and unified theorems ran on 13\,492 and 12\,362 positive cycles of $U_d$ with no violation.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -502,6 +635,35 @@ Take runs $r_j=\lfloor\zeta_j\rfloor$ with $\zeta_1=5$, $\zeta_{j+1}=\zeta_j+(\a
 
 (L3) and the height balance follow from (L0) and the strong (L2) by the proof of Theorem~\ref{thm:L}, which uses no integrality: for rationals with odd denominator, $v_2(x+1)$ behaves exactly as for integers. So any bound polynomial in~$c$, or with a base $\beta<\alpha$, must use the integrality of the $x_s$ beyond the size bound $2^{r+1}\le x_s+1$. Equivalently (an elementary reformulation), a bound $u\le P(c)L$ with $P$ polynomial holds for all cycles if and only if $\log_2(x_{\max}/x_{\min})\le P'(c)L$ for all cycles, with $P'$ polynomial.
 
+One may hope to get the missing integrality from pairs of points. Every argument of this note uses integrality only through the following lemma.
+
+\begin{lemma}[pairs]\label{lem:P}
+Let $x\ne y$ be odd $2$-adic integers. Suppose their exponent words under $U_d$ share a prefix with letter sum $m$ and then differ for the first time, in letters $a\ne a'$. Then $v_2(x-y)=m+\min(a,a')$. Hence $2^{m+\min(a,a')}\le|x-y|$ for integers, and $|xq-p|\ge2^{m+\min(a,a')}$ if $y=p/q$ is a periodic point with odd~$q$.
+\end{lemma}
+\begin{proof}
+On an agreeing letter $a$ the difference of the images is $3(x-y)/2^a$, so $v_2$ drops by exactly~$a$. At the first mismatch, $v_2\bigl(3x_\ell+d-(3y_\ell+d)\bigr)=\min(a,a')$.
+\end{proof}
+The lemma does not use~$d$. Its core is Lemma~\ref{lem:T}. Three special cases are used in this note:
+\begin{itemize}
+\item the partner $y=-1$ gives (L2) of Theorem~\ref{thm:L};
+\item periodic partners give Theorem~\ref{thm:A};
+\item the partner $y=x_{k+h}$ gives the shift theorem of Section~\ref{sec:formalthm}.
+\end{itemize}
+
+\begin{proposition}[pairwise integrality does not suffice; computation]\label{prop:N4}
+For each $c=5,\dots,13$ there is an exponent word with exactly $c$ runs of~$1$ whose rational cycle of $x\mapsto(3x+1)/2^a$ satisfies all of the following:
+\begin{itemize}
+\item (L0), (L1) and the strong form of (L2);
+\item for all pairs $i<j$, the size condition $2^{v_2(z)}3^{v_3(z)}\le|z|$ for $z=x_i-x_j$;
+\item the same condition for $z=x_i-\rho$, for $249$ periodic points~$\rho$. These are the cycles of all primitive words of length $\le3$ over $\{1,\dots,4\}$ in all rotations, and the cycles $-1$, $1$, $-5$, $-7$, $-17$.
+\end{itemize}
+These cycles have $u/B\in[0.157,0.451]$, where $B$ is the right-hand side of (L3).
+\end{proposition}
+
+The values of $u$ range from $94$ ($c=5$) to $5\,520$ ($c=13$). The check uses exact arithmetic over the numerators $N_i=Dx_i$ and was done by two independent implementations (\texttt{build27.\allowbreak{}py} with \texttt{strong27.\allowbreak{}py}, and \texttt{verify27.\allowbreak{}py}). For $c=7,\dots,12$ a randomised search also finds cycles that satisfy the conditions for the sums $x_i+x_j$, with $u/B\in[0.110,0.295]$. That the family extends to every~$c$ is a heuristic, not a theorem.
+
+The denominators $q=D/\gcd(S,D)$ of these cycles are prime to~$6$. So the cycles violate integrality only at primes $p\ge5$ dividing $2^n-3^u$, and the smallest such prime varies with~$c$ ($5,7,47,53,89,181,439,\dots$). Any bound polynomial in~$c$ therefore has to use the global divisibility $D\mid S$ at such primes. Pairwise $2$-adic and $3$-adic conditions, and any fixed finite set of primes, are not enough.
+
 \begin{proposition}[the residue method is pigeonhole]\label{prop:N2}
 Parts~1 and~2 of Theorem~\ref{thm:H} hold for \emph{any} $n$ distinct integers of range~$R$ and are sharp for consecutive integers. Since $R\ge n-1$, they give uniqueness only for $L>\lt(n-1)$, so by themselves they never give a contradiction. Moreover $R\ge M_0(2^{H^*-\varepsilon}-1)$ for a lower bound $M_0$ of the minimum. Hence the method excludes $w$ only if $p_w(L)(2^L+M_0(2^{H^*-\varepsilon}-1))<n2^L$ for some~$L$.
 \end{proposition}
@@ -511,23 +673,27 @@ A typical word has range of order $\sqrt n$ and all factors of length $\gtrsim83
 %=============================================================================================
 \section{Computations and reproducibility}\label{sec:repro}
 
-All scripts are in \cite{thisrepo}, branch \texttt{research/loop}. Nothing is filtered silently: cases outside a hypothesis are counted and reported.
+All scripts are in \cite{thisrepo}, branch \texttt{research/\allowbreak{}loop}. Nothing is filtered silently: cases outside a hypothesis are counted and reported.
 
 \begin{center}\small
 \begin{tabular}{P{4.2cm}P{6.6cm}P{3.6cm}}
 \toprule
 script & what & commit, time\\
 \midrule
-\texttt{T0015-blocks/minbound.c} & every $2\le n<2^{34}$ has a smaller iterate & \texttt{9adccf1}, 2 min 39 s (4 thr.)\\
-\texttt{check15.py} & every step of Theorem~\ref{thm:A}, exactly, on 636 cycles and 3\,311 words (67\,180 decompositions) & \texttt{9adccf1}, 180 s\\
-\texttt{table15.py} & Corollary~\ref{cor:A3}, $u\ge190537$, two runs to $u=400$ & \texttt{9adccf1}, 3 s\\
-\texttt{T0016-repeats/check16.py} & Theorem~\ref{thm:H} and the window lemma, exactly (665\,698 repeated factors) & \texttt{02e8c95}, 92 s\\
-\texttt{phi16.py}, \texttt{table16.py} & Lemmas K, O on 4\,000 words $\varphi(C)$; Cor.~\ref{cor:HA}, \ref{cor:HB} & \texttt{02e8c95}, 303 s\\
-\texttt{T0018-redteam/*} & independent re-implementation from the statements only & \texttt{b40dfaf}, $<1$ min\\
-\texttt{lean/Cycles/*.lean} & Theorem~\ref{thm:two} (731 lines), audit \texttt{TwoRunsAudit.lean} & \texttt{b77bb25}, 3 min 17 s CI\\
-\texttt{T0020-luca/table20.py}, \texttt{luca20.py}, \texttt{thmL20.py} & Corollaries~\ref{cor:L}, \ref{cor:Luca}; red team of Theorem~\ref{thm:L} & \texttt{cf4bc67}, $<1$ s each\\
-\texttt{lean/Cycles/RunsOne*.lean} & Theorem~\ref{thm:L} ($d=1$) and Corollary~\ref{cor:L} for $X=2^{71}$, audit \texttt{RunsOneAudit.lean} & \texttt{7e0f71c}, 3 min 28 s CI\\
-\texttt{T0025-nogo/t25.py} & Proposition~\ref{prop:N3}: constants (50 digits), exact construction for $c\le19$ & \texttt{3a398b6}, 21 s\\
+\texttt{T0015-blocks/\allowbreak{}minbound.\allowbreak{}c} & every $2\le n<2^{34}$ has a smaller iterate & \texttt{9adccf1}, 2 min 39 s (4 thr.)\\
+\texttt{check15.\allowbreak{}py} & every step of Theorem~\ref{thm:A}, exactly, on 636 cycles and 3\,311 words (67\,180 decompositions) & \texttt{9adccf1}, 180 s\\
+\texttt{table15.\allowbreak{}py} & Corollary~\ref{cor:A3}, $u\ge190537$, two runs to $u=400$ & \texttt{9adccf1}, 3 s\\
+\texttt{T0016-repeats/\allowbreak{}check16.\allowbreak{}py} & Theorem~\ref{thm:H} and the window lemma, exactly (665\,698 repeated factors) & \texttt{02e8c95}, 92 s\\
+\texttt{phi16.\allowbreak{}py}, \texttt{table16.\allowbreak{}py} & Lemmas K, O on 4\,000 words $\varphi(C)$; Cor.~\ref{cor:HA}, \ref{cor:HB} & \texttt{02e8c95}, 303 s\\
+\texttt{T0018-redteam/\allowbreak{}*} & independent re-implementation from the statements only & \texttt{b40dfaf}, $<1$ min\\
+\texttt{lean/\allowbreak{}Cycles/\allowbreak{}*.\allowbreak{}lean} & Theorem~\ref{thm:two} (731 lines), audit \texttt{TwoRunsAudit.\allowbreak{}lean} & \texttt{b77bb25}, 3 min 17 s CI\\
+\texttt{T0020-luca/\allowbreak{}table20.\allowbreak{}py}, \texttt{luca20.\allowbreak{}py}, \texttt{thmL20.\allowbreak{}py} & Corollaries~\ref{cor:L}, \ref{cor:Luca}; red team of Theorem~\ref{thm:L} & \texttt{cf4bc67}, $<1$ s each\\
+\texttt{lean/\allowbreak{}Cycles/\allowbreak{}RunsOne*.\allowbreak{}lean} & Theorem~\ref{thm:L} ($d=1$) and Corollary~\ref{cor:L} for $X=2^{71}$, audit \texttt{RunsOneAudit.\allowbreak{}lean} & \texttt{7e0f71c}, 3 min 28 s CI\\
+\texttt{T0025-nogo/\allowbreak{}t25.\allowbreak{}py} & Proposition~\ref{prop:N3}: constants (50 digits), exact construction for $c\le19$ & \texttt{3a398b6}, 21 s\\
+\texttt{T0027-span/\allowbreak{}build27.\allowbreak{}py}, \texttt{verify27.\allowbreak{}py} & Proposition~\ref{prop:N4}, two implementations & \texttt{5b2119b}, 87 min ($c=13$)\\
+\texttt{lean/\allowbreak{}Cycles/\allowbreak{}BlockChristoffel*}, \texttt{Shift*}, \texttt{BlockA*} & rows of Table~\ref{tab:formal} with $\mathrm{hX}(71)$ for $\varphi(C)$, shifts, blocks & CI run 51564866878\\
+\texttt{lean/\allowbreak{}Cycles/\allowbreak{}BlockU*}; \texttt{T0031-blockA/\allowbreak{}test31.\allowbreak{}py}, \texttt{T0033-unified/\allowbreak{}test33*} & unified theorem, repeats, near-squares; red team (0 violations) & CI run 51576135515; 6 min\\
+\texttt{lean/\allowbreak{}Cycles/\allowbreak{}MinBound*}, \texttt{RunsOneGen}, \texttt{FrameK}, \texttt{NoHX30}, \texttt{NoHX33}; \texttt{T0034-sieve/\allowbreak{}gen34.\allowbreak{}py} & Theorem~\ref{thm:hx33}, last column of Table~\ref{tab:formal}, audit \texttt{NoHXAudit.\allowbreak{}lean} & \texttt{31d6fa2}, 23 min 44 s (4 cores); CI run 51597177807\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -548,6 +714,9 @@ Thm.~\ref{thm:L}, Cor.~\ref{cor:L} & Luca 2005 (summary): $\ge C_1\log n$ runs o
 Thm.~\ref{thm:two} & Mimuro 2001 ($1^i(j+1)^k$, finitely many; summary); Luca 2005 & complete, unconditional, machine-checked: we were unable to find it\\
 Thm.~\ref{thm:H}, Cor.~\ref{cor:HA} & Terras/Everett (Lemma~\ref{lem:T}); Belaga 2003 (minimum) & we were unable to find it\\
 Cor.~\ref{cor:HB} & Knight 2026 ($C$ itself); Luca 2005 qualitatively for $\varphi(C)$ with few runs of 1 & complete exclusion for $\varphi(C)$ with many runs: we were unable to find it\\
+Thm.~\ref{thm:hx33} & Ba\v{r}ina 2025 ($2^{71}$, by a program outside a proof assistant); formalisations found by one web search take such a bound as an axiom or hypothesis & a kernel-checked bound: we were unable to find it\\
+Table~\ref{tab:formal} & Marshall \cite{marshall111} ($m\le111$ in Lean); Simons--de Weger, Hercher (external computation) & machine-checked shift, block and repeat classes: we were unable to find them\\
+Prop.~\ref{prop:N4}, Lemma~\ref{lem:P} & Terras, Everett (Lemma~\ref{lem:T}) & the no-go: we were unable to find it\\
 \bottomrule
 \end{tabular}
 \end{center}
