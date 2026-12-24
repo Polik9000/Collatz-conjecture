@@ -24,6 +24,9 @@ open Cycles.Shift
 #check @SHyp.segU_sum
 #check @no_long_repeat_cycle
 #check @no_long_repeat_syr_cycle
+#check @three_pow_two_pow_ones
+#check @no_long_repeat_ones_cycle
+#check @no_long_repeat_ones_syr_cycle
 
 #print axioms SHyp.coverU
 #print axioms SHyp.ones_bound
@@ -48,6 +51,9 @@ open Cycles.Shift
 #print axioms SHyp.segU_sum
 #print axioms no_long_repeat_cycle
 #print axioms no_long_repeat_syr_cycle
+#print axioms three_pow_two_pow_ones
+#print axioms no_long_repeat_ones_cycle
+#print axioms no_long_repeat_ones_syr_cycle
 
 /-- The instances are sharp for the method: one more block fails the rational check. -/
 example : unifOK 1 0 35 = false := by decide +kernel
@@ -97,4 +103,8 @@ example : rP kU dU 4 = 10 := by decide
 example : runBlocks kU dU 4 = [⟨1, 1, 1⟩, ⟨0, 1, 1⟩, ⟨1, 1, 1⟩, ⟨0, 1, 1⟩] := rfl
 example : CoverU wU 10 1 0 0 (runBlocks kU dU 4) := by
   simp only [runBlocks, List.range, List.range.loop, List.map, CoverU, HtOK, onesc, Blk.len, kU, dU]
+  decide
+
+/-- `three_pow_two_pow_ones` on `wU`: `3^10 · 2^6 ≤ 2^{17} · 3^6`. -/
+example : 3 ^ 10 * 2 ^ onesc wU 0 10 ≤ 2 ^ (∑ j ∈ Finset.range 10, wU (0 + j)) * 3 ^ onesc wU 0 10 := by
   decide

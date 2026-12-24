@@ -255,8 +255,8 @@ theorem no_repeat_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 
     unifOK_repeat hh1 hhu hL hag hQ
 
 /-- **Repeated factors are short (T0016's Theorem H, formal).** If every forward height drift of
-the cyclic word is at most `D` bits (`3^k ≤ 2^{a_p + ⋯ + a_{p+k−1} + D}` for all `p, k`: the height
-span is `≤ D` bits), then every factor occurring at two different positions `P`, `P + h`
+the cyclic word over less than a period is at most `D` bits (`3^k ≤ 2^{a_p + ⋯ + a_{p+k−1} + D}` for
+all `p` and `k < u`: the height span is `≤ D` bits), then every factor occurring at two different positions `P`, `P + h`
 (`1 ≤ h < u`, overlaps allowed) has letter sum `< 192 + D + u / 2^29`. The letter sum is the length of
 the factor in the parity word. -/
 theorem no_long_repeat_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
@@ -264,7 +264,7 @@ theorem no_long_repeat_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n
     (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
     (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
     {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u) (hag : ∀ j < L, a (P + j) = a (P + j + h))
-    (hspan : ∀ p k, HtOK a D p k) :
+    (hspan : ∀ p k, k < u → HtOK a D p k) :
     ((∑ j ∈ range L, a (P + j) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 := by
   obtain ⟨hpa, hU, i0, hi0, HS, hφ⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
   have hpos : ∀ k, 0 < x k := fun k => by have := hodd k; omega
@@ -320,7 +320,7 @@ theorem no_long_repeat_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n
   have hh : hgt (fun j => a (i0 + j)) p' ≤ D * Real.log 2 := by
     have e := hgt_add (fun j => a (i0 + j)) 0 p'
     rw [hgt_zero, zero_add] at e
-    have hsp := hspan i0 p'
+    have hsp := hspan i0 p' hp'u
     unfold HtOK at hsp
     have := (Nat.cast_le (α := ℝ)).mpr hsp
     push_cast at this
@@ -358,11 +358,85 @@ theorem no_long_repeat_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches
     (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x) {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u)
     (hag : ∀ j < L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) =
       padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1))
-    (hspan : ∀ p k, HtOK (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) D p k) :
+    (hspan : ∀ p k, k < u → HtOK (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) D p k) :
     ((∑ j ∈ range L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 := by
   obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
   exact no_long_repeat_cycle hX (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1) h4
     hh1 hhu hag hspan
+
+/-- A window of `k` letters with `o` letters `1`: `3^k 2^o ≤ 2^{Σ} 3^o`. -/
+theorem three_pow_two_pow_ones {a : ℕ → ℕ} (ha : ∀ k, 1 ≤ a k) (p : ℕ) : ∀ k,
+    3 ^ k * 2 ^ onesc a p k ≤ 2 ^ (∑ j ∈ range k, a (p + j)) * 3 ^ onesc a p k := by
+  intro k
+  induction k with
+  | zero => simp [onesc]
+  | succ k ih =>
+    have hak := ha (p + k)
+    rw [onesc_succ, sum_range_succ]
+    split_ifs with h1
+    · rw [h1]
+      calc 3 ^ (k + 1) * 2 ^ (onesc a p k + 1) = (3 ^ k * 2 ^ onesc a p k) * 6 := by ring
+        _ ≤ (2 ^ (∑ j ∈ range k, a (p + j)) * 3 ^ onesc a p k) * 6 := Nat.mul_le_mul_right _ ih
+        _ = 2 ^ (∑ j ∈ range k, a (p + j) + 1) * 3 ^ (onesc a p k + 1) := by ring
+    · have h4 : 4 ≤ 2 ^ a (p + k) := by
+        calc 4 = 2 ^ 2 := by norm_num
+          _ ≤ 2 ^ a (p + k) := Nat.pow_le_pow_right (by norm_num) (by omega)
+      rw [add_zero]
+      calc 3 ^ (k + 1) * 2 ^ onesc a p k = (3 ^ k * 2 ^ onesc a p k) * 3 := by ring
+        _ ≤ (2 ^ (∑ j ∈ range k, a (p + j)) * 3 ^ onesc a p k) * 3 := Nat.mul_le_mul_right _ ih
+        _ ≤ (2 ^ (∑ j ∈ range k, a (p + j)) * 3 ^ onesc a p k) * 2 ^ a (p + k) :=
+          Nat.mul_le_mul_left _ (by omega)
+        _ = 2 ^ (∑ j ∈ range k, a (p + j) + a (p + k)) * 3 ^ onesc a p k := by rw [pow_add]; ring
+
+/-- **Repeated factors are short, with the span bounded by the letters `1`.** If the cyclic word has
+`n₁` letters `1` and `3^{n₁} ≤ 2^{n₁ + D}` (so `D = ⌈n₁ log₂(3/2)⌉` works), every factor occurring
+at two different positions has letter sum `< 192 + D + u / 2^29`. -/
+theorem no_long_repeat_ones_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
+    (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
+    (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
+    {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u) (hag : ∀ j < L, a (P + j) = a (P + j + h))
+    (hD : 3 ^ onesc a 0 u ≤ 2 ^ (onesc a 0 u + D)) :
+    ((∑ j ∈ range L, a (P + j) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 := by
+  obtain ⟨hpa, _⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
+  have ha := letters_pos hrec hodd
+  refine no_long_repeat_cycle hX x a u hu hrec hper hodd hnt hdist hh1 hhu hag (fun p k hk => ?_)
+  unfold HtOK
+  set n1 := onesc a 0 u
+  set o := onesc a p k
+  have hon : o ≤ n1 := by
+    have e := onesc_full hpa 0 p
+    rw [zero_add] at e
+    calc o ≤ onesc a p u := onesc_mono a p hk.le
+      _ = n1 := e
+  -- `3^o ≤ 2^{o + D}`
+  have k1 : 3 ^ o * 3 ^ (n1 - o) ≤ 2 ^ (o + D) * 3 ^ (n1 - o) := by
+    rw [← pow_add, show o + (n1 - o) = n1 by omega]
+    calc 3 ^ n1 ≤ 2 ^ (n1 + D) := hD
+      _ = 2 ^ (o + D) * 2 ^ (n1 - o) := by rw [← pow_add]; congr 1; omega
+      _ ≤ 2 ^ (o + D) * 3 ^ (n1 - o) := Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by norm_num) _)
+  have k2 : 3 ^ o ≤ 2 ^ (o + D) := Nat.le_of_mul_le_mul_right k1 (by positivity)
+  have k3 := three_pow_two_pow_ones ha p k
+  have k4 : 3 ^ k * 2 ^ o ≤ 2 ^ (∑ j ∈ range k, a (p + j)) * 2 ^ (o + D) :=
+    le_trans k3 (Nat.mul_le_mul_left _ k2)
+  rw [show (∑ j ∈ range k, a (p + j)) + D = (∑ j ∈ range k, a (p + j)) + D by rfl]
+  have k5 : 3 ^ k * 2 ^ o ≤ 2 ^ (∑ j ∈ range k, a (p + j) + D) * 2 ^ o := by
+    calc 3 ^ k * 2 ^ o ≤ 2 ^ (∑ j ∈ range k, a (p + j)) * 2 ^ (o + D) := k4
+      _ = 2 ^ (∑ j ∈ range k, a (p + j) + D) * 2 ^ o := by rw [← pow_add, ← pow_add]; congr 1; omega
+  exact Nat.le_of_mul_le_mul_right k5 (by positivity)
+
+/-- Syracuse form of `no_long_repeat_ones_cycle`. -/
+theorem no_long_repeat_ones_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
+    (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x) {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u)
+    (hag : ∀ j < L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) =
+      padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1))
+    (hD : 3 ^ onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) 0 u ≤
+      2 ^ (onesc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) 0 u + D)) :
+    ((∑ j ∈ range L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 := by
+  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
+  exact no_long_repeat_ones_cycle hX (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1)
+    h4 hh1 hhu hag hD
 
 /-! ## Runs of the letter `1` -/
 
