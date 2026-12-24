@@ -1,0 +1,3 @@
+cycles with k <= 60: 2408; decompositions w = phi(C), m >= 3: 114630
+core violations (Zmax < 2^((m-2)mu)): 0; tightest log2(Zmax) - (m-2)mu = (0.26678654069490193, 527, 47, 13, 6, 3, 2, 8, 31)
+Theorem B_d violations: 0; tightest slack (rhs - lhs) = (2.6096240540263085, 5, 3, 1, 0, 3, 2, 1, 1)
