@@ -444,6 +444,40 @@ theorem SHyp.logKU_hgt_pos (H : SHyp x a u) (Dn : ℕ) {p : ℕ} (hp : p ≤ u) 
   have hD : (0 : ℝ) ≤ Dn * Real.log 2 := by have := log_two_pos'; positivity
   rw [H.log_KU]; unfold hgt; linarith
 
+/-- **The letter sum of a stretch**: `(a_p + ⋯ + a_{p+L−1}) log 2 < log K + h_p`. -/
+theorem SHyp.segU_sum (H : SHyp x a u) (Dn : ℕ) {p L h : ℕ} (hp : p ≤ u)
+    (hsh : 0 < L → 1 ≤ h ∧ h < u ∧ HtOK a Dn p h)
+    (hag : ∀ j < L, a (p + j) = a (p + j + h)) :
+    ((∑ j ∈ range L, a (p + j) : ℕ) : ℝ) * Real.log 2 < Real.log (KU x a u Dn) + hgt a p := by
+  set S := ∑ j ∈ range L, a (p + j) with hS
+  have hl2 := log_two_pos'
+  rcases Nat.eq_zero_or_pos L with hL | hL
+  · have : S = 0 := by rw [hS, hL]; simp
+    rw [this]; push_cast; rw [zero_mul]; exact H.logKU_hgt_pos Dn hp
+  · obtain ⟨hh1, hhu, hht⟩ := hsh hL
+    have hlt := H.two_pow_lt (by omega) hhu p L hag
+    -- `log max ≤ log K + h_p`
+    have hxp := H.log_x_le (k := p) (by omega)
+    have hxq := H.log_x_le (k := p + h) (by omega)
+    have hgq := hgt_add a p h
+    have hht' : (h : ℝ) * Real.log 3 ≤ ((∑ j ∈ range h, a (p + j) : ℕ) + Dn) * Real.log 2 := by
+      have := (Nat.cast_le (α := ℝ)).mpr hht
+      push_cast at this
+      have h3 := Real.log_le_log (by positivity) this
+      rw [Real.log_pow, Real.log_pow] at h3
+      push_cast at h3 ⊢; linarith
+    have hlogE : 0 ≤ Real.log (tau a u) := Real.log_nonneg H.hyp.one_le_E
+    have hD : (0 : ℝ) ≤ Dn * Real.log 2 := by positivity
+    have hm : Real.log (max (x p : ℝ) (x (p + h))) ≤ Real.log (KU x a u Dn) + hgt a p := by
+      rw [H.log_KU]
+      rcases le_total (x p : ℝ) (x (p + h)) with hle | hle
+      · rw [max_eq_right hle]; linarith
+      · rw [max_eq_left hle]; linarith
+    have hpos : (0 : ℝ) < (2 : ℝ) ^ S := by positivity
+    have h4 := Real.log_lt_log hpos hlt
+    rw [Real.log_pow] at h4
+    linarith
+
 /-- **One segment, height-controlled.** -/
 theorem SHyp.segmentU (H : SHyp x a u) (Dn : ℕ) {p L h : ℕ} (hp : p ≤ u)
     (hsh : 0 < L → 1 ≤ h ∧ h < u ∧ HtOK a Dn p h)

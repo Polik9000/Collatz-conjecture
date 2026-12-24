@@ -22,7 +22,9 @@ Special cases (all assuming only `hX`):
 * `no_repeat_syr_cycle`: **no factor `F` of the cyclic word occurs at two different positions while
   the rest of the word has at most `5·10⁸` letters `1`** (no height condition at all). This contains
   the block-Christoffel class `φ(C)` of T0028 for blocks `|X|, |Y| ≤ 2.5·10⁸` (paper argument in
-  `results/T0033.md`; T0028 proves `|X|, |Y| ≤ 10⁴` formally).
+  `results/T0033.md`; T0028 proves `|X|, |Y| ≤ 10⁴` formally);
+* `no_long_repeat_syr_cycle`: T0016's Theorem H (paper) formally: a repeated factor has letter sum
+  (= length in the parity word) `< 192 + D + u/2^29`, `D` the height span in bits.
 -/
 
 namespace Cycles.Shift
@@ -251,6 +253,116 @@ theorem no_repeat_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 
   obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
   exact no_repeat_cycle hX (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1) h4
     unifOK_repeat hh1 hhu hL hag hQ
+
+/-- **Repeated factors are short (T0016's Theorem H, formal).** If every forward height drift of
+the cyclic word is at most `D` bits (`3^k ≤ 2^{a_p + ⋯ + a_{p+k−1} + D}` for all `p, k`: the height
+span is `≤ D` bits), then every factor occurring at two different positions `P`, `P + h`
+(`1 ≤ h < u`, overlaps allowed) has letter sum `< 192 + D + u / 2^29`. The letter sum is the length of
+the factor in the parity word. -/
+theorem no_long_repeat_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
+    (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
+    (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
+    {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u) (hag : ∀ j < L, a (P + j) = a (P + j + h))
+    (hspan : ∀ p k, HtOK a D p k) :
+    ((∑ j ∈ range L, a (P + j) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 := by
+  obtain ⟨hpa, hU, i0, hi0, HS, hφ⟩ := cycle_frame hX x a u hu hrec hper hodd hnt hdist
+  have hpos : ∀ k, 0 < x k := fun k => by have := hodd k; omega
+  have hlt := cyc_three_pow_lt hu hrec hper hpos P
+  have hsplit : ∑ j ∈ range u, a (P + j) =
+      ∑ j ∈ range h, a (P + j) + ∑ j ∈ range (u - h), a (P + h + j) := by
+    rw [show u = h + (u - h) by omega, sum_range_add]
+    simp only [add_assoc, show h + (u - h) - h = u - h by omega]
+  have hcop : ∀ j < L, a (P + h + j) = a (P + j) := fun j hj => by
+    rw [hag j hj]; congr 1; omega
+  -- a start `Q0` and a shift `hs` with drift `≤ 0`
+  obtain ⟨Q0, hs, hs1, hsu, hsd, hsag, hsum⟩ : ∃ Q0 hs : ℕ, 1 ≤ hs ∧ hs < u ∧
+      3 ^ hs ≤ 2 ^ (∑ j ∈ range hs, a (Q0 + j)) ∧ (∀ j < L, a (Q0 + j) = a (Q0 + j + hs)) ∧
+      ∑ j ∈ range L, a (Q0 + j) = ∑ j ∈ range L, a (P + j) := by
+    by_cases hd : 3 ^ h ≤ 2 ^ (∑ j ∈ range h, a (P + j))
+    · exact ⟨P, h, hh1, hhu, hd, hag, rfl⟩
+    · refine ⟨P + h, u - h, by omega, by omega, ?_, fun j hj => ?_,
+        sum_congr rfl (fun j hj => hcop j (mem_range.mp hj))⟩
+      · by_contra hd2
+        push Not at hd hd2
+        have := Nat.mul_lt_mul'' hd hd2
+        rw [← pow_add, ← pow_add, show h + (u - h) = u by omega, ← hsplit] at this
+        omega
+      · rw [show P + h + j + (u - h) = (P + j) + u by omega, hpa]
+        exact hcop j hj
+  -- move to the frame of the minimum
+  have hP : Function.Periodic a u := hpa
+  set p' := (Q0 % u + u - i0) % u with hp'
+  have hp'u : p' < u := Nat.mod_lt _ hu
+  have hmod : ∀ j, a (i0 + (p' + j)) = a (Q0 + j) := by
+    intro j
+    rw [← hP.map_mod_nat (i0 + (p' + j)), ← hP.map_mod_nat (Q0 + j)]
+    congr 1
+    have h1 : (i0 + p') % u = Q0 % u := by
+      have e : i0 + (Q0 % u + u - i0) = Q0 % u + u := by have := Nat.mod_lt Q0 hu; omega
+      rw [hp', Nat.add_mod_mod, e, Nat.add_mod_right, Nat.mod_mod]
+    rw [← add_assoc, Nat.add_mod, h1, ← Nat.add_mod]
+  have hseg := HS.segU_sum 0 (p := p') (L := L) (h := hs) hp'u.le
+    (fun _ => ⟨hs1, hsu, by
+      unfold HtOK
+      rw [add_zero]
+      calc 3 ^ hs ≤ 2 ^ (∑ j ∈ range hs, a (Q0 + j)) := hsd
+        _ = 2 ^ (∑ j ∈ range hs, (fun j => a (i0 + j)) (p' + j)) := by
+          congr 1; exact sum_congr rfl (fun j _ => (hmod j).symm)⟩)
+    (fun j hj => by
+      show a (i0 + (p' + j)) = a (i0 + (p' + j + hs))
+      rw [hmod j, show i0 + (p' + j + hs) = i0 + (p' + (j + hs)) by ring, hmod (j + hs), ← add_assoc]
+      exact hsag j hj)
+  have hS : (∑ j ∈ range L, (fun j => a (i0 + j)) (p' + j)) = ∑ j ∈ range L, a (P + j) := by
+    rw [← hsum]; exact sum_congr rfl (fun j _ => hmod j)
+  rw [hS] at hseg
+  -- the height of `p'` above the minimum
+  have hh : hgt (fun j => a (i0 + j)) p' ≤ D * Real.log 2 := by
+    have e := hgt_add (fun j => a (i0 + j)) 0 p'
+    rw [hgt_zero, zero_add] at e
+    have hsp := hspan i0 p'
+    unfold HtOK at hsp
+    have := (Nat.cast_le (α := ℝ)).mpr hsp
+    push_cast at this
+    have h3 := Real.log_le_log (by positivity) this
+    rw [Real.log_pow, Real.log_pow] at h3
+    have e2 : (∑ j ∈ range p', (fun j => a (i0 + j)) (0 + j)) = ∑ j ∈ range p', a (i0 + j) :=
+      sum_congr rfl (fun j _ => by simp)
+    rw [e2] at e
+    rw [e]; push_cast at h3 ⊢; linarith
+  -- `log x₀ + 2 log E ≤ 192 log 2 + slope u`
+  obtain ⟨_, hφ1, _⟩ := hφ 0
+  have hKφ : Real.log (KU (fun j => x (i0 + j)) (fun j => a (i0 + j)) u 0) + Real.log 2 =
+      phi (fun j => x (i0 + j)) (fun j => a (i0 + j)) u 0 0 := by
+    have := HS.hyp.x0_pos; have := tau_pos (fun j => a (i0 + j)) u
+    unfold phi KU Kc
+    simp only [pow_zero, mul_one, hgt_zero, add_zero]
+  have hl2 : (0.6931 : ℝ) < Real.log 2 := by
+    have := Real.log_two_gt_d9; linarith
+  have hslope : ((1 : ℝ) / 2 ^ 30 + 1 / 2 ^ 70) * u ≤ Real.log 2 * (u / 2 ^ 29) := by
+    have hu0 : (0 : ℝ) ≤ u := by positivity
+    have : ((1 : ℝ) / 2 ^ 30 + 1 / 2 ^ 70) ≤ Real.log 2 * (1 / 2 ^ 29) := by
+      norm_num; nlinarith
+    nlinarith
+  have key : ((∑ j ∈ range L, a (P + j) : ℕ) : ℝ) * Real.log 2 <
+      (192 + D + u / 2 ^ 29) * Real.log 2 := by
+    push_cast at hφ1 hseg ⊢
+    nlinarith
+  exact lt_of_mul_lt_mul_right key (by positivity)
+
+/-- **Repeated factors are short** (Syracuse form). If the Syracuse orbit of an odd `x ≠ 1` has
+minimal period `u` and the height span of its exponent word is at most `D` bits, every factor occurring
+at two different positions has letter sum `< 192 + D + u / 2^29`. -/
+theorem no_long_repeat_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
+    (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x) {D P h L : ℕ} (hh1 : 1 ≤ h) (hhu : h < u)
+    (hag : ∀ j < L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) =
+      padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1))
+    (hspan : ∀ p k, HtOK (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) D p k) :
+    ((∑ j ∈ range L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) : ℕ) : ℝ) < 192 + D + u / 2 ^ 29 := by
+  obtain ⟨h1, h2, h3, h4⟩ := syr_cycle_hyps hx hcyc hmin
+  exact no_long_repeat_cycle hX (fun k => Collatz.syr^[k] x) _ u hu h1 h2 h3 (by simpa using hx1) h4
+    hh1 hhu hag hspan
 
 /-! ## Runs of the letter `1` -/
 

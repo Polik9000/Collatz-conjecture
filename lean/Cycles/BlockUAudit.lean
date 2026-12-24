@@ -21,6 +21,9 @@ open Cycles.Shift
 #check @no_block_cycle_U'
 #check @no_repeat_cycle
 #check @no_repeat_syr_cycle
+#check @SHyp.segU_sum
+#check @no_long_repeat_cycle
+#check @no_long_repeat_syr_cycle
 
 #print axioms SHyp.coverU
 #print axioms SHyp.ones_bound
@@ -42,6 +45,9 @@ open Cycles.Shift
 #print axioms no_repeat_cycle
 #print axioms no_repeat_syr_cycle
 #print axioms unifOK_repeat
+#print axioms SHyp.segU_sum
+#print axioms no_long_repeat_cycle
+#print axioms no_long_repeat_syr_cycle
 
 /-- The instances are sharp for the method: one more block fails the rational check. -/
 example : unifOK 1 0 35 = false := by decide +kernel
