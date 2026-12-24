@@ -6,6 +6,7 @@ import Cycles.MCycle29
 import Cycles.Terras
 import Cycles.Korec
 import Cycles.TerrasDist
+import Cycles.KappaSigma
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -130,3 +131,12 @@ example : Collatz.KorecTheorem := Cycles.Korec.korec
 #print axioms Cycles.TerrasDist.terras_distribution
 #print axioms Cycles.TerrasDist.F_tendsto_one
 #print axioms Cycles.TerrasDist.drop_within_7
+
+-- T0045: kappa = sigma for almost every n (almost-everywhere form of the library's open
+-- CoefficientStoppingTimeConjecture)
+#check (Cycles.KappaSigma.kappa_eq_sigma_ae :
+  Collatz.HasNatDensityOne {n | ∃ k, Collatz.IsFirst Collatz.T (· < n) n k ∧ Collatz.IsFirstCoeff n k})
+#print Collatz.IsFirst
+#print Collatz.IsFirstCoeff
+#print axioms Cycles.KappaSigma.kappa_eq_sigma_ae
+#print axioms Cycles.KappaSigma.sigma_eq_kappa
