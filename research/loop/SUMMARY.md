@@ -10,24 +10,24 @@
 
 | výsledek (žádný netriviální cyklus …) | hypotéza | úloha, CI běh |
 |---|---|---|
-| … nemá nejvýš 118 lokálních minim | hX | T0001, T0007; 51276276504 |
-| … nemá paritní slovo tvaru a^p b^q (dva úseky, Syracuse) | **žádná** | T0019; 51356883862 |
-| … nemá nejvýš 80 úseků jedniček | hX | T0022; 51370015410 |
-| … není φ(C) s bloky ≤ 10⁴, téměř periodický, součin ≤ 34 mocnin krátkých slov | hX | T0028–T0031; 51564866878 |
-| sjednocená věta (opakování s řízenou výškou) | hX | T0033; 51576135515 |
-| **všechna n ≤ 2^33 dojdou k 1**, ověřeno přímo v jádře Leanu | **žádná** | T0034; 51603846852* |
-| z toho: … nemá nejvýš 29 úseků jedniček; nesplňuje dlouhé opakování ani blízký čtverec; není součinem ≤ 11 mocnin slov délky ≤ 10 | **žádná** | T0034; 51603846852* |
-| … není φ(C) s bloky ≤ 95 000; bloky kratší než ≈ 0,315 délky cyklu bez jakékoli meze; faktor delší než ≈ 0,369 délky se neopakuje | **žádná** | T0036; 51603846852*, 51608714631* |
+| … nemá nejvýš 118 lokálních minim | hX | T0001, T0007; 51276276504 ✓ |
+| … nemá paritní slovo tvaru a^p b^q (dva úseky, Syracuse) | **žádná** | T0019; 51356883862 ✓ |
+| … nemá nejvýš 80 úseků jedniček | hX | T0022; 51370015410 ✓ |
+| … není φ(C) s bloky ≤ 10⁴, téměř periodický, součin ≤ 34 mocnin krátkých slov | hX | T0028–T0031; 51564866878 ✓ |
+| sjednocená věta (opakování s řízenou výškou) | hX | T0033; 51576135515 ✓ |
+| **všechna n ≤ 2^33 dojdou k 1**, ověřeno přímo v jádře Leanu | **žádná** | T0034; 51603846852 ✓ |
+| z toho: … nemá nejvýš 29 úseků jedniček; nesplňuje dlouhé opakování ani blízký čtverec; není součinem ≤ 11 mocnin slov délky ≤ 10 | **žádná** | T0034; 51603846852 ✓ |
+| … není φ(C) s bloky ≤ 95 000; bloky kratší než ≈ 0,315 délky cyklu bez jakékoli meze; faktor delší než ≈ 0,369 délky se neopakuje | **žádná** | T0036; 51603846852 ✓ (φ(C)); 51608714631* (opakování faktoru) |
 | … nemá slovo nízké složitosti, p(L) ≤ cL + C, např. (2, 78 500), (2,7; 400) | **žádná** | T0039; 51608714631* |
 | … nemá nejvýš 29 lokálních minim; **Steinerova věta** (žádný netriviální kruh, všechna k, l) | **žádná** | T0040; 51608714631* |
 
-\* Tyto běhy v době psaní ještě nedoběhly. Do zeleného CI platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`.
+✓ = zelený CI běh (build z čisté cache, všechny výpisy axiomů standardní, nezávislé přehrání `leanchecker`). \* = běh v době psaní ještě nedoběhl, platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`.
 
 Pomocné formální výsledky: rychlý checker trojic vzestupů (T0002, T0006), jádro věty M1 o setkání dvou drah (T0005).
 
 ## 2. Co je dokázané jen na papíře
 
-Vše je v rukopisu `docs/preprint-cycles/main.pdf` (21 stran). **Nikam se neposílá.** Žádný člověk ho zatím nečetl, kontrolovali ho jen AI recenzent a počítačové testy.
+Vše je v rukopisu `docs/preprint-cycles/main.pdf` (23 stran). **Nikam se neposílá.** Žádný člověk ho zatím nečetl, kontrolovali ho jen AI recenzent a počítačové testy.
 
 - **Věta A (bloky)** a **Věta H (opakované faktory)**: efektivní meze pro slova složená z mocnin a pro slova s opakujícím se úsekem. Platí pro všechna 3x+d (T0015, T0016, T0018).
 - **Věta L (úseky jedniček)** pro obecné d. Spolu s naším vlastním ověřením do 2^34 dává aspoň 31 lokálních minim (T0020).
