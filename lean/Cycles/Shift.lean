@@ -45,6 +45,41 @@ theorem misc_rotate {a : ℕ → ℕ} {u : ℕ} (hpa : ∀ j, a (j + u) = a j) (
   rw [sum_congr rfl (fun j _ => e j)]
   exact Collatz.sum_range_rotate g hper i
 
+/-- The cyclic break count of a shift function `hs`. -/
+def brkc (a hs : ℕ → ℕ) (u : ℕ) : ℕ :=
+  ((range u).filter (fun k => ¬ (a k = a (k + hs k) ∧ hs (k + 1) = hs k))).card
+
+theorem brk_eq (a hs : ℕ → ℕ) : ∀ k, brk a hs k = brkc a hs k := by
+  intro k
+  induction k with
+  | zero => simp [brk, brkc]
+  | succ k ih =>
+    unfold brkc at *
+    rw [card_filter, sum_range_succ, ← card_filter, ← ih]
+    simp only [brk]
+    split_ifs <;> simp_all
+
+theorem brkc_rotate {a hs : ℕ → ℕ} {u : ℕ} (hpa : ∀ j, a (j + u) = a j)
+    (hsp : ∀ j, hs (j + u) = hs j) (i : ℕ) :
+    brkc (fun j => a (i + j)) (fun j => hs (i + j)) u = brkc a hs u := by
+  unfold brkc
+  rw [card_filter, card_filter]
+  let g : ℕ → ℕ := fun j => if ¬ (a j = a (j + hs j) ∧ hs (j + 1) = hs j) then 1 else 0
+  have hper : ∀ j, g (j + u) = g j := by
+    intro j
+    simp only [g, hsp, show j + u + hs j = (j + hs j) + u by omega, hpa,
+      show j + u + 1 = (j + 1) + u by omega]
+  have e : ∀ j, (if ¬ (a (i + j) = a (i + (j + hs (i + j))) ∧ hs (i + (j + 1)) = hs (i + j))
+      then 1 else 0) = g (i + j) := by
+    intro j
+    simp only [g, show i + (j + hs (i + j)) = i + j + hs (i + j) by omega,
+      show i + (j + 1) = i + j + 1 by omega]
+  rw [sum_congr rfl (fun j _ => e j)]
+  exact Collatz.sum_range_rotate g hper i
+
+theorem brkc_const (a : ℕ → ℕ) (h u : ℕ) : brkc a (fun _ => h) u = misc a h u := by
+  simp [brkc, misc]
+
 theorem G_le_gsum (N : ℕ) : G N ≤ ((gsum (158497 / 100000) N : ℚ) : ℝ) := by
   have h0 : (0 : ℝ) ≤ alpha := by linarith [one_le_alpha]
   rw [gsum_cast]
@@ -120,15 +155,19 @@ theorem shift_numeric {H N : ℕ} (hok : shiftOK H N = true) {u φ g : ℝ} (hu 
     mul_le_mul_of_nonneg_left hl2Lo (by linarith)
   nlinarith
 
-/-- **No nearly periodic cycle** (abstract form). For a nontrivial cycle of `x ↦ (3x + 1)/2^{a}`
-through `u` distinct odd positive integers and a shift `1 ≤ h ≤ H`, the cyclic exponent word differs
-from its shift by `h` in at least `N` positions, whenever `shiftOK H N` (assuming only `hX`). -/
-theorem no_near_periodic_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+/-- **No piecewise periodic cycle** (abstract form). For a nontrivial cycle of
+`x ↦ (3x + 1)/2^{a}` through `u` distinct odd positive integers and a `u`-periodic shift function
+`hs` with values in `[1, H]`, the cyclic word has at least `N` breaks (positions `k` with
+`a k ≠ a (k + hs k)` or `hs (k + 1) ≠ hs k`), whenever `shiftOK H N` (assuming only `hX`).
+Equivalently: the cyclic exponent word cannot be cut into fewer than `N` pieces each of which agrees
+with its own shift by some `h ≤ H` (except for its last letter). -/
+theorem no_piecewise_periodic_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
     (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
     (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
-    {H N h : ℕ} (hok : shiftOK H N = true) (hh0 : 0 < h) (hhH : h ≤ H) :
-    N ≤ misc a h u := by
+    {H N : ℕ} (hok : shiftOK H N = true) (hs : ℕ → ℕ) (hsp : ∀ k, hs (k + u) = hs k)
+    (hs1 : ∀ k, 1 ≤ hs k) (hsH : ∀ k, hs k ≤ H) :
+    N ≤ brkc a hs u := by
   have hH := shiftOK_H hok
   have hxpos : ∀ k, 0 < x k := fun k => by have := hodd k; omega
   have ha1 : ∀ k, 1 ≤ a k := by
@@ -230,17 +269,17 @@ theorem no_near_periodic_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T
     have : ((BlockChristoffel.lam1 : ℚ) : ℝ) * (3 * 2 ^ 71) ≤ 3 * (x' 0 : ℝ) * Λ := by nlinarith
     linarith
   have huR : (6586818670 : ℝ) ≤ u := by exact_mod_cast hU
-  have hhu : h < u := by omega
+  have hHu : H < u := by omega
   -- the shift theorem
-  have hsh := HS.shift hh0 hhu
-  have hmis : mis a' h u = misc a h u := by rw [mis_eq, misc_rotate hpa]
+  have hsh := HS.shiftV (hs := fun j => hs (i0 + j)) (fun j => hs1 _) (fun j => hsH _) hHu
+  have hmis : brk a' (fun j => hs (i0 + j)) u = brkc a hs u := by rw [brk_eq, brkc_rotate hpa hsp]
   rw [hmis] at hsh
   -- by contradiction: fewer than `N` mismatches
   by_contra hlt
   push Not at hlt
-  have hG : G (misc a h u + 1) ≤ ((gsum (158497 / 100000) N : ℚ) : ℝ) :=
+  have hG : G (brkc a hs u + 1) ≤ ((gsum (158497 / 100000) N : ℚ) : ℝ) :=
     le_trans (G_mono (by omega)) (G_le_gsum N)
-  have hG0 : 0 ≤ G (misc a h u + 1) := G_nonneg _
+  have hG0 : 0 ≤ G (brkc a hs u + 1) := G_nonneg _
   -- `φ₀ ≤ (193 + 0.58497 h) log 2 + slope · u`
   have hx0 : (0 : ℝ) < x' 0 := by linarith [show (0 : ℝ) < 2 ^ 71 by positivity]
   have hlogΛ : -(163 * Real.log 2) - (u : ℝ) / 2 ^ 80 ≤ Real.log Λ := by
@@ -278,20 +317,17 @@ theorem no_near_periodic_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T
     rw [le_div_iff₀ (by positivity)]
     have : (2 : ℝ) ^ 71 * Λ ≤ x' 0 * Λ := mul_le_mul_of_nonneg_right hXR.le hΛ0.le
     nlinarith
-  -- `h log (3/2) ≤ 0.58497 H log 2`
-  have hh15 : (h : ℝ) * Real.log (3 / 2) ≤ H * (58497 / 100000) * Real.log 2 := by
+  -- `H log (3/2) ≤ 0.58497 H log 2`
+  have hh15 : (H : ℝ) * Real.log (3 / 2) ≤ H * (58497 / 100000) * Real.log 2 := by
     have e : Real.log (3 / 2) = (alpha - 1) * Real.log 2 := by
       rw [Real.log_div (by norm_num) (by norm_num), sub_mul, alpha_mul, one_mul]
     rw [e]
     have hα := alpha_lt
-    have hα1 := one_le_alpha
-    have hhR : (h : ℝ) ≤ H := by exact_mod_cast hhH
-    have h0 : (0 : ℝ) ≤ h := Nat.cast_nonneg h
-    have : (h : ℝ) * (alpha - 1) ≤ H * (58497 / 100000) := by
-      calc (h : ℝ) * (alpha - 1) ≤ H * (alpha - 1) := mul_le_mul_of_nonneg_right hhR (by linarith)
-        _ ≤ H * (58497 / 100000) := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+    have h0 : (0 : ℝ) ≤ H := Nat.cast_nonneg H
+    have : (H : ℝ) * (alpha - 1) ≤ H * (58497 / 100000) :=
+      mul_le_mul_of_nonneg_left (by linarith) h0
     nlinarith
-  have hphi : phi x' a' u h 0 ≤ (193 + H * (58497 / 100000)) * Real.log 2 +
+  have hphi : phi x' a' u H 0 ≤ (193 + H * (58497 / 100000)) * Real.log 2 +
       ((1 : ℝ) / 2 ^ 30 + 1 / 2 ^ 70) * u := by
     unfold phi Kc
     rw [hgt_zero, Real.log_mul (by positivity) (by positivity),
@@ -303,32 +339,44 @@ theorem no_near_periodic_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T
     have e70 : (u : ℝ) / 2 ^ 71 + (u : ℝ) / 2 ^ 71 = 1 / 2 ^ 70 * u := by ring
     have e30 : (u : ℝ) / 2 ^ 30 = 1 / 2 ^ 30 * u := by ring
     linarith
-  have hphi0 : 0 ≤ phi x' a' u h 0 := by
+  have hphi0 : 0 ≤ phi x' a' u H 0 := by
     unfold phi
-    rw [hgt_zero, add_zero, ← Real.log_mul (HS.Kc_pos h).ne' (by norm_num)]
+    rw [hgt_zero, add_zero, ← Real.log_mul (HS.Kc_pos H).ne' (by norm_num)]
     apply Real.log_nonneg
     unfold Kc
     have : (1 : ℝ) ≤ x' 0 := by linarith [show (1 : ℝ) ≤ 2 ^ 71 by norm_num]
     have : (1 : ℝ) ≤ tau a' u ^ 2 := one_le_pow₀ HS.hyp.one_le_E
-    have : (1 : ℝ) ≤ (3 / 2) ^ h := one_le_pow₀ (by norm_num)
+    have : (1 : ℝ) ≤ (3 / 2) ^ H := one_le_pow₀ (by norm_num)
     have : (1 : ℝ) ≤ x' 0 * tau a' u ^ 2 := by nlinarith
-    have : (1 : ℝ) ≤ x' 0 * tau a' u ^ 2 * (3 / 2) ^ h := by nlinarith
+    have : (1 : ℝ) ≤ x' 0 * tau a' u ^ 2 * (3 / 2) ^ H := by nlinarith
     nlinarith
   have hfin := shift_numeric hok huR hphi0 hG0 hG hphi
   have e : ((u : ℝ) + 1) * Real.log 2 = u * Real.log 2 + Real.log 2 := by ring
   linarith
 
-/-- **No nearly periodic cycle** (Syracuse form). If the Syracuse orbit of an odd `x ≠ 1` has
-minimal period `u`, then for every shift `1 ≤ h ≤ H` its exponent word `ν₂(3 syr^k(x) + 1)`
-differs from its shift by `h` in at least `N` cyclic positions, whenever `shiftOK H N`
-(assuming `hX`). -/
-theorem no_near_periodic_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+/-- **No nearly periodic cycle** (abstract form): constant shift `1 ≤ h ≤ H`, at least `N`
+mismatches. -/
+theorem no_near_periodic_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    (x a : ℕ → ℕ) (u : ℕ) (hu : 0 < u) (hrec : ∀ k, 3 * x k + 1 = 2 ^ a k * x (k + 1))
+    (hper : ∀ k, x (k + u) = x k) (hodd : ∀ k, x k % 2 = 1) (hnt : x 0 ≠ 1)
+    (hdist : ∀ i j, i < u → j < u → x i = x j → i = j)
+    {H N h : ℕ} (hok : shiftOK H N = true) (hh0 : 0 < h) (hhH : h ≤ H) :
+    N ≤ misc a h u := by
+  have := no_piecewise_periodic_cycle hX x a u hu hrec hper hodd hnt hdist hok (fun _ => h)
+    (fun _ => rfl) (fun _ => hh0) (fun _ => hhH)
+  rwa [brkc_const] at this
+
+/-- **No piecewise periodic cycle** (Syracuse form). If the Syracuse orbit of an odd `x ≠ 1` has
+minimal period `u`, its exponent word `ν₂(3 syr^k(x) + 1)` has at least `N` breaks for every
+`u`-periodic shift function with values in `[1, H]`, whenever `shiftOK H N` (assuming `hX`). -/
+theorem no_piecewise_periodic_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
     {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
     (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x)
-    {H N h : ℕ} (hok : shiftOK H N = true) (hh0 : 0 < h) (hhH : h ≤ H) :
-    N ≤ misc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) h u := by
-  refine no_near_periodic_cycle hX (fun k => Collatz.syr^[k] x) _ u hu (fun k => ?_) (fun k => ?_)
-    (fun k => ?_) (by simpa using hx1) ?_ hok hh0 hhH
+    {H N : ℕ} (hok : shiftOK H N = true) (hs : ℕ → ℕ) (hsp : ∀ k, hs (k + u) = hs k)
+    (hs1 : ∀ k, 1 ≤ hs k) (hsH : ∀ k, hs k ≤ H) :
+    N ≤ brkc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) hs u := by
+  refine no_piecewise_periodic_cycle hX (fun k => Collatz.syr^[k] x) _ u hu (fun k => ?_)
+    (fun k => ?_) (fun k => ?_) (by simpa using hx1) ?_ hok hs hsp hs1 hsH
   · show 3 * Collatz.syr^[k] x + 1 =
       2 ^ padicValNat 2 (3 * Collatz.syr^[k] x + 1) * Collatz.syr^[k + 1] x
     rw [Function.iterate_succ_apply']
@@ -352,6 +400,19 @@ theorem no_near_periodic_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reach
         rw [Function.iterate_add_apply, ← he, ← Function.iterate_add_apply,
           show u - i + i = u by omega, hcyc]
       exact hmin (u - i + j) (by omega) (by omega) this
+
+/-- **No nearly periodic cycle** (Syracuse form). If the Syracuse orbit of an odd `x ≠ 1` has
+minimal period `u`, then for every shift `1 ≤ h ≤ H` its exponent word `ν₂(3 syr^k(x) + 1)`
+differs from its shift by `h` in at least `N` cyclic positions, whenever `shiftOK H N`
+(assuming `hX`). -/
+theorem no_near_periodic_syr_cycle (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1)
+    {x u : ℕ} (hx : x % 2 = 1) (hx1 : x ≠ 1) (hu : 0 < u) (hcyc : Collatz.syr^[u] x = x)
+    (hmin : ∀ i, 0 < i → i < u → Collatz.syr^[i] x ≠ x)
+    {H N h : ℕ} (hok : shiftOK H N = true) (hh0 : 0 < h) (hhH : h ≤ H) :
+    N ≤ misc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) h u := by
+  have := no_piecewise_periodic_syr_cycle hX hx hx1 hu hcyc hmin hok (fun _ => h) (fun _ => rfl)
+    (fun _ => hh0) (fun _ => hhH)
+  rwa [brkc_const] at this
 
 /-- `h ≤ 10`: at least `36` mismatches. -/
 theorem shiftOK_10 : shiftOK 10 36 = true := by decide +kernel

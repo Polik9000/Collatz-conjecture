@@ -1,0 +1,2 @@
+positive cycles 13492, (cycle, Hm) tests 61805 (per Hm: {1: 13492, 2: 12733, 3: 11925, 5: 10782, 10: 8483, 30: 4390}), violations 0
+tightest: phi_0 G(b+1) / ((u+1) log 2) = 7.0053 at (d, u, Hm, b_min, x_min) = (59, 6, 1, 2, 133)

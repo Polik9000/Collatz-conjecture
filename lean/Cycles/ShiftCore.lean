@@ -1,20 +1,23 @@
 import Cycles.RunsOneCore
 
 /-!
-# The shift theorem (T0029-self): near-periodic exponent words
+# The shift theorem (T0029-self): nearly periodic and piecewise periodic exponent words
 
 A cycle of `x ↦ (3x + 1)/2^{a}` through odd numbers, started at its minimum `x 0`, with minimal
-period `u`, `E = 2^{A u}/3^u`. Fix a shift `0 < h < u` and let `s` be the number of positions
-`k < u` with `a k ≠ a (k + h)` (mismatches; cyclic, since `a` is `u`-periodic).
+period `u`, `E = 2^{A u}/3^u`.
 
-* On an agreement segment `[p, p + L)` (`a j = a (j + h)`) the differences `Δ = x_{·+h} − x_·`
-  satisfy `3^L Δ_p = 2^{S} Δ_{p+L}` (`S` = sum of the letters), so `2^S ≤ |Δ_p| < max(x_p, x_{p+h})`.
+* On an agreement segment `[p, p + L)` for a shift `0 < h < u` (`a j = a (j + h)`) the differences
+  `Δ = x_{·+h} − x_·` satisfy `3^L Δ_p = 2^{S} Δ_{p+L}` (`S` = sum of the letters), so
+  `2^S ≤ |Δ_p| < max(x_p, x_{p+h})` (Terras-type divisibility; `Δ_p ≠ 0` by minimality of `u`).
 * With `x_k τ_k ≤ x_0 E` (Böhm–Sontacchi) this gives `S log 2 < log K + h_p`,
-  `K = x_0 E² (3/2)^h`, `h_p = −log τ_p` the height.
+  `K = x_0 E² (3/2)^{Hm}` for `h ≤ Hm`, `h_p = −log τ_p` the height.
 * Hence the potential `φ_p = log K + h_p + log 2` grows at most by the factor `α = log₂ 3` from one
-  segment to the next, and a segment starting at `p` has fewer than `φ_p / log 2 − 1` letters.
+  piece to the next, and a piece starting at `p` has fewer than `φ_p / log 2 − 1` letters.
 
-**Theorem (`SHyp.shift`).** `(u + 1) log 2 < φ_0 · Σ_{j ≤ s} α^j`, `φ_0 = log (2 x_0 E² (3/2)^h)`.
+**Theorem (`SHyp.shiftV`).** For any shift function `hs` with values in `[1, Hm]`, `Hm < u`, with
+`b` breaks (positions `k < u` with `a k ≠ a (k + hs k)` or `hs (k + 1) ≠ hs k`):
+`(u + 1) log 2 < φ_0 · Σ_{j ≤ b} α^j`, `φ_0 = log (2 x_0 E² (3/2)^{Hm})`.
+`SHyp.shift` is the case of a constant shift (`b` = number of mismatches).
 -/
 
 namespace Cycles.Shift
@@ -36,11 +39,6 @@ structure SHyp (x a : ℕ → ℕ) (u : ℕ) : Prop where
 def mis (a : ℕ → ℕ) (h : ℕ) : ℕ → ℕ
   | 0 => 0
   | k + 1 => mis a h k + if a k = a (k + h) then 0 else 1
-
-/-- Start of the current agreement segment. -/
-def seg (a : ℕ → ℕ) (h : ℕ) : ℕ → ℕ
-  | 0 => 0
-  | k + 1 => if a k = a (k + h) then seg a h k else k + 1
 
 variable {x a : ℕ → ℕ} {u : ℕ}
 
@@ -239,20 +237,27 @@ theorem hgt_add (a : ℕ → ℕ) (p : ℕ) : ∀ L, hgt a (p + L) =
 theorem SHyp.Kc_pos (H : SHyp x a u) (h : ℕ) : 0 < Kc x a u h := by
   unfold Kc; have := H.hyp.x0_pos; have := tau_pos a u; positivity
 
+theorem Kc_mono (x a : ℕ → ℕ) (u : ℕ) {h Hm : ℕ} (hhm : h ≤ Hm) : Kc x a u h ≤ Kc x a u Hm := by
+  unfold Kc
+  have : (3 / 2 : ℝ) ^ h ≤ (3 / 2) ^ Hm := pow_le_pow_right₀ (by norm_num) hhm
+  have : (0 : ℝ) ≤ (x 0 : ℝ) * tau a u ^ 2 := by positivity
+  exact mul_le_mul_of_nonneg_left (by assumption) this
+
 /-- **One segment.** -/
-theorem SHyp.segment (H : SHyp x a u) {h : ℕ} (hh0 : 0 < h) (hhu : h < u) {p L : ℕ}
-    (hp : p ≤ u) (hag : ∀ j < L, a (p + j) = a (p + j + h)) :
-    ((L : ℝ) + 1) * Real.log 2 < phi x a u h p ∧ phi x a u h (p + L + 1) ≤ alpha * phi x a u h p := by
+theorem SHyp.segment (H : SHyp x a u) {h Hm : ℕ} (hh0 : 0 < h) (hhu : h < u) (hhm : h ≤ Hm)
+    {p L : ℕ} (hp : p ≤ u) (hag : ∀ j < L, a (p + j) = a (p + j + h)) :
+    ((L : ℝ) + 1) * Real.log 2 < phi x a u Hm p ∧
+      phi x a u Hm (p + L + 1) ≤ alpha * phi x a u Hm p := by
   set S := ∑ j ∈ range L, a (p + j) with hS
   have hl2 := log_two_pos'
   have hlt := H.two_pow_lt hh0 hhu p L hag
-  have hsz := H.size hp hhu.le
+  have hsz := le_trans (H.size hp hhu.le) (Kc_mono x a u hhm)
   have hτ := tau_pos a p
-  have hK := H.Kc_pos h
+  have hK := H.Kc_pos Hm
   -- `S log 2 < log K + h_p`
-  have h1 : (2 : ℝ) ^ S * tau a p < Kc x a u h :=
+  have h1 : (2 : ℝ) ^ S * tau a p < Kc x a u Hm :=
     lt_of_lt_of_le (mul_lt_mul_of_pos_right hlt hτ) hsz
-  have h2 : (S : ℝ) * Real.log 2 - hgt a p < Real.log (Kc x a u h) := by
+  have h2 : (S : ℝ) * Real.log 2 - hgt a p < Real.log (Kc x a u Hm) := by
     have := Real.log_lt_log (by positivity) h1
     rw [Real.log_mul (by positivity) hτ.ne', Real.log_pow] at this
     unfold hgt; linarith
@@ -273,45 +278,66 @@ theorem SHyp.segment (H : SHyp x a u) {h : ℕ} (hh0 : 0 < h) (hhu : h < u) {p L
     rw [hg1, hg]
     rw [← hS]
     -- `L (log 3 − log 2) = L log 2 (α − 1) ≤ (φ_p − log 2)(α − 1)`
-    have h3 : (L : ℝ) * Real.log 2 ≤ Real.log (Kc x a u h) + hgt a p := by nlinarith
-    have h4 : (L : ℝ) * Real.log 2 * (alpha - 1) ≤ (Real.log (Kc x a u h) + hgt a p) * (alpha - 1) :=
+    have h3 : (L : ℝ) * Real.log 2 ≤ Real.log (Kc x a u Hm) + hgt a p := by nlinarith
+    have h4 : (L : ℝ) * Real.log 2 * (alpha - 1) ≤ (Real.log (Kc x a u Hm) + hgt a p) * (alpha - 1) :=
       mul_le_mul_of_nonneg_right h3 (by linarith)
     have h5 : (a (p + L) : ℝ) * Real.log 2 ≥ Real.log 2 := by nlinarith
     nlinarith
 
-/-- **The invariant.** -/
-theorem SHyp.inv (H : SHyp x a u) {h : ℕ} (hh0 : 0 < h) (hhu : h < u) : ∀ k ≤ u,
-    seg a h k ≤ k ∧ (∀ j, seg a h k ≤ j → j < k → a j = a (j + h)) ∧
-      phi x a u h (seg a h k) ≤ alpha ^ mis a h k * phi x a u h 0 ∧
-      (seg a h k : ℝ) * Real.log 2 ≤ phi x a u h 0 * G (mis a h k) := by
+/-- Breaks of a shift function `hs` among positions `< k`: the letter differs from its copy `hs k`
+further on, or the shift changes. -/
+def brk (a hs : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 0
+  | k + 1 => brk a hs k + if a k = a (k + hs k) ∧ hs (k + 1) = hs k then 0 else 1
+
+/-- Start of the current piece. -/
+def segv (a hs : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 0
+  | k + 1 => if a k = a (k + hs k) ∧ hs (k + 1) = hs k then segv a hs k else k + 1
+
+/-- **The invariant** (variable shifts `1 ≤ hs k ≤ Hm < u`). -/
+theorem SHyp.inv (H : SHyp x a u) {hs : ℕ → ℕ} {Hm : ℕ} (hs1 : ∀ k, 1 ≤ hs k)
+    (hsH : ∀ k, hs k ≤ Hm) (hHu : Hm < u) : ∀ k ≤ u,
+    segv a hs k ≤ k ∧ (∀ j, segv a hs k ≤ j → j < k → a j = a (j + hs (segv a hs k))) ∧
+      (∀ j, segv a hs k ≤ j → j ≤ k → hs j = hs (segv a hs k)) ∧
+      phi x a u Hm (segv a hs k) ≤ alpha ^ brk a hs k * phi x a u Hm 0 ∧
+      (segv a hs k : ℝ) * Real.log 2 ≤ phi x a u Hm 0 * G (brk a hs k) := by
   intro k
   induction k with
-  | zero => intro _; simp [seg, mis, G]
+  | zero =>
+    intro _
+    refine ⟨le_rfl, fun j _ hj => by omega, fun j _ hj => ?_, by simp [segv, brk], by simp [segv, brk, G]⟩
+    rw [show j = 0 by omega]; rfl
   | succ k ih =>
     intro hk
-    obtain ⟨i1, i2, i3, i4⟩ := ih (by omega)
-    by_cases hag : a k = a (k + h)
-    · have hs : seg a h (k + 1) = seg a h k := by simp only [seg, ite_eq_left hag]
-      have hm : mis a h (k + 1) = mis a h k := by simp only [mis, ite_eq_left hag, add_zero]
-      rw [hs, hm]
-      refine ⟨by omega, fun j hj1 hj2 => ?_, i3, i4⟩
-      rcases Nat.lt_or_ge j k with hjk | hjk
-      · exact i2 j hj1 hjk
-      · rw [show j = k by omega]; exact hag
-    · have hs : seg a h (k + 1) = k + 1 := by simp only [seg, ite_eq_right hag]
-      have hm : mis a h (k + 1) = mis a h k + 1 := by simp only [mis, ite_eq_right hag]
-      rw [hs, hm]
-      set p := seg a h k
-      set M := mis a h k
-      have hseg := H.segment hh0 hhu (p := p) (L := k - p) (by omega)
-        (fun j hj => i2 (p + j) (by omega) (by omega))
+    obtain ⟨i1, i2, i5, i3, i4⟩ := ih (by omega)
+    by_cases hag : a k = a (k + hs k) ∧ hs (k + 1) = hs k
+    · have hs' : segv a hs (k + 1) = segv a hs k := by simp only [segv, ite_eq_left hag]
+      have hm : brk a hs (k + 1) = brk a hs k := by simp only [brk, ite_eq_left hag, add_zero]
+      rw [hs', hm]
+      have hk5 := i5 k i1 le_rfl
+      refine ⟨by omega, fun j hj1 hj2 => ?_, fun j hj1 hj2 => ?_, i3, i4⟩
+      · rcases Nat.lt_or_ge j k with hjk | hjk
+        · exact i2 j hj1 hjk
+        · rw [show j = k by omega, ← hk5]; exact hag.1
+      · rcases Nat.lt_or_ge j (k + 1) with hjk | hjk
+        · exact i5 j hj1 (by omega)
+        · rw [show j = k + 1 by omega, hag.2, hk5]
+    · have hs' : segv a hs (k + 1) = k + 1 := by simp only [segv, ite_eq_right hag]
+      have hm : brk a hs (k + 1) = brk a hs k + 1 := by simp only [brk, ite_eq_right hag]
+      rw [hs', hm]
+      set p := segv a hs k
+      set M := brk a hs k
+      have hseg := H.segment (h := hs p) (Hm := Hm) (hs1 p) (by have := hsH p; omega) (hsH p)
+        (p := p) (L := k - p) (by omega) (fun j hj => i2 (p + j) (by omega) (by omega))
       rw [show p + (k - p) + 1 = k + 1 by omega] at hseg
       obtain ⟨s1, s2⟩ := hseg
       have hα0 : 0 ≤ alpha := le_trans zero_le_one one_le_alpha
-      refine ⟨le_rfl, fun j hj1 hj2 => by omega, ?_, ?_⟩
-      · calc phi x a u h (k + 1) ≤ alpha * phi x a u h p := s2
-          _ ≤ alpha * (alpha ^ M * phi x a u h 0) := mul_le_mul_of_nonneg_left i3 hα0
-          _ = alpha ^ (M + 1) * phi x a u h 0 := by ring
+      refine ⟨le_rfl, fun j hj1 hj2 => by omega, fun j hj1 hj2 => by rw [show j = k + 1 by omega],
+        ?_, ?_⟩
+      · calc phi x a u Hm (k + 1) ≤ alpha * phi x a u Hm p := s2
+          _ ≤ alpha * (alpha ^ M * phi x a u Hm 0) := mul_le_mul_of_nonneg_left i3 hα0
+          _ = alpha ^ (M + 1) * phi x a u Hm 0 := by ring
       · have hG : G (M + 1) = G M + alpha ^ M := by unfold G; rw [sum_range_succ]
         have hcast : ((k - p : ℕ) : ℝ) = (k : ℝ) - p := by rw [Nat.cast_sub i1]
         rw [hcast] at s1
@@ -319,20 +345,35 @@ theorem SHyp.inv (H : SHyp x a u) {h : ℕ} (hh0 : 0 < h) (hhu : h < u) : ∀ k 
         push_cast
         nlinarith
 
-/-- **Shift theorem.** `(u + 1) log 2 < φ_0 · G (s + 1)` with `s` mismatches. -/
-theorem SHyp.shift (H : SHyp x a u) {h : ℕ} (hh0 : 0 < h) (hhu : h < u) :
-    ((u : ℝ) + 1) * Real.log 2 < phi x a u h 0 * G (mis a h u + 1) := by
-  obtain ⟨i1, i2, i3, i4⟩ := H.inv hh0 hhu u le_rfl
-  set p := seg a h u
-  set M := mis a h u
-  have hseg := H.segment hh0 hhu (p := p) (L := u - p) i1
-    (fun j hj => i2 (p + j) (by omega) (by omega))
+/-- **Shift theorem, piecewise form.** If the shift function `hs` takes values in `[1, Hm]`,
+`Hm < u`, and `b` is its number of breaks among positions `< u`, then
+`(u + 1) log 2 < φ_0 · G (b + 1)`, `φ_0 = log (2 x_0 E² (3/2)^{Hm})`. -/
+theorem SHyp.shiftV (H : SHyp x a u) {hs : ℕ → ℕ} {Hm : ℕ} (hs1 : ∀ k, 1 ≤ hs k)
+    (hsH : ∀ k, hs k ≤ Hm) (hHu : Hm < u) :
+    ((u : ℝ) + 1) * Real.log 2 < phi x a u Hm 0 * G (brk a hs u + 1) := by
+  obtain ⟨i1, i2, _, i3, i4⟩ := H.inv hs1 hsH hHu u le_rfl
+  set p := segv a hs u
+  set M := brk a hs u
+  have hseg := H.segment (h := hs p) (Hm := Hm) (hs1 p) (by have := hsH p; omega) (hsH p)
+    (p := p) (L := u - p) i1 (fun j hj => i2 (p + j) (by omega) (by omega))
   obtain ⟨s1, _⟩ := hseg
   have hG : G (M + 1) = G M + alpha ^ M := by unfold G; rw [sum_range_succ]
   have hcast : ((u - p : ℕ) : ℝ) = (u : ℝ) - p := by rw [Nat.cast_sub i1]
   rw [hcast] at s1
   rw [hG]
   nlinarith
+
+theorem brk_const (a : ℕ → ℕ) (h : ℕ) : ∀ k, brk a (fun _ => h) k = mis a h k := by
+  intro k
+  induction k with
+  | zero => rfl
+  | succ k ih => simp only [brk, mis, ih, and_true]
+
+/-- **Shift theorem.** `(u + 1) log 2 < φ_0 · G (s + 1)` with `s` mismatches. -/
+theorem SHyp.shift (H : SHyp x a u) {h : ℕ} (hh0 : 0 < h) (hhu : h < u) :
+    ((u : ℝ) + 1) * Real.log 2 < phi x a u h 0 * G (mis a h u + 1) := by
+  have := H.shiftV (hs := fun _ => h) (Hm := h) (fun _ => hh0) (fun _ => le_rfl) hhu
+  rwa [brk_const] at this
 
 /-- **Lemma M (Syracuse form).** `x_k τ_k ≤ x_0 (1 + 1/(3 x_0))^k`, hence `3 x_0 log E ≤ u`. -/
 theorem SHyp.xtau_pow (H : SHyp x a u) :

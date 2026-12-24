@@ -4,6 +4,12 @@ import Cycles.Shift
 
 open Collatz Cycles.RunsOne Cycles.Shift
 
+#check @Cycles.Shift.no_piecewise_periodic_syr_cycle
+#print axioms Cycles.Shift.no_piecewise_periodic_syr_cycle
+#check @Cycles.Shift.no_piecewise_periodic_cycle
+#print axioms Cycles.Shift.no_piecewise_periodic_cycle
+#check @Cycles.Shift.SHyp.shiftV
+#print axioms Cycles.Shift.SHyp.shiftV
 #check @Cycles.Shift.no_near_periodic_syr_cycle
 #print axioms Cycles.Shift.no_near_periodic_syr_cycle
 #check @Cycles.Shift.no_near_periodic_cycle
@@ -33,6 +39,11 @@ example (hX : ∀ n, 0 < n → n ≤ 2 ^ 71 → Reaches T n 1) {x u h : ℕ} (hx
     (hh0 : 0 < h) (hh : h ≤ 10) :
     36 ≤ misc (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) h u :=
   no_near_periodic_syr_cycle hX hx hx1 hu hcyc hmin shiftOK_10 hh0 hh
+
+/-! A piecewise periodic instance: `(1 2)^3 (1 1 3)^3` cut into the pieces `(1 2)^3` (shift `2`)
+and `(1 1 3)^3` (shift `3`) has `3` breaks (two at the piece ends, one where the shift changes). -/
+example : brkc (fun k => [1, 2, 1, 2, 1, 2, 1, 1, 3, 1, 1, 3, 1, 1, 3].getD (k % 15) 0)
+    (fun k => if k % 15 < 6 then 2 else 3) 15 = 3 := by decide
 
 /-! `misc` on a small word: `(1 2)^3 (1 3)^3` against its shift by `2` differs in `2` places. -/
 example : misc (fun k => [1, 2, 1, 2, 1, 2, 1, 3, 1, 3, 1, 3].getD (k % 12) 0) 2 12 = 2 := by decide
