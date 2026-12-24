@@ -53,3 +53,37 @@ x, y lichá (nebo 2-adická celá s lichým jmenovatelem). Jejich slova pro U_d 
 **Sanity (sanA27.py):** podmínka (A) na všech kladných cyklech U_d, d ≤ 1001 (cyc1001), s partnery d·ρ_v: 5 227 188 dvojic, 0 porušení, nejhorší rezerva přesně 0 (rovnost nastává, mez je tedy optimální).
 
 Výsledky: build27.out, verify27.out (viz results).
+
+**Výsledky (rodina „rozdíly“, build27_a/b/c.out, nezávisle verify27.out):**
+
+| c | u | u/B | nejmenší prvočinitel q |
+|---|---|---|---|
+| 5 | 94 | 0,336 | 7 |
+| 6 | 147 | 0,322 | 5 |
+| 7 | 253 | 0,279 | 53 |
+| 8 | 453 | 0,393 | 47 |
+| 9 | 865 | 0,429 | 5 |
+| 10 | 1171 | 0,375 | 181 |
+| 11 | 918 | 0,157 | 7 |
+| 12 | 3472 | 0,451 | 439 |
+
+- c = 4 nenalezeno.
+- Rozdíly i partneři mají 0 porušení. Součty (x_i + x_j) porušují 1–7 dvojic, přebytek 0,2–4 bity (sumloc27.out).
+
+## 6. Součty (sums27.sh, sums27b.sh, words27s/, verify27s.out)
+Se zapnutými součty (T27_SUMS=1) a náhodným pořadím prvních 10 mezer a oddělovačů (T27_SEED = 1..16) najde hledání cykly splňující rozdíly, součty i partnery:
+
+| c | u | u/B | semínko |
+|---|---|---|---|
+| 7 | 253 | 0,295 | 4 |
+| 8 | 253 | 0,174 | 4 |
+| 9 | 253 | 0,110 | 4 |
+| 10 | 918 | 0,248 | 8 |
+| 11 | 918 | 0,158 | 14 |
+| 12 | 2248 | 0,249 | 14 |
+
+- verify27s.out: 0 porušení všech tří druhů.
+- c = 6 se semínky 1–8 nenašel.
+
+## 7. Závěr
+Párové (stupeň 1) 2- a 3-adické podmínky celočíselnosti nestačí k omezení rozpětí ani u/B. Celočíselnost musí vstoupit přes prvočísla p ≥ 5, p | 2^n − 3^u, tedy globálně (D | S).

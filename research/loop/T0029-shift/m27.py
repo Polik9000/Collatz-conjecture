@@ -1,4 +1,4 @@
-"""T0027 red team of the shift-mismatch theorem on positive cycles of U_d (d > 0), every shift 0 < h < u.
+"""T0029 red team of the shift-mismatch theorem on positive cycles of U_d (d > 0), every shift 0 < h < u.
 Statement checked (NOTES.md): with r = argmin of the walk H_t = t alpha - A_t, Delta_k = x_{k+h} - x_k, nu_k = v2(Delta_k):
  (F1) a_k = a_{k+h}  =>  nu_{k+1} = nu_k - a_k;
  (F2) 2^{nu_k} <= |Delta_k| < max(x_k, x_{k+h});

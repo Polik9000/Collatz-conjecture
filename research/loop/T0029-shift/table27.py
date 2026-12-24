@@ -1,4 +1,4 @@
-"""T0027: exclusion table from the shift-mismatch theorem (paper version, same inputs as Corollary A3 of the preprint):
+"""T0029: exclusion table from the shift-mismatch theorem (paper version, same inputs as Corollary A3 of the preprint):
 u <= Q (alpha^{s+1}-1)/(alpha-1), Q = log2(u (1 + 1/Lambda)/3) + 3 Lambda/ln2 + (alpha-1) h + alpha,
 1/Lambda <= 1092.3 n^13.3 (Rhin via Lagarias 2006 Lemma 2.2(1)), n <= 2u, Lambda <= 1 (so 3 Lambda/ln 2 <= 4.33).
 The right side over u decreases for u >= 3, so exclusion for all u >= U0 holds iff it holds at U0."""
