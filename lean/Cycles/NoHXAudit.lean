@@ -1,6 +1,7 @@
 import Cycles.NoHX30
 import Cycles.NoHX33
 import Cycles.BlockChristoffelLong
+import Cycles.Complexity
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -73,3 +74,13 @@ open Cycles.Shift Cycles.RunsOne
 #check @Cycles.BlockChristoffel.unique_long_parity_factor
 #print axioms Cycles.BlockChristoffel.repeat_parity_long
 #print axioms Cycles.BlockChristoffel.unique_long_parity_factor
+-- T0039
+#check @Cycles.BlockChristoffel.cplx_eq_of_long
+#check @Cycles.BlockChristoffel.no_linear_complexity_cycle_33
+#check @Cycles.BlockChristoffel.no_cycle_cplx_le_2
+#print axioms Cycles.BlockChristoffel.cplx_eq_of_long
+#print axioms Cycles.BlockChristoffel.no_linear_complexity_cycle_33
+#print axioms Cycles.BlockChristoffel.no_cycle_cplx_le_1
+#print axioms Cycles.BlockChristoffel.no_cycle_cplx_le_2
+#print axioms Cycles.BlockChristoffel.no_cycle_cplx_le_5_2
+#print axioms Cycles.BlockChristoffel.no_cycle_cplx_le_27_10
