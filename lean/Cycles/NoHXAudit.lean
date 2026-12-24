@@ -92,3 +92,12 @@ example : (∀ x p, 0 < x → 0 < p → Collatz.T^[p] x = x → x ≠ 1 → x �
     30 ≤ Collatz.numLocalMin x p) := Cycles.MCyc.no_29_cycle
 #print axioms Cycles.MCyc.steiner
 example : Collatz.SteinerTheorem := Cycles.MCyc.steiner
+-- non-vacuity: the hypothesis `Cyc` of T0036/T0039 holds for the trivial cycle `1 → 2 → 1`
+example : Cycles.Repeats.Cyc 1 2 := ⟨by norm_num, by decide, by
+  intro i j hi hj h
+  interval_cases i <;> interval_cases j
+  · rfl
+  · exact absurd h (by decide)
+  · exact absurd h (by decide)
+  · rfl⟩
+example : Cycles.BlockChristoffel.cplx 1 2 1 = 2 := by decide
