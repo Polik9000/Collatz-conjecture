@@ -10,6 +10,7 @@ import Cycles.KappaSigma
 import Cycles.CycleLength
 import Cycles.CycleLengthC
 import Cycles.Crandall
+import Cycles.CoeffStop
 
 /-! # Audit of the results without Bařina's bound (T0034) -/
 
@@ -160,3 +161,11 @@ example : ∀ x p, 0 < x → 0 < p → Collatz.T^[p] x = x → x ≠ 1 → x ≠
 #check @Cycles.Crandall.crandall
 #print axioms Cycles.Crandall.crandall
 #print axioms Cycles.Crandall.count_ge
+
+-- T0049: Terras's coefficient stopping time conjecture for kappa(n) <= 3646 (formalisation of a
+-- known result: Terras 1976 kappa <= 2593, Garner 1981 kappa < 105000)
+#check @Cycles.CoeffStop.coeff_stop_3646
+#check @Cycles.CoeffStop.coeff_stop_kappa_3646
+#print axioms Cycles.CoeffStop.coeff_stop_3646
+#print axioms Cycles.CoeffStop.coeff_stop_kappa_3646
+#print axioms Cycles.CoeffStop.stopping_of_large

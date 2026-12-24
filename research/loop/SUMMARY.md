@@ -27,10 +27,11 @@
 | (mimo cykly) Terrasovo rozdělení: podíl n, která klesnou do k kroků, je přesně F(k) → 1; např. 115/128 do 7 kroků | **žádná** | T0044; 51621092735 ✓ |
 | (mimo cykly) pro skoro každé n je stopping time rovný koeficientovému (Terrasova domněnka κ = σ „skoro všude“) | **žádná** | T0045; 51621092735 ✓ |
 | (mimo cykly) pro velká x dojde aspoň x^{1/5} čísel n ≤ x k 1 (slabá verze Krasikova–Lagariase x^0,84, typ Crandall 1978) | **žádná** | T0048; 51626380689 ✓ |
+| (mimo cykly) Terrasova domněnka κ = σ pro všechna n ≥ 2 s κ(n) ≤ 3646 (známé: Terras 1976 do 2593, Garner 1981 do 105 000) | **žádná** | T0049; CI* |
 
-✓ = zelený CI běh (build z čisté cache, všechny výpisy axiomů standardní, nezávislé přehrání `leanchecker`). \* = běh v době psaní ještě nedoběhl, platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`, `T0042.md`, `T0043.md`, `T0044.md`, `T0045.md`, `T0046.md`, `T0047.md`, `T0048.md`.
+✓ = zelený CI běh (build z čisté cache, všechny výpisy axiomů standardní, nezávislé přehrání `leanchecker`). \* = běh v době psaní ještě nedoběhl, platí štítek „JÁDRO LEANU (lokálně)“. Výsledek je v `results/T0034.md`, `T0036.md`, `T0037.md`, `T0039.md`, `T0040.md`, `T0042.md`, `T0043.md`, `T0044.md`, `T0045.md`, `T0046.md`, `T0047.md`, `T0048.md`, `T0049.md`.
 
-Řádky T0042–T0048 jsou **formalizace známých výsledků**, ne nová matematika: Terras 1976, Everett 1977, Korec 1994, Crandall 1978 a pro délku cyklu Eliahou 1993 (ten má silnější mez z vnějšího výpočtu). Hodnota je ve strojové kontrole bez hypotéz a v napojení na Marshallovy formulace (`TerrasTheorem`, `KorecTheorem`, `NoNontrivialCycles`, `KrasikovLagariasTheorem` s exponentem 1/5). Řádky „mimo cykly“ k domněnce nic nepřidávají, protože platí i pro 3x+d, kde cykly existují.
+Řádky T0042–T0049 jsou **formalizace známých výsledků**, ne nová matematika: Terras 1976, Everett 1977, Korec 1994, Crandall 1978, Garner 1981 a pro délku cyklu Eliahou 1993 (ten má silnější mez z vnějšího výpočtu). Hodnota je ve strojové kontrole bez hypotéz a v napojení na Marshallovy formulace (`TerrasTheorem`, `KorecTheorem`, `NoNontrivialCycles`, `KrasikovLagariasTheorem` s exponentem 1/5). Řádky „mimo cykly“ k domněnce nic nepřidávají, protože platí i pro 3x+d, kde cykly existují.
 
 Pomocné formální výsledky: rychlý checker trojic vzestupů (T0002, T0006), jádro věty M1 o setkání dvou drah (T0005).
 

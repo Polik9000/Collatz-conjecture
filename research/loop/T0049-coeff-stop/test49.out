@@ -1,0 +1,6 @@
+1. rho_bound and affine form on [1, 2^16]: ok
+2. bigOK(970, 99729): (True, None, None)  bigOK(971, 99729): (False, 971, 1539)  2^1538 <= 3^971 < 2^1539: True
+2. bigOK(2300, 583014): (True, None, None)  bigOK(2301, 583014): (False, 2301, 3647)  2^3646 <= 3^2301 < 2^3647: True
+3. sigma = kappa on [2, 590001]: failures 0, max kappa 173
+4. 3x+5 on [2, 20000]: 14 n with kappa != sigma (e.g. [(3, 35, None), (5, 2, None), (7, 24, None), (11, 16, None)]); of these violating the large-n condition: 0 (must be 0)
+failures: 0
