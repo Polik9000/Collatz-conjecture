@@ -1,0 +1,11 @@
+d=+1 avoid 0 mod 4: no proof rounds=[] left=[('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft'), ('tf.', 't.'), ('t.', '2f.')] time=194s
+d=+1 avoid 1 mod 4: PROVED (verified) rounds=[('nat', 3, 3, 1), ('nat', 3, 3, 1), ('nat', 2, 3, 3), ('nat', 2, 3, 2), ('nat', 2, 3, 1), ('nat', 2, 3, 1), ('nat', 2, 3, 2)] left=[] time=40s
+d=+1 avoid 2 mod 4: PROVED (verified) rounds=[('nat', 2, 3, 1), ('nat', 2, 3, 1), ('nat', 2, 3, 2), ('nat', 2, 3, 7)] left=[] time=2s
+Traceback (most recent call last):
+  File "/home/claude/prepis/modk.py", line 24, in <module>
+    if ok: verify_nat_log(sub, log); verify_arc_log(sub, log)
+           ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/claude/prepis/matrix_prover.py", line 301, in verify_nat_log
+    assert all(L[i][j] >= Rr[i][j] for i in range(D) for j in range(D+1)), (l, r)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('/0', '/t')

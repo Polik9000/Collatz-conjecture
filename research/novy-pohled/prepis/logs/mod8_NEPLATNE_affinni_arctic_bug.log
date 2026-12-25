@@ -1,0 +1,16 @@
+d=+1 avoid 0 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 13), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=1s
+d=+1 avoid 1 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 1), ('arc', 2, 5, 3), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 2), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=5s
+d=+1 avoid 2 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 5), ('arc', 2, 5, 4), ('arc', 2, 5, 4), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=3s
+d=+1 avoid 3 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 5), ('arc', 2, 5, 2), ('arc', 2, 5, 2), ('arc', 2, 5, 2), ('arc', 2, 5, 2), ('arc', 2, 5, 1), ('arc', 2, 5, 2)] left=[] time=3s
+d=+1 avoid 4 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 6), ('arc', 2, 5, 2), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 2), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=4s
+d=+1 avoid 5 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 4), ('arc', 2, 5, 7), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=3s
+d=+1 avoid 6 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 6), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 3), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=3s
+d=+1 avoid 7 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 4), ('arc', 2, 5, 1), ('arc', 2, 5, 4), ('arc', 2, 5, 3), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=3s
+d=-1 avoid 0 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 2), ('arc', 2, 5, 3), ('arc', 2, 5, 4), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=4s
+d=-1 avoid 1 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 5), ('arc', 2, 5, 1), ('arc', 2, 5, 4), ('arc', 2, 5, 4), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=2s
+d=-1 avoid 2 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 3), ('arc', 2, 5, 5), ('arc', 2, 5, 2), ('arc', 2, 5, 2), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=3s
+d=-1 avoid 3 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 2), ('arc', 2, 5, 3), ('arc', 2, 5, 1), ('arc', 2, 5, 4), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 2), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=4s
+d=-1 avoid 4 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 5), ('arc', 2, 5, 3), ('arc', 2, 5, 2), ('arc', 2, 5, 3), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=3s
+d=-1 avoid 5 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 4), ('arc', 2, 5, 4), ('arc', 2, 5, 3), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=3s
+d=-1 avoid 6 mod 8: NONTERMINATING (loop from n=17, 31 steps)
+d=-1 avoid 7 mod 8: PROVED (verified) rounds=[('arc', 2, 5, 12), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1), ('arc', 2, 5, 1)] left=[] time=2s

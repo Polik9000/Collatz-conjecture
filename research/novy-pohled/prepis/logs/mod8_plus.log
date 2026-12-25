@@ -1,0 +1,17 @@
+d=+1 avoid 0 mod 8: no proof rounds=[] left=[('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft'), ('ftf.', 'ft.'), ('tff.', 'tf.'), ('ttf.', 'tt.'), ('t.', '2f.')] time=207s
+d=+1 avoid 1 mod 8: no proof rounds=[] left=[('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft'), ('ftt.', '1ft.'), ('tft.', '2ff.'), ('ttt.', '2tt.'), ('f.', '.')] time=220s
+d=+1 avoid 2 mod 8: no proof rounds=[('nat', 3, 3, 1)] left=[('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft'), ('fff.', 'ff.'), ('ttf.', 'tt.'), ('t.', '2f.')] time=223s
+d=+1 avoid 3 mod 8: no proof rounds=[] left=[('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft'), ('fft.', '0tf.'), ('tft.', '2ff.'), ('ttt.', '2tt.'), ('f.', '.')] time=237s
+d=+1 avoid 4 mod 8: no proof rounds=[('nat', 3, 3, 1)] left=[('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft'), ('fff.', 'ff.'), ('ttf.', 'tt.'), ('t.', '2f.')] time=252s
+d=+1 avoid 5 mod 8: no proof rounds=[] left=[('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft'), ('fft.', '0tf.'), ('ftt.', '1ft.'), ('ttt.', '2tt.'), ('f.', '.')] time=240s
+Traceback (most recent call last):
+  File "/home/claude/prepis/modk.py", line 24, in <module>
+    if ok: verify_nat_log(sub, log); verify_arc_log(sub, log)
+           ~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/claude/prepis/matrix_prover.py", line 300, in verify_nat_log
+    for l, r in R:
+                ^^
+  File "/home/claude/prepis/matrix_prover.py", line 295, in I
+    def I(w):
+            ^
+KeyError: '/'
