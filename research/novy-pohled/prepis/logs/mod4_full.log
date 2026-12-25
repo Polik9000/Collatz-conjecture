@@ -1,0 +1,4 @@
+d=+1 avoid 0 mod 4: no proof rounds=[] left=[('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft'), ('ft.', '1f.'), ('tf.', 't.'), ('tt.', '2t.')] time=200s
+d=+1 avoid 1 mod 4: PROVED (verified) rounds=[('nat', 2, 3, 1), ('nat', 3, 3, 1), ('nat', 3, 3, 3), ('nat', 2, 3, 6), ('nat', 2, 3, 1)] left=[] time=19s
+d=+1 avoid 2 mod 4: PROVED (verified) rounds=[('nat', 2, 3, 1), ('nat', 3, 3, 3), ('nat', 2, 3, 6), ('nat', 2, 3, 2)] left=[] time=12s
+d=+1 avoid 3 mod 4: PROVED (verified) rounds=[('nat', 2, 3, 2), ('nat', 2, 3, 1), ('arc', 2, 4, 1), ('nat', 2, 3, 2), ('nat', 2, 3, 6)] left=[] time=4s

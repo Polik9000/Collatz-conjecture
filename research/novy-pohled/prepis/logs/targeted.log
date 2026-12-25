@@ -1,0 +1,4 @@
+[arc] d=+1 without t2->2t: PROVED [('arc', 2, 4, 1), ('arc', 2, 4, 1), ('arc', 2, 4, 1), ('arc', 2, 4, 1), ('arc', 2, 4, 1), ('nat', 3, 3, 4), ('arc', 2, 4, 1)] left=0 4s
+[arc] d=+1 without /2->/ft: FAILED [] left=10 372s
+[arc] d=-1 without f.->.: FAILED [] left=10 372s
+[arc] d=-1 without /2->/ft: FAILED [] left=10 376s
