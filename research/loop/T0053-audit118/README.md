@@ -16,7 +16,20 @@ both. `.github/workflows/t0053-m118-clean.yml` closes that gap:
 
 Pushing `run.txt` starts it. The result is recorded below.
 
-Result: pending.
+Run 1 (51751795601, 25 Dec 2026, green):
+- no cache hit for the base or the PESF certificates (`Cache not found` in stage 1, pesf3499 and pesfrows);
+- clean build of `MCycles118Base` with 9 325 modules took 8 009 s wall time (Mathlib from its cache);
+- the PESF certificates were regenerated and kernel-checked (18 and 28 min), and the whitelist check passed;
+- `NoRhin118` compiled in 15.6 s;
+- `Collatz.no_118_cycle_barina_only` depends on axioms: [propext, Classical.choice, Quot.sound].
+
+**The leanchecker step proved too weak.** `lake env leanchecker MCycles118` finished in 10 s with 2.6 CPU s.
+`leanchecker M` replays only the declarations of M itself and loads its imports without checking them, so
+this run checked only the facade. The comment in t0032-audit.yml says that it replays "M and every module
+below M", which looks wrong: that audit replays only the modules it names. Run 2 checks every built module
+of this repository and of Marshall's package one by one.
+
+Run 2: pending.
 
 ## 2. Text fixes (inconsistencies found in the review)
 

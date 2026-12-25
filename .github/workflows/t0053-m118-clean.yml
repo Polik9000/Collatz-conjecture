@@ -473,16 +473,26 @@ jobs:
         run: for i in 1 2 3 4; do lake exe cache get && exit 0; sleep $((60 * i)); done; exit 1
       - name: Swap
         run: sudo fallocate -l 16G /mnt/swapt7 && sudo chmod 600 /mnt/swapt7 && sudo mkswap /mnt/swapt7 >/dev/null && sudo swapon /mnt/swapt7 || true
-      - name: leanchecker MCycles118 (replays the facade and every module below it)
+      # `leanchecker M` replays only the declarations of module M (its imports are loaded, not re-checked):
+      # run 51751795601 checked the facade MCycles118 in 10 s. So every module of this repository and of
+      # Marshall's package that was built for MCycles118 is checked one by one (Mathlib is not replayed).
+      - name: leanchecker, one process per module (4 in parallel)
         working-directory: lean
         run: |
-          set -o pipefail
-          mkdir -p $RUNNER_TEMP/lc
+          set -uo pipefail
+          ( cd .lake/build/lib/lean && find . -name '*.olean' ) > $RUNNER_TEMP/own.txt
+          ( cd .lake/packages/collatz/.lake/build/lib/lean && find . -name '*.olean' ) > $RUNNER_TEMP/dep.txt
+          cat $RUNNER_TEMP/own.txt $RUNNER_TEMP/dep.txt | sed -e 's|^\./||' -e 's|\.olean$||' -e 's|/|.|g' | sort -u > $RUNNER_TEMP/mods.txt
+          echo "own modules: $(wc -l < $RUNNER_TEMP/own.txt), Marshall modules: $(wc -l < $RUNNER_TEMP/dep.txt), total: $(wc -l < $RUNNER_TEMP/mods.txt)"
+          mkdir -p $RUNNER_TEMP/lc/m
           start=$(date +%s)
-          /usr/bin/time -v timeout 330m lake env leanchecker MCycles118 2>&1 | tail -200 | tee $RUNNER_TEMP/lc/leanchecker.log
-          rc=${PIPESTATUS[0]}
-          echo "wall time $(( $(date +%s) - start )) s, exit $rc" | tee -a $RUNNER_TEMP/lc/leanchecker.log
-          exit $rc
+          xargs -P 4 -n 1 sh -c 'if timeout 120m lake env leanchecker "$0" > "$RUNNER_TEMP/lc/m/$0.log" 2>&1; then echo "exit 0: $0" >> "$RUNNER_TEMP/lc/m/$0.log"; else echo "FAILED: $0" >> "$RUNNER_TEMP/lc/m/$0.log"; fi' < $RUNNER_TEMP/mods.txt
+          echo "wall time $(( $(date +%s) - start )) s" | tee $RUNNER_TEMP/lc/summary.txt
+          n=$(cat $RUNNER_TEMP/lc/m/*.log | grep -c "^exit 0: ")
+          echo "leanchecker modules passed: $n of $(wc -l < $RUNNER_TEMP/mods.txt)" | tee -a $RUNNER_TEMP/lc/summary.txt
+          grep -h "^FAILED" $RUNNER_TEMP/lc/m/*.log | tee -a $RUNNER_TEMP/lc/summary.txt || true
+          grep -q "^exit 0: MCycles.NoRhin118$" $RUNNER_TEMP/lc/m/MCycles.NoRhin118.log
+          test "$n" -eq "$(wc -l < $RUNNER_TEMP/mods.txt)"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

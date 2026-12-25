@@ -1,2 +1,2 @@
-run=1
-# 2026-12-25: first clean run (T0053)
+run=2
+# 2026-12-25: run 1 (51751795601) green, but leanchecker only checked the facade; run 2 checks every module
