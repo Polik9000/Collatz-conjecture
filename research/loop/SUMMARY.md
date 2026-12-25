@@ -10,10 +10,10 @@
 
 | výsledek (žádný netriviální cyklus …) | hypotéza | úloha, CI běh |
 |---|---|---|
-| … nemá nejvýš 118 lokálních minim | hX | T0001, T0007; 51276276504 ✓ |
-| … nemá paritní slovo tvaru a^p b^q (dva úseky, Syracuse) | **žádná** | T0019; 51356883862 ✓ |
+| … nemá nejvýš 118 lokálních minim (m = `numLocalMin`, minima dráhy T) | hX | T0001, T0007; 51276276504 (poslední job použil oleany z cache; čistý rebuild + leanchecker: T0053) |
+| … nemá syrakusské exponentové slovo tvaru a^p b^q (dva úseky; exponentové slovo a_k = v₂(3x_k+1), ne paritní slovo) | **žádná** | T0019; 51356883862 ✓ |
 | … nemá syrakusské slovo s nejvýš dvěma úseky exponentů, včetně konstantního a^u (doplněk případu a = b) | **žádná** | T0051; 51654561765 ✓ |
-| … nemá nejvýš 80 úseků jedniček | hX | T0022; 51370015410 ✓ |
+| … nemá nejvýš 80 úseků jedniček v exponentovém slově (c = `runsOfOne`, minima liché dráhy; c ≤ m) | hX | T0022; 51370015410 ✓ |
 | … není φ(C) s bloky ≤ 10⁴, téměř periodický, součin ≤ 34 mocnin krátkých slov | hX | T0028–T0031; 51564866878 ✓ |
 | sjednocená věta (opakování s řízenou výškou) | hX | T0033; 51576135515 ✓ |
 | **všechna n ≤ 2^33 dojdou k 1**, ověřeno přímo v jádře Leanu | **žádná** | T0034; 51603846852 ✓ |
@@ -38,12 +38,18 @@
 
 Pomocné formální výsledky: rychlý checker trojic vzestupů (T0002, T0006), jádro věty M1 o setkání dvou drah (T0005).
 
+### Dvě míry členitosti cyklu (m a c)
+
+- **m = `numLocalMin`** (Marshall): počet míst cyklu T, kde je číslo liché a předchůdce sudý. Totéž je počet bloků „lichý úsek + sudý úsek“ (circuits Simonse–de Wegera), počet písmen ≥ 2 v exponentovém slově a počet lokálních minim dráhy T. „m-cyklus“ v literatuře je toto m.
+- **c = `runsOfOne`** (`lean/Cycles/RunsOne.lean:32`): počet maximálních úseků písmene 1 v exponentovém slově a_k = v₂(3x_k+1). Totéž je počet lokálních minim liché (syrakusské) dráhy.
+- **c ≤ m** (Lean, `lean/Cycles/MCycle29.lean:185`). Rovnost platí, právě když nejsou dvě písmena ≥ 2 vedle sebe. Meze m ≥ 119 a c ≥ 81 jsou nezávislé: žádná neplyne z druhé.
+
 ## 2. Co je dokázané jen na papíře
 
 Vše je v rukopisu `docs/preprint-cycles/main.pdf` (26 stran). **Nikam se neposílá.** Žádný člověk ho zatím nečetl, kontrolovali ho jen AI recenzent a počítačové testy.
 
 - **Věta A (bloky)** a **Věta H (opakované faktory)**: efektivní meze pro slova složená z mocnin a pro slova s opakujícím se úsekem. Platí pro všechna 3x+d (T0015, T0016, T0018).
-- **Věta L (úseky jedniček)** pro obecné d. Spolu s naším vlastním ověřením do 2^34 dává aspoň 31 lokálních minim (T0020).
+- **Věta L (úseky jedniček)** pro obecné d. Spolu s naším vlastním ověřením do 2^34 (C program minbound.c, mimo Lean) dává c ≥ 31 úseků jedniček, tedy i m ≥ 31 (T0020). V Leanu bez hypotéz je to c ≥ 30 (T0034).
 - **M1** (první setkání dvou drah) jako samostatný rukopis (T0005). Pro domněnku má malou hodnotu, protože platí pro všechna 3x+d.
 - Explicitní dolní mez hustoty pro všechna a (T0013, K1). Polynomiální verze platí jen za hypotézy.
 - Neefektivní konečnost téměř periodických cyklů (T0012). Původnost vůči stgoa jsme neověřili.
@@ -64,7 +70,7 @@ Tyto výsledky jsou přesné. Neříkají, že domněnka neplatí. Říkají, ž
 Následující výsledky nejsou naše. „Nenašli jsme v literatuře“ neznamená „nové“.
 
 - Ověření do 2^71 (Bařina).
-- m-cykly: Simons–de Weger m ≤ 68, Hercher m ≤ 91, Marshall v Leanu m ≤ 111.
+- m-cykly: Simons–de Weger m ≤ 68 (Acta Arith. 2005), m ≤ 75 (verze 1.44, 2010; tento krok jsme nereprodukovali), Hercher m ≤ 91, Marshall v Leanu m ≤ 111.
 - Délka cyklu: Eliahou 1993 má ≥ 17 087 915 kroků T z výpočtu x_min > 2^40. Naše T0046 (≥ 301 994) je slabší, ale formální a bez vnějšího výpočtu. Číslo 301 994 (čitatel sblíženého zlomku log₂ 3) se objevuje i v Eliahouově vzorci pro možné délky. Znám ho jen ze souhrnů, originál jsem nečetl.
 - Christoffelova slova vyloučil Knight (2026, preprint 2023).
 - Konečnost cyklů a^p b^q (Mimuro 2001, Luca 2005). Naše je jen úplné explicitní a formální vyloučení.

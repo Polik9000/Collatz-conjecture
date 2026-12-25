@@ -1,0 +1,32 @@
+# T0053: repo consistency review and clean audit of m ≤ 118
+
+Requested by Tobias on 25 Dec 2026 after a full review of all phases ("what would a counterexample look like").
+
+## 1. Clean rebuild and leanchecker of `Collatz.no_118_cycle_barina_only`
+
+T0007 proved m ≤ 118 (only `hX`) in run 51276276504. Its final job restored the base oleans built earlier by
+t0007-base.yml, and no leanchecker replay of `MCycles118` was run. The other loop results (`lean/Cycles`) have
+both. `.github/workflows/t0053-m118-clean.yml` closes that gap:
+
+- it uses a new cache prefix on a new branch, so no olean of T0007 is reused;
+- it rebuilds the base, the PESF certificates (generator `T0006-pes-formal/pesf.py`, whitelist
+  `T0007-m118/check_generated.py`) and `NoRhin118`;
+- it prints the axioms;
+- it replays `MCycles118` with `leanchecker`.
+
+Pushing `run.txt` starts it. The result is recorded below.
+
+Result: pending.
+
+## 2. Text fixes (inconsistencies found in the review)
+
+| # | issue | fix |
+|---|---|---|
+| 1 | m record differs by document (114 / 117 / 118 / 122) | `lean/README.md` header and `docs/external-review-readiness.md` update note: m ≤ 118 with hX only; 119 and 122 conditional. The 5.44 preprint (`docs/preprint`) is a frozen historical version and is left unchanged. |
+| 2 | Simons–de Weger cited as m ≤ 68 and as m ≥ 76 | both are correct for different versions (2005 paper: m ≤ 68; v1.44 of 2010: m ≤ 75); stated in SUMMARY and in external-review-readiness |
+| 3 | "local minima" used for two quantities | SUMMARY gets a subsection on m = `numLocalMin` versus c = `runsOfOne`, c ≤ m |
+| 4 | SUMMARY T0019 row says parity word | it is the Syracuse exponent word |
+| 5 | Theorem L corollary "31 minima" | c ≥ 31 uses minbound.c (2^34, outside Lean); Lean gives 30 |
+| 6 | phases 5.6–5.9 missing on this branch (cited by 5.10, 5.13, 5.14) | reports and verifiers copied verbatim from the closed PR #8 head `806e30c`; all four verifiers pass (exit 0, 25 Dec 2026) |
+| 7 | 5.39 constant 3.77 versus 3.778 | report states c < 3.778 = 69/ln 85387433 |
+| 8 | Phase 4 "CONDITIONAL (Matveev)" | Matveev's theorem is published; relabelled PROVEN, with the note that the statement was checked only in Bugeaud–Mignotte–Siksek |
