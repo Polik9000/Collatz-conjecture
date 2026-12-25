@@ -1,0 +1,2 @@
+run=1
+# 2026-12-25: leanchecker of Collatz.MCycleTwoRise103 alone (timed out at 120 min in T0053 run 51770848421)
