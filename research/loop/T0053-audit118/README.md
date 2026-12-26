@@ -35,7 +35,13 @@ on all 744 modules built for MCycles118, that is 408 own and 336 of Marshall's p
 `Collatz.MCycleTwoRise103` (Marshall's grid, imported by `MCycleGrid111`), ended at about the 120 min limit,
 so it is most likely a timeout rather than a rejection. The artifact with its log is not readable from here.
 
-Run 3: only `Collatz.MCycleTwoRise103`, with a limit of 330 min. Pending.
+Run 3 (51986937367) was cancelled because the module had already been checked elsewhere. Run 51917516764
+(workflow t0054-tworise103-leanchecker, branch claude/wonderful-edison-ub1bi3, 26 Dec 2026) built the module from
+source in 8 780 s and checked it with `leanchecker Collatz.MCycleTwoRise103`: exit code 0 after 6 737 s. The
+pinned revisions are the same as here: collatz 4c5dfafd, Mathlib c55e6e78, Lean v4.35.0-rc3. Both job logs were read on 26 Dec 2026.
+
+**Result: all 744 modules behind `Collatz.no_118_cycle_barina_only` pass leanchecker** (743 in run 2, 1 in
+51917516764). With the clean rebuild of run 1 this closes the audit gap left by T0007.
 
 ## 2. Text fixes (inconsistencies found in the review)
 

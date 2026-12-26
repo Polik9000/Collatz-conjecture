@@ -1,3 +1,2 @@
 run=3
-only=Collatz.MCycleTwoRise103
-# run 2 (51770848421): 743/744 modules passed; MCycleTwoRise103 hit the 120 min limit
+# cancelled: MCycleTwoRise103 already checked in run 51917516764 (T0054); audit complete, see README

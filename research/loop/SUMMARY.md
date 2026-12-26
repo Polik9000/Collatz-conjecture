@@ -10,7 +10,7 @@
 
 | výsledek (žádný netriviální cyklus …) | hypotéza | úloha, CI běh |
 |---|---|---|
-| … nemá nejvýš 118 lokálních minim (m = `numLocalMin`, minima dráhy T) | hX | T0001, T0007; 51276276504 (poslední job použil oleany z cache; čistý rebuild + leanchecker: T0053) |
+| … nemá nejvýš 118 lokálních minim (m = `numLocalMin`, minima dráhy T) | hX | T0001, T0007; 51276276504 ✓; čistý rebuild 51751795601 a leanchecker všech 744 modulů (T0053: 51770848421 a 51917516764) |
 | … nemá syrakusské exponentové slovo tvaru a^p b^q (dva úseky; exponentové slovo a_k = v₂(3x_k+1), ne paritní slovo) | **žádná** | T0019; 51356883862 ✓ |
 | … nemá syrakusské slovo s nejvýš dvěma úseky exponentů, včetně konstantního a^u (doplněk případu a = b) | **žádná** | T0051; 51654561765 ✓ |
 | … nemá nejvýš 80 úseků jedniček v exponentovém slově (c = `runsOfOne`, minima liché dráhy; c ≤ m) | hX | T0022; 51370015410 ✓ |

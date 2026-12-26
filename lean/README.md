@@ -1,7 +1,7 @@
 # lean/ — machine-checked "no Collatz m-cycle" (Phases 5.42–5.44, round 2, research loop)
 
 > **Current record (only hypothesis `hX`, all n ≤ 2^71 reach 1): m ≤ 118**, `Collatz.no_118_cycle_barina_only`
-> in `MCycles/NoRhin118.lean` (research loop T0007, run 51276276504; clean rebuild and leanchecker replay: T0053).
+> in `MCycles/NoRhin118.lean` (research loop T0007, run 51276276504; clean rebuild 51751795601 and leanchecker of all 744 modules, T0053).
 > Without any hypothesis: m ≤ 29 (`no_29_cycle`, `Cycles/MCycle29.lean`). m ≤ 119 and m ≤ 122 are proved only
 > conditionally on unproved rise-bound rows (`Main122.lean`). The sections below describe the older targets m ≤ 114 and m ≤ 117.
 
