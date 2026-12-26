@@ -33,14 +33,23 @@ jobs:
             echo "forbidden construct found" >&2; exit 1
           fi
           echo clean
-      - name: Install elan
+      - name: Install elan (with retries)
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          set -euo pipefail
+          for i in 1 2 3 4 5; do
+            if curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh; then break; fi
+            if [ "$i" = 5 ]; then echo "elan-init.sh download failed" >&2; exit 1; fi
+            sleep $((30 * i))
+          done
+          sh elan-init.sh -y --default-toolchain none
+          rm -f elan-init.sh
+          "$HOME/.elan/bin/elan" --version
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Mathlib cache (with retries)
         run: for i in 1 2 3 4; do lake exe cache get && exit 0; sleep $((60 * i)); done; exit 1
       - name: Build
         run: |
+          set -euo pipefail
           rm -rf .lake/build
           /usr/bin/time -f "build: %e s" lake build 2>&1 | tail -n 30
       - name: Statements and axioms
