@@ -1,0 +1,27 @@
+== Part 1: the example word S T S U
+primitive trinomial x^35 + x^2 + 1 (order of x = 2^35 - 1 = 34359738367, factors [31, 71, 127, 122921])
+u = 72057431991, A = 114208327604, Lambda = 5.5108901e-12, u/(3*2^71) = 1.0172503e-11
+|S| = 34359738367, ones(S) = 17179869184, Sigma_S = 51539607550
+|T| = 1668977628 (3^1111354260 4^557623368), |U| = 1668977629 (3^1111354264 4^557623365)
+sigma(ST) = -0.7924812504 bits, sigma(SU) = 0.7924812504 bits, sum = -7.950533812e-12 = -Lambda/log 2 = -7.950533812e-12
+ones in T and U: 0 (<= 10^8)
+runs of the letter 1 in S T S U >= 17179869182 (old class: <= 80; m <= 118 for T0007)
+parity factors of length 30: >= F_31 = 1346269 > 10^4 * (30 + 2) = 320000 >= complexity of any phi(C) with |X|, |Y| <= 10^4
+stretches inside S with shift 1 <= h < 2^35-1 = 34359738367: length <= 34; 6586818670 < 34359738367: True
+== Part 2: m-sequence facts (exhaustive, degrees 8..20; shift stretches exhaustive for d <= 12)
+d=8: poly 0b110000111, period 255, ones 128, runs 64, longest stretch 7, parity complexity >= F_(l+1) for l <= 4: True
+d=9: poly 0b1000010001, period 511, ones 256, runs 128, longest stretch 8, parity complexity >= F_(l+1) for l <= 5: True
+d=10: poly 0b10000001001, period 1023, ones 512, runs 256, longest stretch 9, parity complexity >= F_(l+1) for l <= 6: True
+d=11: poly 0b100000000101, period 2047, ones 1024, runs 512, longest stretch 10, parity complexity >= F_(l+1) for l <= 7: True
+d=12: poly 0b1000100000111, period 4095, ones 2048, runs 1024, longest stretch 11, parity complexity >= F_(l+1) for l <= 8: True
+d=13: poly 0b10000000100111, period 8191, ones 4096, runs 2048, longest stretch 12, parity complexity >= F_(l+1) for l <= 9: True
+d=14: poly 0b101000000000111, period 16383, ones 8192, runs 4096, longest stretch 13, parity complexity >= F_(l+1) for l <= 10: True
+d=15: poly 0b1000000000000011, period 32767, ones 16384, runs 8192, longest stretch 14, parity complexity >= F_(l+1) for l <= 11: True
+d=16: poly 0b10001000000001011, period 65535, ones 32768, runs 16384, longest stretch 15, parity complexity >= F_(l+1) for l <= 12: True
+d=17: poly 0b100000000000001001, period 131071, ones 65536, runs 32768, longest stretch 16, parity complexity >= F_(l+1) for l <= 13: True
+d=18: poly 0b1000000000010000001, period 262143, ones 131072, runs 65536, longest stretch 17, parity complexity >= F_(l+1) for l <= 14: True
+d=19: poly 0b10000000000000100111, period 524287, ones 262144, runs 131072, longest stretch 18, parity complexity >= F_(l+1) for l <= 15: True
+d=20: poly 0b100000000000000001001, period 1048575, ones 524288, runs 262144, longest stretch 19, parity complexity >= F_(l+1) for l <= 16: True
+== Part 3: factor complexity of phi(C) <= max(lx, ly) * (L + 2)
+phi(C) complexity checks: 1141504, max ratio to the bound 0.900
+FAILURES: 0

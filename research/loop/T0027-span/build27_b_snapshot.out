@@ -1,0 +1,15 @@
+c=11 gk=1 sk=0 zeta1=5.0 slack=1 marg=4 X=7 F=4 j=23 u= 1171 n= 1856 delta=0.0089 x0=254.6 L=8.01 u/B=0.225 | (P) violations 0 worst -0.45 | (A) violations 0 worst -2.12
+   strong exact check: pair violations 1, partner violations 0
+c=11 gk=1 sk=0 zeta1=4.0 slack=0 marg=2 X=7 F=4 j=12 u=  918 n= 1455 delta=0.0044 x0=512.6 L=9.01 u/B=0.157 | (P) violations 0 worst -1.36 | (A) violations 0 worst -3.46
+   strong exact check: pair violations 0, partner violations 0
+SUMMARY c=11 u=   918 u/B=0.157 L1=True gcd(q,6)=1 small primes of q (<1e5): [7, 929, 27457]  [params gk=1 sk=0 (zeta1,slack)=(4.0, 0) marg=2 (X,F)=(7, 4) j=12; 38 candidates tried]
+c=12 gk=0 sk=0 zeta1=5.5 slack=0 marg=4 X=5 F=4 j=20 u= 3472 n= 5503 delta=0.0102 x0=173.6 L=7.46 u/B=0.451 | (P) violations 0 worst -2.54 | (A) violations 0 worst -0.68
+   strong exact check: pair violations 0, partner violations 0
+SUMMARY c=12 u=  3472 u/B=0.451 L1=True gcd(q,6)=1 small primes of q (<1e5): [439]  [params gk=0 sk=0 (zeta1,slack)=(5.5, 0) marg=4 (X,F)=(5, 4) j=20; 4 candidates tried]
+c=13 gk=0 sk=0 zeta1=4.0 slack=0 marg=2 X=9 F=4 j=22 u= 3166 n= 5018 delta=0.0087 x0=217.9 L=7.78 u/B=0.249 | (P) violations 0 worst -1.98 | (A) violations 0 worst -0.43
+   strong exact check: pair violations 1, partner violations 0
+c=13 gk=0 sk=0 zeta1=4.0 slack=0 marg=4 X=9 F=4 j=17 u= 3166 n= 5018 delta=0.0087 x0=217.9 L=7.78 u/B=0.249 | (P) violations 0 worst -1.98 | (A) violations 0 worst -0.43
+   strong exact check: pair violations 1, partner violations 0
+c=13 gk=0 sk=0 zeta1=5.5 slack=0 marg=2 X=5 F=4 j=13 u= 5520 n= 8749 delta=0.0070 x0=245.9 L=7.95 u/B=0.424 | (P) violations 0 worst -3.04 | (A) violations 0 worst -1.16
+   strong exact check: pair violations 0, partner violations 0
+c=13 gk=0 sk=0 zeta1=5.5 slack=0 marg=4 X=5 F=4 j=9 u= 5520 n= 8749 delta=0.0070 x0=245.9 L=7.95 u/B=0.424 | (P) violations 0 worst -3.04 | (A) violations 0 worst -1.16

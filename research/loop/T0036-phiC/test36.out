@@ -1,0 +1,10 @@
+part 1: 15063 positive cycles checked, 18311 lines skipped (d <= 0 or x0 <= 0)
+  (a) violations 0, smallest margin 0.0000 bits
+  (b) violations 0, smallest margin -0.0000 bits
+  (c) violations 0, smallest margin 0.2125 bits
+  (d) violations 0, smallest margin 1.2125 bits
+part 2: 29736 words phi(C) (m <= 30, |X|,|Y| <= 8, seed 1): violations 0, smallest L* - (k - 2 lambda) = 0
+
+real	0m3.311s
+user	0m3.199s
+sys	0m0.010s

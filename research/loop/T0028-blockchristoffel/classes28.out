@@ -1,0 +1,17 @@
+m= 1: primitive balanced words     2, Lean class (primitive)     2, equal=True
+m= 2: primitive balanced words     2, Lean class (primitive)     2, equal=True
+m= 3: primitive balanced words     6, Lean class (primitive)     6, equal=True
+m= 4: primitive balanced words     8, Lean class (primitive)     8, equal=True
+m= 5: primitive balanced words    20, Lean class (primitive)    20, equal=True
+m= 6: primitive balanced words    12, Lean class (primitive)    12, equal=True
+m= 7: primitive balanced words    42, Lean class (primitive)    42, equal=True
+m= 8: primitive balanced words    32, Lean class (primitive)    32, equal=True
+m= 9: primitive balanced words    54, Lean class (primitive)    54, equal=True
+m=10: primitive balanced words    40, Lean class (primitive)    40, equal=True
+m=11: primitive balanced words   110, Lean class (primitive)   110, equal=True
+m=12: primitive balanced words    48, Lean class (primitive)    48, equal=True
+m=13: primitive balanced words   156, Lean class (primitive)   156, equal=True
+m=14: primitive balanced words    84, Lean class (primitive)    84, equal=True
+m=15: primitive balanced words   120, Lean class (primitive)   120, equal=True
+m=16: primitive balanced words   128, Lean class (primitive)   128, equal=True
+TOTAL primitive balanced words 864, failures 0

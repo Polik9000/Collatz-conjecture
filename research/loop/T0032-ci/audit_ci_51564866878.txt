@@ -1,0 +1,326 @@
+=== Cycles/TwoRunsAudit.lean
+@Cycles.TwoRuns.no_two_run_cycle : ∀ {a b p q : ℕ} (y : ℕ → ℕ),
+  0 < y 0 →
+    1 ≤ a →
+      1 ≤ b →
+        a ≠ b →
+          1 ≤ p →
+            1 ≤ q →
+              (∀ i < p, 3 * y i + 1 = 2 ^ a * y (i + 1)) →
+                (∀ i < q, 3 * y (p + i) + 1 = 2 ^ b * y (p + i + 1)) → y (p + q) = y 0 → False
+@Cycles.TwoRuns.no_two_run_syr_cycle : ∀ {x a b p q : ℕ},
+  0 < x →
+    1 ≤ a →
+      1 ≤ b →
+        1 ≤ p →
+          1 ≤ q →
+            (∀ i < p + q, 3 * Collatz.syr^[i] x + 1 = (2 ^ if i < p then a else b) * Collatz.syr^[i + 1] x) →
+              Collatz.syr^[p + q] x = x → a = b
+'Cycles.TwoRuns.no_two_run_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.TwoRuns.no_two_run_syr_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Cycles.TwoRuns.no_two_run_syr_cycle_odd : ∀ {x a b p q : ℕ},
+  x % 2 = 1 →
+    1 ≤ p →
+      1 ≤ q →
+        (∀ i < p + q, 3 * Collatz.syr^[i] x + 1 = (2 ^ if i < p then a else b) * Collatz.syr^[i + 1] x) →
+          Collatz.syr^[p + q] x = x → a = b
+'Cycles.TwoRuns.no_two_run_syr_cycle_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.TwoRuns.lam_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.TwoRuns.small_check' depends on axioms: [propext]
+'Cycles.TwoRuns.lamChain_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Cycles/RunsOneAudit.lean
+no_cycle_le_80_runs : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ (x a : ℕ → ℕ) (u : ℕ),
+    0 < u →
+      (∀ (k : ℕ), 3 * x k + 1 = 2 ^ a k * x (k + 1)) →
+        (∀ (k : ℕ), x (k + u) = x k) → (∀ (k : ℕ), x k % 2 = 1) → x 0 ≠ 1 → 81 ≤ runsOfOne a u
+'Cycles.RunsOne.no_cycle_le_80_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_syr_cycle_le_80_runs : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ {x u : ℕ},
+    x % 2 = 1 →
+      x ≠ 1 → 0 < u → Collatz.syr^[u] x = x → 81 ≤ runsOfOne (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) u
+'Cycles.RunsOne.no_syr_cycle_le_80_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.RunsOne.Hyp.L1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.RunsOne.Hyp.L3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.RunsOne.exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.RunsOne.chain_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.RunsOne.gsum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Cycles/BlockChristoffelAudit.lean
+no_block_christoffel_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Reaches T n 1) →
+  ∀ {A m r lx ly x₀ : ℕ} {wX wY : ℕ → ℕ},
+    A ≤ m →
+      1 ≤ lx →
+        1 ≤ ly →
+          lx ≤ 10000 →
+            ly ≤ 10000 → Cyc x₀ (P A m r lx ly m) → IsWord A m r lx ly x₀ wX wY → 0 < x₀ → x₀ ≠ 1 → x₀ ≠ 2 → False
+'Cycles.BlockChristoffel.no_block_christoffel_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@thmB : ∀ {A m r lx ly x₀ μ lam : ℕ} {wX wY : ℕ → ℕ},
+  3 ≤ m →
+    A ≤ m →
+      1 ≤ lx →
+        1 ≤ ly →
+          μ ≤ lx →
+            μ ≤ ly →
+              lx ≤ lam →
+                ly ≤ lam →
+                  Cyc x₀ (P A m r lx ly m) →
+                    IsWord A m r lx ly x₀ wX wY →
+                      0 < x₀ →
+                        (↑m - 2) * ↑μ * Real.log 2 +
+                            Real.log
+                              (3 * (↑(P A m r lx ly m) * Real.log 2 - ↑(ones x₀ 0 (P A m r lx ly m)) * Real.log 3)) ≤
+                          Real.log ↑(ones x₀ 0 (P A m r lx ly m)) + ↑lam * Real.log 6 +
+                            (↑(P A m r lx ly m) * Real.log 2 - ↑(ones x₀ 0 (P A m r lx ly m)) * Real.log 3)
+'Cycles.BlockChristoffel.thmB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.BlockChristoffel.blocks_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.BlockChristoffel.walk_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.BlockChristoffel.farey_unif' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.BlockChristoffel.chainT_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Repeats.terras' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Repeats.factor_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Repeats.card_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Repeats.Cyc.lemmaM' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Cycles/ShiftAudit.lean
+no_three_powers_syr_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Reaches T n 1) →
+  ∀ {x u : ℕ},
+    x % 2 = 1 →
+      x ≠ 1 →
+        0 < u →
+          syr^[u] x = x →
+            (∀ (i : ℕ), 0 < i → i < u → syr^[i] x ≠ x) →
+              ∀ {r : ℕ},
+                r ≤ 3 →
+                  ∀ (ℓ e : ℕ → ℕ),
+                    (∀ i < r, 1 ≤ ℓ i) →
+                      (∀ i < r, ℓ i ≤ 10) →
+                        bP ℓ e r = u →
+                          (∀ i < r,
+                              ∀ (t : ℕ),
+                                t + ℓ i < ℓ i * e i →
+                                  padicValNat 2 (3 * syr^[bP ℓ e i + t] x + 1) =
+                                    padicValNat 2 (3 * syr^[bP ℓ e i + t + ℓ i] x + 1)) →
+                            False
+'Cycles.Shift.no_three_powers_syr_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_power_product_28_syr_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Reaches T n 1) →
+  ∀ {x u : ℕ},
+    x % 2 = 1 →
+      x ≠ 1 →
+        0 < u →
+          syr^[u] x = x →
+            (∀ (i : ℕ), 0 < i → i < u → syr^[i] x ≠ x) →
+              ∀ {r : ℕ} (ℓ e : ℕ → ℕ),
+                (∀ i < r, 1 ≤ ℓ i) →
+                  bP ℓ e r = u →
+                    (∀ i < r,
+                        ∀ (t : ℕ),
+                          t + ℓ i < ℓ i * e i →
+                            padicValNat 2 (3 * syr^[bP ℓ e i + t] x + 1) =
+                              padicValNat 2 (3 * syr^[bP ℓ e i + t + ℓ i] x + 1)) →
+                      ∑ i ∈ Finset.range r, ℓ i ≤ 28 → False
+'Cycles.Shift.no_power_product_28_syr_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_power_product_syr_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.brkc_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_piecewise_periodic_syr_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Reaches T n 1) →
+  ∀ {x u : ℕ},
+    x % 2 = 1 →
+      x ≠ 1 →
+        0 < u →
+          syr^[u] x = x →
+            (∀ (i : ℕ), 0 < i → i < u → syr^[i] x ≠ x) →
+              ∀ {H N : ℕ},
+                shiftOK H N = true →
+                  ∀ (hs : ℕ → ℕ),
+                    (∀ (k : ℕ), hs (k + u) = hs k) →
+                      (∀ (k : ℕ), 1 ≤ hs k) →
+                        (∀ (k : ℕ), hs k ≤ H) → N ≤ brkc (fun k => padicValNat 2 (3 * syr^[k] x + 1)) hs u
+'Cycles.Shift.no_piecewise_periodic_syr_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_piecewise_periodic_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Reaches T n 1) →
+  ∀ (x a : ℕ → ℕ) (u : ℕ),
+    0 < u →
+      (∀ (k : ℕ), 3 * x k + 1 = 2 ^ a k * x (k + 1)) →
+        (∀ (k : ℕ), x (k + u) = x k) →
+          (∀ (k : ℕ), x k % 2 = 1) →
+            x 0 ≠ 1 →
+              (∀ (i j : ℕ), i < u → j < u → x i = x j → i = j) →
+                ∀ {H N : ℕ},
+                  shiftOK H N = true →
+                    ∀ (hs : ℕ → ℕ),
+                      (∀ (k : ℕ), hs (k + u) = hs k) → (∀ (k : ℕ), 1 ≤ hs k) → (∀ (k : ℕ), hs k ≤ H) → N ≤ brkc a hs u
+'Cycles.Shift.no_piecewise_periodic_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SHyp.shiftV : ∀ {x a : ℕ → ℕ} {u : ℕ},
+  SHyp x a u →
+    ∀ {hs : ℕ → ℕ} {Hm : ℕ},
+      (∀ (k : ℕ), 1 ≤ hs k) →
+        (∀ (k : ℕ), hs k ≤ Hm) → Hm < u → (↑u + 1) * Real.log 2 < phi x a u Hm 0 * G (brk a hs u + 1)
+'Cycles.Shift.SHyp.shiftV' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_near_periodic_syr_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Reaches T n 1) →
+  ∀ {x u : ℕ},
+    x % 2 = 1 →
+      x ≠ 1 →
+        0 < u →
+          syr^[u] x = x →
+            (∀ (i : ℕ), 0 < i → i < u → syr^[i] x ≠ x) →
+              ∀ {H N h : ℕ},
+                shiftOK H N = true → 0 < h → h ≤ H → N ≤ misc (fun k => padicValNat 2 (3 * syr^[k] x + 1)) h u
+'Cycles.Shift.no_near_periodic_syr_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+no_near_periodic_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Reaches T n 1) →
+  ∀ (x a : ℕ → ℕ) (u : ℕ),
+    0 < u →
+      (∀ (k : ℕ), 3 * x k + 1 = 2 ^ a k * x (k + 1)) →
+        (∀ (k : ℕ), x (k + u) = x k) →
+          (∀ (k : ℕ), x k % 2 = 1) →
+            x 0 ≠ 1 →
+              (∀ (i j : ℕ), i < u → j < u → x i = x j → i = j) →
+                ∀ {H N h : ℕ}, shiftOK H N = true → 0 < h → h ≤ H → N ≤ misc a h u
+'Cycles.Shift.no_near_periodic_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SHyp.shift : ∀ {x a : ℕ → ℕ} {u : ℕ},
+  SHyp x a u → ∀ {h : ℕ}, 0 < h → h < u → (↑u + 1) * Real.log 2 < phi x a u h 0 * G (mis a h u + 1)
+'Cycles.Shift.SHyp.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.SHyp.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.SHyp.two_pow_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.SHyp.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.SHyp.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.SHyp.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.SHyp.lamM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.shift_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.shiftOK_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.shiftOK_10000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.shiftOK_1000000' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== Cycles/BlockAAudit.lean
+@SHyp.cover : ∀ {x a : ℕ → ℕ} {u : ℕ},
+  SHyp x a u →
+    ∀ {Hm Q : ℕ},
+      Hm < u →
+        ∀ {bs : List Blk},
+          Cover a Hm Q 0 bs →
+            blen bs = u → ↑u * Real.log 2 ≤ (phi x a u Hm 0 + ↑Q * Real.log 2) * Cycles.RunsOne.G bs.length
+@cover_rotate : ∀ {a : ℕ → ℕ} {u : ℕ},
+  (∀ (j : ℕ), a (j + u) = a j) →
+    ∀ {Hm Q : ℕ} {bs : List Blk},
+      Cover a Hm Q 0 bs →
+        blen bs = u → ∀ {i : ℕ}, i < u → ∃ bs', Cover a Hm Q i bs' ∧ blen bs' = u ∧ bs'.length ≤ bs.length + 1
+no_block_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ (x a : ℕ → ℕ) (u : ℕ),
+    0 < u →
+      (∀ (k : ℕ), 3 * x k + 1 = 2 ^ a k * x (k + 1)) →
+        (∀ (k : ℕ), x (k + u) = x k) →
+          (∀ (k : ℕ), x k % 2 = 1) →
+            x 0 ≠ 1 →
+              (∀ (i j : ℕ), i < u → j < u → x i = x j → i = j) →
+                ∀ {H Q N : ℕ},
+                  blockOK H Q N = true → ∀ (bs : List Blk), Cover a H Q 0 bs → blen bs = u → N ≤ bs.length + 1
+no_block_syr_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ {x u : ℕ},
+    x % 2 = 1 →
+      x ≠ 1 →
+        0 < u →
+          Collatz.syr^[u] x = x →
+            (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+              ∀ {H Q N : ℕ},
+                blockOK H Q N = true →
+                  ∀ (bs : List Blk),
+                    Cover (fun k => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) H Q 0 bs →
+                      blen bs = u → N ≤ bs.length + 1
+no_block_word_syr_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ {x u : ℕ},
+    x % 2 = 1 →
+      x ≠ 1 →
+        0 < u →
+          Collatz.syr^[u] x = x →
+            (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+              ∀ {H q N : ℕ},
+                blockOK H (H - 1 + q) N = true →
+                  ∀ (r : ℕ) (ℓ e w : ℕ → ℕ),
+                    (∀ i < r, 1 ≤ ℓ i) →
+                      (∀ i < r, ℓ i ≤ H) →
+                        (∀ i < r, 1 ≤ e i) →
+                          (∀ i < r, w i ≤ q) →
+                            wP ℓ e w r = u →
+                              (∀ i < r,
+                                  ∀ (t : ℕ),
+                                    t + ℓ i < ℓ i * e i →
+                                      padicValNat 2 (3 * Collatz.syr^[wP ℓ e w i + t] x + 1) =
+                                        padicValNat 2 (3 * Collatz.syr^[wP ℓ e w i + t + ℓ i] x + 1)) →
+                                N ≤ r + 1
+no_power_blocks_syr_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ {x u : ℕ},
+    x % 2 = 1 →
+      x ≠ 1 →
+        0 < u →
+          Collatz.syr^[u] x = x →
+            (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+              ∀ {H N : ℕ},
+                blockOK H (H - 1) N = true →
+                  ∀ (r : ℕ) (ℓ e : ℕ → ℕ),
+                    (∀ i < r, 1 ≤ ℓ i) →
+                      (∀ i < r, ℓ i ≤ H) →
+                        (∀ i < r, 1 ≤ e i) →
+                          bP ℓ e r = u →
+                            (∀ i < r,
+                                ∀ (t : ℕ),
+                                  t + ℓ i < ℓ i * e i →
+                                    padicValNat 2 (3 * Collatz.syr^[bP ℓ e i + t] x + 1) =
+                                      padicValNat 2 (3 * Collatz.syr^[bP ℓ e i + t + ℓ i] x + 1)) →
+                              N ≤ r + 1
+no_34_powers_syr_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ {x u : ℕ},
+    x % 2 = 1 →
+      x ≠ 1 →
+        0 < u →
+          Collatz.syr^[u] x = x →
+            (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+              ∀ r ≤ 34,
+                ∀ (ℓ e : ℕ → ℕ),
+                  (∀ i < r, 1 ≤ ℓ i) →
+                    (∀ i < r, ℓ i ≤ 10) →
+                      (∀ i < r, 1 ≤ e i) →
+                        bP ℓ e r = u →
+                          (∀ i < r,
+                              ∀ (t : ℕ),
+                                t + ℓ i < ℓ i * e i →
+                                  padicValNat 2 (3 * Collatz.syr^[bP ℓ e i + t] x + 1) =
+                                    padicValNat 2 (3 * Collatz.syr^[bP ℓ e i + t + ℓ i] x + 1)) →
+                            False
+no_24_powers_syr_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ {x u : ℕ},
+    x % 2 = 1 →
+      x ≠ 1 →
+        0 < u →
+          Collatz.syr^[u] x = x →
+            (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+              ∀ r ≤ 24,
+                ∀ (ℓ e : ℕ → ℕ),
+                  (∀ i < r, 1 ≤ ℓ i) →
+                    (∀ i < r, ℓ i ≤ 10000) →
+                      (∀ i < r, 1 ≤ e i) →
+                        bP ℓ e r = u →
+                          (∀ i < r,
+                              ∀ (t : ℕ),
+                                t + ℓ i < ℓ i * e i →
+                                  padicValNat 2 (3 * Collatz.syr^[bP ℓ e i + t] x + 1) =
+                                    padicValNat 2 (3 * Collatz.syr^[bP ℓ e i + t + ℓ i] x + 1)) →
+                            False
+'Cycles.Shift.SHyp.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.cover_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_block_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_block_syr_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_block_word_syr_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_power_blocks_syr_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_34_powers_syr_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.no_24_powers_syr_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.blockOK_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.blockOK_10000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.blockOK_1000000' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cycles.Shift.blockOK_10_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== leanchecker Cycles.TwoRuns
+exit 0: Cycles.TwoRuns
+=== leanchecker Cycles.RunsOne
+exit 0: Cycles.RunsOne
+=== leanchecker Cycles.BlockChristoffel
+exit 0: Cycles.BlockChristoffel
+=== leanchecker Cycles.Shift
+exit 0: Cycles.Shift
+=== leanchecker Cycles.ShiftPowers
+exit 0: Cycles.ShiftPowers
+=== leanchecker Cycles.BlockA
+exit 0: Cycles.BlockA

@@ -1,0 +1,102 @@
+name: t0006-pesf
+
+# Research loop T0006: end-to-end PESF certificates (checker lean/MCycles/PESF/Check.lean, soundness
+# proof lean/MCycles/PESF/{Pack,Sort,Arith,Slot,P2,P1,Glue,Tr}.lean). For each configuration: generate the
+# certificate (research/loop/T0006-pes-formal/pesf.py), compile all generated modules (timed per process,
+# user + sys CPU) and print the axioms of the final `Collatz.ThreeRiseBound N B`. The shared base
+# (Mathlib cache, Marshall's modules, MCycles.PESF.Tr) is built first and not counted.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/loop]
+    paths:
+      - .github/workflows/t0006-pesf.yml
+      - research/loop/T0006-pes-formal/run.txt
+
+permissions:
+  contents: read
+
+env:
+  LEAN_NAT_MAX_SIZE: "2147483648"
+
+concurrency:
+  group: t0006-pesf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pesf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Machine
+        run: nproc; free -g; lscpu | grep -E 'Model name|^CPU\(s\)'
+      - name: No sorry, axiom, native_decide, implemented_by, unsafe in the PESF library
+        run: |
+          set -euo pipefail
+          if grep -nE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b' lean/MCycles/PESF/*.lean; then
+            echo "forbidden construct found" >&2; exit 1
+          fi
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Default toolchain (same as lean/)
+        run: elan default "$(cat lean/lean-toolchain)"
+      - name: Mathlib cache and PESF library (not timed)
+        working-directory: lean
+        run: |
+          lake exe cache get
+          lake build MCycles.PESF.Tr
+          lake env lean MCycles/PESF/Tr.lean 2>&1 | grep -E 'error|sorry' && exit 1 || true
+      - name: PESF N = 845 (generate, compile, axioms)
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          MIR=.lake/packages/collatz/research/scripts/mcycle105
+          G=../research/loop/T0006-pes-formal
+          for cfg in "845 866 24 10 5 6 16384"; do
+            set -- $cfg
+            d=$RUNNER_TEMP/pesf$1; name=N$1B$2
+            /usr/bin/time -f "gen $1: %e s wall, %U+%S s CPU, %M kB" python3 $G/pesf.py $MIR $1 $2 $3 $4 $5 $6 $7 $d
+            LOGDIR=$RUNNER_TEMP/logs$1 bash $G/build.sh $d $name 2 1 > $d.run
+            tail -4 $d.run
+            if grep -v 'rc=0' $d.run | grep -q 'rc='; then grep -v 'rc=0' $d.run; echo "PESF $1 FAILED" >&2; exit 1; fi
+            if ! grep -q "threeRiseBound_$1_$2' depends on axioms: \[propext, Classical.choice, Quot.sound\]" $RUNNER_TEMP/logs$1/All.log; then
+              echo "PESF $1: final theorem or axioms not as expected" >&2; exit 1
+            fi
+            echo "PESF $1 modules: $(grep -c 'rc=0' $d.run), total CPU s: $(sed 's/.*user=\([0-9.]*\)s sys=\([0-9.]*\)s.*/\1+\2/' $RUNNER_TEMP/logs$1/*.time | paste -sd+ | bc), max RSS kB: $(sed 's/.*maxrss=\([0-9]*\)kB.*/\1/' $RUNNER_TEMP/logs$1/*.time | sort -n | tail -1)"
+          done
+      - name: Join3 base (not timed)
+        working-directory: lean
+        run: lake build MCycles.Join3
+      - name: Join3 J845 on the same runner (timed, for the >= 10x comparison)
+        working-directory: lean
+        run: |
+          set -o pipefail
+          /usr/bin/time -v lake build MCycles.J845.All 2>&1 | tail -25
+      - name: PESF N = 3499 (generate, compile, axioms)
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          MIR=.lake/packages/collatz/research/scripts/mcycle105
+          G=../research/loop/T0006-pes-formal
+          for cfg in "3499 3519 23 10 5 9 16384"; do
+            set -- $cfg
+            d=$RUNNER_TEMP/pesf$1; name=N$1B$2
+            /usr/bin/time -f "gen $1: %e s wall, %U+%S s CPU, %M kB" python3 $G/pesf.py $MIR $1 $2 $3 $4 $5 $6 $7 $d
+            LOGDIR=$RUNNER_TEMP/logs$1 bash $G/build.sh $d $name 2 1 > $d.run
+            tail -4 $d.run
+            if grep -v 'rc=0' $d.run | grep -q 'rc='; then grep -v 'rc=0' $d.run; echo "PESF $1 FAILED" >&2; exit 1; fi
+            if ! grep -q "threeRiseBound_$1_$2' depends on axioms: \[propext, Classical.choice, Quot.sound\]" $RUNNER_TEMP/logs$1/All.log; then
+              echo "PESF $1: final theorem or axioms not as expected" >&2; exit 1
+            fi
+            echo "PESF $1 modules: $(grep -c 'rc=0' $d.run), total CPU s: $(sed 's/.*user=\([0-9.]*\)s sys=\([0-9.]*\)s.*/\1+\2/' $RUNNER_TEMP/logs$1/*.time | paste -sd+ | bc), max RSS kB: $(sed 's/.*maxrss=\([0-9]*\)kB.*/\1/' $RUNNER_TEMP/logs$1/*.time | sort -n | tail -1)"
+          done
+      - name: Logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t0006-pesf-logs
+          path: ${{ runner.temp }}/logs*

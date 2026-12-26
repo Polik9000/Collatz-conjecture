@@ -1,0 +1,8 @@
+c =  9  u =    906  |identity error| = 5.8e-59  phi(w*) = 0.014972 <= delta ln2 = 0.016618 <= psi(w*) = 0.017911 : True
+c = 10  u =   1571  |identity error| = 3.6e-59  phi(w*) = 0.014932 <= delta ln2 = 0.016574 <= psi(w*) = 0.017867 : True
+c = 11  u =   2436  |identity error| = 1.1e-58  phi(w*) = 0.019576 <= delta ln2 = 0.021729 <= psi(w*) = 0.022975 : True
+c = 12  u =   4019  |identity error| = 3.2e-58  phi(w*) = 0.022299 <= delta ln2 = 0.024752 <= psi(w*) = 0.025974 : True
+c = 13  u =   6479  |identity error| = 3.9e-59  phi(w*) = 0.017459 <= delta ln2 = 0.019379 <= psi(w*) = 0.020646 : True
+c = 14  u =  10269  |identity error| = 6.7e-58  phi(w*) = 0.012540 <= delta ln2 = 0.013918 <= psi(w*) = 0.015238 : True
+c = 15  u =  16454  |identity error| = 5.2e-58  phi(w*) = 0.016869 <= delta ln2 = 0.018724 <= psi(w*) = 0.019997 : True
+c = 16  u =  26176  |identity error| = 3.9e-58  phi(w*) = 0.013477 <= delta ln2 = 0.014959 <= psi(w*) = 0.016268 : True

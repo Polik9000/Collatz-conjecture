@@ -1,0 +1,1 @@
+trials 200000, violations of breaks <= sum|w_i|: 0, max(breaks - sum|w_i|) = 0, cases with equality: 47180

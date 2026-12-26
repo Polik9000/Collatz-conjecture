@@ -1,0 +1,12 @@
+Cycles.Crandall.crandall : ∀ᶠ (x : ℕ) in Filter.atTop,
+  ↑x ^ (1 / 5 : ℝ) ≤ ↑{n ∈ Finset.range (x + (1 : ℕ)) | Collatz.Reaches Collatz.C n (1 : ℕ)}.card
+Cycles.KappaSigma.kappa_eq_sigma_ae : Collatz.HasNatDensityOne
+  {n | ∃ k, Collatz.IsFirst Collatz.T (fun x => x < n) n k ∧ Collatz.IsFirstCoeff n k}
+Cycles.TerrasDist.terras_distribution : ∀ (k : ℕ),
+  Filter.Tendsto (fun x => ↑{n ∈ Finset.range x | ∃ j ≤ k, Collatz.T^[j] n < n}.card / ↑x) Filter.atTop
+    (nhds ↑(Collatz.F k))
+Cycles.TerrasDist.F_tendsto_one : Filter.Tendsto (fun k => ↑(Collatz.F k)) Filter.atTop (nhds (1 : ℝ))
+Cycles.TerrasDist.drop_within_7 : Filter.Tendsto
+  (fun x => ↑{n ∈ Finset.range x | ∃ j ≤ (7 : ℕ), Collatz.T^[j] n < n}.card / ↑x) Filter.atTop (nhds (115 / 128 : ℝ))
+def Collatz.KrasikovLagariasTheorem : Prop :=
+∀ᶠ (x : ℕ) in Filter.atTop, ↑x ^ 0.84 ≤ ↑{n ∈ Finset.range (x + (1 : ℕ)) | Collatz.Reaches Collatz.C n (1 : ℕ)}.card

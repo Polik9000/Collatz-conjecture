@@ -1,0 +1,237 @@
+name: t0007-base
+
+# Research loop T0007, part 1: the base of `Collatz.no_118_cycle_barina_only` (Marshall's two-rise grid,
+# round 2 R2 modules, the PESF proof library; target MCycles118Base), built in chained stages with
+# actions/cache (prefix t0007-v1), as in lean-m-cycles.yml. Part 2 (t0007-m118.yml) restores this cache.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/loop]
+    paths:
+      - .github/workflows/t0007-base.yml
+
+permissions:
+  contents: read
+
+env:
+  LEAN_NAT_MAX_SIZE: "2147483648"
+  CP: t0007-v1
+
+concurrency:
+  group: t0007-base-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  forbidden:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No sorry, axiom, native_decide, implemented_by, unsafe, extern or kernel-check bypass in lean/
+        run: |
+          set -euo pipefail
+          if grep -rnE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b|skipKernelTC|\brun_cmd\b|\baddDecl' --include=*.lean lean; then
+            echo "forbidden construct found" >&2; exit 1
+          fi
+          echo "clean"
+
+  stage1:
+    name: base stage 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    needs: forbidden
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the base build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s1
+          restore-keys: ${{ env.CP }}-
+      - name: Mathlib cache (with retries)
+        working-directory: lean
+        run: |
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
+      - name: Build MCycles118Base (at most 170 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "170"
+        run: bash research/loop/T0007-m118/stage.sh
+      - name: Save the base build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s1
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: exit 1
+
+  stage2:
+    name: base stage 2
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    needs: stage1
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the base build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s2
+          restore-keys: ${{ env.CP }}-
+      - name: Mathlib cache (with retries)
+        working-directory: lean
+        run: |
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
+      - name: Build MCycles118Base (at most 170 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "170"
+        run: bash research/loop/T0007-m118/stage.sh
+      - name: Save the base build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s2
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: exit 1
+
+  stage3:
+    name: base stage 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    needs: stage2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the base build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s3
+          restore-keys: ${{ env.CP }}-
+      - name: Mathlib cache (with retries)
+        working-directory: lean
+        run: |
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
+      - name: Build MCycles118Base (at most 170 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "170"
+        run: bash research/loop/T0007-m118/stage.sh
+      - name: Save the base build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s3
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: exit 1
+
+  stage4:
+    name: base stage 4
+    runs-on: ubuntu-latest
+    timeout-minutes: 235
+    needs: stage3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the base build of earlier stages and runs
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s4
+          restore-keys: ${{ env.CP }}-
+      - name: Mathlib cache (with retries)
+        working-directory: lean
+        run: |
+          keep=$(ls .lake/packages 2>/dev/null || true)
+          for i in 1 2 3 4; do
+            if lake exe cache get; then exit 0; fi
+            echo "lake exe cache get failed (attempt $i), retrying" >&2
+            for d in .lake/packages/*; do
+              [ -e "$d" ] || continue
+              echo "$keep" | grep -qx "$(basename "$d")" || rm -rf "$d"
+            done
+            sleep $((60 * i))
+          done
+          exit 1
+      - name: Build MCycles118Base (at most 170 minutes)
+        id: build
+        env:
+          BUILD_MINUTES: "170"
+        run: bash research/loop/T0007-m118/stage.sh
+      - name: Save the base build
+        if: steps.build.outputs.changed == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            lean/.lake/packages/collatz
+            lean/.lake/build
+          key: ${{ env.CP }}-${{ github.run_id }}-${{ github.run_attempt }}-s4
+      - name: Stop on a build error (not the stage time limit)
+        if: steps.build.outputs.failed == 'true'
+        run: exit 1
+

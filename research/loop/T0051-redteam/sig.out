@@ -1,0 +1,186 @@
+@Cycles.TwoRuns.no_two_run_cycle : ∀ {a b p q : ℕ} (y : ℕ → ℕ),
+  0 < y 0 →
+    1 ≤ a →
+      1 ≤ b →
+        a ≠ b →
+          1 ≤ p →
+            1 ≤ q →
+              (∀ i < p, 3 * y i + 1 = 2 ^ a * y (i + 1)) →
+                (∀ i < q, 3 * y (p + i) + 1 = 2 ^ b * y (p + i + 1)) → y (p + q) = y 0 → False
+@Cycles.TwoRuns.no_two_run_syr_cycle : ∀ {x a b p q : ℕ},
+  0 < x →
+    1 ≤ a →
+      1 ≤ b →
+        1 ≤ p →
+          1 ≤ q →
+            (∀ i < p + q, 3 * Collatz.syr^[i] x + 1 = (2 ^ if i < p then a else b) * Collatz.syr^[i + 1] x) →
+              Collatz.syr^[p + q] x = x → a = b
+Cycles.RunsOne.no_cycle_le_80_runs : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ (x a : ℕ → ℕ) (u : ℕ),
+    0 < u →
+      (∀ (k : ℕ), 3 * x k + 1 = 2 ^ a k * x (k + 1)) →
+        (∀ (k : ℕ), x (k + u) = x k) → (∀ (k : ℕ), x k % 2 = 1) → x 0 ≠ 1 → 81 ≤ Cycles.RunsOne.runsOfOne a u
+Cycles.BlockChristoffel.no_block_christoffel_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ {A m r lx ly x₀ : ℕ} {wX wY : ℕ → ℕ},
+    A ≤ m →
+      1 ≤ lx →
+        1 ≤ ly →
+          lx ≤ 10000 →
+            ly ≤ 10000 →
+              Cycles.Repeats.Cyc x₀ (Cycles.BlockChristoffel.P A m r lx ly m) →
+                Cycles.BlockChristoffel.IsWord A m r lx ly x₀ wX wY → 0 < x₀ → x₀ ≠ 1 → x₀ ≠ 2 → False
+Cycles.Shift.no_near_periodic_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ (x a : ℕ → ℕ) (u : ℕ),
+    0 < u →
+      (∀ (k : ℕ), 3 * x k + 1 = 2 ^ a k * x (k + 1)) →
+        (∀ (k : ℕ), x (k + u) = x k) →
+          (∀ (k : ℕ), x k % 2 = 1) →
+            x 0 ≠ 1 →
+              (∀ (i j : ℕ), i < u → j < u → x i = x j → i = j) →
+                ∀ {H N h : ℕ}, Cycles.Shift.shiftOK H N = true → 0 < h → h ≤ H → N ≤ Cycles.Shift.misc a h u
+Cycles.Shift.no_34_powers_syr_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ {x u : ℕ},
+    x % 2 = 1 →
+      x ≠ 1 →
+        0 < u →
+          Collatz.syr^[u] x = x →
+            (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+              ∀ r ≤ 34,
+                ∀ (ℓ e : ℕ → ℕ),
+                  (∀ i < r, 1 ≤ ℓ i) →
+                    (∀ i < r, ℓ i ≤ 10) →
+                      (∀ i < r, 1 ≤ e i) →
+                        Cycles.Shift.bP ℓ e r = u →
+                          (∀ i < r,
+                              ∀ (t : ℕ),
+                                t + ℓ i < ℓ i * e i →
+                                  padicValNat 2 (3 * Collatz.syr^[Cycles.Shift.bP ℓ e i + t] x + 1) =
+                                    padicValNat 2 (3 * Collatz.syr^[Cycles.Shift.bP ℓ e i + t + ℓ i] x + 1)) →
+                            False
+Cycles.Shift.no_unif_cycle : (∀ (n : ℕ), 0 < n → n ≤ 2 ^ 71 → Collatz.Reaches Collatz.T n 1) →
+  ∀ (x a : ℕ → ℕ) (u : ℕ),
+    0 < u →
+      (∀ (k : ℕ), 3 * x k + 1 = 2 ^ a k * x (k + 1)) →
+        (∀ (k : ℕ), x (k + u) = x k) →
+          (∀ (k : ℕ), x k % 2 = 1) →
+            x 0 ≠ 1 →
+              (∀ (i j : ℕ), i < u → j < u → x i = x j → i = j) →
+                ∀ {Dn Q N : ℕ},
+                  Cycles.Shift.unifOK Dn Q N = true →
+                    ∀ (bs : List Cycles.Shift.Blk) {q : ℕ},
+                      Cycles.Shift.CoverU a u Dn Q q bs → Cycles.Shift.blen bs = u → N ≤ bs.length + 1
+Cycles.MinBound33.hX33 : ∀ (n : ℕ), 0 < n → n ≤ 2 ^ 33 → Collatz.Reaches Collatz.T n 1
+@Cycles.NoHX33.no_syr_cycle_le_29_runs : ∀ {x u : ℕ},
+  x % 2 = 1 →
+    x ≠ 1 →
+      0 < u →
+        Collatz.syr^[u] x = x →
+          30 ≤ Cycles.RunsOne.runsOfOne (fun (k : ℕ) => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) u
+@Cycles.NoHX33.no_long_repeat_syr_cycle_33 : ∀ {x u : ℕ},
+  x % 2 = 1 →
+    x ≠ 1 →
+      0 < u →
+        Collatz.syr^[u] x = x →
+          (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+            ∀ {D P h L : ℕ},
+              1 ≤ h →
+                h < u →
+                  (∀ j < L,
+                      padicValNat 2 (3 * Collatz.syr^[P + j] x + 1) =
+                        padicValNat 2 (3 * Collatz.syr^[P + j + h] x + 1)) →
+                    (∀ (p k : ℕ),
+                        k < u → Cycles.Shift.HtOK (fun (k : ℕ) => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) D p k) →
+                      ↑(∑ j ∈ Finset.range L, padicValNat 2 (3 * Collatz.syr^[P + j] x + 1)) < 192 + ↑D + ↑u / 2 ^ 29
+@Cycles.NoHX33.no_near_square_syr_cycle_33 : ∀ {x u : ℕ},
+  x % 2 = 1 →
+    x ≠ 1 →
+      0 < u →
+        Collatz.syr^[u] x = x →
+          (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+            ∀ {s t v : ℕ},
+              1 ≤ t →
+                1 ≤ v →
+                  2 * s + t + v = u →
+                    (∀ j < s,
+                        padicValNat 2 (3 * Collatz.syr^[j] x + 1) =
+                          padicValNat 2 (3 * Collatz.syr^[j + (s + t)] x + 1)) →
+                      Cycles.Shift.onesc (fun (k : ℕ) => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) (s + 1) (t - 1) ≤
+                          4000 →
+                        Cycles.Shift.onesc (fun (k : ℕ) => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) (2 * s + t + 1)
+                              (v - 1) ≤
+                            4000 →
+                          Cycles.Shift.HtOK (fun (k : ℕ) => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) 4000 0 (s + t) →
+                            Cycles.Shift.HtOK (fun (k : ℕ) => padicValNat 2 (3 * Collatz.syr^[k] x + 1)) 4000 (s + t)
+                                (s + v) →
+                              False
+@Cycles.NoHX33.no_11_powers_syr_cycle_33 : ∀ {x u : ℕ},
+  x % 2 = 1 →
+    x ≠ 1 →
+      0 < u →
+        Collatz.syr^[u] x = x →
+          (∀ (i : ℕ), 0 < i → i < u → Collatz.syr^[i] x ≠ x) →
+            ∀ r ≤ 11,
+              ∀ (ℓ e : ℕ → ℕ),
+                (∀ i < r, 1 ≤ ℓ i) →
+                  (∀ i < r, ℓ i ≤ 10) →
+                    (∀ i < r, 1 ≤ e i) →
+                      Cycles.Shift.bP ℓ e r = u →
+                        (∀ i < r,
+                            ∀ (t : ℕ),
+                              t + ℓ i < ℓ i * e i →
+                                padicValNat 2 (3 * Collatz.syr^[Cycles.Shift.bP ℓ e i + t] x + 1) =
+                                  padicValNat 2 (3 * Collatz.syr^[Cycles.Shift.bP ℓ e i + t + ℓ i] x + 1)) →
+                          False
+@Cycles.BlockChristoffel.no_long_block_christoffel_cycle_33 : ∀ {A m r lx ly x₀ : ℕ} {wX wY : ℕ → ℕ},
+  1 ≤ lx →
+    1 ≤ ly →
+      lx ≤ 95000 →
+        ly ≤ 95000 →
+          Cycles.Repeats.Cyc x₀ (Cycles.BlockChristoffel.P A m r lx ly m) →
+            Cycles.BlockChristoffel.IsWord A m r lx ly x₀ wX wY → 0 < x₀ → x₀ ≠ 1 → x₀ ≠ 2 → False
+@Cycles.BlockChristoffel.no_short_block_christoffel_cycle : ∀ {A m r lx ly x₀ lam : ℕ} {wX wY : ℕ → ℕ},
+  1 ≤ lx →
+    1 ≤ ly →
+      lx ≤ lam →
+        ly ≤ lam →
+          Cycles.Repeats.Cyc x₀ (Cycles.BlockChristoffel.P A m r lx ly m) →
+            Cycles.BlockChristoffel.IsWord A m r lx ly x₀ wX wY →
+              0 < x₀ →
+                2 * lam + Nat.log 2 (Cycles.Repeats.ones x₀ 0 (Cycles.BlockChristoffel.P A m r lx ly m)) +
+                        Cycles.Repeats.ones x₀ 0 (Cycles.BlockChristoffel.P A m r lx ly m) / 2 ^ 79 +
+                      200 ≤
+                    Cycles.Repeats.ones x₀ 0 (Cycles.BlockChristoffel.P A m r lx ly m) →
+                  False
+@Cycles.BlockChristoffel.unique_long_parity_factor : ∀ {x₀ k p q L : ℕ},
+  Cycles.Repeats.Cyc x₀ k →
+    0 < x₀ →
+      p < k →
+        q < k →
+          (∀ t < L, Cycles.Repeats.par x₀ (p + t) = Cycles.Repeats.par x₀ (q + t)) →
+            k + Nat.log 2 (Cycles.Repeats.ones x₀ 0 k) + Cycles.Repeats.ones x₀ 0 k / 2 ^ 79 + 200 ≤
+                L + Cycles.Repeats.ones x₀ 0 k →
+              p = q
+@Cycles.BlockChristoffel.no_linear_complexity_cycle_33 : ∀ {x₀ k : ℕ},
+  Cycles.Repeats.Cyc x₀ k →
+    0 < x₀ →
+      x₀ ≠ 1 →
+        x₀ ≠ 2 →
+          ∀ (c C : ℝ),
+            1 ≤ c →
+              0 ≤ C →
+                216 * c + C < 190537 * (c - (c - 1) * (158496250073 / 10 ^ 11 + 1 / 2 ^ 33) - c / 2 ^ 16 - c / 2 ^ 79) →
+                  (∀ (L : ℕ), ↑(Cycles.BlockChristoffel.cplx x₀ k L) ≤ c * ↑L + C) → False
+Cycles.MCyc.no_29_cycle : ∀ (x p : ℕ),
+  0 < x → 0 < p → Collatz.T^[p] x = x → x ≠ 1 → x ≠ 2 → 30 ≤ Collatz.numLocalMin x p
+Cycles.MCyc.steiner : Collatz.SteinerTheorem
+Cycles.CycleLength.cycle_length : ∀ (x p : ℕ),
+  0 < x →
+    0 < p →
+      Collatz.T^[p] x = x →
+        x ≠ 1 →
+          x ≠ 2 →
+            301994 ≤ p ∧ 190537 ≤ {m ∈ Finset.image (fun (i : ℕ) => Collatz.T^[i] x) (Finset.range p) | m % 2 = 1}.card
+Cycles.CycleLengthC.no_short_C_cycle : ∀ (x p : ℕ),
+  0 < x → 0 < p → p < 492531 → Collatz.C^[p] x = x → x = 1 ∨ x = 2 ∨ x = 4
+Cycles.Crandall.crandall : ∀ᶠ (x : ℕ) in Filter.atTop,
+  ↑x ^ (1 / 5) ≤ ↑{n ∈ Finset.range (x + 1) | Collatz.Reaches Collatz.C n 1}.card

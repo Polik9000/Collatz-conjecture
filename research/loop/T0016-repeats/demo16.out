@@ -1,0 +1,5 @@
+A = 111461, B = 39539, k = 302000, x = 190539, eps = k - alpha x = 2.83008, Lambda = 1.96166
+H*(w) = 4.9910255 <= Lemma O bound 5.5849626
+n* = 277;  p_w(n*) = 279 <= Lemma K bound 280;  p_w(n*) < k: True
+(1/Lambda for this (k, x) is 0.509773, Rhin allows up to 8.36439e+75)
+time 1.5 s

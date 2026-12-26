@@ -1,0 +1,8 @@
+== Part 1: repeated factor of length m-2 in primitive mechanical words, m <= 60
+mechanical words checked: 44228
+== Part 2: phi(C) has the parity factor phi(F) twice, |phi(F)| >= k - 2 lambda
+phi(C) words checked: 13094
+== Part 3 (paper bound, T0016 K1/K4 + this repeat): lambda_max(k)
+k >= 301994 (own bound (Knight / T0016)): phi(C) with max(|X|,|Y|) <= 95133 is excluded (= 0.3150 k)
+k >= 217932343851 (Barina + Hercher (external)): phi(C) with max(|X|,|Y|) <= 68749999726 is excluded (= 0.3155 k)
+FAILURES: 0

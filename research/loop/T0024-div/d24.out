@@ -1,0 +1,5 @@
+(1) N = 2000000: max log2(y_k)/log2(alpha^c(k) y_0) = 0.9946 at (1048575, 19, 1) (must be <= 1)
+    tightest run: max y_peak/(alpha y_start - (alpha-1)) = 1.0000 (must be <= 1)
+(2) 5x+1, x0 = 7, k =    100: log2 x_k =      46.1, density of ones = 0.510, mean letter = 1.890 (log2 5 = 2.322), c(k)/k = 0.260
+(2) 5x+1, x0 = 7, k =   1000: log2 x_k =     291.8, density of ones = 0.478, mean letter = 2.033 (log2 5 = 2.322), c(k)/k = 0.259
+(2) 5x+1, x0 = 7, k =  20000: log2 x_k =    6185.5, density of ones = 0.494, mean letter = 2.013 (log2 5 = 2.322), c(k)/k = 0.249

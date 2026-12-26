@@ -1,0 +1,13 @@
+$ python3 check14.py 600 101 20000 3000
+check1 (Knight): 69087 coprime (k,x), k <= 600: identity holds, integer only for (2,1)
+check2: window identity on 20000 random (P, Z1, Z2)
+check3: 389 cycles of T_d, |d| <= 101, starts <= 20000; 61046 rotation pairs, D | d*delta for all
+   cycles with |D| > |d| (the window lemma is nontrivial there): total 180
+   d = +-1 among them (start, k, x, D): [(-1, 17, 11, 7, -139)]
+   first 8 others: [(-101, -448, 14, 6, 15655), (-101, -466, 14, 6, 15655), (-101, 1717, 11, 7, -139), (-97, -218, 18, 6, 261415), (-97, -104, 9, 3, 485), (-97, 505, 17, 11, -46075), (-97, 625, 17, 11, -46075), (-97, 1649, 11, 7, -139)]
+check4: 3000 primitive block-Christoffel words (k <= 4000): Pirillo pair is a rotation pair, D does not divide delta; largest |delta|/D = 2.29 at k=62, x=36, |XY|=60
+
+real	0m51.682s
+user	0m51.589s
+sys	0m0.012s
+Python 3.13.18

@@ -1,0 +1,5 @@
+c=14 gk=0 sk=0 zeta1=5.0 slack=0 marg=2 X=7 F=4 j=13 u= 7515 n=11911 delta=0.0068 x0=254.9 L=8.01 u/B=0.362 | (P) violations 0 worst -3.53 | (A) violations 0 worst -1.21
+   strong exact check: pair violations 1, partner violations 0
+c=14 gk=0 sk=1 zeta1=5.0 slack=0 marg=2 X=5 F=4 j=10 u= 7515 n=11911 delta=0.0068 x0=258.0 L=8.02 u/B=0.361 | (P) violations 0 worst -3.55 | (A) violations 0 worst -1.23
+   strong exact check: pair violations 1, partner violations 0
+c=14 gk=0 sk=1 zeta1=5.5 slack=0 marg=2 X=11 F=4 j=31 u= 8739 n=13851 delta=0.0127 x0=138.3 L=7.13 u/B=0.472 | (P) violations 0 worst -2.22 | (A) violations 0 worst -0.36

@@ -1,0 +1,6 @@
+virt_c5.txt u=94 sum violations: 2 (9.4, 10.2; v2=7 v3=4 excess 2.48 bits) (10.6, 11.5; v2=1 v3=8 excess 1.52 bits)
+virt_c7.txt u=253 sum violations: 2 (11.0, 12.2; v2=7 v3=5 excess 2.20 bits) (47.0, 45.8; v2=4 v3=28 excess 0.83 bits)
+virt_c8.txt u=453 sum violations: 5 (10.3, 11.4; v2=4 v3=6 excess 1.53 bits) (10.9, 13.0; v2=1 v3=8 excess 0.40 bits) (14.1, 15.1; v2=8 v3=5 excess 0.23 bits) (39.2, 42.2; v2=29 v3=11 excess 4.07 bits) (46.3, 51.7; v2=16 v3=23 excess 0.76 bits)
+virt_c9.txt u=865 sum violations: 7 (10.4, 13.5; v2=4 v3=7 excess 1.41 bits) (27.6, 29.5; v2=2 v3=18 excess 0.69 bits) (37.1, 41.2; v2=15 v3=19 excess 3.83 bits) (87.6, 88.9; v2=12 v3=51 excess 3.46 bits) (118.1, 120.3; v2=50 v3=45 excess 0.70 bits) (139.1, 143.1; v2=18 v3=80 excess 1.61 bits) (141.5, 141.9; v2=4 v3=88 excess 0.80 bits)
+virt_c10.txt u=1171 sum violations: 1 (25.7, 31.1; v2=32 v3=0 excess 0.88 bits)
+virt_c11.txt u=918 sum violations: 2 (47.2, 48.6; v2=38 v3=9 excess 3.23 bits) (92.1, 93.7; v2=15 v3=51 excess 1.69 bits)

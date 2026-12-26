@@ -1,0 +1,38 @@
+name: preprint-cycles
+
+# Research loop T0021: build docs/preprint-cycles/main.tex into a PDF (artifact only; nothing is uploaded
+# anywhere else). Runs on changes of the manuscript on research/loop. A few minutes of runner time.
+
+on:
+  push:
+    branches: [research/loop]
+    paths:
+      - "docs/preprint-cycles/**"
+      - ".github/workflows/preprint-cycles.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TeX Live (apt)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern latexmk
+      - name: Build PDF
+        working-directory: docs/preprint-cycles
+        run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+      - name: No unresolved references; list TODO(owner) markers
+        working-directory: docs/preprint-cycles
+        run: |
+          if grep -E "Citation .* undefined|Reference .* undefined|LaTeX Warning: There were undefined" main.log; then exit 1; fi
+          echo "TODO(owner) markers:"; grep -n "TODO(owner)" main.tex refs.bib || true
+          pdfinfo main.pdf | grep Pages || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preprint-cycles-pdf
+          path: docs/preprint-cycles/main.pdf

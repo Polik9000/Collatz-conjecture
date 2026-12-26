@@ -1,0 +1,5 @@
+d=1: exceptions in [2,20000]: []
+N = 20000 d < 200 exceptions total: 12175 undecided sigma: 0
+d with Marshall's form on [2,N]: [1]
+cycles with a second exception: 145 [(11, 13, 14, [25, 29]), (17, 23, 31, [43, 59, 31]), (19, 5, 11, [7, 17]), (23, 41, 43, [73, 301, 185]), (23, 5, 5, [19]), (23, 7, 5, [11]), (25, 7, 16, [23, 83, 11]), (25, 17, 8, [19])]
+violations: 0

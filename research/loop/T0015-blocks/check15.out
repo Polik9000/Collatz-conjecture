@@ -1,0 +1,11 @@
+(1) 636 cycles of U_d, odd d, 3 not | d, |d| <= 101, starts |y| <= 20000; max u = 56
+    decompositions so far: 9720  blocks: 47930  stretches: 15491
+(2) 1318 primitive words (up to rotation), letters <= 3, length <= 8, as cycles of U_d
+(3) 1993 random words with 1-2 letters of size u..4u (periodic background, few mismatches)
+total decompositions: 67180  blocks: 756415  stretches: 95005
+all identities (I1)-(I4), bounds (B1)-(B2), per-stretch (S) and Theorem A (A) hold exactly/as stated
+tightest (S) over (1): slack 2.727 bits at ('T-17:-5/rand', -17, 2, 1, 1, 1)
+tightest (A) over (1): log2(rhs/u) = 0.870 at ('T61:235/rand', 61, 41, 1, 1, 38, 74.96)
+tightest (S) overall: 2.727 bits at ('T-17:-5/rand', -17, 2, 1, 1, 1)
+tightest (A) overall: 0.870 at ('T61:235/rand', 61, 41, 1, 1, 38, 74.96)
+time 180.5 s, Python 3.13.18

@@ -1,0 +1,2 @@
+cycles: 15063, skipped (d<=0 or x0<=0): 18311, failures: 0, max length p: 1922
+2^301993 < 3^190537 < 2^301994: True

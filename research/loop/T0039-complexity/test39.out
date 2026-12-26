@@ -1,0 +1,6 @@
+15063 positive cycles checked, 18311 lines skipped (d <= 0 or x0 <= 0)
+(A) violations of p(L_d) = k: 0; smallest margin L_d - min{L: p(L)=k} = 1
+(B) cycles of 3x+d with p(L) <= L+1 for all L: 1755; with p(L) <= 2L+1: 4232
+    e.g. d = 5, x0 = 23, parity word 11010
+    e.g. d = 13, x0 = 319, parity word 11011010
+    e.g. d = 23, x0 = 7, parity word 10100

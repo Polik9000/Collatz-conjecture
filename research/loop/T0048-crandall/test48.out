@@ -1,0 +1,3 @@
+levels 1..14: 2^k distinct live elements <= 22^k; reach 1 checked for k <= 10
+22^(k+1) <= 32^k for k in [0,200) exactly when k >= 9: True
+3x+5 tree: levels 1..10 double, all distinct, all reach 1 under C_5; failures: 0

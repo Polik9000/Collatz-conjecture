@@ -1,0 +1,2 @@
+C_d cycles: 15063, skipped (d<=0 or x0<=0): 18311, failures: 0, max length L: 2922
+d = 1: all 1048575 starts in [1, 2^20) reach {1,2,4}

@@ -1,0 +1,6 @@
+4000 block-Christoffel words phi(C), |X|,|Y| <= 12, Christoffel (A,B) with A,B < 40 (incl. (1,0),(0,1)), seed 16
+  (K) p_w(n) <= lam(ceil((n-1)/mu)+2) for n <= 64, n = k-1, k: holds; largest p/bound = 1.000
+  (H) H* <= R+ + R- + |sigma_a - sigma_b| + |eps|: holds; largest H*/bound = 0.988
+  (BS) 3829 primitive phi(C) with k <= 600 as T_d cycles (d = D/gcd(D,g)): walk theorem holds, Corollary B condition fails for every one; largest k = 600, min log2|d|/k over k >= 30: 0.858
+       all instances with |d| <= 101 (d, word): [(-1, '1'), (-11, '0111'), (7, '0011'), (13, '0001'), (55, '000101'), (47, '0101011'), (101, '0010101'), (13, '00111101'), (-31, '000111111')]
+time 302.6 s, Python 3.13.18

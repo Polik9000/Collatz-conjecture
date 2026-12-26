@@ -1,0 +1,4 @@
+d=1 cycle minimum 1, period 2
+cycles of T_d (d < 200, d != 1, minimum < 2^14 starts): 382; all minima have 1 <= kappa(m) <= p and rho_p > 0; max kappa(m) = 92; kappa <= 3646 for all of them: True
+most frequent kappa(m): [(2, 141), (5, 49), (8, 47), (4, 34), (27, 33), (7, 16)]
+failures: 0

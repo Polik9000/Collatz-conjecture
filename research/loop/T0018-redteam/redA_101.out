@@ -1,0 +1,4 @@
+cyc101.txt: Theorem A tested on 108940 decompositions; least log2(RHS/u) = 0.8896 at d, u, n, xmin = (-61, 41, 66, -235), blocks (h, e, q) = [(0, 0, 41)]
+  least over decompositions with some periodic part (e >= 1): 0.9925 at (-5, 17, 27, -347, [(1, 4, 13)])
+  least over decompositions with >= 2 blocks and some e >= 1: 1.8907 at (-71, 17, 27, -2809, [(1, 5, 4), (1, 4, 4)])
+  Theorem H tested on 188 positive cycles of T_d; least Q - (longest repeat) = 1.6275 at (d, u, k, xmin, Lrep, Q) = (1, 1, 2, 1, 0, 1.6275277743170335)
