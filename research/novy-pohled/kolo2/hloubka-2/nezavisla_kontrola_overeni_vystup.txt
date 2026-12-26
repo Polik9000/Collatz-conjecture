@@ -1,0 +1,22 @@
+1. rozkladu C = C1C2 (a+b <= 40): 489; C2C1 = C1C2 s jednim prohozenim 01->10
+2. reprezentace hrubou silou = representations() agenta na 220 nahodnych slovech
+3. |d|=1: pripustnych (K,U) s U <= 3000: 8, max U = 12, max K = 19, max K pro D>0 = 8
+3. |d|=5: pripustnych (K,U) s U <= 3000: 29, max U = 12, max K = 19, max K pro D>0 = 16
+3. |d|=13: pripustnych (K,U) s U <= 3000: 46, max U = 12, max K = 19, max K pro D>0 = 16
+   |d|=1: [(1, 1), (2, 1), (3, 2), (5, 3), (6, 4), (8, 5), (11, 7), (19, 12)]
+4. d=+-1: slov 50805; cyklicka slova s celym n (pro 3x+1; 3x-1 ma -n):
+   1: n = [-1]; reprezentaci s min(a,b)>=2 a E!=0: 0
+   01: n = [1, 2]; reprezentaci s min(a,b)>=2 a E!=0: 0
+   011: n = [-10, -7, -5]; reprezentaci s min(a,b)>=2 a E!=0: 0
+   011011: n = [-10, -7, -5]; reprezentaci s min(a,b)>=2 a E!=0: 0
+   00011110111: n = [-136, -91, -82, -68, -61, -55, -41, -37, -34, -25, -17]; reprezentaci s min(a,b)>=2 a E!=0: 0
+5. retezovy zlomek log2 3 (87 clenu, shoda 3000/4000 bitu: True); nejvetsi a_(n+1) pro q_n < 10^36: 55
+6. cykly 3x+d, d <= 301 kladne liche nedelitelne 3, n v Z, |min| <= 3000, K <= 34: 874 cyklu, 20064 reprezentaci s E != 0, z toho 140 s min(a,b) >= 2; poruseni S: 0, poruseni B: 0
+   max U ve tride min(a,b)>=2: 8 ; cykly ve tride s d <= 13: [(5, 23, 5, 3), (13, 319, 8, 5)]
+7. cyklus 17 (3n-1): phi(001) = 11101110001 je rotace 00011110111 : True ; E = 139 ; D = -139
+   3x+5, cyklus 23: slovo 11010, K = 5, U = 3, D = 5, reprezentaci s min(a,b)>=2: 2, priklad (2, '0', '1', 2, 3)
+   3x+5, cyklus 187: slovo 111111011101101001011110000, K = 27, U = 17, D = 5077565, reprezentaci s min(a,b)>=2: 0
+   3x+5, cyklus 347: slovo 111110011111010100011011010, K = 27, U = 17, D = 5077565, reprezentaci s min(a,b)>=2: 0
+   3x+13, cyklus 319: slovo 11011010, K = 8, U = 5, D = 13, reprezentaci s min(a,b)>=2: 6, priklad (0, '1', '10', 2, 3)
+8. oprava (a) sama (Terras + Lemma M + T0022, okno <= K/2): nevyloucena x <= 826, tj. K <= 1310
+CHYB CELKEM: 0

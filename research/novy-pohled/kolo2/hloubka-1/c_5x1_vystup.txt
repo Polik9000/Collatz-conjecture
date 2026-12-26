@@ -1,0 +1,23 @@
+(a) 5x+1, starty |n| <= 1000000, mez uniku 1000000000000: nalezeno 4 cyklu; startu (s vlastni drahou), ktere prekrocily mez: 748527
+   cyklus [-2, -1]: k=2, u=1, D=2^k-5^u=-1, slovo 01, Christoffel: True, Christoffel c(k,u) = 01
+   cyklus [1, 2, 3, 4, 8]: k=5, u=2, D=2^k-5^u=7, slovo 00011, Christoffel: False, Christoffel c(k,u) = 00101
+   cyklus [13, 26, 33, 52, 83, 104, 208]: k=7, u=3, D=2^k-5^u=3, slovo 0000111, Christoffel: False, Christoffel c(k,u) = 0010101
+   cyklus [17, 27, 34, 43, 54, 68, 108]: k=7, u=3, D=2^k-5^u=3, slovo 0010011, Christoffel: False, Christoffel c(k,u) = 0010101
+   Veta K_5 pro d=1: Christoffeluv cyklus jen pri |2^k - 5^u| = 1, tj. (k,u) = (2,1), D = -1, n = -S(c): cyklus {-1,-2}; kladne Christoffelovy cykly 5x+1 neexistuji.
+   kontrola |2^k - 5^u| = 1 pro k < 400: [(2, 1, -1)]
+
+(b) Veta K_5 pro 5x+d, |d| <= 30, gcd(d,10)=1, starty |n| <= 10^4, mez uniku 10^10
+   body s |2^k - 5^u| <= 30: [(1, 1, -3), (2, 1, -1), (3, 1, 3), (3, 2, -17), (4, 1, 11), (5, 1, 27), (5, 2, 7), (7, 3, 3)]
+   5x+1: cyklu 4 (uniku 7020); Christoffelovy (min|.|,k,u,D): [(-1, 2, 1, -1)]
+   5x+3: cyklu 9 (uniku 6930); Christoffelovy (min|.|,k,u,D): [(-3, 2, 1, -1), (-1, 1, 1, -3), (1, 3, 1, 3), (61, 7, 3, 3)]
+   5x+7: cyklu 7 (uniku 6175); Christoffelovy (min|.|,k,u,D): [(-7, 2, 1, -1), (9, 5, 2, 7)]
+   5x+9: cyklu 13 (uniku 6021); Christoffelovy (min|.|,k,u,D): [(-9, 2, 1, -1), (-3, 1, 1, -3), (3, 3, 1, 3), (183, 7, 3, 3)]
+   5x+11: cyklu 7 (uniku 6732); Christoffelovy (min|.|,k,u,D): [(-11, 2, 1, -1), (1, 4, 1, 11)]
+   5x+13: cyklu 6 (uniku 6669); Christoffelovy (min|.|,k,u,D): [(-13, 2, 1, -1)]
+   5x+17: cyklu 7 (uniku 7156); Christoffelovy (min|.|,k,u,D): [(-17, 2, 1, -1), (-7, 3, 2, -17)]
+   5x+19: cyklu 5 (uniku 7350); Christoffelovy (min|.|,k,u,D): [(-19, 2, 1, -1)]
+   5x+21: cyklu 14 (uniku 6434); Christoffelovy (min|.|,k,u,D): [(-21, 2, 1, -1), (-7, 1, 1, -3), (7, 3, 1, 3), (27, 5, 2, 7), (427, 7, 3, 3)]
+   5x+23: cyklu 12 (uniku 6821); Christoffelovy (min|.|,k,u,D): [(-23, 2, 1, -1)]
+   5x+27: cyklu 14 (uniku 6864); Christoffelovy (min|.|,k,u,D): [(-27, 2, 1, -1), (-9, 1, 1, -3), (1, 5, 1, 27), (9, 3, 1, 3), (549, 7, 3, 3)]
+   5x+29: cyklu 4 (uniku 7496); Christoffelovy (min|.|,k,u,D): [(-29, 2, 1, -1)]
+   chyb: 0

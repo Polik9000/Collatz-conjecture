@@ -1,0 +1,198 @@
+Body (k,u) s |2^k-3^u| <= 50 (k<=200, gcd=1): [(1, 1, -1), (2, 1, 1), (3, 1, 5), (3, 2, -1), (4, 1, 13), (4, 3, -11), (5, 1, 29), (5, 2, 23), (5, 3, 5), (5, 4, -49), (7, 4, 47), (8, 5, 13)]
+Starty |n| <= 1000000, mez uniku 1000000000000000000
+
+=== 3x+1 (a zrcadlove 3x-1): 4 cyklu, uniku 0
+   min|.|=      -1  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=       1  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=      -5  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=     -17  k= 11 u=  7 D=        -139         slovo 00011110111
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-1', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=1', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-5', 'nalezen')]
+=== 3x+5 (a zrcadlove 3x-5): 9 cyklu, uniku 0
+   min|.|=      -5  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=       5  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=       1  k=  3 u=  1 D=           5  D|d  CHRISTOFFEL  slovo 001
+   min|.|=     -25  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=      19  k=  5 u=  3 D=           5  D|d    slovo 00111
+   min|.|=      23  k=  5 u=  3 D=           5  D|d  CHRISTOFFEL  slovo 01011
+   min|.|=     -85  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=     187  k= 27 u= 17 D=     5077565         slovo 000011111101110110100101111
+   min|.|=     347  k= 27 u= 17 D=     5077565         slovo 000110110101111100111110101
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-5', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=5', 'nalezen'), ('(k,u)=(3, 1)', 'D=5', 'n_min=1', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-25', 'nalezen'), ('(k,u)=(5, 3)', 'D=5', 'n_min=23', 'nalezen')]
+=== 3x+7 (a zrcadlove 3x-7): 5 cyklu, uniku 0
+   min|.|=      -7  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=       7  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=     -35  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=       5  k=  4 u=  2 D=           7  D|d    slovo 0011
+   min|.|=    -119  k= 11 u=  7 D=        -139         slovo 00011110111
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-7', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=7', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-35', 'nalezen')]
+=== 3x+11 (a zrcadlove 3x-11): 7 cyklu, uniku 0
+   min|.|=     -11  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      11  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=     -55  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=     -19  k=  4 u=  3 D=         -11  D|d  CHRISTOFFEL  slovo 0111
+   min|.|=       1  k=  6 u=  2 D=          55         slovo 000011
+   min|.|=    -187  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=      13  k= 14 u=  8 D=        9823         slovo 00100111010111
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-11', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=11', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-55', 'nalezen'), ('(k,u)=(4, 3)', 'D=-11', 'n_min=-19', 'nalezen')]
+=== 3x+13 (a zrcadlove 3x-13): 13 cyklu, uniku 0
+   min|.|=     -13  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      13  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=     -65  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=       1  k=  4 u=  1 D=          13  D|d  CHRISTOFFEL  slovo 0001
+   min|.|=     211  k=  8 u=  5 D=          13  D|d    slovo 00011111
+   min|.|=     227  k=  8 u=  5 D=          13  D|d    slovo 00111101
+   min|.|=     251  k=  8 u=  5 D=          13  D|d    slovo 00111011
+   min|.|=     259  k=  8 u=  5 D=          13  D|d    slovo 00101111
+   min|.|=     283  k=  8 u=  5 D=          13  D|d    slovo 01010111
+   min|.|=     287  k=  8 u=  5 D=          13  D|d    slovo 00110111
+   min|.|=     319  k=  8 u=  5 D=          13  D|d  CHRISTOFFEL  slovo 01011011
+   min|.|=    -221  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=     131  k= 24 u= 15 D=     2428309         slovo 000011110011111101101101
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-13', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=13', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-65', 'nalezen'), ('(k,u)=(4, 1)', 'D=13', 'n_min=1', 'nalezen'), ('(k,u)=(8, 5)', 'D=13', 'n_min=319', 'nalezen')]
+=== 3x+17 (a zrcadlove 3x-17): 8 cyklu, uniku 0
+   min|.|=     -17  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      17  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=     -85  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=     -65  k=  6 u=  4 D=         -17  D|d    slovo 001111
+   min|.|=     -73  k=  6 u=  4 D=         -17  D|d    slovo 010111
+   min|.|=       1  k=  7 u=  2 D=         119         slovo 0000101
+   min|.|=    -289  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=      23  k= 31 u= 18 D=  1760063159       
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-17', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=17', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-85', 'nalezen')]
+=== 3x+19 (a zrcadlove 3x-19): 6 cyklu, uniku 0
+   min|.|=     -19  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      19  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=     -95  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=       5  k= 11 u=  5 D=        1805         slovo 00010011101
+   min|.|=    -323  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=    -115  k= 17 u= 11 D=      -46075         slovo 00111010110011111
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-19', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=19', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-95', 'nalezen')]
+=== 3x+23 (a zrcadlove 3x-23): 15 cyklu, uniku 0
+   min|.|=     -23  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      23  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=    -115  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=       5  k=  5 u=  2 D=          23  D|d    slovo 00011
+   min|.|=       7  k=  5 u=  2 D=          23  D|d  CHRISTOFFEL  slovo 00101
+   min|.|=    -391  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=   -2263  k= 19 u= 12 D=       -7153         slovo 0001111110101101011
+   min|.|=   -2359  k= 19 u= 12 D=       -7153         slovo 0001111101011101101
+   min|.|=   -2743  k= 19 u= 12 D=       -7153         slovo 0010111110110101101
+   min|.|=   -2963  k= 19 u= 12 D=       -7153         slovo 0000110111110011111
+   min|.|=   -3091  k= 19 u= 12 D=       -7153         slovo 0001101111011100111
+   min|.|=   -3415  k= 19 u= 12 D=       -7153         slovo 0010110011010111111
+   min|.|=   -3743  k= 19 u= 12 D=       -7153         slovo 0011011001110101111
+   min|.|=   -4819  k= 19 u= 12 D=       -7153         slovo 0101011011010110111
+   min|.|=      41  k= 43 u= 26 D=6254227193879       
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-23', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=23', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-115', 'nalezen'), ('(k,u)=(5, 2)', 'D=23', 'n_min=7', 'nalezen')]
+=== 3x+25 (a zrcadlove 3x-25): 12 cyklu, uniku 0
+   min|.|=     -25  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      25  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=       5  k=  3 u=  1 D=           5  D|d  CHRISTOFFEL  slovo 001
+   min|.|=    -125  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=      95  k=  5 u=  3 D=           5  D|d    slovo 00111
+   min|.|=     115  k=  5 u=  3 D=           5  D|d  CHRISTOFFEL  slovo 01011
+   min|.|=      17  k=  8 u=  4 D=         175         slovo 00101101
+   min|.|=    -425  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=       7  k= 16 u=  8 D=       58975         slovo 0000110001111101
+   min|.|=     935  k= 27 u= 17 D=     5077565         slovo 000011111101110110100101111
+   min|.|=    1735  k= 27 u= 17 D=     5077565         slovo 000110110101111100111110101
+   min|.|=    -113  k= 34 u= 22 D=-14201190425       
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-25', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=25', 'nalezen'), ('(k,u)=(3, 1)', 'D=5', 'n_min=5', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-125', 'nalezen'), ('(k,u)=(5, 3)', 'D=5', 'n_min=115', 'nalezen')]
+=== 3x+29 (a zrcadlove 3x-29): 9 cyklu, uniku 0
+   min|.|=     -29  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      29  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=    -145  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=       1  k=  5 u=  1 D=          29  D|d  CHRISTOFFEL  slovo 00001
+   min|.|=    -493  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=    -109  k= 12 u=  8 D=       -2465         slovo 001101111011
+   min|.|=      11  k= 17 u=  9 D=      111389         slovo 00011101011011001
+   min|.|=    3811  k= 65 u= 41 D=420491770248316829       
+   min|.|=    7055  k= 65 u= 41 D=420491770248316829       
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-29', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=29', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-145', 'nalezen'), ('(k,u)=(5, 1)', 'D=29', 'n_min=1', 'nalezen')]
+=== 3x+31 (a zrcadlove 3x-31): 6 cyklu, uniku 0
+   min|.|=     -31  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      31  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=    -155  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=     -95  k=  9 u=  6 D=        -217         slovo 000111111
+   min|.|=    -527  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=      13  k= 23 u= 12 D=     7857167         slovo 00011001111001101010011
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-31', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=31', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-155', 'nalezen')]
+=== 3x+35 (a zrcadlove 3x-35): 12 cyklu, uniku 0
+   min|.|=     -35  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      35  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=       7  k=  3 u=  1 D=           5  D|d  CHRISTOFFEL  slovo 001
+   min|.|=    -175  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=      25  k=  4 u=  2 D=           7  D|d    slovo 0011
+   min|.|=     133  k=  5 u=  3 D=           5  D|d    slovo 00111
+   min|.|=     161  k=  5 u=  3 D=           5  D|d  CHRISTOFFEL  slovo 01011
+   min|.|=      13  k=  8 u=  4 D=         175         slovo 00001111
+   min|.|=      17  k=  8 u=  4 D=         175         slovo 00011011
+   min|.|=    -595  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=    1309  k= 27 u= 17 D=     5077565         slovo 000011111101110110100101111
+   min|.|=    2429  k= 27 u= 17 D=     5077565         slovo 000110110101111100111110101
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-35', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=35', 'nalezen'), ('(k,u)=(3, 1)', 'D=5', 'n_min=7', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-175', 'nalezen'), ('(k,u)=(5, 3)', 'D=5', 'n_min=161', 'nalezen')]
+=== 3x+37 (a zrcadlove 3x-37): 7 cyklu, uniku 0
+   min|.|=     -37  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      37  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=    -185  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=      19  k=  6 u=  3 D=          37  D|d    slovo 000111
+   min|.|=      23  k=  6 u=  3 D=          37  D|d    slovo 001101
+   min|.|=      29  k=  6 u=  3 D=          37  D|d    slovo 001011
+   min|.|=    -629  k= 11 u=  7 D=        -139         slovo 00011110111
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-37', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=37', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-185', 'nalezen')]
+=== 3x+41 (a zrcadlove 3x-41): 5 cyklu, uniku 0
+   min|.|=     -41  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      41  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=    -205  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=    -697  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=       1  k= 20 u=  8 D=     1042015         slovo 00000000101100110111
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-41', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=41', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-205', 'nalezen')]
+=== 3x+43 (a zrcadlove 3x-43): 5 cyklu, uniku 0
+   min|.|=     -43  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      43  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=    -215  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=       1  k= 11 u=  3 D=        2021         slovo 00000110001
+   min|.|=    -731  k= 11 u=  7 D=        -139         slovo 00011110111
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-43', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=43', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-215', 'nalezen')]
+=== 3x+47 (a zrcadlove 3x-47): 11 cyklu, uniku 0
+   min|.|=     -47  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      47  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=    -235  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=      65  k=  7 u=  4 D=          47  D|d    slovo 0001111
+   min|.|=      73  k=  7 u=  4 D=          47  D|d    slovo 0011101
+   min|.|=      85  k=  7 u=  4 D=          47  D|d    slovo 0011011
+   min|.|=      89  k=  7 u=  4 D=          47  D|d    slovo 0010111
+   min|.|=     101  k=  7 u=  4 D=          47  D|d  CHRISTOFFEL  slovo 0101011
+   min|.|=    -799  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=       5  k= 18 u=  7 D=      259957         slovo 000100011010010011
+   min|.|=      25  k= 28 u= 16 D=   225388735         slovo 0000111001111101101100101101
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-47', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=47', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-235', 'nalezen'), ('(k,u)=(7, 4)', 'D=47', 'n_min=101', 'nalezen')]
+=== 3x+49 (a zrcadlove 3x-49): 7 cyklu, uniku 0
+   min|.|=     -49  k=  1 u=  1 D=          -1  D|d  CHRISTOFFEL  slovo 1
+   min|.|=      49  k=  2 u=  1 D=           1  D|d  CHRISTOFFEL  slovo 01
+   min|.|=    -245  k=  3 u=  2 D=          -1  D|d  CHRISTOFFEL  slovo 011
+   min|.|=      35  k=  4 u=  2 D=           7  D|d    slovo 0011
+   min|.|=     -65  k=  5 u=  4 D=         -49  D|d  CHRISTOFFEL  slovo 01111
+   min|.|=    -833  k= 11 u=  7 D=        -139         slovo 00011110111
+   min|.|=      25  k= 38 u= 22 D=243496847335       
+   predpovez Vety K (body s |D| | d): [('(k,u)=(1, 1)', 'D=-1', 'n_min=-49', 'nalezen'), ('(k,u)=(2, 1)', 'D=1', 'n_min=49', 'nalezen'), ('(k,u)=(3, 2)', 'D=-1', 'n_min=-245', 'nalezen'), ('(k,u)=(5, 4)', 'D=-49', 'n_min=-65', 'nalezen')]
+
+Souhrn: d, pocet cyklu (obe znamenka n), z toho Christoffelovych, z toho s D | d
+   (1, 4, 3, 3)
+   (5, 9, 5, 6)
+   (7, 5, 3, 4)
+   (11, 7, 4, 4)
+   (13, 13, 5, 11)
+   (17, 8, 3, 5)
+   (19, 6, 3, 3)
+   (23, 15, 4, 5)
+   (25, 12, 5, 6)
+   (29, 9, 4, 4)
+   (31, 6, 3, 3)
+   (35, 12, 5, 7)
+   (37, 7, 3, 6)
+   (41, 5, 3, 3)
+   (43, 5, 3, 3)
+   (47, 11, 4, 8)
+   (49, 7, 4, 5)
+Celkem chyb: 0

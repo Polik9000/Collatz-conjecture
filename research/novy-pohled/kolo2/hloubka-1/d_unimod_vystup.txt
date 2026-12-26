@@ -1,0 +1,87 @@
+(a) |X|+|Y| <= 12: unimodularnich dvojic 2090, neredukovatelnych (2 tahy) 1002, (4 tahy) 434
+    neredukovatelne (4 tahy) podle |X|+|Y|: {2: 2, 3: 2, 4: 6, 5: 6, 6: 16, 7: 22, 8: 30, 9: 52, 10: 58, 11: 102, 12: 138}
+    z toho XY neni Christoffelova trida: 420
+    nejkratsi neredukovatelne (4 tahy) s XY ne-Christoffel (X, Y, E, D(XY)):
+       (01, 10)  E=1  k=4 u=2 D=7
+       (10, 01)  E=-1  k=4 u=2 D=7
+       (001, 10)  E=-1  k=5 u=2 D=23
+       (01, 100)  E=9  k=5 u=2 D=23
+       (10, 001)  E=1  k=5 u=2 D=23
+       (100, 01)  E=-9  k=5 u=2 D=23
+       (001, 011)  E=-54  k=6 u=3 D=37
+       (0011, 01)  E=6  k=6 u=3 D=37
+       (01, 0011)  E=-6  k=6 u=3 D=37
+       (01, 1100)  E=9  k=6 u=3 D=37
+       (010, 110)  E=-27  k=6 u=3 D=37
+       (011, 001)  E=54  k=6 u=3 D=37
+       (011, 101)  E=-3  k=6 u=4 D=-17
+       (10, 1100)  E=2  k=6 u=3 D=37
+       (100, 101)  E=-36  k=6 u=3 D=37
+       (101, 011)  E=3  k=6 u=4 D=-17
+       (101, 100)  E=36  k=6 u=3 D=37
+       (101, 110)  E=-2  k=6 u=4 D=-17
+       (110, 010)  E=27  k=6 u=3 D=37
+       (110, 101)  E=2  k=6 u=4 D=-17
+       (1100, 01)  E=-9  k=6 u=3 D=37
+       (1100, 10)  E=-2  k=6 u=3 D=37
+       (0001, 100)  E=27  k=7 u=2 D=119
+       (00011, 01)  E=-6  k=7 u=3 D=101
+       (001, 1100)  E=3  k=7 u=3 D=101
+       (01, 00011)  E=6  k=7 u=3 D=101
+       (01, 11100)  E=-9  k=7 u=4 D=47
+       (010, 0110)  E=-36  k=7 u=3 D=101
+       (01001, 10)  E=-1  k=7 u=3 D=101
+       (011, 1001)  E=81  k=7 u=4 D=47
+       (0110, 010)  E=36  k=7 u=3 D=101
+       (10, 01001)  E=1  k=7 u=3 D=101
+       (10, 11000)  E=18  k=7 u=3 D=101
+       (100, 0001)  E=-27  k=7 u=2 D=119
+       (1001, 011)  E=-81  k=7 u=4 D=47
+       (101, 1100)  E=54  k=7 u=4 D=47
+       (1100, 001)  E=-3  k=7 u=3 D=101
+       (1100, 101)  E=-54  k=7 u=4 D=47
+       (11000, 10)  E=-18  k=7 u=3 D=101
+       (11100, 01)  E=9  k=7 u=4 D=47
+    vsechna neredukovatelna (4 tahy) s |X|+|Y| <= 5:
+       (0, 1)  E=-1  Christoffel trida XY: True
+       (1, 0)  E=1  Christoffel trida XY: True
+       (00, 1)  E=-3  Christoffel trida XY: True
+       (1, 00)  E=3  Christoffel trida XY: True
+       (00, 01)  E=-6  Christoffel trida XY: True
+       (00, 10)  E=-3  Christoffel trida XY: True
+       (01, 00)  E=6  Christoffel trida XY: True
+       (01, 10)  E=1  Christoffel trida XY: False
+       (10, 00)  E=3  Christoffel trida XY: True
+       (10, 01)  E=-1  Christoffel trida XY: False
+       (00, 010)  E=-6  Christoffel trida XY: True
+       (001, 10)  E=-1  Christoffel trida XY: False
+       (01, 100)  E=9  Christoffel trida XY: False
+       (010, 00)  E=6  Christoffel trida XY: True
+       (10, 001)  E=1  Christoffel trida XY: False
+       (100, 01)  E=-9  Christoffel trida XY: False
+
+(b) Hustota unimodularnich trid mezi primitivnimi nahrdelniky, k <= 22
+    k, primitivnich, unimodularnich, Christoffelovych (= phi(k)), podil unimod., podil ne-Christoffel unimod.
+      2        1       1    1   1.00000   0.00000
+      3        2       2    2   1.00000   0.00000
+      4        3       3    2   1.00000   0.33333
+      5        6       6    4   1.00000   0.33333
+      6        9       8    2   0.88889   0.66667
+      7       18      14    6   0.77778   0.44444
+      8       30      17    4   0.56667   0.43333
+      9       56      28    6   0.50000   0.39286
+     10       99      29    4   0.29293   0.25253
+     11      186      43   10   0.23118   0.17742
+     12      335      46    4   0.13731   0.12537
+     13      630      69   12   0.10952   0.09048
+     14     1161      76    6   0.06546   0.06029
+     15     2182      81    8   0.03712   0.03346
+     16     4080      92    8   0.02255   0.02059
+     17     7710     121   16   0.01569   0.01362
+     18    14532     118    6   0.00812   0.00771
+     19    27594     167   18   0.00605   0.00540
+     20    52377     157    8   0.00300   0.00284
+     21    99858     185   12   0.00185   0.00173
+     22   190557     224   10   0.00118   0.00112
+
+(c) k <= 16: unimodularnich trid 515, z toho gcd(S,D) != 1: 0
