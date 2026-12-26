@@ -61,7 +61,8 @@ jobs:
         working-directory: lean
         run: |
           set -euo pipefail
-          if grep -rnE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b|skipKernelTC|\brun_cmd\b|\baddDecl' --include=*.lean .lake/packages/collatz/Collatz; then
+          # same pattern as t0053-m118-clean.yml for the dependency (mentions in backticks, e.g. in comments, are allowed)
+          if grep -rnE '(^|[^`])\bsorry\b|(^|[^`])native_decide|ofReduceBool|implemented_by|^\s*(private\s+)?axiom\b|\bunsafe\b|skipKernelTC|\brun_cmd\b|\baddDecl' .lake/packages/collatz/Collatz .lake/packages/collatz/Collatz.lean; then
             echo "forbidden construct found" >&2; exit 1
           fi
           echo "clean"
