@@ -483,15 +483,19 @@ jobs:
           ( cd .lake/build/lib/lean && find . -name '*.olean' ) > $RUNNER_TEMP/own.txt
           ( cd .lake/packages/collatz/.lake/build/lib/lean && find . -name '*.olean' ) > $RUNNER_TEMP/dep.txt
           cat $RUNNER_TEMP/own.txt $RUNNER_TEMP/dep.txt | sed -e 's|^\./||' -e 's|\.olean$||' -e 's|/|.|g' | sort -u > $RUNNER_TEMP/mods.txt
+          # run.txt may restrict the check to listed modules (lines `only=Module`) with a longer per-module limit
+          if grep -q '^only=' ../research/loop/T0053-audit118/run.txt; then
+            sed -n 's/^only=//p' ../research/loop/T0053-audit118/run.txt > $RUNNER_TEMP/mods.txt; LIM=330m
+          else LIM=120m; fi
+          export LIM
           echo "own modules: $(wc -l < $RUNNER_TEMP/own.txt), Marshall modules: $(wc -l < $RUNNER_TEMP/dep.txt), total: $(wc -l < $RUNNER_TEMP/mods.txt)"
           mkdir -p $RUNNER_TEMP/lc/m
           start=$(date +%s)
-          xargs -P 4 -n 1 sh -c 'if timeout 120m lake env leanchecker "$0" > "$RUNNER_TEMP/lc/m/$0.log" 2>&1; then echo "exit 0: $0" >> "$RUNNER_TEMP/lc/m/$0.log"; else echo "FAILED: $0" >> "$RUNNER_TEMP/lc/m/$0.log"; fi' < $RUNNER_TEMP/mods.txt
+          xargs -P 4 -n 1 sh -c 'if timeout "$LIM" lake env leanchecker "$0" > "$RUNNER_TEMP/lc/m/$0.log" 2>&1; then echo "exit 0: $0" >> "$RUNNER_TEMP/lc/m/$0.log"; else echo "FAILED: $0" >> "$RUNNER_TEMP/lc/m/$0.log"; fi' < $RUNNER_TEMP/mods.txt
           echo "wall time $(( $(date +%s) - start )) s" | tee $RUNNER_TEMP/lc/summary.txt
           n=$(cat $RUNNER_TEMP/lc/m/*.log | grep -c "^exit 0: ")
           echo "leanchecker modules passed: $n of $(wc -l < $RUNNER_TEMP/mods.txt)" | tee -a $RUNNER_TEMP/lc/summary.txt
           grep -h "^FAILED" $RUNNER_TEMP/lc/m/*.log | tee -a $RUNNER_TEMP/lc/summary.txt || true
-          grep -q "^exit 0: MCycles.NoRhin118$" $RUNNER_TEMP/lc/m/MCycles.NoRhin118.log
           test "$n" -eq "$(wc -l < $RUNNER_TEMP/mods.txt)"
       - uses: actions/upload-artifact@v4
         if: always()

@@ -29,7 +29,13 @@ this run checked only the facade. The comment in t0032-audit.yml says that it re
 below M", which looks wrong: that audit replays only the modules it names. Run 2 checks every built module
 of this repository and of Marshall's package one by one.
 
-Run 2: pending.
+Run 2 (51770848421, 25 Dec 2026): leanchecker was run module by module (4 in parallel, at most 120 min each)
+on all 744 modules built for MCycles118, that is 408 own and 336 of Marshall's package. Wall time was 7 295 s.
+**743 of 744 passed**, including `MCycles.NoRhin118`, all PESF certificates and the R2 modules. The one failure,
+`Collatz.MCycleTwoRise103` (Marshall's grid, imported by `MCycleGrid111`), ended at about the 120 min limit,
+so it is most likely a timeout rather than a rejection. The artifact with its log is not readable from here.
+
+Run 3: only `Collatz.MCycleTwoRise103`, with a limit of 330 min. Pending.
 
 ## 2. Text fixes (inconsistencies found in the review)
 
