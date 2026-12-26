@@ -73,7 +73,7 @@ See `docs/phase4-report.md` (proofs in `docs/run-realizer-arithmetic.md`, audit 
 
 - **Done (PROVEN; KNOWN in substance):** exact run-realizer model (necessary and sufficient conditions, boundary cases). Realizer vectors of a word form one progression `y_i(0) + t·3^{Q_i}2^{J_i}`, and paradoxes have `t = 0`.
 - **Closed (FAILED, by theorem): congruence restrictions.** Every word has a positive realizer satisfying the ordinary run congruences. Restrictions specific to paradoxes remain possible.
-- **Done (PROVEN; CONDITIONAL on Matveev):** per-run linear form in four logarithms and its Baker consequence. The consequence is vacuous for `j ≤ 4·10^{11}`.
+- **Done (PROVEN, using Matveev's theorem via Bugeaud–Mignotte–Siksek Thm 9.4):** per-run linear form in four logarithms and its Baker consequence. The consequence is vacuous for `j ≤ 4·10^{11}`.
 - **Done (PROVEN implication; CONDITIONAL on conjecture S2 and Rhin):** 2-adic "storage" (`β_{i+1} ≤ log2 y_i + C log j`) implies `k ≥ 2 log_θ j − 2 log_θ log2 j − O(1)`. That is a factor 2 over P3.4, still logarithmic.
 - **Done (PROVEN barriers):**
   - the relaxed chains satisfying size and the two fixed-coefficient inequalities of Proposition 5.6 retain at least an `exp(−0.4)` fraction of size-only growth for `k ≤ 10^{12}`; the possible relative coefficient gain is less than `6.7·10^{−13}`;
@@ -151,6 +151,10 @@ For a fixed source and a prefix of $N$ distinct inputs, the full lengths of wave
 [The Phase 5.5 report](phase5.5-report.md) gives an infinite model of the Phase 5.4 wave occupation and prime-return estimates. Its wave share tends to two thirds while every fixed finite prime pool captures only bounded full wave time. The model fails the exact even transition between waves. A separate construction realizes arbitrarily long exact positive prefixes avoiding any prescribed pool at every wave start; the source varies and the repeated block cannot persist forever from a positive integer.
 
 The weighted bridge remains open. Given Theorem D it is equivalent to excluding divergent positive orbits. A new fixed-source dynamical estimate would be needed to force capture. The report also derives zero full-length occupation at every fixed sublinear logarithmic threshold from the qualitative Phase 5.4 inequalities.
+
+## Phases 5.6–5.9 (archived)
+
+[5.6](phase5.6-report.md), [5.7](phase5.7-report.md), [5.8](phase5.8-report.md) and [5.9](phase5.9-report.md) were written on PR #8, which was closed without merge. Phases 5.10, 5.13 and 5.14 cite them. The reports and verifiers (`results/phase5.6`–`5.9`) were copied verbatim from the PR head `806e30c` on 25 Dec 2026. All four verifiers pass. The reports have not had an independent review.
 
 ## Phase 5.10 — Fixed-prime capture of aligned 111 blocks
 
