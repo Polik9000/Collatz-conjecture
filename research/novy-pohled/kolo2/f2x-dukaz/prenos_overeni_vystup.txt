@@ -1,0 +1,44 @@
+1. ok: bitovy algoritmus = iterace (20 000 nahodnych dvojic do 70 bitu + vsechny dvojice < 256)
+2. ok: vsech 104 cyklu z vystupy_prenos prepocitano bitovym algoritmem
+4. draha 65 (c=2, d=-1): po 10 000 krocich 3151 bitu, podil lichych kroku 0.8763
+   c=0 d=+1: cykly s min < 2^18: [(1, 1)] (pocet 1), uniky nad 2^120: 0
+   c=0 d=-1: cykly s min < 2^18: [(1, 1)] (pocet 1), uniky nad 2^120: 0
+   c=1 d=+1: cykly s min < 2^18: [] (pocet 0), uniky nad 2^120: 0
+   c=1 d=-1: cykly s min < 2^18: [(1, 1)] (pocet 1), uniky nad 2^120: 0
+   c=2 d=+1: cykly s min < 2^18: [(1, 2), (7, 4), (43, 3), (135, 12), (4711, 6), (79371, 7)] ... (pocet 7), uniky nad 2^120: 0
+   c=2 d=-1: cykly s min < 2^18: [(1, 1), (5, 3), (49, 6), (441, 6), (1241, 7), (2085, 12)] ... (pocet 14), uniky nad 2^120: 140
+   c=3 d=+1: cykly s min < 2^18: [(1, 2)] (pocet 1), uniky nad 2^120: 0
+   c=3 d=-1: cykly s min < 2^18: [(1, 1), (5, 3)] (pocet 2), uniky nad 2^120: 0
+   c=4 d=+1: cykly s min < 2^18: [(1, 2), (47, 14), (79519, 18)] (pocet 3), uniky nad 2^120: 0
+   c=4 d=-1: cykly s min < 2^18: [(1, 1), (5, 3), (17, 11)] (pocet 3), uniky nad 2^120: 0
+   c=5 d=+1: cykly s min < 2^18: [(1, 2)] (pocet 1), uniky nad 2^120: 0
+   c=5 d=-1: cykly s min < 2^18: [(1, 1), (5, 3), (17, 11), (961, 11)] (pocet 4), uniky nad 2^120: 0
+   c=6 d=+1: cykly s min < 2^18: [(1, 2), (35483, 19), (44911, 19)] (pocet 3), uniky nad 2^120: 0
+   c=6 d=-1: cykly s min < 2^18: [(1, 1), (5, 3), (17, 11)] (pocet 3), uniky nad 2^120: 0
+   c=7 d=+1: cykly s min < 2^18: [(1, 2)] (pocet 1), uniky nad 2^120: 0
+   c=7 d=-1: cykly s min < 2^18: [(1, 1), (5, 3), (17, 11)] (pocet 3), uniky nad 2^120: 0
+   c=8 d=+1: cykly s min < 2^18: [(1, 2)] (pocet 1), uniky nad 2^120: 0
+   c=8 d=-1: cykly s min < 2^18: [(1, 1), (5, 3), (17, 11)] (pocet 3), uniky nad 2^120: 0
+   c=inf d=+1: cykly s min < 2^18: [(1, 2)] (pocet 1), uniky nad 2^120: 0
+   c=inf d=-1: cykly s min < 2^18: [(1, 1), (5, 3), (17, 11)] (pocet 3), uniky nad 2^120: 0
+3. ok: seznamy cyklu s minimem < 2^18 se shoduji s vystupem programu v C (c = 0..8, inf)
+5. citlivost na rozklad (cykly s minimem < 2^16; mode 0 = README, mode 1 = (n+1)+2n resp. n+(2n-1)):
+   c=0: d=+1 mode0: 1 cyklu [1], uniku 0 | d=+1 mode1: 0 cyklu [], uniku 0 | d=-1 mode0: 1 cyklu [1], uniku 0 | d=-1 mode1: 1 cyklu [3], uniku 0
+   c=1: d=+1 mode0: 0 cyklu [], uniku 0 | d=+1 mode1: 2 cyklu [1, 7], uniku 0 | d=-1 mode0: 1 cyklu [1], uniku 0 | d=-1 mode1: 1 cyklu [1], uniku 0
+   c=2: d=+1 mode0: 5 cyklu [1, 7, 43, 135, 4711], uniku 0 | d=+1 mode1: 3 cyklu [1, 391, 479], uniku 0 | d=-1 mode0: 10 cyklu [1, 5, 49, 441, 1241], uniku 82 | d=-1 mode1: 8 cyklu [1, 5, 65, 441, 881], uniku 0
+   c=3: d=+1 mode0: 1 cyklu [1], uniku 0 | d=+1 mode1: 2 cyklu [1, 47], uniku 0 | d=-1 mode0: 2 cyklu [1, 5], uniku 0 | d=-1 mode1: 2 cyklu [1, 5], uniku 0
+   c=4: d=+1 mode0: 2 cyklu [1, 47], uniku 0 | d=+1 mode1: 2 cyklu [1, 2279], uniku 0 | d=-1 mode0: 3 cyklu [1, 5, 17], uniku 0 | d=-1 mode1: 3 cyklu [1, 5, 17], uniku 0
+   c=5: d=+1 mode0: 1 cyklu [1], uniku 0 | d=+1 mode1: 1 cyklu [1], uniku 0 | d=-1 mode0: 4 cyklu [1, 5, 17, 961], uniku 0 | d=-1 mode1: 4 cyklu [1, 5, 17, 961], uniku 0
+   c=6: d=+1 mode0: 3 cyklu [1, 35483, 44911], uniku 0 | d=+1 mode1: 3 cyklu [1, 35483, 44911], uniku 0 | d=-1 mode0: 3 cyklu [1, 5, 17], uniku 0 | d=-1 mode1: 3 cyklu [1, 5, 17], uniku 0
+EXIT=0
+--- python3 prenos_overeni.py alt ---
+   c0_d-1_alt_B32.txt: cyklu 1, uniku 0
+   c1_d-1_alt_B32.txt: cyklu 1, uniku 0
+   c2_d-1_alt_B32.txt: cyklu 21, uniku 0
+   c3_d-1_alt_B32.txt: cyklu 2, uniku 0
+   c4_d-1_alt_B32.txt: cyklu 3, uniku 0
+   c5_d-1_alt_B32.txt: cyklu 4, uniku 0
+   c6_d-1_alt_B32.txt: cyklu 3, uniku 0
+   c7_d-1_alt_B32.txt: cyklu 3, uniku 0
+   c8_d-1_alt_B32.txt: cyklu 3, uniku 0
+6. ok: vsech 41 cyklu jineho rozkladu prepocitano bitovym algoritmem

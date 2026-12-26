@@ -1,0 +1,8 @@
+(1a) M(-1-g) = -1-M(g) pro |g| < 10^5: OK
+(1b) pocet g <= 200000, ktera vydrzi n kroku bez 3 mod 4 (Mahler, zlomky v [0,1/2)):
+      [150000, 53124, 18407, 2271, 267, 30]
+     bez 0 mod 4 (zrcadlo, zlomky v (1/2,1)):
+      [150000, 53126, 18410, 2180, 282, 46]
+(2) <T_{+1}(n)> = <n>1 pro liche n < 10^5: True ; <T_{-1}(n)> = <n-1>2: True
+    priklady: <7> = 2122  <11> = 21221  <17> = 212211  <25> = 2120222
+(3) prefixy Z-cisel (podminka pro n <= 12), g < 400, kontrola g_n != 3 mod 4 pro n <= 10; poruseni: 0

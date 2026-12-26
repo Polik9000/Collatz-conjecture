@@ -1,0 +1,53 @@
+1. Zrcadlo na urovni zbytku: Q_{+1}(r) = Q_{-1}(2^K - r) pro vsechna r mod 2^K
+   K= 4: True
+   K= 8: True
+   K=12: True
+   K=16: True
+
+2. sigma vs kappa (do 200000 kroku; inf = nikdy)
+   d=+1:
+      s= 1: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/2 = 0.00e+00
+      s= 2: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/4 = 0.00e+00
+      s= 3: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/8 = 0.00e+00
+      s= 4: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/16 = 0.00e+00
+      s= 5: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/32 = 0.00e+00
+      s= 6: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/64 = 0.00e+00
+      s= 7: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/128 = 0.00e+00
+      s= 8: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/256 = 0.00e+00
+      s= 9: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/512 = 0.00e+00
+      s=10: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/1024 = 0.00e+00
+      s=11: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/2048 = 0.00e+00
+      s=12: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/4096 = 0.00e+00
+      s=13: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/8192 = 0.00e+00
+      s=14: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/16384 = 0.00e+00
+      s=15: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/32768 = 0.00e+00
+      s=16: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/65536 = 0.00e+00
+      s=17: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/131072 = 0.00e+00
+      s=18: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/262144 = 0.00e+00
+      s=19: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/524288 = 0.00e+00
+      s=20: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/1048576 = 0.00e+00
+      poruseni nerovnosti (d=+1: sigma>=kappa, d=-1: sigma<=kappa): 0
+      priklady (n, sigma, kappa): []
+   d=-1:
+      s= 1: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/2 = 0.00e+00
+      s= 2: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/4 = 0.00e+00
+      s= 3: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/8 = 0.00e+00
+      s= 4: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/16 = 0.00e+00
+      s= 5: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/32 = 0.00e+00
+      s= 6: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/64 = 0.00e+00
+      s= 7: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/128 = 0.00e+00
+      s= 8: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/256 = 0.00e+00
+      s= 9: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/512 = 0.00e+00
+      s=10: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/1024 = 0.00e+00
+      s=11: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/2048 = 0.00e+00
+      s=12: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/4096 = 0.00e+00
+      s=13: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/8192 = 0.00e+00
+      s=14: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/16384 = 0.00e+00
+      s=15: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/32768 = 0.00e+00
+      s=16: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/65536 = 0.00e+00
+      s=17: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/131072 = 0.00e+00
+      s=18: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/262144 = 0.00e+00
+      s=19: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/524288 = 0.00e+00
+      s=20: podil n v [2^s,2^(s+1)) se sigma != kappa: 0/1048576 = 0.00e+00
+      poruseni nerovnosti (d=+1: sigma>=kappa, d=-1: sigma<=kappa): 0
+      priklady (n, sigma, kappa): []

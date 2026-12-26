@@ -1,0 +1,28 @@
+def F2xCollatz.T : P → P :=
+fun f => if X ∣ f then f /ₘ X else ((X + 1) * f + 1) /ₘ X
+def F2xCollatz.Td : P → P → P :=
+fun d f => if X ∣ f then f /ₘ X else ((X + 1) * f + d) /ₘ X
+collatz_F2X : ∀ (f : (ZMod 2)[X]), f ≠ 0 → ∃ k, T^[k] f = 1
+collatz_F2X_bound : ∀ (f : (ZMod 2)[X]), f ≠ 0 → ∃ k, 2 * k ≤ f.natDegree * (f.natDegree + 3) ∧ T^[k] f = 1
+@X_mul_T_of_dvd : ∀ {f : P}, X ∣ f → X * T f = f
+@X_mul_T_of_not_dvd : ∀ {f : P}, ¬X ∣ f → X * T f = (X + 1) * f + 1
+@Td_eventually_trapped : ∀ {d : P}, ¬X ∣ d → ∀ (f : P), ∃ N, ∀ (k : ℕ), N ≤ k → natDegree ((Td d)^[k] f) ≤ natDegree d
+@Td_mul_reaches : ∀ {d : P}, ¬X ∣ d → ∀ {h : P}, h ≠ 0 → ∃ k, (Td d)^[k] (d * h) = d
+collatz_F2X' : ∀ (f : (ZMod 2)[X]), f ≠ 0 → ∃ k, T^[k] f = 1
+@Td_self : ∀ {d : P}, ¬X ∣ d → Td d d = d
+cycles_pow : ∀ (e : ℕ) (f : P), f ≠ 0 → ∀ (k : ℕ), 0 < k → (Td ((X + 1) ^ e))^[k] f = f → f = (X + 1) ^ e
+@exists_nontrivial_cycle : ∀ {d q : P},
+  ¬X ∣ d → Prime q → ¬q ∣ X + 1 → q ∣ d → ∃ f, f ≠ 0 ∧ f ≠ d ∧ ∃ k, 0 < k ∧ (Td d)^[k] f = f
+@classification : ∀ {d : P},
+  ¬X ∣ d → ((∀ (f : P), (∃ k, 0 < k ∧ (Td d)^[k] f = f) → f = 0 ∨ f = d) ↔ ∃ e, d = (X + 1) ^ e)
+@primitive_cycle_exists : ∀ {d : P},
+  ¬X ∣ d → IsCoprime (X + 1) d → ∃ f, f ≠ 0 ∧ IsCoprime f d ∧ ∃ k, 0 < k ∧ (Td d)^[k] f = f
+'F2xCollatz.collatz_F2X' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F2xCollatz.collatz_F2X_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F2xCollatz.Td_eventually_trapped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F2xCollatz.Td_mul_reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F2xCollatz.collatz_F2X'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F2xCollatz.cycles_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F2xCollatz.exists_nontrivial_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F2xCollatz.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F2xCollatz.primitive_cycle_exists' depends on axioms: [propext, Classical.choice, Quot.sound]

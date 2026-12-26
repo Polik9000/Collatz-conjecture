@@ -1,0 +1,18 @@
+name = "f2x"
+version = "0.1.0"
+defaultTargets = ["F2xCollatz"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+weak.linter.mathlibStandardSet = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0-rc3"
+
+[[lean_lib]]
+name = "F2xCollatz"
+roots = ["F2xCollatz", "F2xGeneral", "F2xCycles"]

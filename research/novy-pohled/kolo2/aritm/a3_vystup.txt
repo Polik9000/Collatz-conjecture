@@ -1,0 +1,105 @@
+Soucinova relaxace R_d: prod f(m) = prod m, prvky >= 5, bez permutace.
+
+Rucni priklad, d = +1 (multimnozina):
+  M = [7, 7, 11, 11, 13, 17, 17, 65]
+    prod f(M) = prod M: True;  u = |M| = 8, E = 13, D = 2^E - 3^u = 1631 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 7->11, 11->17, 13->5, 17->13, 65->49
+
+d = +1, prvky v [5,200], multimnozina: 
+  M = [13, 25, 43, 95, 143]
+    prod f(M) = prod M: True;  u = |M| = 5, E = 8, D = 2^E - 3^u = 13 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 13->5, 25->19, 43->65, 95->143, 143->215
+d = +1, prvky v [5,1000], multimnozina: 
+  M = [11, 29, 35, 425, 583]
+    prod f(M) = prod M: True;  u = |M| = 5, E = 8, D = 2^E - 3^u = 13 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 11->17, 29->11, 35->53, 425->319, 583->875
+d = +1, prvky v [5,200], mnozina: 
+  M = [19, 25, 29, 43, 143]
+    prod f(M) = prod M: True;  u = |M| = 5, E = 8, D = 2^E - 3^u = 13 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 19->29, 25->19, 29->11, 43->65, 143->215
+d = +1, prvky v [5,1000], mnozina: 
+  M = [11, 17, 209, 403, 785]
+    prod f(M) = prod M: True;  u = |M| = 5, E = 8, D = 2^E - 3^u = 13 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 11->17, 17->13, 209->157, 403->605, 785->589
+
+d = -1, prvky v [5,200], multimnozina: 
+  M = [5, 7]
+    prod f(M) = prod M: True;  u = |M| = 2, E = 3, D = 2^E - 3^u = -1 (<0); f permutuje M (skutecny cyklus): True
+    f na M: 5->7, 7->5
+d = -1, prvky v [5,1000], multimnozina: 
+  M = [5, 7]
+    prod f(M) = prod M: True;  u = |M| = 2, E = 3, D = 2^E - 3^u = -1 (<0); f permutuje M (skutecny cyklus): True
+    f na M: 5->7, 7->5
+d = -1, prvky v [5,200], mnozina: 
+  M = [5, 7]
+    prod f(M) = prod M: True;  u = |M| = 2, E = 3, D = 2^E - 3^u = -1 (<0); f permutuje M (skutecny cyklus): True
+    f na M: 5->7, 7->5
+d = -1, prvky v [5,1000], mnozina: 
+  M = [5, 7]
+    prod f(M) = prod M: True;  u = |M| = 2, E = 3, D = 2^E - 3^u = -1 (<0); f permutuje M (skutecny cyklus): True
+    f na M: 5->7, 7->5
+
+d = +5, prvky v [5,200], multimnozina: 
+  M = [13, 59, 77]
+    prod f(M) = prod M: True;  u = |M| = 3, E = 5, D = 2^E - 3^u = 5 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 13->11, 59->91, 77->59
+d = +5, prvky v [5,1000], multimnozina: 
+  M = [19, 19, 961]
+    prod f(M) = prod M: True;  u = |M| = 3, E = 5, D = 2^E - 3^u = 5 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 19->31, 961->361
+d = +5, prvky v [5,200], mnozina: 
+  M = [11, 101, 133]
+    prod f(M) = prod M: True;  u = |M| = 3, E = 5, D = 2^E - 3^u = 5 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 11->19, 101->77, 133->101
+d = +5, prvky v [5,1000], mnozina: 
+  M = [11, 61, 893]
+    prod f(M) = prod M: True;  u = |M| = 3, E = 5, D = 2^E - 3^u = 5 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 11->19, 61->47, 893->671
+
+Dalsi reseni pro d = +1 (mnoziny, prvky <= 1000), postupne s 'no-good' rezy:
+  #1: M = [11, 17, 209, 403, 785]
+    prod f(M) = prod M: True;  u = |M| = 5, E = 8, D = 2^E - 3^u = 13 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 11->17, 17->13, 209->157, 403->605, 785->589
+  #2: M = [11, 17, 235, 353, 689]
+    prod f(M) = prod M: True;  u = |M| = 5, E = 8, D = 2^E - 3^u = 13 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 11->17, 17->13, 235->353, 353->265, 689->517
+  #3: M = [19, 25, 29, 55, 83]
+    prod f(M) = prod M: True;  u = |M| = 5, E = 8, D = 2^E - 3^u = 13 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 19->29, 25->19, 29->11, 55->83, 83->125
+  #4: M = [7, 121, 275, 403, 413]
+    prod f(M) = prod M: True;  u = |M| = 5, E = 8, D = 2^E - 3^u = 13 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 7->11, 121->91, 275->413, 403->605, 413->155
+  #5: M = [7, 155, 233, 253, 475]
+    prod f(M) = prod M: True;  u = |M| = 5, E = 8, D = 2^E - 3^u = 13 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 7->11, 155->233, 233->175, 253->95, 475->713
+  #6: M = [11, 17, 247, 329, 689]
+    prod f(M) = prod M: True;  u = |M| = 5, E = 8, D = 2^E - 3^u = 13 (>0); f permutuje M (skutecny cyklus): False
+    f na M: 11->17, 17->13, 247->371, 329->247, 689->517
+
+d = -1, ale bez lichych clenu skutecnych cyklu 3n-1 (5,7 a 17,25,37,41,55,61,91):
+  prvky v [5,200], multimnozina: zadne reseni
+  prvky v [5,1000], multimnozina: 
+    M = [13, 19, 23, 77, 217, 425, 455]
+    prod f(M) = prod M: True;  u = |M| = 7, E = 11, D = 2^E - 3^u = -139 (<0); f permutuje M (skutecny cyklus): False
+    f na M: 13->19, 19->7, 23->17, 77->115, 217->325, 425->637, 455->341
+  prvky v [5,3000], multimnozina: 
+    M = [13, 19, 23, 113, 151, 169, 1309]
+    prod f(M) = prod M: True;  u = |M| = 7, E = 11, D = 2^E - 3^u = -139 (<0); f permutuje M (skutecny cyklus): False
+    f na M: 13->19, 19->7, 23->17, 113->169, 151->113, 169->253, 1309->1963
+  prvky v [5,200], mnozina: zadne reseni
+  prvky v [5,1000], mnozina: 
+    M = [13, 19, 29, 65, 97, 301, 451]
+    prod f(M) = prod M: True;  u = |M| = 7, E = 11, D = 2^E - 3^u = -139 (<0); f permutuje M (skutecny cyklus): False
+    f na M: 13->19, 19->7, 29->43, 65->97, 97->145, 301->451, 451->169
+  prvky v [5,3000], mnozina: 
+    M = [11, 13, 77, 113, 257, 1885, 2185]
+    prod f(M) = prod M: True;  u = |M| = 7, E = 11, D = 2^E - 3^u = -139 (<0); f permutuje M (skutecny cyklus): False
+    f na M: 11->1, 13->19, 77->115, 113->169, 257->385, 1885->2827, 2185->3277
+
+Nejmensi |M| (mnozina) podle meze N, d = +1 a d = -1 (bez skutecnych cyklu):
+  N =   50:  d=+1: -                                         d=-1: -
+  N =  100:  d=+1: 5 [19, 25, 29, 55, 83]                    d=-1: -
+  N =  150:  d=+1: 5 [19, 25, 29, 43, 143]                   d=-1: -
+  N =  200:  d=+1: 5 [19, 25, 29, 43, 143]                   d=-1: -
+  N =  300:  d=+1: 5 [13, 17, 79, 175, 263]                  d=-1: 7 [13, 19, 35, 65, 97, 145, 217]
+  N =  500:  d=+1: 5 [19, 25, 29, 55, 83]                    d=-1: 7 [13, 19, 23, 77, 289, 295, 433]

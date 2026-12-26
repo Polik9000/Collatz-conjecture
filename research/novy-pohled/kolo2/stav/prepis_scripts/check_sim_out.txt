@@ -1,0 +1,9 @@
+d=+1  mismatches=0
+ mod4 rules: {0: ('ff.', 'f.'), 1: ('ft.', '1f.'), 2: ('tf.', 't.'), 3: ('tt.', '2t.')}
+d=-1  mismatches=0
+ mod4 rules: {0: ('ff.', 'f.'), 1: ('ft.', '0t.'), 2: ('tf.', 't.'), 3: ('tt.', '2f.')}
+3n-1 trace from 5 (mod-4 system): ['/0t.', '/tt.', '/2f.', '/ftf.', '/ft.', '/0t.', '/tt.', '/2f.', '/ftf.', '/ft.', '/0t.', '/tt.']
+
+real	0m3.848s
+user	0m2.478s
+sys	0m0.004s

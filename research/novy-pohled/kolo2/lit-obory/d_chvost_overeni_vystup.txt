@@ -1,0 +1,11 @@
+## 1. Pas |D| <= 3^u - 2^u, 41 <= k <= 3000, vsechna u v [u0-60, u0+60]
+   d = +1: E_pas = 0.07410  (z toho mimo u0+-3: 0.00e+00)
+   d = -1: E_pas = 0.06452  (z toho mimo u0+-3: 3.61e-05)
+
+## 2. d = +1 mimo pas, Monte Carlo (600 slov na bod), 41 <= k <= 150
+   E_mimo_pas = 0.04183 +- 0.00013
+   k v [41,60]: 0.02589
+   k v [61,90]: 0.01194
+   k v [91,120]: 0.00312
+   k v [121,150]: 0.00088
+   => ocas pro d = +1 (41 <= k <= 3000) je asi 0.0741 (pas) + 0.0418 (mimo pas, k <= 150) + zbytek k > 150

@@ -1,0 +1,2 @@
+pokazenych certifikatu: 880, odmitnuto: 799
+cileny test: odhaleno ('slabe v', 't0', '1t')

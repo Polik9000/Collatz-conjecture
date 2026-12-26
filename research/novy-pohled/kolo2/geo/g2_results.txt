@@ -1,0 +1,54 @@
+pocet cyklu s u>=2 (|d|<=299): 761
+poruseni meze |E_j| <= delta2: 0
+poruseni 'nevyvazenost <= floor(2W + delta2)': 0
+gcd(k,u)=1: poradi na kruznici = poradi rotace k/u u 378 cyklu; jinak u 104
+  (vyjimky: d, min, k, u, delta2, 1/(2u)): [(-113, 769, 69, 44, 0.7384, 0.0114), (17, 23, 31, 18, 2.4707, 0.0278), (19, 5, 11, 5, 3.0752, 0.1), (23, 41, 43, 26, 1.791, 0.0192), (29, 11, 17, 9, 2.7353, 0.0556), (31, 13, 23, 12, 3.9804, 0.0417), (43, 1, 11, 3, 6.2451, 0.1667), (47, 5, 18, 7, 6.9053, 0.0714), (53, 103, 29, 17, 2.0556, 0.0294), (59, 1, 28, 11, 10.5654, 0.0455), (61, 235, 66, 41, 1.0165, 0.0122), (73, 47, 15, 8, 2.3203, 0.0625), (79, 233, 23, 14, 0.8105, 0.0357), (79, 265, 23, 14, 0.8105, 0.0357), (83, 109, 12, 7, 0.9053, 0.0714)]
+  z toho cyklu s delta2 < 1/(2u): 148  poruseni poradi mezi nimi: 0
+
+vybrane cykly: d, min, k, u, gcd, delta2, max|E|, W=log2(max/min lichych), max rozdil okennich souctu
+  d=-113 min=   769 k= 69 u= 44 g=1 delta2=0.7384 max|E|=1.89e-01 W=4.571 nevyvazenost=9
+  d=  -5 min=    25 k=  3 u=  2 g=1 delta2=0.1699 max|E|=1.46e-02 W=0.485 nevyvazenost=1
+  d=  -5 min=    85 k= 11 u=  7 g=1 delta2=0.0947 max|E|=2.09e-02 W=2.420 nevyvazenost=3
+  d=  -1 min=     5 k=  3 u=  2 g=1 delta2=0.1699 max|E|=1.46e-02 W=0.485 nevyvazenost=1
+  d=  -1 min=    17 k= 11 u=  7 g=1 delta2=0.0947 max|E|=2.09e-02 W=2.420 nevyvazenost=3
+  d=   5 min=    19 k=  5 u=  3 g=1 delta2=0.2451 max|E|=3.96e-02 W=1.367 nevyvazenost=2
+  d=   5 min=    23 k=  5 u=  3 g=1 delta2=0.2451 max|E|=1.92e-02 W=0.686 nevyvazenost=1
+  d=   5 min=   187 k= 27 u= 17 g=1 delta2=0.0556 max|E|=1.75e-02 W=3.890 nevyvazenost=7
+  d=   5 min=   347 k= 27 u= 17 g=1 delta2=0.0556 max|E|=9.78e-03 W=3.291 nevyvazenost=6
+  d=   7 min=     5 k=  4 u=  2 g=2 delta2=0.8301 max|E|=1.38e-01 W=1.138 nevyvazenost=2
+  d=  11 min=     1 k=  6 u=  2 g=2 delta2=2.8301 max|E|=1.93e-01 W=2.807 nevyvazenost=4
+  d=  11 min=    13 k= 14 u=  8 g=2 delta2=1.3203 max|E|=2.26e-01 W=2.603 nevyvazenost=4
+  d=  13 min=   131 k= 24 u= 15 g=3 delta2=0.2256 max|E|=7.74e-02 W=3.822 nevyvazenost=6
+  d=  13 min=   211 k=  8 u=  5 g=1 delta2=0.0752 max|E|=1.85e-02 W=2.409 nevyvazenost=3
+  d=  13 min=   227 k=  8 u=  5 g=1 delta2=0.0752 max|E|=1.51e-02 W=1.812 nevyvazenost=3
+  d=  13 min=   251 k=  8 u=  5 g=1 delta2=0.0752 max|E|=1.09e-02 W=1.406 nevyvazenost=2
+  d=  13 min=   259 k=  8 u=  5 g=1 delta2=0.0752 max|E|=9.60e-03 W=1.805 nevyvazenost=3
+  d=  13 min=   283 k=  8 u=  5 g=1 delta2=0.0752 max|E|=6.89e-03 W=1.206 nevyvazenost=2
+  d=  13 min=   287 k=  8 u=  5 g=1 delta2=0.0752 max|E|=9.51e-03 W=1.407 nevyvazenost=2
+  d=  13 min=   319 k=  8 u=  5 g=1 delta2=0.0752 max|E|=4.43e-03 W=0.804 nevyvazenost=1
+  d=  17 min=     1 k=  7 u=  2 g=1 delta2=3.8301 max|E|=1.78e-01 W=2.322 nevyvazenost=3
+  d=  17 min=    23 k= 31 u= 18 g=1 delta2=2.4707 max|E|=2.28e-01 W=2.976 nevyvazenost=5
+  d=  29 min=    11 k= 17 u=  9 g=1 delta2=2.7353 max|E|=4.94e-01 W=3.459 nevyvazenost=5
+  d=  29 min=  3811 k= 65 u= 41 g=1 delta2=0.0165 max|E|=7.62e-03 W=9.223 nevyvazenost=15
+  d=  61 min=   235 k= 66 u= 41 g=1 delta2=1.0165 max|E|=3.39e-01 W=7.145 nevyvazenost=12
+  d=  73 min=    19 k= 60 u= 32 g=4 delta2=9.2812 max|E|=4.90e-01 W=6.792 nevyvazenost=16
+  d=  85 min=     7 k=100 u= 56 g=4 delta2=11.2421 max|E|=4.85e-01 W=9.065 nevyvazenost=17
+  d=  95 min=     1 k= 72 u= 36 g=36 delta2=14.9413 max|E|=4.57e-01 W=11.560 nevyvazenost=20
+  d= 107 min=     1 k=106 u= 53 g=53 delta2=21.9970 max|E|=4.98e-01 W=13.563 nevyvazenost=32
+  d= 119 min=     1 k= 75 u= 42 g=3 delta2=8.4316 max|E|=4.98e-01 W=12.671 nevyvazenost=16
+  d= 121 min=    19 k= 88 u= 46 g=2 delta2=15.0917 max|E|=5.00e-01 W=5.851 nevyvazenost=12
+  d= 125 min=   899 k=118 u= 74 g=2 delta2=0.7128 max|E|=2.08e-01 W=7.659 nevyvazenost=13
+
+Vyvazene (Christoffelovy) cykly, nevyvazenost 1, u>=2, jen 'primitivni' (gcd(min,d)=1), |d|<=150:
+  d=-115 min=251 k=7 u=5 W=0.746
+  d=-49 min=65 k=5 u=4 W=0.664
+  d=-11 min=19 k=4 u=3 W=0.610
+  d=-1 min=5 k=3 u=2 W=0.485
+  d=5 min=23 k=5 u=3 W=0.686
+  d=13 min=319 k=8 u=5 W=0.804
+  d=23 min=7 k=5 u=2 W=0.652
+  d=47 min=101 k=7 u=4 W=0.793
+  d=101 min=37 k=7 u=3 W=0.813
+  d=119 min=11 k=7 u=2 W=0.788
+  celkem: 10 ; vsechny maji W < 1? True
+obrazek G2_kruh.png ulozen

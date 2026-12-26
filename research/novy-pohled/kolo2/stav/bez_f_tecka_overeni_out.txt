@@ -1,0 +1,2 @@
+d=-1 bez f.->.: slova delky <= 7: zadny cyklus; prozkoumano 2248145 slov; nejdelsi odvozeni 104 kroku (od '/00112.'); 7 s
+d=+1 bez f.->.: slova delky <= 7: zadny cyklus; prozkoumano 2159549 slov; nejdelsi odvozeni 103 kroku (od '/00110.'); 6 s

@@ -1,0 +1,2 @@
+licha n < 2^22: poruseni lemmatu = 0; H = T_-1 v 17711 pripadech (= pocet lichych fibbinarnich cisel); H = T_+1 v 0 pripadech
+starty 1 <= n < 2^16: cela draha obdoby nad F2[x] (do 1) = draha 3n-1: 16, = draha 3n+1: 16  (z 65535)

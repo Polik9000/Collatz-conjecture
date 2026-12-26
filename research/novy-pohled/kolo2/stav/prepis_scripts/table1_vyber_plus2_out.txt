@@ -1,0 +1,6 @@
+d=+1 without f2->1f: PROVED (verify_*_log OK) rounds=8 maxD=2 time=1.0s
+d=+1 without t0->1t: PROVED (verify_*_log OK) rounds=9 maxD=3 time=38.6s
+d=+1 without t1->2f: PROVED (verify_*_log OK) rounds=7 maxD=4 time=79.0s
+d=+1 without /1->/ff: PROVED (verify_*_log OK) rounds=7 maxD=4 time=73.9s
+d=+1 without f0->0f: PROVED (verify_*_log OK) rounds=8 maxD=5 time=256.1s
+ulozeno do /home/user/Collatz-conjecture/research/novy-pohled/kolo2/stav/prepis_scripts/certifikaty_plus.json

@@ -1,0 +1,19 @@
+## 1. Uplny vycet c = 2^k - 3^u, |c| <= 10^4, 0 <= k <= 4000
+   c s vice resenimi: {-1: [(1, 1), (3, 2)], 1: [(1, 0), (2, 1)], 5: [(3, 1), (5, 3)], 7: [(3, 0), (4, 2)], 13: [(4, 1), (8, 5)]}
+   dvojic, ktere puvodni skript neprohledal: 65  (zaver o vice resenich se nemeni)
+   Stroeker-Tijdeman (|c| > 13 => nejvys 1 reseni) v tomto rozsahu: True
+
+## 2. |2^k - 3^u| = 1, k >= 1, u >= 0
+   2^k - 3^u = +1: [(1, 0), (2, 1)]   (strana 3n+1; bod (1,0) = slovo '0' = cyklus n = 0)
+   2^k - 3^u = -1: [(1, 1), (3, 2)]  (strana 3n-1)
+   => s u >= 0 je to 2 : 2; asymetrie 1 : 2 u kladnych cyklu je jen vyrazeni n = 0.
+
+## 3. Mapy d (|d| <= 97, gcd(d,6)=1) s vynucenymi body (k,u), u >= 1, k <= 60
+   d s vynucenymi body ve >= 2 ruznych bodech: 50 hodnot, napr. [(5, [(2, 1), (3, 1), (5, 3)]), (7, [(2, 1), (4, 2)]), (13, [(2, 1), (4, 1), (8, 5)]), (23, [(2, 1), (5, 2)]), (-1, [(1, 1), (3, 2)]), (-5, [(1, 1), (2, 2), (3, 2)])]
+   d s >= 2 body, kde D = d PRESNE: [(-1, [(1, 1), (3, 2)]), (5, [(3, 1), (5, 3)]), (13, [(4, 1), (8, 5)])]
+
+## 4. Interval 3^u/2^k = (3/2)^u / 2^(k-u): u kvint minus (k-u) oktav
+   (2,1) kvarta: 1 kvint a 1 oktav; centy = 498.04
+   (11,7) apotome: 7 kvint a 4 oktav; centy = 113.69
+   (8,5) limma: 5 kvint a 3 oktav; centy = 90.22
+   (19,12) koma: 12 kvint a 7 oktav; centy = 23.46

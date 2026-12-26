@@ -1,0 +1,67 @@
+name: f2x-lean
+
+# Round 2 of "novy pohled": Lean 4 proof of the F2[x] analogue of Collatz (Hicks-Mullen-Yucas-Zavislak)
+# and of the classification of the 3x+d analogue over F2[x]. Project: research/novy-pohled/kolo2/f2x-lean/lean
+# (same toolchain and Mathlib as lean/). Clean build from source (Mathlib from its cache), axiom lists,
+# leanchecker replay of the three modules.
+
+on:
+  push:
+    branches: [claude/wonderful-edison-ub1bi3]
+    paths:
+      - research/novy-pohled/kolo2/f2x-lean/lean/**
+      - .github/workflows/f2x-lean.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: research/novy-pohled/kolo2/f2x-lean/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: No sorry, axiom, native_decide, implemented_by, unsafe, extern or kernel-check bypass
+        run: |
+          set -euo pipefail
+          if grep -nE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b|skipKernelTC|\brun_cmd\b|\baddDecl|\bdecide\s*:=\s*true' *.lean; then
+            echo "forbidden construct found" >&2; exit 1
+          fi
+          echo clean
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache (with retries)
+        run: for i in 1 2 3 4; do lake exe cache get && exit 0; sleep $((60 * i)); done; exit 1
+      - name: Build
+        run: |
+          rm -rf .lake/build
+          /usr/bin/time -f "build: %e s" lake build 2>&1 | tail -n 30
+      - name: Statements and axioms
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean | tee check.out
+          if grep -q sorryAx check.out; then echo "sorryAx" >&2; exit 1; fi
+          python3 - <<'PY'
+          import re
+          t = open("check.out").read()
+          found = re.findall(r"^'(.+)' depends on axioms: \[([^\]]*)\]$", t, re.M)
+          found += [(n, "") for n in re.findall(r"^'(.+)' does not depend on any axioms$", t, re.M)]
+          assert len(found) == 9, f"expected 9 axiom lines, found {len(found)}"
+          ok = {"propext", "Classical.choice", "Quot.sound"}
+          for name, ax in found:
+              s = {a.strip() for a in ax.split(",") if a.strip()}
+              assert s <= ok, (name, s)
+              print("ok:", name, sorted(s))
+          PY
+      - name: leanchecker
+        run: |
+          set -euo pipefail
+          for m in F2xCollatz F2xGeneral F2xCycles; do
+            lake env leanchecker "$m"
+            echo "leanchecker exit 0: $m"
+          done

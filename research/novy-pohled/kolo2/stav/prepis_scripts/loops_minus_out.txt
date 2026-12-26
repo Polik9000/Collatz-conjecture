@@ -1,0 +1,56 @@
+--- d=+1: T minus one rule
+without f.->.:  no loop found
+without t.->2.:  no loop found
+without f0->0f:  no loop found
+without f1->0t:  no loop found
+without f2->1f:  no loop found
+without t0->1t:  no loop found
+without t1->2f:  no loop found
+without t2->2t:  no loop found
+without /0->/t:  no loop found
+without /1->/ff:  no loop found
+without /2->/ft:  no loop found
+--- d=+1: mod 4 systems (aux + all classes except r)
+avoid class 0 mod 4:  no loop found
+avoid class 1 mod 4:  no loop found
+avoid class 2 mod 4:  no loop found
+avoid class 3 mod 4:  no loop found
+--- d=+1: mod 8 systems (aux + all classes except r)
+avoid class 0 mod 8:  no loop found
+avoid class 1 mod 8:  no loop found
+avoid class 2 mod 8:  no loop found
+avoid class 3 mod 8:  no loop found
+avoid class 4 mod 8:  no loop found
+avoid class 5 mod 8:  no loop found
+avoid class 6 mod 8:  no loop found
+avoid class 7 mod 8:  no loop found
+--- d=-1: T minus one rule
+without f.->.:  no loop found
+without t.->1.:  no loop found
+without f0->0f:  LOOP from n=5, length 7
+without f1->0t:  no loop found
+without f2->1f:  LOOP from n=5, length 7
+without t0->1t:  LOOP from n=5, length 7
+without t1->2f:  no loop found
+without t2->2t:  LOOP from n=5, length 7
+without /0->/t:  no loop found
+without /1->/ff:  LOOP from n=5, length 7
+without /2->/ft:  no loop found
+--- d=-1: mod 4 systems (aux + all classes except r)
+avoid class 0 mod 4:  LOOP from n=5, length 5
+avoid class 1 mod 4:  no loop found
+avoid class 2 mod 4:  no loop found
+avoid class 3 mod 4:  no loop found
+--- d=-1: mod 8 systems (aux + all classes except r)
+avoid class 0 mod 8:  no loop found
+avoid class 1 mod 8:  no loop found
+avoid class 2 mod 8:  no loop found
+avoid class 3 mod 8:  no loop found
+avoid class 4 mod 8:  no loop found
+avoid class 5 mod 8:  no loop found
+avoid class 6 mod 8:  LOOP from n=17, length 31
+avoid class 7 mod 8:  no loop found
+
+real	0m0.125s
+user	0m0.033s
+sys	0m0.004s

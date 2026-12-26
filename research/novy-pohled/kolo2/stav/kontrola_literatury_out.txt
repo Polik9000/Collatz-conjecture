@@ -1,0 +1,42 @@
+=== 1. Cykly 3n+d (zkracene T), nejmensi clen <= N
+d=+1, N=1000000: 1 cyklu; minima [1]; delky (k) [2]; liche kroky (u) [1]; nedobehlo (cap) 0
+     [1, 2]
+d=-1, N=1000000: 3 cyklu; minima [1, 5, 17]; delky (k) [1, 3, 11]; liche kroky (u) [1, 2, 7]; nedobehlo (cap) 0
+     [1]
+     [5, 7, 10]
+     [17, 25, 37, 55, 82, 41, 61, 91, 136, 68, 34]
+d=+5, N=1000000: 6 cyklu; minima [1, 5, 19, 23, 187, 347]; delky (k) [3, 2, 5, 5, 27, 27]; liche kroky (u) [1, 1, 3, 3, 17, 17]; nedobehlo (cap) 6
+     [1, 4, 2]
+     [5, 10]
+     [19, 31, 49, 76, 38]
+     [23, 37, 58, 29, 46]
+3n-1: cyklus pres 17 = [17, 25, 37, 55, 82, 41, 61, 91, 136, 68, 34] delka 11 (literatura.md OK; prepis/README.md pise 'delky 17' = CHYBA)
+   v nezkracene verzi (3n-1, n/2) ma delku 18
+
+=== 2. Multiplikator 3^u/2^k a identita 2^k/3^u = prod(1 + d/(3n)) pres liche cleny
+d=+1 cyklus od 1: k=2, u=1, 3^u/2^k = 3/4 = 0.750000  (pritahuje)
+d=-1 cyklus od 1: k=1, u=1, 3^u/2^k = 3/2 = 1.500000  (odpuzuje)
+d=-1 cyklus od 5: k=3, u=2, 3^u/2^k = 9/8 = 1.125000  (odpuzuje)
+d=-1 cyklus od 17: k=11, u=7, 3^u/2^k = 2187/2048 = 1.067871  (odpuzuje)
+d=+5 cyklus od 1: k=3, u=1, 3^u/2^k = 3/8 = 0.375000  (pritahuje)
+d=+5 cyklus od 5: k=2, u=1, 3^u/2^k = 3/4 = 0.750000  (pritahuje)
+d=+5 cyklus od 19: k=5, u=3, 3^u/2^k = 27/32 = 0.843750  (pritahuje)
+d=+5 cyklus od 23: k=5, u=3, 3^u/2^k = 27/32 = 0.843750  (pritahuje)
+d=+5 cyklus od 187: k=27, u=17, 3^u/2^k = 129140163/134217728 = 0.962169  (pritahuje)
+d=+5 cyklus od 347: k=27, u=17, 3^u/2^k = 129140163/134217728 = 0.962169  (pritahuje)
+
+=== 3. F2[t]: T(f) = f/t pro t|f, jinak (m f + 1)/t
+m = t+1, vsechny f != 0 stupne <= 18: cykly: [['1']]  unikle: 0
+m = t+1: deg T(f) = deg f - [f sude] pro vsechna f stupne < 14: OK
+m = t^2+t+1, vsechny f != 0 stupne <= 12: pocet ruznych cyklu 354  drah neuzavrenych do 2*10^4 kroku: 5
+   pocty cyklu podle delky: [(4, 1), (8, 1), (16, 5), (32, 189), (64, 98), (96, 2), (128, 27), (160, 1), (192, 1), (256, 17), (384, 2), (512, 2), (1024, 5), (2048, 2), (4096, 1)]
+   delka 4: ['1', 't+1', 't^2', 't']
+   delka 8: ['t^2+1', 't^3+t^2+1', 't^4+1', 't^5+t^4+t^3+t+1', 't^6+t^4', 't^5+t^3', 't^4+t^2', 't^3+t']
+   delka 16: ['t^6+t^4+t^2+1', 't^7+t^6+t^4+t^2+1', 't^8+t^4+t^2+1', 't^9+t^8+t^7+t^5+t^4+t^2+1', 't^10+t^8+t^2+1', 't^11+t^10+t^8+t^7+t^3+t^2+1', 't^12+t^6+t^4+1', 't^13+t^12+t^11+t^7+t^6+t^4+t^3+t+1', 't^14+t^12+t^10+t^8', 't^13+t^11+t^9+t^7', 't^12+t^10+t^8+t^6', 't^11+t^9+t^7+t^5', 't^10+t^8+t^6+t^4', 't^9+t^7+t^5+t^3', 't^8+t^6+t^4+t^2', 't^7+t^5+t^3+t']
+m = t+1: prvnich 12 parit polynomu stupne < 12: 4096 ruznych z 4096 (bijekce)
+m = t^2+t+1: prvnich 12 parit polynomu stupne < 12: 4096 ruznych z 4096 (bijekce)
+m = t^3+t+1: prvnich 12 parit polynomu stupne < 12: 4096 ruznych z 4096 (bijekce)
+m = t^3+t+1 (stupen 3): z 200 nahodnych f stupne 20 ma po 2000 krocich stupen > 200: 196
+m = t^3+t^2+1 (stupen 3): z 200 nahodnych f stupne 20 ma po 2000 krocich stupen > 200: 199
+m = t^4+t+1 (stupen 4): z 200 nahodnych f stupne 20 ma po 2000 krocich stupen > 200: 200
+EXIT 0

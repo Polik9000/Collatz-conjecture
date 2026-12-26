@@ -1,0 +1,6 @@
+   nat D=1 V=3: unsat (0.0s)
+   nat D=2 V=3: unsat (0.9s)
+   arc D=2 V=4: unsat (0.5s)
+   nat D=3 V=4: unsat (840.6s)
+d=-1 bez f.->., konfigurace [('nat', 1, 3), ('nat', 2, 3), ('arc', 2, 4), ('nat', 3, 4)], limit 1000 s: NEDOKAZANO; kol=0; zbyva 10 pravidel; cas 842 s
+EXIT 0

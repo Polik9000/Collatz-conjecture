@@ -1,0 +1,2 @@
+full d=-1 avoid 3 mod 4: PROVED (verify_* OK) rounds=[('nat', 2, 3, 1), ('nat', 3, 3, 1), ('nat', 4, 3, 3), ('nat', 2, 3, 2), ('nat', 2, 3, 2), ('nat', 2, 3, 1), ('nat', 2, 3, 1), ('nat', 2, 3, 1)] time=233s
+EXIT 0

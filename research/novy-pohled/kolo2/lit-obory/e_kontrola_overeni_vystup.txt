@@ -1,0 +1,64 @@
+## A. nezavisla hruba sila (k <= 40)
+  d =    1: [(1, 2, 1)]  shoda s b_kalibrace: True
+  d =   -1: [(1, 1, 1), (5, 3, 2), (17, 11, 7)]  shoda s b_kalibrace: True
+  d =    5: [(1, 3, 1), (5, 2, 1), (19, 5, 3), (23, 5, 3), (187, 27, 17), (347, 27, 17)]  shoda s b_kalibrace: True
+  d =   -5: [(5, 1, 1), (25, 3, 2), (85, 11, 7)]  shoda s b_kalibrace: True
+  d =   13: [(1, 4, 1), (13, 2, 1), (131, 24, 15), (211, 8, 5), (227, 8, 5), (251, 8, 5), (259, 8, 5), (283, 8, 5), (287, 8, 5), (319, 8, 5)]  shoda s b_kalibrace: True
+
+## B. Tvrzeni 1 doslova
+  w = 10: D = 1, S = 1, |D| deli S: True, sign D = d: True
+  n = 5: paritni slovo prvnich 2 kroku = 10, T^2(n) = 4  -> cyklicke: False
+  (spravne zneni: existuje kladny cyklus se slovem w, prave kdyz ...; pak n = S/|D|)
+
+## C. Mapy s vynucenymi cykly (|D| deli d, sign D = d, u >= 1, k <= 60) v >= 2 ruznych bodech
+  pocet takovych d (|d| <= 97): 50
+    d =    5: [(2, 1), (3, 1), (5, 3)]
+    d =    7: [(2, 1), (4, 2)]
+    d =   13: [(2, 1), (4, 1), (8, 5)]
+    d =   23: [(2, 1), (5, 2)]
+    d =   25: [(2, 1), (3, 1), (5, 3)]
+    d =   29: [(2, 1), (5, 1)]
+    d =   35: [(2, 1), (3, 1), (4, 2), (5, 3)]
+    d =   37: [(2, 1), (6, 3)]
+    d =   47: [(2, 1), (7, 4)]
+    d =   49: [(2, 1), (4, 2)]
+    d =   55: [(2, 1), (3, 1), (5, 3), (6, 2)]
+    d =   61: [(2, 1), (6, 1)]
+  -> tvrzeni 'presne d = -1, 5, 13' plati jen pro body s D = d (rovnost), ne pro |D| | d.
+  d s >= 2 body, kde D = d presne: [(-1, [(1, 1), (3, 2)]), (5, [(3, 1), (5, 3)]), (13, [(4, 1), (8, 5)])]
+
+## D. Pillai: uplny vycet c = 2^k - 3^u, |c| <= 10^4, 0 <= k <= 4000
+  c s vice resenimi: {-1: [(1, 1), (3, 2)], 1: [(1, 0), (2, 1)], 5: [(3, 1), (5, 3)], 7: [(3, 0), (4, 2)], 13: [(4, 1), (8, 5)]}
+  dvojic (k,u) s |c| <= 10^4, ktere a_pillai_intervaly.py neprohledal: 65
+
+## E. Zaklad 3/2 s ciframi {-1,0,1}
+  n = 1: po 30 cifrach zbytek 1 (nekonci), cifry [-1, -1, -1, -1, -1, -1, -1, -1]
+  n = -1: po 30 cifrach zbytek -1 (nekonci), cifry [1, 1, 1, 1, 1, 1, 1, 1]
+  n = 5: po 30 cifrach zbytek 1 (nekonci), cifry [-1, -1, -1, -1, -1, 1, 0, 1]
+  n = 7: po 30 cifrach zbytek 1 (nekonci), cifry [-1, -1, -1, -1, 1, 0, 1, -1]
+
+## F. Model na strane D > 0 (d = +1): co je mimo pas |D| <= 3^u - 2^u
+  (MC: 2000 slov na bod, seed 12345; k=2u slova (10)^m maji x = 1 a pocitaji se)
+  21 <= k <= 40 : v pasu 0.1714, mimo pas MC 0.0721, mimo pas horni odhad 0.3209
+  41 <= k <= 60: v pasu 0.0454, mimo pas MC 0.0258, mimo pas horni odhad 0.2032
+     k = 21: mimo pas MC 0.0042
+     k = 22: mimo pas MC 0.0082
+     k = 23: mimo pas MC 0.0021
+     k = 24: mimo pas MC 0.0046
+     k = 25: mimo pas MC 0.0074
+     k = 26: mimo pas MC 0.0025
+     k = 27: mimo pas MC 0.0047
+     k = 28: mimo pas MC 0.0067
+     k = 29: mimo pas MC 0.0028
+     k = 30: mimo pas MC 0.0045
+     k = 32: mimo pas MC 0.0029
+     k = 33: mimo pas MC 0.0041
+     k = 35: mimo pas MC 0.0028
+     k = 36: mimo pas MC 0.0038
+     k = 38: mimo pas MC 0.0027
+     k = 41: mimo pas MC 0.0025
+     k = 44: mimo pas MC 0.0023
+     k = 47: mimo pas MC 0.0021
+
+## G. Rozklad D(27,17)
+  D = 5077565 = 5 * 71 * 14303

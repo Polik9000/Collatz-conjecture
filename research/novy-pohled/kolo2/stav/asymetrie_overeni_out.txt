@@ -1,0 +1,14 @@
+   nat D=1 V=2: unsat (0.1s)
+   nat D=1 V=3: unsat (0.0s)
+   nat D=2 V=2: unsat (0.1s)
+   nat D=2 V=3: unsat (1.0s)
+   arc D=2 V=4: unsat (0.5s)
+   nat D=3 V=3: unsat (74.7s)
+   nat D=3 V=4: unknown (90.5s)
+   arc D=3 V=4: unknown (90.4s)
+   nat D=4 V=3: unknown (91.1s)
+   nat D=4 V=4: unknown (91.5s)
+   arc D=4 V=4: unknown (90.9s)
+   nat D=5 V=3: unknown (92.4s)
+d=-1 bez f.->.: NEDOKAZANO; kol=0; zbyva [('t.', '1.'), ('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft')]; cas 623 s; timeout/konfiguraci 90 s
+EXIT 0

@@ -1,0 +1,65 @@
+== (1)+(2) skutecne celociselne cykly 3x+d, |d|<=199, d nesoudelne s 6 ==
+d= -25 min=   113 k= 34 u= 22 strana=nad monotonie H=-1 plocha A=+3.844e-01
+d=  -5 min=     5 k=  1 u=  1 strana=nad monotonie H=-1 plocha A=+0.000e+00
+d=  -5 min=    25 k=  3 u=  2 strana=nad monotonie H=-1 plocha A=+3.699e-03
+d=  -5 min=    85 k= 11 u=  7 strana=nad monotonie H=-1 plocha A=+1.846e-02
+d=  -1 min=     1 k=  1 u=  1 strana=nad monotonie H=-1 plocha A=+0.000e+00
+d=  -1 min=     5 k=  3 u=  2 strana=nad monotonie H=-1 plocha A=+3.699e-03
+d=  -1 min=    17 k= 11 u=  7 strana=nad monotonie H=-1 plocha A=+1.846e-02
+d=   1 min=     1 k=  2 u=  1 strana=pod monotonie H=+1 plocha A=+0.000e+00
+d=   5 min=     1 k=  3 u=  1 strana=pod monotonie H=+1 plocha A=+5.551e-17
+d=   5 min=     5 k=  2 u=  1 strana=pod monotonie H=+1 plocha A=+0.000e+00
+d=   5 min=    19 k=  5 u=  3 strana=pod monotonie H=+1 plocha A=-2.225e-02
+d=   5 min=    23 k=  5 u=  3 strana=pod monotonie H=+1 plocha A=-5.691e-03
+d=   5 min=   187 k= 27 u= 17 strana=pod monotonie H=+1 plocha A=-2.469e-02
+d=   5 min=   347 k= 27 u= 17 strana=pod monotonie H=+1 plocha A=-1.631e-02
+d=   7 min=     5 k=  4 u=  2 strana=pod monotonie H=+1 plocha A=-5.235e-02
+d=   7 min=     7 k=  2 u=  1 strana=pod monotonie H=+1 plocha A=+0.000e+00
+d=  13 min=     1 k=  4 u=  1 strana=pod monotonie H=+1 plocha A=-5.551e-17
+d=  13 min=    13 k=  2 u=  1 strana=pod monotonie H=+1 plocha A=+0.000e+00
+d=  13 min=   131 k= 24 u= 15 strana=pod monotonie H=+1 plocha A=-1.073e-01
+d=  13 min=   211 k=  8 u=  5 strana=pod monotonie H=+1 plocha A=-1.667e-02
+d=  13 min=   227 k=  8 u=  5 strana=pod monotonie H=+1 plocha A=-1.032e-02
+d=  13 min=   251 k=  8 u=  5 strana=pod monotonie H=+1 plocha A=-6.231e-03
+d=  13 min=   259 k=  8 u=  5 strana=pod monotonie H=+1 plocha A=-8.821e-03
+d=  13 min=   283 k=  8 u=  5 strana=pod monotonie H=+1 plocha A=-3.920e-03
+d=  13 min=   287 k=  8 u=  5 strana=pod monotonie H=+1 plocha A=-5.449e-03
+d=  13 min=   319 k=  8 u=  5 strana=pod monotonie H=+1 plocha A=-1.968e-03
+d=  17 min=    23 k= 31 u= 18 strana=pod monotonie H=+1 plocha A=-4.752e-01
+d=  23 min=    41 k= 43 u= 26 strana=pod monotonie H=+1 plocha A=-1.138e+00
+d=  25 min=   935 k= 27 u= 17 strana=pod monotonie H=+1 plocha A=-2.469e-02
+d=  25 min=  1735 k= 27 u= 17 strana=pod monotonie H=+1 plocha A=-1.631e-02
+d=  29 min=  3811 k= 65 u= 41 strana=pod monotonie H=+1 plocha A=-2.529e-02
+d=  31 min=    13 k= 23 u= 12 strana=pod monotonie H=+1 plocha A=-8.443e-01
+d=  35 min=  1309 k= 27 u= 17 strana=pod monotonie H=+1 plocha A=-2.469e-02
+d=  35 min=  2429 k= 27 u= 17 strana=pod monotonie H=+1 plocha A=-1.631e-02
+d=  47 min=    25 k= 28 u= 16 strana=pod monotonie H=+1 plocha A=-1.333e+00
+d=  49 min=    25 k= 38 u= 22 strana=pod monotonie H=+1 plocha A=-2.559e+00
+d=  53 min=   103 k= 29 u= 17 strana=pod monotonie H=+1 plocha A=-3.735e-01
+d=  55 min=    41 k= 28 u= 16 strana=pod monotonie H=+1 plocha A=-1.042e+00
+d=  55 min=  2057 k= 27 u= 17 strana=pod monotonie H=+1 plocha A=-2.469e-02
+d=  55 min=  3817 k= 27 u= 17 strana=pod monotonie H=+1 plocha A=-1.631e-02
+d=  59 min=     1 k= 28 u= 11 strana=pod monotonie H=+1 plocha A=-4.694e+00
+souhrn (d>0, strana primky, monotonie H, znamenko A; 0 = |A|<1e-12, degenerovany cyklus): pocet cyklu
+   (False, 'nad', -1, 0) 67
+   (False, 'nad', -1, 1) 209
+   (True, 'pod', 1, -1) 275
+   (True, 'pod', 1, 0) 89
+d-nezavisla velicina <Xbar>_eps - <Xbar>_all: maximum pres vsechny cykly = 2.220446049250313e-16 (zaporne = plati u vsech)
+
+== (3) racionalni virtualni cykly (vsechna primitivni slova delky <= 14) ==
+souhrn (d, monotonie H, znamenko A): pocet primitivnich slov (az na rotaci)
+   (-1, -1, 0) 1
+   (-1, -1, 1) 490
+   (1, 1, -1) 2033
+   (1, 1, 0) 13
+virtualni cykly: maximum <Xbar>_eps - <Xbar>_all = 3.3306690738754696e-16
+obrazek G1_prostor.png ulozen
+
+== (4) divergence: vyska H_J nad rovinou pro T(n) = (a n + d)/2 ==
+  T(n)=(3n+1)/2, start 27: (J, H_J, pocet bitu n_J) = [(100, 4.496593, 1), (200, 18.880697, 1), (500, 62.033008, 1), (1000, 133.953526, 1), (2000, 277.794562, 1), (4000, 565.476634, 1)]
+  T(n)=(3n-1)/2, start 17: (J, H_J, pocet bitu n_J) = [(100, -0.610806, 5), (200, -1.215232, 6), (500, -3.003371, 6), (1000, -5.9757, 6), (2000, -11.9514, 7), (4000, -23.899131, 7)]
+  T(n)=(5n+1)/2, start 7: (J, H_J, pocet bitu n_J) = [(100, 0.071104, 26), (200, 0.071104, 50), (500, 0.071104, 65), (1000, 0.071104, 153), (2000, 0.071104, 291), (4000, 0.071104, 622)]
+  T(n)=(5n+1)/2, start 13: (J, H_J, pocet bitu n_J) = [(100, 0.353341, 7), (200, 0.687779, 7), (500, 1.70759, 8), (1000, 3.391463, 5), (2000, 6.782927, 6), (4000, 13.565853, 8)]
+  T(n)=(5n-1)/2, start 7: (J, H_J, pocet bitu n_J) = [(100, -9.884212, 1), (200, -21.041389, 1), (500, -54.512922, 1), (1000, -110.29881, 1), (2000, -221.870586, 1), (4000, -445.014137, 1)]
+  T(n)=(3n+5)/2, start 187: (J, H_J, pocet bitu n_J) = [(100, 0.147448, 10), (200, 0.297273, 11), (500, 0.72299, 12), (1000, 1.435777, 9), (2000, 2.868553, 9), (4000, 5.728845, 10)]

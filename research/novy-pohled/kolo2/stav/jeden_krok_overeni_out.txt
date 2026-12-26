@@ -1,0 +1,9 @@
+nat D=2 V=3  d=+1  T bez f.->.: UNSAT  (1 s)
+nat D=2 V=3  d=-1  T bez f.->.: UNSAT  (1 s)
+nat D=3 V=3  d=+1  T bez f.->.: SAT, odstrani [('/0', '/t')]  (6 s)
+nat D=3 V=3  d=-1  T bez f.->.: UNSAT  (66 s)
+arc D=2 V=4  d=+1  T bez f.->.: UNSAT  (1 s)
+arc D=2 V=4  d=-1  T bez f.->.: UNSAT  (1 s)
+arc D=3 V=4  d=+1  T bez f.->.: SAT, odstrani [('t.', '2.')]  (3 s)
+arc D=3 V=4  d=-1  T bez f.->.: UNSAT  (282 s)
+EXIT 0

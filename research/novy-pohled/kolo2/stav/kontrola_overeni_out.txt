@@ -1,0 +1,37 @@
+=== O1. Rozsireni f(z) a 'stejna konstrukce' s kritickymi body v celych cislech
+  d=+1: f(n)=T(n): True, f'(n) in [1/2, 3/2];  g = f + (1/2 - cos pi z) sin(pi z)/pi: g(n)=T(n): True, g'(n) in [0]
+  d=-1: f(n)=T(n): True, f'(n) in [1/2, 3/2];  g = f + (1/2 - cos pi z) sin(pi z)/pi: g(n)=T(n): True, g'(n) in [0]
+  => u g jsou VSECHNY celociselne cykly (obe znamenka, kladne i zaporne) superpritahujici (multiplikator 0).
+     'Pritahuje / odpuzuje' je vlastnost zvoleneho vzorce f, ne Collatzova zobrazeni. Invariant je jen 3^u/2^k.
+
+=== O2. Dvojkova nelokalita na dvou lichych cislech
+  L=5: n a n-4 (licha, lisi se v 1 bitu na pozici 2): T se lisi v 8 bitech, nejvyssi na pozici 9
+  L=10: n a n-4 (licha, lisi se v 1 bitu na pozici 2): T se lisi v 18 bitech, nejvyssi na pozici 19
+  L=20: n a n-4 (licha, lisi se v 1 bitu na pozici 2): T se lisi v 38 bitech, nejvyssi na pozici 39
+
+=== O3. Sestkova soustava: zavisi cislice i vysledku T(n) jen na sousedech, nebo i na parite?
+  zmena jen posledni cislice (otoceni parity): cislice o >= 5 radu vys se zmenila v 13117 z 16680 pripadu
+  priklad: n = 15553 (cislice [2, 0, 0, 0, 0, 1]) -> T = [3, 0, 0, 0, 0, 2];  n+1 -> T = [1, 0, 0, 0, 0, 1]
+  => puleni (a nasobeni 3/2) je v sestkove soustave lokalni, ale T potrebuje paritu z posledni cislice.
+
+=== O4. Proc smycka 'avoid 6 mod 8' u 3n-1 zacina v 17, ne v 5
+  T-cyklus 5: zbytky mod 8 = [5, 7, 2] (tride 6 se take vyhyba)
+  slovo pro 5 je '/ft.' (2 dvojkove cislice); pravidla mod 8 potrebuji 3 dvojkove cislice pred '.',
+  pomocna pravidla na '/ft.' nejdou pouzit -> 5 je normalni tvar, cyklus 5 v systemu mod 8 neni smycka.
+
+=== O5. Parovani zbytkovych trid pres n -> -n (T_{-1}(n) = -T_{+1}(-n))
+  'drahy 3n-1 na kladnych cislech se vyhnou tride r' <=> 'drahy 3n+1 na zapornych cislech se vyhnou tride -r'.
+  mod 4: r -> -r: 0->0, 1->3, 2->2, 3->1
+  mod 8: r -> -r: 0->0, 1->7, 2->6, 3->5, 4->4, 5->3, 6->2, 7->1
+  3n+1 cyklus pres -1: zbytky mod 4 [3], mod 8 [7]
+  3n+1 cyklus pres -5: zbytky mod 4 [1, 2, 3], mod 8 [1, 3, 6]
+  3n+1 cyklus pres -17: zbytky mod 4 [0, 1, 2, 3], mod 8 [0, 1, 3, 4, 5, 6, 7]
+
+=== O6. F2[t], m = t^2+t+1: cykly dosazitelne z polynomu stupne <= 12 (vlastni kod)
+  ruznych cyklu: 354; podle delky: [(4, 1), (8, 1), (16, 5), (32, 189), (64, 98), (96, 2), (128, 27), (160, 1), (192, 1), (256, 17), (384, 2), (512, 2), (1024, 5), (2048, 2), (4096, 1)]
+  cyklus pres 1: delka 4
+
+=== O7. Cykly 3n+d s minimem <= 2*10^5 (Brent, pamet 'dosahne znameho')
+  d=+1: minima cyklu <= 200000: [1]
+  d=-1: minima cyklu <= 200000: [1, 5, 17]
+  d=+5: minima cyklu <= 200000: [1, 5, 19, 23, 187, 347]

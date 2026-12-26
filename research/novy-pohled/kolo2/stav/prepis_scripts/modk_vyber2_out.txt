@@ -1,0 +1,6 @@
+full d=+1 avoid 1 mod 4: PROVED (verify_* OK) rounds=[('nat', 2, 3, 1), ('nat', 3, 3, 1), ('nat', 2, 3, 3), ('nat', 2, 3, 5), ('nat', 2, 3, 2)] time=9s
+full d=+1 avoid 2 mod 4: PROVED (verify_* OK) rounds=[('nat', 2, 3, 1), ('nat', 3, 3, 1), ('nat', 3, 3, 1), ('nat', 2, 3, 1), ('arc', 2, 4, 1), ('nat', 2, 3, 7)] time=47s
+full d=-1 avoid 2 mod 4: PROVED (verify_* OK) rounds=[('nat', 2, 3, 1), ('nat', 3, 3, 1), ('nat', 4, 3, 1), ('nat', 2, 3, 1), ('arc', 2, 4, 1), ('nat', 2, 3, 6), ('nat', 2, 3, 1)] time=105s
+paper d=-1 avoid 3 mod 4: PROVED (verify_* OK) rounds=[('nat', 3, 3, 1), ('arc', 4, 4, 1), ('nat', 2, 3, 3), ('nat', 2, 3, 6)] time=119s
+paper d=+1 avoid 3 mod 4: PROVED (verify_* OK) rounds=[('arc', 2, 4, 1), ('nat', 2, 3, 1), ('arc', 2, 4, 1), ('nat', 2, 3, 1), ('nat', 2, 3, 1), ('nat', 2, 3, 3), ('nat', 2, 3, 3)] time=3s
+HOTOVO

@@ -1,0 +1,9 @@
+d=-1 without t.->1.: PROVED (verify_nat_log OK) rounds=4 maxD=1 time=0.1s
+d=-1 without f1->0t: PROVED (verify_nat_log OK) rounds=6 maxD=1 time=0.1s
+d=-1 without /0->/t: PROVED (verify_nat_log OK) rounds=6 maxD=3 time=11.0s
+d=-1 without t1->2f: PROVED (verify_nat_log OK) rounds=9 maxD=3 time=8.6s
+ulozeno do /home/user/Collatz-conjecture/research/novy-pohled/kolo2/stav/prepis_scripts/certifikaty_minus.json
+
+real	0m19.973s
+user	0m18.981s
+sys	0m0.910s

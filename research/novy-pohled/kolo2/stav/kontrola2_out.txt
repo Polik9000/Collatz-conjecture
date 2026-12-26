@@ -1,0 +1,97 @@
+=== K1. 3n+5: starty <= 10^6, ktere neklesly pod sebe (kontrola_literatury je hlasi jako 'nedobehlo')
+   n=3: draha skonci v cyklu s minimem [19] (cyklus ma vsechny cleny > n, proto 'neklesne')
+   n=7: draha skonci v cyklu s minimem [19] (cyklus ma vsechny cleny > n, proto 'neklesne')
+   n=11: draha skonci v cyklu s minimem [19] (cyklus ma vsechny cleny > n, proto 'neklesne')
+   n=123: draha skonci v cyklu s minimem [187] (cyklus ma vsechny cleny > n, proto 'neklesne')
+   n=171: draha skonci v cyklu s minimem [347] (cyklus ma vsechny cleny > n, proto 'neklesne')
+   n=259: draha skonci v cyklu s minimem [347] (cyklus ma vsechny cleny > n, proto 'neklesne')
+
+=== K2. literatura.md par. 2: je 3n+1 ve DVOJKOVE soustave lokalni pravidlo (bunecny automat)?
+   n = (4^5-1)/3 = 0b101010101: 3n+1 = 0b10000000000, 3(n-1)+1 = 0b1111111101; vysledky se lisi v 10 bitech, nejvyssi rozdilny bit na pozici 10
+   n = (4^10-1)/3 = 0b1010101010101010101: 3n+1 = 0b100000000000000000000, 3(n-1)+1 = 0b11111111111111111101; vysledky se lisi v 20 bitech, nejvyssi rozdilny bit na pozici 20
+   n = (4^20-1)/3 = 0b101010101010101010101010101010101010101: 3n+1 = 0b10000000000000000000000000000000000000000, 3(n-1)+1 = 0b1111111111111111111111111111111111111101; vysledky se lisi v 40 bitech, nejvyssi rozdilny bit na pozici 40
+   => prenos je nejvys 1, ale muze dobehnout libovolne daleko: ve dvojkove soustave to NENI bunecny automat
+      (proto 'kvazi-bunecny automat'). V sestkove soustave je T lokalni (geometrie/b_base6.py overuje pulku).
+   sestkova soustava, cele T pro 3n+1: zmena cislice o 3 rady dal nezmeni cislici i vysledku: True
+   geometrie/README B: vzorec v kodu je nova_i = (3*d_(i+1) mod 6) + floor(3*d_i/6), kde d_(i+1) je VYSSI rad, tj. soused VLEVO v obvyklem zapisu (README pise 'soused vpravo').
+
+=== K3. literatura.md par. 1: multiplikatory celociselnych cyklu rozsireni f(z) (f'(n) = 1/2 nebo 3/2)
+   3n+1, cyklus pres    1: multiplikator 3^1/2^2 = 0.750000 -> PRITAHUJE (Fatouova mnozina)
+   3n+1, cyklus pres   -1: multiplikator 3^1/2^1 = 1.500000 -> ODPUZUJE (Juliova mnozina, zadna panev)
+   3n+1, cyklus pres   -5: multiplikator 3^2/2^3 = 1.125000 -> ODPUZUJE (Juliova mnozina, zadna panev)
+   3n+1, cyklus pres  -17: multiplikator 3^7/2^11 = 1.067871 -> ODPUZUJE (Juliova mnozina, zadna panev)
+   3n-1, cyklus pres    1: multiplikator 3^1/2^1 = 1.500000 -> ODPUZUJE (Juliova mnozina, zadna panev)
+   3n-1, cyklus pres    5: multiplikator 3^2/2^3 = 1.125000 -> ODPUZUJE (Juliova mnozina, zadna panev)
+   3n-1, cyklus pres   17: multiplikator 3^7/2^11 = 1.067871 -> ODPUZUJE (Juliova mnozina, zadna panev)
+   => tvrzeni 'cykly pres 5 a 17 maji u 3n-1 vlastni pritahujici panve' je CHYBNE (odpuzuji).
+   => 'cela cisla lezi ve Fatouove mnozine' nemuze platit pro zaporna cela cisla -1, -5, -17 u 3n+1.
+
+=== K4. Zbytkove tridy, ktere navstevuji cykly 3n-1: verze T (zkracena) a verze C (lichy krok 3n-1 bez deleni)
+   cyklus pres 5, mod 4: T-verze navstivi [1, 2, 3], C-verze navstivi [0, 1, 2, 3]
+   cyklus pres 5, mod 8: T-verze navstivi [2, 5, 7], C-verze navstivi [2, 4, 5, 6, 7]
+   cyklus pres 17, mod 4: T-verze navstivi [0, 1, 2, 3], C-verze navstivi [0, 1, 2, 3]
+   cyklus pres 17, mod 8: T-verze navstivi [0, 1, 2, 3, 4, 5, 7], C-verze navstivi [0, 1, 2, 3, 4, 5, 6, 7]
+   => T-verze: cyklus pres 17 se vyhyba tride 6 mod 8 (proto smycka v loops_minus 'avoid 6 mod 8' od 17).
+      C-verze (clanek): oba cykly tridu 6 mod 8 i tridu 0 mod 4 navstivi; souhlasi s prepis/README.
+
+=== K5. geometrie D: horni mez nejmensiho clenu cyklu pro k < 200 (u/(3 delta) resp. u/(2 delta))
+   3n+1: max meze 3342.3 pri (k,u) = (149, 94);  3n-1: max meze 12690.8 pri (k,u) = (168, 106)
+   (README: 'nejvys asi 3 300 pro 3n+1 a 12 700 pro 3n-1')
+
+=== K6. Retezovy zlomek log2 3 (60 cifer) a strany sblizenych zlomku (presne porovnani 2^k s 3^u)
+   log2 3 = [1, 1, 1, 2, 2, 3, 1, 5, 2, 23, 2, 2, 1, 1, 55, 1]
+   (1, 1, '3n-1 strana (3^u>2^k)')
+   (2, 1, '3n+1 strana (2^k>3^u)')
+   (3, 2, '3n-1 strana (3^u>2^k)')
+   (8, 5, '3n+1 strana (2^k>3^u)')
+   (19, 12, '3n-1 strana (3^u>2^k)')
+   (65, 41, '3n+1 strana (2^k>3^u)')
+   (84, 53, '3n-1 strana (3^u>2^k)')
+   (485, 306, '3n+1 strana (2^k>3^u)')
+   (1054, 665, '3n-1 strana (3^u>2^k)')
+   (24727, 15601, '3n+1 strana (2^k>3^u)')
+   11/7 = mezilehly zlomek (3+8)/(2+5) ; 2^11 < 3^7: True
+
+=== K7. F2[t]: m = t^2+t+1 a vzorec pro stupen
+   polynomy stupne <= 10, 5000 kroku: 87 ruznych cyklu, podle delky: [(4, 1), (8, 1), (16, 5), (32, 54), (64, 12), (128, 7), (160, 1), (256, 3), (384, 1), (512, 1), (1024, 1)]
+   cyklus delky 4: ['1', 't+1', 't^2', 't']
+   cyklus delky 8: ['t^2+1', 't^3+t^2+1', 't^4+1', 't^5+t^4+t^3+t+1', 't^6+t^4', 't^5+t^3', 't^4+t^2', 't^3+t']
+   => literatura.md ('existuje cyklus delky 8') je pravda, ale neuplna: je tam i cyklus delky 4 pres 1 a mnoho dalsich cyklu.
+   deg T^N(f) = deg f - N + deg(m)*u pro m stupne 1,2,3,4 (nahodne testy): True
+   drift stupne pri nahodnych paritach = (deg m - 2)/2: stupen 1: -1/2, 2: 0, 3: +1/2, 4: +1 (literatura.md pise 'pro deg m > 3' -- podle driftu by hranice mela byt uz deg m >= 3; neovereno)
+
+=== K8. Shoduji se systemy v certifikatech s tim, co tvrdi nazev? (prepis_scripts/certifikaty_*.json)
+   certifikaty_plus.json: bez t.->2.: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_plus.json: bez f1->0t: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_plus.json: bez /0->/t: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_plus.json: bez f.->.: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_plus.json: bez f2->1f: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_plus.json: bez t0->1t: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_plus.json: bez t1->2f: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_plus.json: bez /1->/ff: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_plus.json: bez f0->0f: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_plus.json: bez t2->2t: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_minus.json: bez t.->1.: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_minus.json: bez f1->0t: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_minus.json: bez /0->/t: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_minus.json: bez t1->2f: system sedi = True, pravidlo v nem chybi = True
+   certifikaty_modk.json: full d=-1 avoid 1 mod 4: system sedi = True
+   certifikaty_modk.json: full d=+1 avoid 3 mod 4: system sedi = True
+   certifikaty_modk.json: paper d=+1 avoid 6 mod 8: system sedi = True
+   certifikaty_modk.json: full d=+1 avoid 1 mod 4: system sedi = True
+   certifikaty_modk.json: full d=+1 avoid 2 mod 4: system sedi = True
+   certifikaty_modk.json: full d=-1 avoid 2 mod 4: system sedi = True
+   certifikaty_modk.json: paper d=-1 avoid 3 mod 4: system sedi = True
+   certifikaty_modk.json: paper d=+1 avoid 3 mod 4: system sedi = True
+
+=== K9. Bonus 5n+1 (T(n) = (5n+1)/2 pro liche): roste draha 7? (jen heuristika, ne dukaz)
+   po 1000 krocich ma cislo 153 bitu (ocekavany drift (log2 5 - 2)/2 = 0.161 bitu/krok)
+   po 10000 krocich ma cislo 1557 bitu (ocekavany drift (log2 5 - 2)/2 = 0.161 bitu/krok)
+   po 50000 krocich ma cislo 7538 bitu (ocekavany drift (log2 5 - 2)/2 = 0.161 bitu/krok)
+
+=== K7b. Nezavisla kontrola nekolika cyklu pro m = t^2+t+1 pres sympy Poly nad GF(2)
+   cyklus delky 4 od 1: T^4(f) = f: True, nejmensi perioda (sympy) = 4
+   cyklus delky 8 od t^2+1: T^8(f) = f: True, nejmensi perioda (sympy) = 8
+   cyklus delky 16 od t^6+t^2+1: T^16(f) = f: True, nejmensi perioda (sympy) = 16
+   cyklus delky 32 od t^5+t^2+t+1: T^32(f) = f: True, nejmensi perioda (sympy) = 32
+   cyklus delky 64 od t^27+t^26+t^25+t^24+t^19+t^17+t^15+t^14+t^13+t^12+t^7+t^5+t^2+1: T^64(f) = f: True, nejmensi perioda (sympy) = 64

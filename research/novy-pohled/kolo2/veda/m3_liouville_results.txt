@@ -1,0 +1,302 @@
+Model 3: znamenkova pravidla e(n mod 2^j) in {+1,-1}
+kriticka frekvence lichych kroku log_3 2 = 0.63093
+
+======================================================================
+j = 2: pravidla na lichych zbytcich mod 4 (poradi zbytku 1,3,5,...)
+pravidlo | bijekce | p (presne) | drift | certifikat (hloubka, prah) | cykly min:delka (n<=20000) | div
+++ | ANO | 1/2 | -0.1438 | ne do K (prezivsich 675228) | 1:2 | 0
++- | ne | 1/3 | -0.3269 | ano (3, 1) | 1:2 | 0
+-+ | ne | 1 | +0.4052 | ne do K (prezivsich 524288) | 1:1 | 19985
+-- | ANO | 1/2 | -0.1438 | ne do K (prezivsich 675228) | 1:1 5:3 17:11 | 0
+pocet bijektivnich (Haar zachovavajicich) pravidel: 2 z 4
+
+======================================================================
+j = 3: pravidla na lichych zbytcich mod 8 (poradi zbytku 1,3,5,...)
+pravidlo | bijekce | p (presne) | drift | certifikat (hloubka, prah) | cykly min:delka (n<=20000) | div
+++++ | ANO | 1/2 | -0.1438 | ne do K (prezivsich 745776) | 1:2 | 0
++++- | ne | 5/12 | -0.2354 | ne do K (prezivsich 104) | 1:2 | 0
+++-+ | ne | 5/6 | +0.2222 | ne do K (prezivsich 739328) | 1:2 | 19985
+++-- | ne | 2/3 | +0.0391 | ne do K (prezivsich 575488) | 1:2 5:3 13:19 53:19 | 19506
++-++ | ne | 3/8 | -0.2811 | ne do K (prezivsich 35140) | 1:2 | 0
++-+- | ne | 1/3 | -0.3269 | ano (4, 1) | 1:2 | 0
++--+ | ne | 4/9 | -0.2048 | ne do K (prezivsich 184576) | 1:2 | 0
++--- | ne | 5/12 | -0.2354 | ne do K (prezivsich 104) | 1:2 5:3 | 0
+-+++ | ne | 1/2 | -0.1438 | ne do K (prezivsich 471048) | 1:1 7:8 | 0
+-++- | ne | 4/9 | -0.2048 | ne do K (prezivsich 184576) | 1:1 | 0
+-+-+ | ne | 1 | +0.4052 | ne do K (prezivsich 524288) | 1:1 | 19985
+-+-- | ne | 5/6 | +0.2222 | ne do K (prezivsich 739328) | 1:1 5:3 | 19948
+--++ | ne | 2/5 | -0.2537 | ne do K (prezivsich 121344) | 1:1 | 0
+--+- | ne | 3/8 | -0.2811 | ne do K (prezivsich 35140) | 1:1 | 0
+---+ | ne | 1/2 | -0.1438 | ne do K (prezivsich 471048) | 1:1 | 0
+---- | ANO | 1/2 | -0.1438 | ne do K (prezivsich 745776) | 1:1 5:3 17:11 | 0
+pocet bijektivnich (Haar zachovavajicich) pravidel: 2 z 16
+
+======================================================================
+j = 4: pravidla na lichych zbytcich mod 16 (poradi zbytku 1,3,5,...)
+pravidlo | bijekce | p (presne) | drift | certifikat (hloubka, prah) | cykly min:delka (n<=20000) | div
+++++++++ | ANO | 1/2 | -0.1438 | ne do K (prezivsich 119920) | 1:2 | 0
++++++++- | ne | 11/24 | -0.1896 | ne do K (prezivsich 11536) | 1:2 | 0
+++++++-+ | ne | 4/7 | -0.0654 | ne do K (prezivsich 402128) | 1:2 7:16 | 0
+++++++-- | ne | 15/28 | -0.1046 | ne do K (prezivsich 211376) | 1:2 7:16 | 0
++++++-++ | ne | 7/18 | -0.2659 | ne do K (prezivsich 11632) | 1:2 | 0
++++++-+- | ne | 19/54 | -0.3065 | ano (8, 3.8) | 1:2 | 0
++++++--+ | ne | 9/22 | -0.2436 | ne do K (prezivsich 27576) | 1:2 | 0
++++++--- | ne | 25/66 | -0.2769 | ne do K (prezivsich 6768) | 1:2 | 0
+++++-+++ | ne | 4/9 | -0.2048 | ne do K (prezivsich 39728) | 1:2 | 0
+++++-++- | ne | 5/12 | -0.2353 | ne do K (prezivsich 208) | 1:2 | 0
+++++-+-+ | ne | 8/15 | -0.1072 | ne do K (prezivsich 319344) | 1:2 7:16 | 0
+++++-+-- | ne | 31/60 | -0.1255 | ne do K (prezivsich 210952) | 1:2 7:16 | 0
+++++--++ | ne | 25/66 | -0.2769 | ne do K (prezivsich 10528) | 1:2 | 0
+++++--+- | ne | 23/66 | -0.3102 | ano (8, 3.8) | 1:2 | 0
+++++---+ | ne | 17/42 | -0.2484 | ne do K (prezivsich 29656) | 1:2 | 0
+++++---- | ne | 8/21 | -0.2745 | ne do K (prezivsich 9216) | 1:2 | 0
++++-++++ | ne | 7/16 | -0.2125 | ne do K (prezivsich 17152) | 1:2 | 0
++++-+++- | ne | 5/12 | -0.2354 | ne do K (prezivsich 112) | 1:2 | 0
++++-++-+ | ne | 29/56 | -0.1242 | ne do K (prezivsich 182848) | 1:2 | 0
++++-++-- | ne | 1/2 | -0.1438 | ne do K (prezivsich 103008) | 1:2 | 0
++++-+-++ | ne | 13/34 | -0.2731 | ne do K (prezivsich 8240) | 1:2 | 0
++++-+-+- | ne | 9/26 | -0.3128 | ano (7, 1) | 1:2 | 0
++++-+--+ | ne | 17/42 | -0.2484 | ne do K (prezivsich 20448) | 1:2 | 0
++++-+--- | ne | 3/8 | -0.2811 | ne do K (prezivsich 4256) | 1:2 | 0
++++--+++ | ne | 29/72 | -0.2506 | ne do K (prezivsich 6736) | 1:2 | 0
++++--++- | ne | 7/18 | -0.2659 | ano (10, 4.6) | 1:2 | 0
++++--+-+ | ne | 61/120 | -0.1346 | ne do K (prezivsich 209336) | 1:2 | 0
++++--+-- | ne | 1/2 | -0.1438 | ne do K (prezivsich 153200) | 1:2 | 0
++++---++ | ne | 17/46 | -0.2871 | ne do K (prezivsich 5552) | 1:2 | 0
++++---+- | ne | 35/102 | -0.3161 | ano (7, 1) | 1:2 | 0
++++----+ | ne | 2/5 | -0.2536 | ne do K (prezivsich 23296) | 1:2 | 0
++++----- | ne | 25/66 | -0.2769 | ne do K (prezivsich 6768) | 1:2 | 0
+++-+++++ | ne | 5/7 | +0.0914 | ne do K (prezivsich 402224) | 1:2 5:8 | 19821
+++-++++- | ne | 53/84 | -0.0001 | ne do K (prezivsich 378984) | 1:2 5:8 59:130 | 294
+++-+++-+ | ne | 5/6 | +0.2222 | ne do K (prezivsich 739328) | 1:2 | 19985
+++-+++-- | ne | 3/4 | +0.1307 | ne do K (prezivsich 546952) | 1:2 | 19985
+++-++-++ | ne | 35/66 | -0.1105 | ne do K (prezivsich 203744) | 1:2 | 0
+++-++-+- | ne | 91/198 | -0.1882 | ne do K (prezivsich 48184) | 1:2 | 0
+++-++--+ | ne | 17/30 | -0.0706 | ne do K (prezivsich 342688) | 1:2 | 0
+++-++--- | ne | 1/2 | -0.1438 | ne do K (prezivsich 153200) | 1:2 | 0
+++-+-+++ | ne | 11/15 | +0.1124 | ne do K (prezivsich 458240) | 1:2 5:8 | 19742
+++-+-++- | ne | 13/20 | +0.0209 | ne do K (prezivsich 513688) | 1:2 5:8 | 19714
+++-+-+-+ | ne | 11/12 | +0.3137 | ne do K (prezivsich 448300) | 1:2 | 19985
+++-+-+-- | ne | 5/6 | +0.2222 | ne do K (prezivsich 739328) | 1:2 | 19985
+++-+--++ | ne | 23/42 | -0.0915 | ne do K (prezivsich 259336) | 1:2 | 0
+++-+--+- | ne | 10/21 | -0.1700 | ne do K (prezivsich 70096) | 1:2 | 0
+++-+---+ | ne | 7/12 | -0.0523 | ne do K (prezivsich 435440) | 1:2 | 0
+++-+---- | ne | 31/60 | -0.1255 | ne do K (prezivsich 210952) | 1:2 | 0
+++--++++ | ne | 33/56 | -0.0458 | ne do K (prezivsich 220624) | 1:2 5:3 31:46 | 0
+++--+++- | ne | 23/42 | -0.0916 | ne do K (prezivsich 41472) | 1:2 5:3 53:19 | 0
+++--++-+ | ne | 17/24 | +0.0849 | ne do K (prezivsich 465176) | 1:2 5:3 | 19936
+++--++-- | ne | 2/3 | +0.0391 | ne do K (prezivsich 575488) | 1:2 5:3 13:19 53:19 | 19506
+++--+-++ | ne | 63/118 | -0.1067 | ne do K (prezivsich 146080) | 1:2 5:3 31:46 | 0
+++--+-+- | ne | 21/46 | -0.1916 | ne do K (prezivsich 9336) | 1:2 5:3 | 0
+++--+--+ | ne | 31/54 | -0.0625 | ne do K (prezivsich 334248) | 1:2 5:3 31:46 | 0
+++--+--- | ne | 1/2 | -0.1438 | ne do K (prezivsich 103008) | 1:2 5:3 | 0
+++---+++ | ne | 73/120 | -0.0249 | ne do K (prezivsich 347680) | 1:2 5:3 47:84 | 0
+++---++- | ne | 17/30 | -0.0707 | ne do K (prezivsich 128256) | 1:2 5:3 35:19 | 0
+++---+-+ | ne | 19/24 | +0.1764 | ne do K (prezivsich 717760) | 1:2 5:3 | 19948
+++---+-- | ne | 3/4 | +0.1307 | ne do K (prezivsich 546952) | 1:2 5:3 | 19948
+++----++ | ne | 64/111 | -0.0598 | ne do K (prezivsich 266512) | 1:2 5:3 | 0
+++----+- | ne | 85/174 | -0.1565 | ne do K (prezivsich 35080) | 1:2 5:3 | 0
+++-----+ | ne | 67/108 | -0.0117 | ne do K (prezivsich 560432) | 1:2 5:3 | 0
+++------ | ne | 15/28 | -0.1046 | ne do K (prezivsich 211376) | 1:2 5:3 | 0
++-++++++ | ne | 1/2 | -0.1439 | ne do K (prezivsich 103008) | 1:2 | 0
++-+++++- | ne | 19/42 | -0.1962 | ne do K (prezivsich 7944) | 1:2 | 0
++-++++-+ | ne | 31/58 | -0.1060 | ne do K (prezivsich 175456) | 1:2 7:8 91:46 | 0
++-++++-- | ne | 85/174 | -0.1565 | ne do K (prezivsich 35080) | 1:2 7:8 | 0
++-+++-++ | ne | 3/8 | -0.2811 | ne do K (prezivsich 7616) | 1:2 | 0
++-+++-+- | ne | 1/3 | -0.3269 | ano (7, 1) | 1:2 | 0
++-+++--+ | ne | 13/34 | -0.2730 | ne do K (prezivsich 8240) | 1:2 | 0
++-+++--- | ne | 35/102 | -0.3161 | ano (7, 1) | 1:2 | 0
++-++-+++ | ne | 29/66 | -0.2104 | ne do K (prezivsich 33040) | 1:2 | 0
++-++-++- | ne | 9/22 | -0.2437 | ne do K (prezivsich 144) | 1:2 | 0
++-++-+-+ | ne | 1/2 | -0.1438 | ne do K (prezivsich 148488) | 1:2 7:8 | 0
++-++-+-- | ne | 10/21 | -0.1700 | ne do K (prezivsich 70096) | 1:2 7:8 | 0
++-++--++ | ne | 11/30 | -0.2903 | ne do K (prezivsich 6992) | 1:2 | 0
++-++--+- | ne | 1/3 | -0.3269 | ano (7, 1) | 1:2 | 0
++-++---+ | ne | 25/66 | -0.2769 | ne do K (prezivsich 8248) | 1:2 | 0
++-++---- | ne | 23/66 | -0.3102 | ano (8, 1) | 1:2 | 0
++-+-++++ | ne | 13/30 | -0.2171 | ne do K (prezivsich 15984) | 1:2 | 0
++-+-+++- | ne | 9/22 | -0.2437 | ne do K (prezivsich 104) | 1:2 | 0
++-+-++-+ | ne | 61/126 | -0.1613 | ne do K (prezivsich 61296) | 1:2 | 0
++-+-++-- | ne | 21/46 | -0.1916 | ne do K (prezivsich 9336) | 1:2 | 0
++-+-+-++ | ne | 3/8 | -0.2812 | ne do K (prezivsich 7616) | 1:2 | 0
++-+-+-+- | ne | 1/3 | -0.3269 | ano (5, 1) | 1:2 | 0
++-+-+--+ | ne | 27/70 | -0.2694 | ne do K (prezivsich 9344) | 1:2 | 0
++-+-+--- | ne | 9/26 | -0.3128 | ano (7, 1) | 1:2 | 0
++-+--+++ | ne | 55/138 | -0.2552 | ne do K (prezivsich 6464) | 1:2 | 0
++-+--++- | ne | 13/34 | -0.2730 | ano (10, 4.6) | 1:2 | 0
++-+--+-+ | ne | 64/135 | -0.1723 | ne do K (prezivsich 88608) | 1:2 | 0
++-+--+-- | ne | 91/198 | -0.1882 | ne do K (prezivsich 48184) | 1:2 | 0
++-+---++ | ne | 4/11 | -0.2936 | ne do K (prezivsich 5296) | 1:2 | 0
++-+---+- | ne | 1/3 | -0.3269 | ano (7, 1) | 1:2 | 0
++-+----+ | ne | 19/50 | -0.2756 | ne do K (prezivsich 8192) | 1:2 | 0
++-+----- | ne | 19/54 | -0.3065 | ano (8, 1) | 1:2 | 0
++--+++++ | ne | 35/58 | -0.0303 | ne do K (prezivsich 310920) | 1:2 5:8 31:371 | 0
++--++++- | ne | 31/58 | -0.1060 | ne do K (prezivsich 56656) | 1:2 5:8 | 0
++--+++-+ | ne | 19/30 | +0.0026 | ne do K (prezivsich 455816) | 1:2 7:8 31:325 415:5988 1819:2024 | 3471
++--+++-- | ne | 17/30 | -0.0707 | ne do K (prezivsich 128256) | 1:2 7:8 | 0
++--++-++ | ne | 15/34 | -0.2084 | ne do K (prezivsich 26224) | 1:2 | 0
++--++-+- | ne | 13/34 | -0.2730 | ano (10, 1) | 1:2 | 0
++--++--+ | ne | 4/9 | -0.2048 | ne do K (prezivsich 27776) | 1:2 | 0
++--++--- | ne | 7/18 | -0.2659 | ano (10, 1) | 1:2 | 0
++--+-+++ | ne | 9/14 | +0.0130 | ne do K (prezivsich 486216) | 1:2 5:8 | 3877
++--+-++- | ne | 4/7 | -0.0654 | ne do K (prezivsich 179040) | 1:2 5:8 | 0
++--+-+-+ | ne | 43/60 | +0.0941 | ne do K (prezivsich 444920) | 1:2 7:8 31:46 | 19047
++--+-+-- | ne | 13/20 | +0.0209 | ne do K (prezivsich 513688) | 1:2 7:8 | 13395
++--+--++ | ne | 31/66 | -0.1771 | ne do K (prezivsich 49560) | 1:2 | 0
++--+--+- | ne | 9/22 | -0.2437 | ne do K (prezivsich 144) | 1:2 | 0
++--+---+ | ne | 17/36 | -0.1743 | ne do K (prezivsich 54480) | 1:2 | 0
++--+---- | ne | 5/12 | -0.2353 | ne do K (prezivsich 208) | 1:2 | 0
++---++++ | ne | 19/34 | -0.0793 | ne do K (prezivsich 132296) | 1:2 5:3 | 0
++---+++- | ne | 1/2 | -0.1439 | ne do K (prezivsich 3584) | 1:2 5:3 | 0
++---++-+ | ne | 11/18 | -0.0219 | ne do K (prezivsich 298808) | 1:2 5:3 | 0
++---++-- | ne | 23/42 | -0.0916 | ne do K (prezivsich 41472) | 1:2 5:3 | 0
++---+-++ | ne | 1/2 | -0.1439 | ne do K (prezivsich 86096) | 1:2 5:3 | 0
++---+-+- | ne | 9/22 | -0.2437 | ne do K (prezivsich 104) | 1:2 5:3 | 0
++---+--+ | ne | 1/2 | -0.1439 | ne do K (prezivsich 95936) | 1:2 5:3 | 0
++---+--- | ne | 5/12 | -0.2354 | ne do K (prezivsich 112) | 1:2 5:3 | 0
++----+++ | ne | 22/37 | -0.0400 | ne do K (prezivsich 275240) | 1:2 5:3 | 0
++----++- | ne | 31/58 | -0.1060 | ne do K (prezivsich 56656) | 1:2 5:3 | 0
++----+-+ | ne | 25/36 | +0.0696 | ne do K (prezivsich 773288) | 1:2 5:3 37:19 | 18413
++----+-- | ne | 53/84 | -0.0001 | ne do K (prezivsich 378984) | 1:2 5:3 37:19 21673:3162 | 2026
++-----++ | ne | 19/34 | -0.0793 | ne do K (prezivsich 200952) | 1:2 5:3 | 0
++-----+- | ne | 19/42 | -0.1962 | ne do K (prezivsich 7944) | 1:2 5:3 | 0
++------+ | ne | 11/20 | -0.0890 | ne do K (prezivsich 227008) | 1:2 5:3 | 0
++------- | ne | 11/24 | -0.1896 | ne do K (prezivsich 11536) | 1:2 5:3 | 0
+-+++++++ | ne | 3/5 | -0.0341 | ne do K (prezivsich 466448) | 1:1 11:8 91:46 | 0
+-++++++- | ne | 11/20 | -0.0890 | ne do K (prezivsich 227008) | 1:1 11:8 | 0
+-+++++-+ | ne | 2/3 | +0.0392 | ne do K (prezivsich 436592) | 1:1 | 11421
+-+++++-- | ne | 67/108 | -0.0117 | ne do K (prezivsich 560432) | 1:1 | 39
+-++++-++ | ne | 21/50 | -0.2317 | ne do K (prezivsich 39488) | 1:1 | 0
+-++++-+- | ne | 19/50 | -0.2756 | ne do K (prezivsich 8192) | 1:1 | 0
+-++++--+ | ne | 13/30 | -0.2170 | ne do K (prezivsich 63224) | 1:1 | 0
+-++++--- | ne | 2/5 | -0.2536 | ne do K (prezivsich 23296) | 1:1 | 0
+-+++-+++ | ne | 1/2 | -0.1438 | ne do K (prezivsich 149936) | 1:1 7:8 | 0
+-+++-++- | ne | 17/36 | -0.1743 | ne do K (prezivsich 54480) | 1:1 7:8 | 0
+-+++-+-+ | ne | 3/5 | -0.0339 | ne do K (prezivsich 578056) | 1:1 7:8 13:187 | 0
+-+++-+-- | ne | 7/12 | -0.0523 | ne do K (prezivsich 435440) | 1:1 7:8 | 0
+-+++--++ | ne | 9/22 | -0.2437 | ne do K (prezivsich 26784) | 1:1 | 0
+-+++--+- | ne | 25/66 | -0.2769 | ne do K (prezivsich 8248) | 1:1 | 0
+-+++---+ | ne | 3/7 | -0.2222 | ne do K (prezivsich 54880) | 1:1 | 0
+-+++---- | ne | 17/42 | -0.2484 | ne do K (prezivsich 29656) | 1:1 | 0
+-++-++++ | ne | 21/40 | -0.1164 | ne do K (prezivsich 192784) | 1:1 11:8 | 0
+-++-+++- | ne | 1/2 | -0.1439 | ne do K (prezivsich 95936) | 1:1 11:8 | 0
+-++-++-+ | ne | 43/72 | -0.0371 | ne do K (prezivsich 508360) | 1:1 17:19 | 0
+-++-++-- | ne | 31/54 | -0.0625 | ne do K (prezivsich 334248) | 1:1 17:19 | 0
+-++-+-++ | ne | 13/30 | -0.2171 | ne do K (prezivsich 55616) | 1:1 | 0
+-++-+-+- | ne | 27/70 | -0.2694 | ne do K (prezivsich 9344) | 1:1 | 0
+-++-+--+ | ne | 4/9 | -0.2048 | ne do K (prezivsich 77024) | 1:1 | 0
+-++-+--- | ne | 17/42 | -0.2484 | ne do K (prezivsich 20448) | 1:1 | 0
+-++--+++ | ne | 11/24 | -0.1896 | ne do K (prezivsich 56992) | 1:1 | 0
+-++--++- | ne | 4/9 | -0.2048 | ne do K (prezivsich 27776) | 1:1 | 0
+-++--+-+ | ne | 23/40 | -0.0614 | ne do K (prezivsich 437480) | 1:1 | 0
+-++--+-- | ne | 17/30 | -0.0706 | ne do K (prezivsich 342688) | 1:1 | 0
+-++---++ | ne | 19/46 | -0.2393 | ne do K (prezivsich 30544) | 1:1 | 0
+-++---+- | ne | 13/34 | -0.2730 | ne do K (prezivsich 8240) | 1:1 | 0
+-++----+ | ne | 13/30 | -0.2170 | ne do K (prezivsich 63224) | 1:1 | 0
+-++----- | ne | 9/22 | -0.2436 | ne do K (prezivsich 27576) | 1:1 | 0
+-+-+++++ | ne | 7/9 | +0.1612 | ne do K (prezivsich 618672) | 1:1 11:8 | 19838
+-+-++++- | ne | 25/36 | +0.0696 | ne do K (prezivsich 773288) | 1:1 11:8 | 19827
+-+-+++-+ | ne | 7/8 | +0.2679 | ne do K (prezivsich 458752) | 1:1 | 19985
+-+-+++-- | ne | 19/24 | +0.1764 | ne do K (prezivsich 717760) | 1:1 | 19985
+-+-++-++ | ne | 49/90 | -0.0950 | ne do K (prezivsich 287824) | 1:1 | 0
+-+-++-+- | ne | 64/135 | -0.1723 | ne do K (prezivsich 88608) | 1:1 | 0
+-+-++--+ | ne | 23/40 | -0.0614 | ne do K (prezivsich 437480) | 1:1 | 0
+-+-++--- | ne | 61/120 | -0.1346 | ne do K (prezivsich 209336) | 1:1 | 0
+-+-+-+++ | ne | 4/5 | +0.1856 | ne do K (prezivsich 638752) | 1:1 | 19985
+-+-+-++- | ne | 43/60 | +0.0941 | ne do K (prezivsich 444920) | 1:1 | 19985
+-+-+-+-+ | ne | 1 | +0.4052 | ne do K (prezivsich 524288) | 1:1 | 19985
+-+-+-+-- | ne | 11/12 | +0.3137 | ne do K (prezivsich 448300) | 1:1 | 19985
+-+-+--++ | ne | 4/7 | -0.0654 | ne do K (prezivsich 385448) | 1:1 | 0
+-+-+--+- | ne | 1/2 | -0.1438 | ne do K (prezivsich 148488) | 1:1 | 0
+-+-+---+ | ne | 3/5 | -0.0339 | ne do K (prezivsich 578056) | 1:1 17:38 | 0
+-+-+---- | ne | 8/15 | -0.1072 | ne do K (prezivsich 319344) | 1:1 | 0
+-+--++++ | ne | 47/72 | +0.0239 | ne do K (prezivsich 607928) | 1:1 5:3 11:8 47:65 | 15336
+-+--+++- | ne | 11/18 | -0.0219 | ne do K (prezivsich 298808) | 1:1 5:3 11:8 53:19 | 0
+-+--++-+ | ne | 3/4 | +0.1307 | ne do K (prezivsich 685136) | 1:1 5:3 | 19936
+-+--++-- | ne | 17/24 | +0.0849 | ne do K (prezivsich 465176) | 1:1 5:3 53:19 | 19745
+-+--+-++ | ne | 46/81 | -0.0693 | ne do K (prezivsich 305360) | 1:1 5:3 | 0
+-+--+-+- | ne | 61/126 | -0.1613 | ne do K (prezivsich 61296) | 1:1 5:3 | 0
+-+--+--+ | ne | 43/72 | -0.0371 | ne do K (prezivsich 508360) | 1:1 5:3 | 0
+-+--+--- | ne | 29/56 | -0.1242 | ne do K (prezivsich 182848) | 1:1 5:3 | 0
+-+---+++ | ne | 27/40 | +0.0483 | ne do K (prezivsich 741408) | 1:1 5:3 17:11 857:84 | 18891
+-+---++- | ne | 19/30 | +0.0026 | ne do K (prezivsich 455816) | 1:1 5:3 17:11 35:19 857:84 11435:3162 42539:1054 | 220
+-+---+-+ | ne | 7/8 | +0.2679 | ne do K (prezivsich 458752) | 1:1 5:3 | 19948
+-+---+-- | ne | 5/6 | +0.2222 | ne do K (prezivsich 739328) | 1:1 5:3 | 19948
+-+----++ | ne | 47/74 | +0.0045 | ne do K (prezivsich 540232) | 1:1 5:3 17:11 89:355 | 2029
+-+----+- | ne | 31/58 | -0.1060 | ne do K (prezivsich 175456) | 1:1 5:3 17:11 | 0
+-+-----+ | ne | 2/3 | +0.0392 | ne do K (prezivsich 436592) | 1:1 5:3 17:11 | 11054
+-+------ | ne | 4/7 | -0.0654 | ne do K (prezivsich 402128) | 1:1 5:3 17:11 833:84 | 0
+--++++++ | ne | 21/34 | -0.0147 | ne do K (prezivsich 440464) | 1:1 7:8 91:46 139:65 | 0
+--+++++- | ne | 19/34 | -0.0793 | ne do K (prezivsich 200952) | 1:1 7:8 | 0
+--++++-+ | ne | 47/74 | +0.0045 | ne do K (prezivsich 540232) | 1:1 7:8 91:46 | 925
+--++++-- | ne | 64/111 | -0.0598 | ne do K (prezivsich 266512) | 1:1 7:8 | 0
+--+++-++ | ne | 9/22 | -0.2437 | ne do K (prezivsich 29312) | 1:1 | 0
+--+++-+- | ne | 4/11 | -0.2936 | ne do K (prezivsich 5296) | 1:1 | 0
+--+++--+ | ne | 19/46 | -0.2393 | ne do K (prezivsich 30544) | 1:1 | 0
+--+++--- | ne | 17/46 | -0.2871 | ne do K (prezivsich 5552) | 1:1 | 0
+--++-+++ | ne | 1/2 | -0.1438 | ne do K (prezivsich 137672) | 1:1 7:8 | 0
+--++-++- | ne | 31/66 | -0.1771 | ne do K (prezivsich 49560) | 1:1 7:8 | 0
+--++-+-+ | ne | 4/7 | -0.0654 | ne do K (prezivsich 385448) | 1:1 7:8 43:19 | 0
+--++-+-- | ne | 23/42 | -0.0915 | ne do K (prezivsich 259336) | 1:1 7:8 43:19 | 0
+--++--++ | ne | 2/5 | -0.2537 | ne do K (prezivsich 21088) | 1:1 | 0
+--++--+- | ne | 11/30 | -0.2903 | ne do K (prezivsich 6992) | 1:1 | 0
+--++---+ | ne | 9/22 | -0.2437 | ne do K (prezivsich 26784) | 1:1 | 0
+--++---- | ne | 25/66 | -0.2769 | ne do K (prezivsich 10528) | 1:1 | 0
+--+-++++ | ne | 39/74 | -0.1142 | ne do K (prezivsich 181392) | 1:1 | 0
+--+-+++- | ne | 1/2 | -0.1439 | ne do K (prezivsich 86096) | 1:1 | 0
+--+-++-+ | ne | 46/81 | -0.0693 | ne do K (prezivsich 305360) | 1:1 43:19 | 0
+--+-++-- | ne | 63/118 | -0.1067 | ne do K (prezivsich 146080) | 1:1 43:19 | 0
+--+-+-++ | ne | 3/7 | -0.2223 | ne do K (prezivsich 51456) | 1:1 | 0
+--+-+-+- | ne | 3/8 | -0.2812 | ne do K (prezivsich 7616) | 1:1 | 0
+--+-+--+ | ne | 13/30 | -0.2171 | ne do K (prezivsich 55616) | 1:1 | 0
+--+-+--- | ne | 13/34 | -0.2731 | ne do K (prezivsich 8240) | 1:1 | 0
+--+--+++ | ne | 21/46 | -0.1916 | ne do K (prezivsich 54928) | 1:1 | 0
+--+--++- | ne | 15/34 | -0.2084 | ne do K (prezivsich 26224) | 1:1 | 0
+--+--+-+ | ne | 49/90 | -0.0950 | ne do K (prezivsich 287824) | 1:1 43:19 | 0
+--+--+-- | ne | 35/66 | -0.1105 | ne do K (prezivsich 203744) | 1:1 43:19 | 0
+--+---++ | ne | 9/22 | -0.2437 | ne do K (prezivsich 29312) | 1:1 | 0
+--+---+- | ne | 3/8 | -0.2811 | ne do K (prezivsich 7616) | 1:1 | 0
+--+----+ | ne | 21/50 | -0.2317 | ne do K (prezivsich 39488) | 1:1 | 0
+--+----- | ne | 7/18 | -0.2659 | ne do K (prezivsich 11632) | 1:1 | 0
+---+++++ | ne | 49/74 | +0.0342 | ne do K (prezivsich 625880) | 1:1 7:8 139:65 | 8319
+---++++- | ne | 22/37 | -0.0400 | ne do K (prezivsich 275240) | 1:1 7:8 71:84 | 0
+---+++-+ | ne | 27/40 | +0.0483 | ne do K (prezivsich 741408) | 1:1 7:8 | 19488
+---+++-- | ne | 73/120 | -0.0249 | ne do K (prezivsich 347680) | 1:1 7:8 71:84 | 0
+---++-++ | ne | 21/46 | -0.1916 | ne do K (prezivsich 54928) | 1:1 | 0
+---++-+- | ne | 55/138 | -0.2552 | ne do K (prezivsich 6464) | 1:1 | 0
+---++--+ | ne | 11/24 | -0.1896 | ne do K (prezivsich 56992) | 1:1 | 0
+---++--- | ne | 29/72 | -0.2506 | ne do K (prezivsich 6736) | 1:1 | 0
+---+-+++ | ne | 5/7 | +0.0915 | ne do K (prezivsich 421888) | 1:1 | 19972
+---+-++- | ne | 9/14 | +0.0130 | ne do K (prezivsich 486216) | 1:1 5:19 | 6632
+---+-+-+ | ne | 4/5 | +0.1856 | ne do K (prezivsich 638752) | 1:1 | 19972
+---+-+-- | ne | 11/15 | +0.1124 | ne do K (prezivsich 458240) | 1:1 7:19 | 19593
+---+--++ | ne | 1/2 | -0.1438 | ne do K (prezivsich 137672) | 1:1 | 0
+---+--+- | ne | 29/66 | -0.2104 | ne do K (prezivsich 33040) | 1:1 | 0
+---+---+ | ne | 1/2 | -0.1438 | ne do K (prezivsich 149936) | 1:1 | 0
+---+---- | ne | 4/9 | -0.2048 | ne do K (prezivsich 39728) | 1:1 | 0
+----++++ | ne | 8/13 | -0.0172 | ne do K (prezivsich 392800) | 1:1 5:3 3755:1054 5765:1054 | 0
+----+++- | ne | 19/34 | -0.0793 | ne do K (prezivsich 132296) | 1:1 5:3 | 0
+----++-+ | ne | 47/72 | +0.0239 | ne do K (prezivsich 607928) | 1:1 5:3 43:19 | 17500
+----++-- | ne | 33/56 | -0.0458 | ne do K (prezivsich 220624) | 1:1 5:3 43:19 | 0
+----+-++ | ne | 39/74 | -0.1142 | ne do K (prezivsich 181392) | 1:1 5:3 | 0
+----+-+- | ne | 13/30 | -0.2171 | ne do K (prezivsich 15984) | 1:1 5:3 | 0
+----+--+ | ne | 21/40 | -0.1164 | ne do K (prezivsich 192784) | 1:1 5:3 | 0
+----+--- | ne | 7/16 | -0.2125 | ne do K (prezivsich 17152) | 1:1 5:3 | 0
+-----+++ | ne | 49/74 | +0.0342 | ne do K (prezivsich 625880) | 1:1 5:3 17:11 857:84 | 17262
+-----++- | ne | 35/58 | -0.0303 | ne do K (prezivsich 310920) | 1:1 5:3 17:11 437:84 833:168 | 0
+-----+-+ | ne | 7/9 | +0.1612 | ne do K (prezivsich 618672) | 1:1 5:3 43:19 | 19284
+-----+-- | ne | 5/7 | +0.0914 | ne do K (prezivsich 402224) | 1:1 5:3 43:19 | 17918
+------++ | ne | 21/34 | -0.0147 | ne do K (prezivsich 440464) | 1:1 5:3 17:11 | 0
+------+- | ne | 1/2 | -0.1439 | ne do K (prezivsich 103008) | 1:1 5:3 17:11 | 0
+-------+ | ne | 3/5 | -0.0341 | ne do K (prezivsich 466448) | 1:1 5:3 17:11 53:122 | 0
+-------- | ANO | 1/2 | -0.1438 | ne do K (prezivsich 119920) | 1:1 5:3 17:11 | 0
+pocet bijektivnich (Haar zachovavajicich) pravidel: 2 z 256
+
+Overeni lemmatu pro j = 2..8 (vycet vsech pravidel jen pro j<=5, jinak nahodne):
+  j=2: testovano 4 pravidel, bijektivnich 2 (vzdy jen konstantni)
+  j=3: testovano 16 pravidel, bijektivnich 2 (vzdy jen konstantni)
+  j=4: testovano 256 pravidel, bijektivnich 2 (vzdy jen konstantni)
+  j=5: testovano 65536 pravidel, bijektivnich 2 (vzdy jen konstantni)
+  j=6: testovano 20000 pravidel, bijektivnich 0 (vzdy jen konstantni)
+  j=7: testovano 20000 pravidel, bijektivnich 0 (vzdy jen konstantni)
+  j=8: testovano 20000 pravidel, bijektivnich 0 (vzdy jen konstantni)
