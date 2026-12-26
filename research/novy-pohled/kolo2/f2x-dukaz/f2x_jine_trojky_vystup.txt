@@ -1,0 +1,103 @@
+q = x+1, r = 1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 1;  delky (delka:pocet): {1: 1}
+   cyklus delky    1, max stupen   0, podil startu 1.0000: 1
+   unik (stupen > 120): podil 0.0000;  nerozhodnuto: 0.0000
+q = x^2+1, r = 1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 802;  delky (delka:pocet): {2: 1, 4: 1, 8: 8, 16: 632, 32: 145, 48: 2, 64: 10, 128: 3}
+   cyklus delky    4, max stupen   4, podil startu 0.0392: x^2+x+1, x^3+x^2+1, x^4+x^3+x^2, x^3+x^2+x
+   cyklus delky    8, max stupen   6, podil startu 0.0348: x^4+x^3+1, x^5+x^4+x^3+x^2+x, x^4+x^3+x^2+x+1, x^5+x^4+1, x^6+x^5+x^4+x^3+x, x^5+x^4+x^3+x^2+1, ...
+   cyklus delky    8, max stupen  10, podil startu 0.0228: x^6+x^5+x^3+x+1, x^7+x^6+x^5+x+1, x^8+x^7+x^5+x^4+x^2+x+1, x^9+x^8+x^7+x^5+x^4+x^2+1, x^10+x^9+x^7+x^5+x^4, x^9+x^8+x^6+x^4+x^3, ...
+   cyklus delky  128, max stupen  66, podil startu 0.0194: x^34+x^31+x^29+x^28+x^26+x^25+x^23+x^22+x^20+x^19+x^17+x^16+x^14+x^13+x^11+x^10+x^8+x^7+x^5+x^4+x, x^33+x^30+x^28+x^27+x^25+x^24+x^22+x^21+x^19+x^18+x^16+x^15+x^13+x^12+x^10+x^9+x^7+x^6+x^4+x^3+1, x^34+x^32+x^31+x^28+x^27+x^25+x^24+x^22+x^21+x^19+x^18+x^16+x^15+x^13+x^12+x^10+x^9+x^7+x^6+x^4+x^3+x^2+x, x^33+x^31+x^30+x^27+x^26+x^24+x^23+x^21+x^20+x^18+x^17+x^15+x^14+x^12+x^11+x^9+x^8+x^6+x^5+x^3+x^2+x+1, x^34+x^31+x^30+x^29+x^28+x^27+x^26+x^24+x^23+x^21+x^20+x^18+x^17+x^15+x^14+x^12+x^11+x^9+x^8+x^6+x^5+x^3+1, x^35+x^33+x^32+x^31+x^26+x^24+x^23+x^21+x^20+x^18+x^17+x^15+x^14+x^12+x^11+x^9+x^8+x^6+x^5+x^2+x, ...
+   unik (stupen > 120): podil 0.2553;  nerozhodnuto: 0.0000
+q = x^2+x+1, r = 1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 681;  delky (delka:pocet): {4: 1, 8: 1, 16: 5, 32: 385, 64: 201, 96: 3, 128: 57, 160: 1, 192: 2, 256: 21, 384: 2, 448: 1, 768: 1}
+   cyklus delky    4, max stupen   2, podil startu 0.0889: 1, x+1, x^2, x
+   cyklus delky   32, max stupen  13, podil startu 0.0578: x^5+x^2+x+1, x^6+x^5+x^4+x^3+x, x^5+x^4+x^3+x^2+1, x^6+x^4+x^3+1, x^7+x^6+x^2+x+1, x^8+x^5+x^3+x, ...
+   cyklus delky   16, max stupen   8, podil startu 0.0546: x^5+x^3+1, x^6+x^5+x^3+x^2+x+1, x^7+x^2+x, x^6+x+1, x^7+x^6+x^5+x^2, x^6+x^5+x^4+x, ...
+   cyklus delky    8, max stupen   6, podil startu 0.0520: x^2+1, x^3+x^2+1, x^4+1, x^5+x^4+x^3+x+1, x^6+x^4, x^5+x^3, ...
+   unik (stupen > 120): podil 0.0692;  nerozhodnuto: 0.0000
+q = x^3+1, r = 1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 492;  delky (delka:pocet): {3: 1, 6: 2, 12: 40, 24: 394, 48: 48, 96: 5, 192: 2}
+   cyklus delky    6, max stupen   6, podil startu 0.0078: x^3+x^2+1, x^5+x^4+x, x^4+x^3+1, x^6+x^5+x^3, x^5+x^4+x^2, x^4+x^3+x
+   cyklus delky    6, max stupen   7, podil startu 0.0060: x^4+x^2+x, x^3+x+1, x^5+x^3+1, x^7+x^5+x^4, x^6+x^4+x^3, x^5+x^3+x^2
+   cyklus delky   12, max stupen   9, podil startu 0.0060: x^6+x^5+1, x^8+x^7+x^5+x^4+x^2, x^7+x^6+x^4+x^3+x, x^6+x^5+x^3+x^2+1, x^8+x^7+x, x^7+x^6+1, ...
+   cyklus delky   12, max stupen  13, podil startu 0.0049: x^7+x^6+x^5+x^4+1, x^9+x^8+x^7+x^5+x^4+x^3+x^2, x^8+x^7+x^6+x^4+x^3+x^2+x, x^7+x^6+x^5+x^3+x^2+x+1, x^9+x^8+x^7+x^6+x^3+x+1, x^11+x^10+x^9+x^7+x^6+x^3+1, ...
+   unik (stupen > 120): podil 0.7701;  nerozhodnuto: 0.0000
+q = x^3+x+1, r = 1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 344;  delky (delka:pocet): {6: 1, 12: 7, 24: 257, 48: 76, 96: 3}
+   cyklus delky   12, max stupen   7, podil startu 0.0051: x^3+x^2+1, x^5+x^4+x^3+x^2+x+1, x^7+x^6+x^4+x^3+x^2, x^6+x^5+x^3+x^2+x, x^5+x^4+x^2+x+1, x^7+x^6+x^5+x^4, ...
+   cyklus delky   24, max stupen  18, podil startu 0.0045: x^11+x^10+x^9+x^8+x^5+x^4+x^3+x^2, x^10+x^9+x^8+x^7+x^4+x^3+x^2+x, x^9+x^8+x^7+x^6+x^3+x^2+x+1, x^11+x^10+x^8+x^4+x^2, x^10+x^9+x^7+x^3+x, x^9+x^8+x^6+x^2+1, ...
+   cyklus delky    6, max stupen   4, podil startu 0.0044: x+1, x^3+x^2+x, x^2+x+1, x^4+x^3, x^3+x^2, x^2+x
+   cyklus delky   12, max stupen   9, podil startu 0.0039: x^5+x+1, x^7+x^5+x^4+x^3+x^2+x, x^6+x^4+x^3+x^2+x+1, x^8+x^3+x^2, x^7+x^2+x, x^6+x+1, ...
+   unik (stupen > 120): podil 0.8635;  nerozhodnuto: 0.0000
+q = x^3+x^2+1, r = 1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 36;  delky (delka:pocet): {12: 1, 24: 1, 48: 27, 96: 6, 144: 1}
+   cyklus delky   48, max stupen  19, podil startu 0.0117: x^5+x^4+x, x^4+x^3+1, x^6+x^4+x^3+x, x^5+x^3+x^2+1, x^7+x^6+x^5+x^4+x^3, x^6+x^5+x^4+x^3+x^2, ...
+   cyklus delky   12, max stupen   9, podil startu 0.0074: x^2+x, x+1, x^3+x+1, x^5+x^4+x^3+x^2+x+1, x^7+x^4+x^3+x^2+1, x^9+x^8, ...
+   cyklus delky   24, max stupen  21, podil startu 0.0054: x^7+x^6+x^3+x^2, x^6+x^5+x^2+x, x^5+x^4+x+1, x^7+x^5+x^4+x+1, x^9+x^8+x^7+x^6+x^5+x^4+x+1, x^11+x^8+x^7+x^6+x^4+x+1, ...
+   cyklus delky   48, max stupen  19, podil startu 0.0035: x^9+x^8+x^7+x^4+x^3+x+1, x^11+x^7+x^4+x^2+x+1, x^13+x^12+x^10+x^9+x^8+x^5+x^4+x^3+1, x^15+x^13+x^11+x^8+x^3+x, x^14+x^12+x^10+x^7+x^2+1, x^16+x^15+x^14+x^12+x^8+x^6+x^4+x^3+x^2, ...
+   unik (stupen > 120): podil 0.9570;  nerozhodnuto: 0.0000
+q = x^3+x^2+x+1, r = 1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 12;  delky (delka:pocet): {48: 5, 96: 7}
+   cyklus delky   48, max stupen  21, podil startu 0.0079: x^13+x^12+x^11+x^9+x^8+x^7+x^6+x^4+x, x^12+x^11+x^10+x^8+x^7+x^6+x^5+x^3+1, x^14+x^12+x^11+x^10+x^9+x^8+x^6+x^5+x^3+x+1, x^16+x^15+x^13+x^12+x^9+x^8+x^7+x^5+x^2, x^15+x^14+x^12+x^11+x^8+x^7+x^6+x^4+x, x^14+x^13+x^11+x^10+x^7+x^6+x^5+x^3+1, ...
+   cyklus delky   48, max stupen  20, podil startu 0.0018: x^13+x^10+x^9+x^7+x^4+x^3+x, x^12+x^9+x^8+x^6+x^3+x^2+1, x^14+x^13+x^12+x^8+x^6+x^2+1, x^16+x^14+x^13+x^11+x^10+x^9+x^6+x^5+x^4+x^3+1, x^18+x^17+x^15+x^13+x^12+x^11+x^10+x^6+x^4+x+1, x^20+x^17+x^14+x^13+x^11+x^9+x^8+x^7+x^4, ...
+   cyklus delky   48, max stupen  20, podil startu 0.0015: x^13+x^11+x^10+x^9+x^7+x^4+x, x^12+x^10+x^9+x^8+x^6+x^3+1, x^14+x^13+x^11+x^10+x^9+x^8+x^6+x^4+x^3+x+1, x^16+x^13+x^12+x^11+x^9+x^8+x^5+x^3+x^2, x^15+x^12+x^11+x^10+x^8+x^7+x^4+x^2+x, x^14+x^11+x^10+x^9+x^7+x^6+x^3+x+1, ...
+   cyklus delky   48, max stupen  21, podil startu 0.0015: x^13+x^12+x^11+x^10+x^5+x^3+x, x^12+x^11+x^10+x^9+x^4+x^2+1, x^14+x^12+x^10+x^8+x^6+x^5+1, x^16+x^15+x^7+x^4+x^2+x+1, x^18+x^14+x^9+x^8+x^7+x^5+x^3+x^2+x, x^17+x^13+x^8+x^7+x^6+x^4+x^2+x+1, ...
+   unik (stupen > 120): podil 0.9846;  nerozhodnuto: 0.0000
+q = x^4+x+1, r = 1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 32;  delky (delka:pocet): {8: 2, 16: 22, 32: 8}
+   cyklus delky   16, max stupen  12, podil startu 0.0020: x^4+x^3+x^2+1, x^7+x^6+x^5+x^4+x^3+x+1, x^10+x^9+x^8+x^6+x^4+x^3+x^2+x, x^9+x^8+x^7+x^5+x^3+x^2+x+1, x^12+x^11+x^10+x^9+x^8, x^11+x^10+x^9+x^8+x^7, ...
+   cyklus delky   16, max stupen  10, podil startu 0.0020: x^5+x^4+x^3+x+1, x^8+x^7+x^6+x^5+x^4+x^3+x^2+x, x^7+x^6+x^5+x^4+x^3+x^2+x+1, x^10+x^9+x^8+x^6+x^5+x^4+x^3, x^9+x^8+x^7+x^5+x^4+x^3+x^2, x^8+x^7+x^6+x^4+x^3+x^2+x, ...
+   cyklus delky   16, max stupen  13, podil startu 0.0015: x^7+x^2+1, x^10+x^7+x^6+x^5+x^3+x^2+x+1, x^13+x^8+x^7+x^6+x^5, x^12+x^7+x^6+x^5+x^4, x^11+x^6+x^5+x^4+x^3, x^10+x^5+x^4+x^3+x^2, ...
+   cyklus delky    8, max stupen   6, podil startu 0.0014: x^2+x+1, x^5+x^4+x^3+x^2, x^4+x^3+x^2+x, x^3+x^2+x+1, x^6+x^5+x^4, x^5+x^4+x^3, ...
+   unik (stupen > 120): podil 0.9740;  nerozhodnuto: 0.0000
+q = x+1, r = x+1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 2;  delky (delka:pocet): {1: 2}
+   cyklus delky    1, max stupen   1, podil startu 0.9991: x+1
+   cyklus delky    1, max stupen  -1, podil startu 0.0009: 0
+   unik (stupen > 120): podil 0.0000;  nerozhodnuto: 0.0000
+q = x+1, r = x^2+1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 2;  delky (delka:pocet): {1: 2}
+   cyklus delky    1, max stupen   2, podil startu 0.9936: x^2+1
+   cyklus delky    1, max stupen  -1, podil startu 0.0064: 0
+   unik (stupen > 120): podil 0.0000;  nerozhodnuto: 0.0000
+q = x+1, r = x^2+x+1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 2;  delky (delka:pocet): {1: 1, 2: 1}
+   cyklus delky    2, max stupen   1, podil startu 0.7500: 1, x
+   cyklus delky    1, max stupen   2, podil startu 0.2500: x^2+x+1
+   unik (stupen > 120): podil 0.0000;  nerozhodnuto: 0.0000
+q = x+1, r = x^3+x+1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 2;  delky (delka:pocet): {1: 1, 3: 1}
+   cyklus delky    3, max stupen   2, podil startu 0.8751: 1, x^2, x
+   cyklus delky    1, max stupen   3, podil startu 0.1249: x^3+x+1
+   unik (stupen > 120): podil 0.0000;  nerozhodnuto: 0.0000
+q = x+1, r = x^3+x^2+1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 2;  delky (delka:pocet): {1: 1, 3: 1}
+   cyklus delky    3, max stupen   2, podil startu 0.8751: 1, x^2+x+1, x
+   cyklus delky    1, max stupen   3, podil startu 0.1249: x^3+x^2+1
+   unik (stupen > 120): podil 0.0000;  nerozhodnuto: 0.0000
+q = x+1, r = x^4+x+1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 2;  delky (delka:pocet): {1: 1, 4: 1}
+   cyklus delky    4, max stupen   3, podil startu 0.9376: 1, x^3, x^2, x
+   cyklus delky    1, max stupen   4, podil startu 0.0624: x^4+x+1
+   unik (stupen > 120): podil 0.0000;  nerozhodnuto: 0.0000
+q = x+1, r = x^5+x^2+1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 3;  delky (delka:pocet): {1: 1, 5: 2}
+   cyklus delky    5, max stupen   4, podil startu 0.6618: x^2+x+1, x^4+x^2+x, x^3+x+1, x^4+x^3+x^2, x^3+x^2+x
+   cyklus delky    5, max stupen   4, podil startu 0.3070: 1, x^4+x+1, x^3, x^2, x
+   cyklus delky    1, max stupen   5, podil startu 0.0312: x^5+x^2+1
+   unik (stupen > 120): podil 0.0000;  nerozhodnuto: 0.0000
+q = x^2+x+1, r = x+1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 668;  delky (delka:pocet): {2: 1, 4: 1, 8: 2, 16: 10, 32: 368, 64: 201, 96: 2, 128: 54, 160: 1, 192: 2, 256: 22, 384: 3, 512: 1}
+   cyklus delky    2, max stupen   1, podil startu 0.0524: 1, x
+   cyklus delky    4, max stupen   3, podil startu 0.0521: x+1, x^2+1, x^3+x^2, x^2+x
+   cyklus delky   32, max stupen  14, podil startu 0.0342: x^6+x^5+x^3+1, x^7+x^3+x^2+x, x^6+x^2+x+1, x^7+x^6+x^5+x^3+x+1, x^8+x^6+x^3+1, x^9+x^8+x^6+x^5+x^4+x^3+x^2+x, ...
+   cyklus delky   16, max stupen   9, podil startu 0.0313: x^6+x^5+x^4+x^3+x+1, x^7+x^5+x^4+1, x^8+x^7+x^3+x, x^7+x^6+x^2+1, x^8+x^5+x^3+x^2, x^7+x^4+x^2+x, ...
+   unik (stupen > 120): podil 0.1397;  nerozhodnuto: 0.0000
+q = x^2+1, r = x+1  (starty: vsech 16383 polynomu stupne < 14)
+   pocet cyklu: 499;  delky (delka:pocet): {2: 1, 4: 1, 8: 8, 16: 375, 32: 100, 48: 2, 64: 9, 128: 3}
+   cyklus delky    4, max stupen   5, podil startu 0.0505: x^3+1, x^4+x^2+x+1, x^5+x^2, x^4+x
+   cyklus delky    8, max stupen   7, podil startu 0.0446: x^5+x^3+x+1, x^6+x, x^5+1, x^6+x^4+x+1, x^7+x^3+x^2+x, x^6+x^2+x+1, ...
+   cyklus delky    8, max stupen  11, podil startu 0.0274: x^7+x^5+x^4+x^3+x^2+1, x^8+x^5+x^2+1, x^9+x^7+x^6+x^4+x^3+1, x^10+x^7+x^6+x^4+x^3+x^2+x+1, x^11+x^9+x^8+x^7+x^6+x^4, x^10+x^8+x^7+x^6+x^5+x^3, ...
+   cyklus delky    2, max stupen   2, podil startu 0.0271: x+1, x^2+x
+   unik (stupen > 120): podil 0.2608;  nerozhodnuto: 0.0000

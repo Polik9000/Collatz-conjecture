@@ -1,0 +1,61 @@
+1. Prvni zakon na cyklech: prod (3n_i+d)/(3n_i) = 2^k/3^u presne; teplo Q = prace W
+   d=+1 cyklus    1: k= 2 u= 1  prod == 2^k/3^u: True  W = Q = +0.287682  (znamenko Q = znamenko d: True)
+   d=-1 cyklus    1: k= 1 u= 1  prod == 2^k/3^u: True  W = Q = -0.405465  (znamenko Q = znamenko d: True)
+   d=-1 cyklus    5: k= 3 u= 2  prod == 2^k/3^u: True  W = Q = -0.117783  (znamenko Q = znamenko d: True)
+   d=-1 cyklus   17: k=11 u= 7  prod == 2^k/3^u: True  W = Q = -0.065667  (znamenko Q = znamenko d: True)
+   d=+5 cyklus    1: k= 3 u= 1  prod == 2^k/3^u: True  W = Q = +0.980829  (znamenko Q = znamenko d: True)
+   d=+5 cyklus    5: k= 2 u= 1  prod == 2^k/3^u: True  W = Q = +0.287682  (znamenko Q = znamenko d: True)
+   d=+5 cyklus   19: k= 5 u= 3  prod == 2^k/3^u: True  W = Q = +0.169899  (znamenko Q = znamenko d: True)
+   d=+5 cyklus   23: k= 5 u= 3  prod == 2^k/3^u: True  W = Q = +0.169899  (znamenko Q = znamenko d: True)
+   d=+5 cyklus  187: k=27 u=17  prod == 2^k/3^u: True  W = Q = +0.038565  (znamenko Q = znamenko d: True)
+   d=+5 cyklus  347: k=27 u=17  prod == 2^k/3^u: True  W = Q = +0.038565  (znamenko Q = znamenko d: True)
+
+2. Druhy zakon: R_j monotonni pro vsechna n0 <= 3000, 300 kroku
+   d=+1: R_j neklesa vzdy: True
+   d=-1: R_j neroste vzdy: True
+
+3. Jarzynskiho rovnost presne: prumer e^{-W_K} = prumer 3^u/2^K pres zbytky mod 2^K = 1
+   K= 4 d=+1: sum 3^u = 256 = 4^K: True
+   K= 4 d=-1: sum 3^u = 256 = 4^K: True
+   K= 8 d=+1: sum 3^u = 65536 = 4^K: True
+   K= 8 d=-1: sum 3^u = 65536 = 4^K: True
+   K=12 d=+1: sum 3^u = 16777216 = 4^K: True
+   K=12 d=-1: sum 3^u = 16777216 = 4^K: True
+   K=16 d=+1: sum 3^u = 4294967296 = 4^K: True
+   K=16 d=-1: sum 3^u = 4294967296 = 4^K: True
+   Jensen: <W> = K*(ln2 - ln3/2) = K*0.14384 > 0 (prumerna "disipace", stejna pro obe znamenka)
+
+4. Particni funkce: heuristicky ocekavany pocet cyklu = sum L(k,u)/|D| po stranach primky
+   L(k,u) = pocet Lyndonovych slov (primitivnich nahrdelniku); okno 1/2 < 3^u/2^k < 2;
+   |D| = 1 (vynucene cykly: (2,1) pod, (1,1),(3,2) nad) zapocteno zvlast.
+   do k=  10: E_+ (pod primkou, 3n+1) = 1.25550,  E_- (nad primkou, 3n-1) = 0.27612
+   do k=  20: E_+ (pod primkou, 3n+1) = 1.48579,  E_- (nad primkou, 3n-1) = 0.95278
+   do k=  30: E_+ (pod primkou, 3n+1) = 1.61536,  E_- (nad primkou, 3n-1) = 1.01608
+   do k=  50: E_+ (pod primkou, 3n+1) = 1.69163,  E_- (nad primkou, 3n-1) = 1.07569
+   do k= 100: E_+ (pod primkou, 3n+1) = 1.72879,  E_- (nad primkou, 3n-1) = 1.12043
+   do k= 200: E_+ (pod primkou, 3n+1) = 1.73120,  E_- (nad primkou, 3n-1) = 1.12341
+   do k= 500: E_+ (pod primkou, 3n+1) = 1.73124,  E_- (nad primkou, 3n-1) = 1.12344
+   do k=1000: E_+ (pod primkou, 3n+1) = 1.73124,  E_- (nad primkou, 3n-1) = 1.12344
+   do k=2000: E_+ (pod primkou, 3n+1) = 1.73124,  E_- (nad primkou, 3n-1) = 1.12344
+   do k=4000: E_+ (pod primkou, 3n+1) = 1.73124,  E_- (nad primkou, 3n-1) = 1.12344
+   nejvetsi prispevky (hodnota, k, u, strana):
+      0.5385  k=  8 u=  5 strana +  |D| = 13
+      0.4000  k=  5 u=  3 strana +  |D| = 5
+      0.3708  k= 19 u= 12 strana -  |D| = 7153
+      0.2158  k= 11 u=  7 strana -  |D| = 139
+      0.1429  k=  4 u=  2 strana +  |D| = 7
+      0.1176  k=  6 u=  4 strana -  |D| = 17
+      0.1064  k=  7 u=  4 strana +  |D| = 47
+      0.0909  k=  4 u=  3 strana -  |D| = 11
+      0.0766  k= 16 u= 10 strana +  |D| = 6487
+      0.0678  k= 10 u=  6 strana +  |D| = 295
+      0.0615  k= 27 u= 17 strana +  |D| = 5077565
+      0.0607  k= 13 u=  8 strana +  |D| = 1631
+   skutecnost: pod primkou zadny nevynuceny cyklus (overeno do 2^71), nad primkou 1 (k=11, |D|=139).
+
+   Presne do k=20 se zapoctenim podminky velikosti S >= |D| (cyklus musi mit prvky >= 1):
+   pod primkou: 89807 slov s S >= D, heuristika E_+ = 2.5194;  nad primkou: 16098 slov, E_- = 1.0236
+
+5. Bonus 3n+5: podminka D | 5 S, heuristika sum L * gcd(5,D)/|D| (bez S >= |D|), do k = 40
+   E_+ = 1.9751, E_- = 1.0665 (vynucene |D| in {1,5} vynechany)
+   skutecne kladne cykly 3n+5 (min, k, u, D): [(1, 3, 1, 5), (5, 2, 1, 1), (19, 5, 3, 5), (23, 5, 3, 5), (187, 27, 17, 5077565), (347, 27, 17, 5077565)]

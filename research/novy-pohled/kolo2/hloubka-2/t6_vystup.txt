@@ -1,0 +1,10 @@
+(1) nejvetsi clen a_{n+1} s q_n < 10^36: 55 => q_n + q_{n+1} <= 57 q_n
+    konstanta: log2(57/ln 2) + 1 = 7.3617
+(2) analyticka mez (B2): nejvetsi U, ktere (B2) nevylouci
+    |d| =     1: U <= 23
+    |d| =     5: U <= 29
+    |d| =    13: U <= 32
+    |d| =   101: U <= 38
+    |d| =  5001: U <= 50
+(3) kontrola (B1) na cyklech 3x+d, |d| <= 100, |min| <= 2000:
+    reprezentaci 7032, poruseni (B1): 0, nejmensi rezerva 7.94 bitu u (1, -5, '1', '0', 2, 1)

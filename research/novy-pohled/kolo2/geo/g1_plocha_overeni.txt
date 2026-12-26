@@ -1,0 +1,1 @@
+cyklu: 640; max |A - delta_s*(<Xbar>_eps - <Xbar>)| = 2.087e-14

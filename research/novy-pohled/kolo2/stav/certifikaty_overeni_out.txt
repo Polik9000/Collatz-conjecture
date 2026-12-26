@@ -1,0 +1,30 @@
+pomocna pravidla odvozena z definice: [('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft')]
+semanticka kontrola pravidel (nahodna slova, obe znamenka): chyb = 0
+certifikaty_plus.json: t.->2.: system = ocekavany: True; certifikat PLATNY; kola [('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1)]
+certifikaty_plus.json: f1->0t: system = ocekavany: True; certifikat PLATNY; kola [('nat', 1), ('nat', 1), ('nat', 1), ('nat', 2), ('nat', 2), ('nat', 1), ('nat', 1)]
+certifikaty_plus.json: /0->/t: system = ocekavany: True; certifikat PLATNY; kola [('nat', 2), ('nat', 3), ('nat', 3), ('nat', 1), ('nat', 1), ('nat', 1)]
+certifikaty_plus.json: f.->.: system = ocekavany: True; certifikat PLATNY; kola [('nat', 3), ('nat', 1), ('nat', 1), ('nat', 1)]
+certifikaty_plus.json: f2->1f: system = ocekavany: True; certifikat PLATNY; kola [('nat', 1), ('nat', 2), ('nat', 2), ('nat', 1), ('nat', 2), ('nat', 2), ('nat', 1), ('nat', 1)]
+certifikaty_plus.json: t0->1t: system = ocekavany: True; certifikat PLATNY; kola [('nat', 3), ('nat', 3), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1)]
+certifikaty_plus.json: t1->2f: system = ocekavany: True; certifikat PLATNY; kola [('nat', 4), ('nat', 3), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1)]
+certifikaty_plus.json: /1->/ff: system = ocekavany: True; certifikat PLATNY; kola [('nat', 4), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1)]
+certifikaty_plus.json: f0->0f: system = ocekavany: True; certifikat PLATNY; kola [('nat', 5), ('nat', 4), ('nat', 3), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1)]
+certifikaty_plus.json: t2->2t: system = ocekavany: True; certifikat PLATNY; kola [('arc', 2), ('arc', 2), ('arc', 2), ('arc', 2), ('arc', 2), ('nat', 3)]
+certifikaty_minus.json: t.->1.: system = ocekavany: True; certifikat PLATNY; kola [('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1)]
+certifikaty_minus.json: f1->0t: system = ocekavany: True; certifikat PLATNY; kola [('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1)]
+certifikaty_minus.json: /0->/t: system = ocekavany: True; certifikat PLATNY; kola [('nat', 2), ('nat', 3), ('nat', 3), ('nat', 1), ('nat', 1), ('nat', 1)]
+certifikaty_minus.json: t1->2f: system = ocekavany: True; certifikat PLATNY; kola [('nat', 1), ('nat', 2), ('nat', 2), ('nat', 3), ('nat', 2), ('nat', 1), ('nat', 1), ('nat', 1), ('nat', 1)]
+certifikaty_modk.json: full d=-1 avoid 1 mod 4: system = ocekavany: True; certifikat PLATNY; kola [('nat', 2), ('nat', 2), ('arc', 2), ('nat', 2), ('nat', 2)]
+certifikaty_modk.json: full d=+1 avoid 3 mod 4: system = ocekavany: True; certifikat PLATNY; kola [('nat', 2), ('nat', 2), ('arc', 2), ('nat', 2), ('nat', 2)]
+certifikaty_modk.json: paper d=+1 avoid 6 mod 8: system = ocekavany: True; certifikat PLATNY; kola [('nat', 3), ('nat', 2), ('arc', 2), ('arc', 2), ('nat', 2), ('nat', 2), ('nat', 2), ('nat', 2)]
+certifikaty_modk.json: full d=+1 avoid 1 mod 4: system = ocekavany: True; certifikat PLATNY; kola [('nat', 2), ('nat', 3), ('nat', 2), ('nat', 2), ('nat', 2)]
+certifikaty_modk.json: full d=+1 avoid 2 mod 4: system = ocekavany: True; certifikat PLATNY; kola [('nat', 2), ('nat', 3), ('nat', 3), ('nat', 2), ('arc', 2), ('nat', 2)]
+certifikaty_modk.json: full d=-1 avoid 2 mod 4: system = ocekavany: True; certifikat PLATNY; kola [('nat', 2), ('nat', 3), ('nat', 4), ('nat', 2), ('arc', 2), ('nat', 2), ('nat', 2)]
+certifikaty_modk.json: paper d=-1 avoid 3 mod 4: system = ocekavany: True; certifikat PLATNY; kola [('nat', 3), ('arc', 4), ('nat', 2), ('nat', 2)]
+certifikaty_modk.json: paper d=+1 avoid 3 mod 4: system = ocekavany: True; certifikat PLATNY; kola [('arc', 2), ('nat', 2), ('arc', 2), ('nat', 2), ('nat', 2), ('nat', 2), ('nat', 2)]
+certifikat_modk_overeni.json: full d=-1 avoid 3 mod 4: system = ocekavany: True; certifikat PLATNY; kola [('nat', 2), ('nat', 3), ('nat', 4), ('nat', 2), ('nat', 2), ('nat', 2), ('nat', 2), ('nat', 2)]
+celkem 23/23 certifikatu: spravny system a platny certifikat
+pokazeny certifikat odmitnut: t1 uz neni ostre -> ('ostre', 'f1', '0t')
+pokazeny certifikat odmitnut: vynechane kolo -> ('chybi pismeno', {'.'})
+pokazeny certifikat odmitnut: obracene pravidlo f.->. -> ('slabe', '.', 'f.', 0)
+pokazeny certifikat odmitnut: M00 = 0 (nemonotonni) -> ('monotonie', '/')

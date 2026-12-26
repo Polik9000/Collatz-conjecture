@@ -1,0 +1,10 @@
+1. E = S(YX) - S(XY): 15876 dvojic
+2. rozdelovaci identita: 81924 rozdeleni
+3. gcd(S,D) invariantni vuci rotaci: 32752 slov
+4. E=0 <=> XY=YX: 64516 dvojic, z toho 362 s E=0
+5. |E| < 2^(h(X)+h(Y)): 413220 dvojic, max(log2|E| - h) = 0.0000 (musi byt < 0)
+6. Lemma E (4 tahy): 5000 nahodnych dvojic
+7. Christoffelovy dvojice a prohozeni 01->10: 1101 dvojic (|C| <= 60)
+8. Veta S: 125867 slov phi(C) (+ 577646 rotaci); gcd(S,D) | E*(X,Y) bez vyjimky
+9. representations(): 277 nahodnych phi(C), vsechny reprezentace sedi a puvodni nalezena
+CHYB CELKEM: 0

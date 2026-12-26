@@ -1,0 +1,52 @@
+1. sigma vs kappa pro 2 <= n < 2^17 (oo = do 5000 kroku nenastalo)
+   d=+1: poruseni vety: 0;  vyjimek z sigma=kappa: 0;  prvnich 12 (n, sigma, kappa): []
+   d=-1: poruseni vety: 0;  vyjimek z sigma=kappa: 0;  prvnich 12 (n, sigma, kappa): []
+   d=+5: poruseni vety: 0;  vyjimek z sigma=kappa: 14;  prvnich 12 (n, sigma, kappa): [(3, 'oo', 35), (5, 'oo', 2), (7, 'oo', 24), (11, 'oo', 16), (19, 'oo', 5), (23, 'oo', 5), (71, 10, 8), (99, 29, 27), (103, 9, 8), (123, 'oo', 298), (171, 'oo', 485), (187, 'oo', 27)]
+          nejvetsi vyjimka n = 347; vyjimky se sigma = oo: 11
+   d=-5: poruseni vety: 0;  vyjimek z sigma=kappa: 6;  prvnich 12 (n, sigma, kappa): [(3, 1, 2), (9, 3, 5), (17, 3, 4), (57, 11, 18), (121, 19, 20), (381, 19, 32)]
+          nejvetsi vyjimka n = 381; vyjimky se sigma = oo: 0
+   d=+7: poruseni vety: 0;  vyjimek z sigma=kappa: 10;  prvnich 12 (n, sigma, kappa): [(3, 3, 2), (5, 'oo', 4), (7, 'oo', 2), (9, 14, 13), (13, 6, 5), (17, 12, 8), (41, 9, 8), (57, 17, 16), (93, 13, 8), (113, 10, 8)]
+          nejvetsi vyjimka n = 113; vyjimky se sigma = oo: 2
+   d=-7: poruseni vety: 0;  vyjimek z sigma=kappa: 12;  prvnich 12 (n, sigma, kappa): [(3, 1, 8), (5, 1, 2), (11, 3, 4), (15, 6, 10), (19, 3, 5), (23, 6, 7), (27, 3, 4), (47, 14, 15), (131, 11, 12), (135, 19, 24), (167, 19, 21), (263, 19, 20)]
+          nejvetsi vyjimka n = 263; vyjimky se sigma = oo: 0
+   d=+11: poruseni vety: 0;  vyjimek z sigma=kappa: 19;  prvnich 12 (n, sigma, kappa): [(3, 'oo', 2), (5, 'oo', 15), (7, 3, 2), (9, 'oo', 7), (11, 'oo', 2), (13, 'oo', 13), (21, 16, 8), (25, 13, 5), (29, 7, 5), (73, 10, 8), (101, 10, 8), (105, 9, 8)]
+          nejvetsi vyjimka n = 453; vyjimky se sigma = oo: 5
+   d=-11: poruseni vety: 0;  vyjimek z sigma=kappa: 23;  prvnich 12 (n, sigma, kappa): [(3, 1, 5), (5, 1, 2), (7, 1, 5), (9, 1, 2), (15, 3, 4), (23, 3, 'oo'), (27, 6, 'oo'), (31, 3, 4), (39, 3, 5), (43, 11, 12), (47, 3, 4), (75, 11, 12)]
+          nejvetsi vyjimka n = 1235; vyjimky se sigma = oo: 0
+
+2. Nejtesnejsi pripady
+   d=+1: r(n) = T^kappa(n)/n  (CST <=> r(n) < 1); maximum v oknech [2^s, 2^(s+1))
+      s= 2: max r = 0.800000 pri n = 5, kappa = 2
+      s= 4: max r = 0.869565 pri n = 23, kappa = 5
+      s= 6: max r = 0.962025 pri n = 79, kappa = 8
+      s= 8: max r = 0.965657 pri n = 495, kappa = 27
+      s=10: max r = 0.950305 pri n = 1147, kappa = 8
+      s=12: max r = 0.989109 pri n = 4591, kappa = 65
+      s=14: max r = 0.988734 pri n = 20327, kappa = 65
+      s=16: max r = 0.988636 pri n = 71451, kappa = 65
+      s=18: max r = 0.990673 pri n = 432923, kappa = 149
+   d=-1: q(n) = min_{1 <= t < kappa} T^t(n)/n  (zrcadlova CST <=> q(n) >= 1); minimum v oknech
+      s= 2: min q = 1.000000 pri n = 5, t = 3
+      s= 4: min q = 1.000000 pri n = 17, t = 11
+      s= 6: min q = 1.115942 pri n = 69, t = 3
+      s= 8: min q = 1.007326 pri n = 273, t = 19
+      s=10: min q = 1.012325 pri n = 1217, t = 19
+      s=12: min q = 1.013060 pri n = 4441, t = 19
+      s=14: min q = 1.002007 pri n = 30393, t = 84
+      s=16: min q = 1.002062 pri n = 86801, t = 84
+      s=18: min q = 1.002077 pri n = 284001, t = 84
+
+3. Tridovy test pres vsechny tridy n mod 2^t do hloubky K
+   d=+1, K=32: tridy s kappa <= K: 9003202; protipriklady CST (n, kappa): 0 []
+          nejhorsi podil d S / (n_min (2^kappa - 3^u)) mezi proslymi tridami = 0.495069 (trida n_min = 39, kappa = 8)
+   d=+5, K=27: tridy s kappa <= K: 502524; protipriklady CST (n, kappa): 10 [(5, 2), (7, 24), (11, 16), (19, 5), (23, 5), (71, 8), (99, 27), (103, 8), (187, 27), (347, 27)]
+          nejhorsi podil d S / (n_min (2^kappa - 3^u)) mezi proslymi tridami = 0.815960 (trida n_min = 107, kappa = 8)
+          kontrola primo: n=5: sigma=oo, kappa=2
+          kontrola primo: n=7: sigma=oo, kappa=24
+          kontrola primo: n=11: sigma=oo, kappa=16
+          kontrola primo: n=19: sigma=oo, kappa=5
+          kontrola primo: n=23: sigma=oo, kappa=5
+          kontrola primo: n=71: sigma=10, kappa=8
+   d=-1, K=32: listu (kappa <= K): 9003202, otevrenych trid v hloubce K: 41347483; protipriklady zrcadlove CST (n, t): 0 []
+          rovnost T^t(n) = n (navrat cyklu) v uzlech (n, t): [(5, 3), (5, 6), (5, 9), (5, 12), (5, 15), (5, 18), (5, 21), (5, 24), (5, 27), (5, 30)]
+          nejhorsi podil -d S / (n_min (3^u - 2^t)) < 1 mezi uzly s n_min mimo cykly = 0.553521 (n_min = 33, t = 11)

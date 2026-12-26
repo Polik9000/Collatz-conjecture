@@ -1,0 +1,81 @@
+name: christoffel-lean
+
+# Round 2 of "novy pohled", hloubka-3: Lean 4 proof that a positive 3n+1 cycle whose parity word is a
+# rotation of a Christoffel word is {1, 2}, and that the same proof admits exactly {1} and {5, 7, 10}
+# for 3n-1 (Farey identity for E(X, Y), gcd(S, D) = 1, cycle equation, Gersonides). No hypotheses, no
+# dependency on the collatz package. Project: research/novy-pohled/kolo2/hloubka-3/lean (same toolchain
+# and Mathlib as lean/). Clean build from source (Mathlib from its cache), axiom lists, leanchecker
+# replay of the six modules with declarations (the root module only imports them).
+
+on:
+  push:
+    branches: [claude/wonderful-edison-ub1bi3]
+    paths:
+      - research/novy-pohled/kolo2/hloubka-3/lean/**
+      - .github/workflows/christoffel-lean.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: research/novy-pohled/kolo2/hloubka-3/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: No sorry, axiom, native_decide, implemented_by, unsafe, extern or kernel-check bypass
+        run: |
+          set -euo pipefail
+          if grep -rnE '\bsorry\b|native_decide|ofReduceBool|implemented_by|^\s*(private\s+|noncomputable\s+)?axiom\b|\bunsafe\b|\bextern\b|skipKernelTC|\brun_cmd\b|\baddDecl|\bdecide\s*:=\s*true' --include='*.lean' --exclude-dir=.lake .; then
+            echo "forbidden construct found" >&2; exit 1
+          fi
+          echo clean
+      - name: Install elan (with retries)
+        run: |
+          set -euo pipefail
+          for i in 1 2 3 4 5; do
+            if curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh; then break; fi
+            if [ "$i" = 5 ]; then echo "elan-init.sh download failed" >&2; exit 1; fi
+            sleep $((30 * i))
+          done
+          sh elan-init.sh -y --default-toolchain none
+          rm -f elan-init.sh
+          "$HOME/.elan/bin/elan" --version
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache (with retries)
+        run: for i in 1 2 3 4; do lake exe cache get && exit 0; sleep $((60 * i)); done; exit 1
+      - name: Build
+        run: |
+          set -euo pipefail
+          rm -rf .lake/build
+          /usr/bin/time -f "build: %e s" lake build 2>&1 | tail -n 30
+      - name: Statements and axioms
+        run: |
+          set -euo pipefail
+          lake env lean Check.lean | tee check.out
+          if grep -q sorryAx check.out; then echo "sorryAx" >&2; exit 1; fi
+          python3 - <<'PY'
+          import re
+          t = open("check.out").read()
+          found = re.findall(r"^'(.+)' depends on axioms: \[([^\]]*)\]$", t, re.M)
+          found += [(n, "") for n in re.findall(r"^'(.+)' does not depend on any axioms$", t, re.M)]
+          assert len(found) == 24, f"expected 24 axiom lines, found {len(found)}"
+          ok = {"propext", "Classical.choice", "Quot.sound"}
+          for name, ax in found:
+              s = {a.strip() for a in ax.split(",") if a.strip()}
+              assert s <= ok, (name, s)
+              print("ok:", name, sorted(s))
+          for need in ("ChristoffelCycles.main_plus", "ChristoffelCycles.main_minus",
+                       "ChristoffelCycles.classification", "ChristoffelCycles.christoffel_gcd"):
+              assert need in {n for n, _ in found}, need
+          PY
+      - name: leanchecker
+        run: |
+          set -euo pipefail
+          for m in Basic Gcd Cycle Gersonides Main Floor; do
+            lake env leanchecker "ChristoffelCycles.$m"
+            echo "leanchecker exit 0: ChristoffelCycles.$m"
+          done

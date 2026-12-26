@@ -1,0 +1,31 @@
+## 1. Tvrzeni 1 doslova
+   w = 10, D = 1, S = 1: |D| deli S a sign D = d.  n = 5 ma prvnich 2 parit 10, ale T^2(5) = 4 != 5.  Doslovne zneni neplati; plati 'existuje cyklus se slovem w <=> ...'.
+
+## 2. Cifry {-1,0,1} v zakladu 3/2
+   n =  1: po 40 cifrach zbyva 1  -> nekonci
+   n =  2: po 40 cifrach zbyva 1  -> nekonci
+   n =  5: po 40 cifrach zbyva 1  -> nekonci
+   n =  7: po 40 cifrach zbyva 1  -> nekonci
+   n = -1: po 40 cifrach zbyva -1  -> nekonci
+   zrcadlo: zapis -n s ciframi {0,-1,-2} je presne minus zapis n (n < 10^4): True
+
+## 3. nu(k) = k - log2 min_u |2^k - 3^u| pro 2 <= k <= 20000
+   max nu(k)/log2(k) = 2.000 (k = 2, nu = 2.00); jen k >= 100: 1.442 (k = 1054, nu = 14.48)
+   tedy |2^k - 3^u| >= 2^k / k^2.00 pro vsechna 2 <= k <= 20000
+   Ellisonova mez nu(k) < k/(10 ln 2) pro 27 < k <= 20000: True
+   eps = 0.1: abc-mez je slabsi nez empiricka mez 2^k/k^C uz od k ~ 144
+   eps = 0.01: abc-mez je slabsi nez empiricka mez 2^k/k^C uz od k ~ 2224
+   eps = 0.001: abc-mez je slabsi nez empiricka mez 2^k/k^C uz od k ~ 29719
+
+## 4. Prazdnota bodu (84,53) pro 3n-1 a (65,41) pro 3n+1
+   d = -1, (k,u) = (84,53): mez n_min <= 8548, cykly s minimem a presne u lichymi kroky: []
+   d = +1, (k,u) = (65,41): mez n_min <= 1207, cykly s minimem a presne u lichymi kroky: []
+   d = -1, (k,u) = (19,12): mez n_min <= 301, cykly s minimem a presne u lichymi kroky: []
+   d = +1, (k,u) = (8,5): mez n_min <= 35, cykly s minimem a presne u lichymi kroky: []
+   d = -1, (k,u) = (11,7): mez n_min <= 39, cykly s minimem a presne u lichymi kroky: [17]
+
+## 5. min |Lambda| pro k <= 40
+   min |k ln2 - u ln3| = 0.01355 v bode (19,12)
+
+## 6. Veta: racionalni cyklus 3x+1 se vsemi cleny >= 1 => u >= k/2 (vycet k <= 16)
+   poruseni u >= k/2: 0; slova s u = k/2 a vsemi cleny >= 1: ['01', '0101', '010101', '01010101', '0101010101', '010101010101'] ...

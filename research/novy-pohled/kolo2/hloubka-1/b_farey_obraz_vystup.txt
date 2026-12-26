@@ -1,0 +1,14 @@
+(1) k1+k2 <= 60: Fareyovych sousedu 1101 (vsichni: E = -2^(k2-1) 3^u1, jednotka Z[1/6]);
+    nesousedu (m = k1 u2 - k2 u1 > 1): 103690, z toho E jednotka: 32; priklady: [((3, 1), (1, 1), 2, -9), ((3, 1), (3, 2), 3, -54), ((4, 1), (2, 1), 2, -18), ((5, 1), (3, 1), 2, -36), ((5, 1), (7, 2), 3, -648), ((6, 1), (4, 1), 2, -72), ((6, 1), (5, 2), 7, -972), ((7, 1), (5, 1), 2, -144), ((8, 1), (6, 1), 2, -288), ((9, 1), (7, 1), 2, -576)]
+(2) k <= 120: vazeny median (S,D)(c) = 3^u2 (S,D)(c1) + 2^k1 (S,D)(c2): chyb 0
+    D1 D2 > 0: 4375 pripadu, x_c mezi x_c1 a x_c2: 4375
+    D1 D2 < 0: 10 pripadu, x_c mezi x_c1 a x_c2: 0
+(3) D>0 (u/k < log_3 2), k <= 20: 80 bodu; sousedni dvojice podle smernice: x roste 79x, klesa 0x
+(3) D>0 (u/k < log_3 2), k <= 40: 308 bodu; sousedni dvojice podle smernice: x roste 307x, klesa 0x
+(3) D>0 (u/k < log_3 2), k <= 80: 1242 bodu; sousedni dvojice podle smernice: x roste 1241x, klesa 0x
+    prvnich par bodu (u/k, x_c): [('6/11', 4.329), ('11/20', 4.662), ('5/9', 4.855), ('9/16', 5.501), ('4/7', 6.085), ('11/19', 7.387), ('7/12', 7.934), ('10/17', 8.976), ('3/5', 11.6), ('11/18', 19.927), ('8/13', 25.161), ('5/8', 64.769)]
+(3) D<0 (u/k > log_3 2), k <= 20: 48 bodu; sousedni dvojice podle smernice: x roste 47x, klesa 0x
+(3) D<0 (u/k > log_3 2), k <= 40: 182 bodu; sousedni dvojice podle smernice: x roste 181x, klesa 0x
+(3) D<0 (u/k > log_3 2), k <= 80: 724 bodu; sousedni dvojice podle smernice: x roste 723x, klesa 0x
+(3') k <= 60: dolni slovo c(k,u) ma mezi rotacemi nejvetsi S a horni (obracene) nejmensi S -- overeno; poloha x_c v cyklu: {'D>0 max': 695, 'D>0 min': 0, 'D>0 jiny': 0, 'D<0 max': 0, 'D<0 min': 406, 'D<0 jiny': 0}
+(4) k <= 18, vsechna u: max_w min_rot S(w) dosazeno jen tridou Christoffelova slova: 153 z 153 pripadu (protiprikladu 0)

@@ -1,0 +1,5 @@
+# c=6 d=+1 B=32
+cyklus min=1 delka=2 lichych=1 max=2 (bitu max=2) prvky: 1 2
+cyklus min=35483 delka=19 lichych=12 max=336428 (bitu max=19) prvky: 35483 53225 79838 39919 59879 89819 134729 202094 101047 149523 224285 336428 168214 84107 126161 189242 94621 141932 70966
+cyklus min=44911 delka=19 lichych=12 max=252332 (bitu max=18) prvky: 44911 67367 101051 149529 224294 112147 168221 252332 126166 63083 94625 141938 70969 106454 53227 79841 119762 59881 89822
+# souhrn c=6 d=+1 B=32: cyklu=3 (bez {0}), unikly nad 2^120: 0 lichych startu, vstup do cyklu s vetsim minimem: 2, max navstivena hodnota < 2^120 (pred zastavenim)=889959090825981674

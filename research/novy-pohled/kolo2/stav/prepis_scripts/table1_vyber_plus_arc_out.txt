@@ -1,0 +1,2 @@
+d=+1 without t2->2t: PROVED (verify_*_log OK) rounds=6 maxD=3 time=2.8s
+ulozeno do /home/user/Collatz-conjecture/research/novy-pohled/kolo2/stav/prepis_scripts/certifikaty_plus.json

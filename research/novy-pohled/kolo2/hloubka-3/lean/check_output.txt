@@ -1,0 +1,143 @@
+def ChristoffelCycles.S : List Bool → ℤ :=
+fun x => List.brecOn x S._f
+def ChristoffelCycles.D : List Bool → ℤ :=
+fun w => 2 ^ w.length - 3 ^ ones w
+def ChristoffelCycles.E : List Bool → List Bool → ℤ :=
+fun X Y => S X * D Y - S Y * D X
+inductive ChristoffelCycles.SB : List Bool → List Bool → List Bool → List Bool → Prop
+number of parameters: 2
+constructors:
+ChristoffelCycles.SB.base : ∀ {X₀ Y₀ : List Bool}, SB X₀ Y₀ X₀ Y₀
+ChristoffelCycles.SB.left : ∀ {X₀ Y₀ A B : List Bool}, SB X₀ Y₀ A B → SB X₀ Y₀ A (A ++ B)
+ChristoffelCycles.SB.right : ∀ {X₀ Y₀ A B : List Bool}, SB X₀ Y₀ A B → SB X₀ Y₀ (A ++ B) B
+def ChristoffelCycles.Td : ℤ → ℤ → ℤ :=
+fun d n => if n % 2 = 0 then n / 2 else (3 * n + d) / 2
+def ChristoffelCycles.pw : ℤ → ℤ → ℕ → List Bool :=
+fun d x x_1 => Nat.brecOn (motive := fun x => ℤ → List Bool) x_1 (pw._f d) x
+def ChristoffelCycles.IsChristoffel : List Bool → Prop :=
+fun W => W = [false] ∨ W = [true] ∨ ∃ A B, SB [false] [true] A B ∧ W = A ++ B
+def ChristoffelCycles.cl : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun A m r j => Nm A m r (j + 1) - Nm A m r j
+def ChristoffelCycles.cw : ℕ → ℕ → ℕ → List Bool :=
+fun a m r => List.map (fun j => decide (cl a m r j = 1)) (List.range m)
+S_eq_sum : ∀ (w : List Bool),
+  S w = ∑ i ∈ Finset.range w.length, if w.getD i false = true then 2 ^ i * 3 ^ ones (List.drop (i + 1) w) else 0
+S_append : ∀ (X Y : List Bool), S (X ++ Y) = 3 ^ ones Y * S X + 2 ^ X.length * S Y
+E_left : ∀ (X Y : List Bool), E X (X ++ Y) = 2 ^ X.length * E X Y
+E_right : ∀ (X Y : List Bool), E (X ++ Y) Y = 3 ^ ones Y * E X Y
+@SB.E_eq : ∀ {X₀ Y₀ A B : List Bool}, SB X₀ Y₀ A B → ∃ a b, E A B = 2 ^ a * 3 ^ b * E X₀ Y₀
+@dvd_E_of_dvd : ∀ {m : ℤ},
+  IsCoprime m 6 → ∀ {X₀ Y₀ A B : List Bool}, SB X₀ Y₀ A B → m ∣ S (A ++ B) → m ∣ D (A ++ B) → m ∣ E X₀ Y₀
+@prime_dvd_E_of_dvd : ∀ {p : ℕ},
+  Nat.Prime p → 5 ≤ p → ∀ {X₀ Y₀ A B : List Bool}, SB X₀ Y₀ A B → ↑p ∣ S (A ++ B) → ↑p ∣ D (A ++ B) → ↑p ∣ E X₀ Y₀
+@D_odd : ∀ {w : List Bool}, 1 ≤ w.length → D w % 2 = 1
+@D_not_three_dvd : ∀ {w : List Bool}, 1 ≤ ones w → D w % 3 = 1 ∨ D w % 3 = 2
+@D_isCoprime_six : ∀ {w : List Bool}, 1 ≤ w.length → 1 ≤ ones w → IsCoprime (D w) 6
+S_cons_false : ∀ (w : List Bool), S (false :: w) = 2 * S (w ++ [false])
+S_cons_true : ∀ (w : List Bool), 3 * S (true :: w) - 2 * S (w ++ [true]) = -D (true :: w)
+@rotate_iff : ∀ {m : ℤ},
+  IsCoprime m 6 → ∀ (W : List Bool) (n : ℕ), m ∣ S (W.rotate n) ∧ m ∣ D (W.rotate n) ↔ m ∣ S W ∧ m ∣ D W
+@prime_rotate_iff : ∀ {p : ℕ},
+  Nat.Prime p → 5 ≤ p → ∀ (W : List Bool) (n : ℕ), ↑p ∣ S (W.rotate n) ∧ ↑p ∣ D (W.rotate n) ↔ ↑p ∣ S W ∧ ↑p ∣ D W
+@gcd_rotate : ∀ {W : List Bool}, IsCoprime (D W) 6 → ∀ (n : ℕ), (S (W.rotate n)).gcd (D (W.rotate n)) = (S W).gcd (D W)
+@gcd_rotate_dvd_E_of_ones : ∀ {X₀ Y₀ A B : List Bool},
+  SB X₀ Y₀ A B →
+    1 ≤ (A ++ B).length →
+      1 ≤ ones (A ++ B) →
+        ∀ (n : ℕ),
+          ↑((S ((A ++ B).rotate n)).gcd (D ((A ++ B).rotate n))) ∣ E X₀ Y₀ ∧
+            IsCoprime (↑((S ((A ++ B).rotate n)).gcd (D ((A ++ B).rotate n)))) 6
+E_seed : E [false] [true] = -1
+@christoffel_gcd : ∀ {A B : List Bool},
+  SB [false] [true] A B → ∀ (n : ℕ), (S ((A ++ B).rotate n)).gcd (D ((A ++ B).rotate n)) = 1
+@IsChristoffel.gcd_rotate : ∀ {W : List Bool}, IsChristoffel W → ∀ (r : ℕ), (S (W.rotate r)).gcd (D (W.rotate r)) = 1
+@iterate_formula : ∀ {d : ℤ},
+  d % 2 = 1 → ∀ (k : ℕ) (n : ℤ), 2 ^ k * (Td d)^[k] n = 3 ^ ones (pw d n k) * n + d * S (pw d n k)
+@cycle_eq : ∀ {d : ℤ}, d % 2 = 1 → ∀ {n : ℤ} {k : ℕ}, (Td d)^[k] n = n → n * D (pw d n k) = d * S (pw d n k)
+@D_eq_pm_one_of_cycle : ∀ {d : ℤ},
+  d = 1 ∨ d = -1 →
+    ∀ {n : ℤ} {k : ℕ}, (Td d)^[k] n = n → (S (pw d n k)).gcd (D (pw d n k)) = 1 → D (pw d n k) = 1 ∨ D (pw d n k) = -1
+@D_dvd_d_of_cycle : ∀ {d : ℤ},
+  d % 2 = 1 → ∀ {n : ℤ} {k : ℕ}, (Td d)^[k] n = n → (S (pw d n k)).gcd (D (pw d n k)) = 1 → D (pw d n k) ∣ d
+@christoffel_D_dvd : ∀ {d : ℤ},
+  d % 2 = 1 →
+    ∀ {n : ℤ} {k : ℕ},
+      (Td d)^[k] n = n → ∀ {W : List Bool}, IsChristoffel W → ∀ {r : ℕ}, pw d n k = W.rotate r → D (pw d n k) ∣ d
+@gersonides_plus : ∀ {k u : ℕ}, 2 ^ k = 3 ^ u + 1 → k = 1 ∧ u = 0 ∨ k = 2 ∧ u = 1
+@gersonides_minus : ∀ {k u : ℕ}, 3 ^ u = 2 ^ k + 1 → k = 1 ∧ u = 1 ∨ k = 3 ∧ u = 2
+@classification : ∀ {d : ℤ},
+  d = 1 ∨ d = -1 →
+    ∀ {n : ℤ} {k : ℕ},
+      (Td d)^[k] n = n →
+        ∀ {W : List Bool},
+          IsChristoffel W →
+            ∀ {r : ℕ},
+              pw d n k = W.rotate r →
+                d * n = 0 ∨ d * n = 1 ∨ d * n = 2 ∨ d * n = -1 ∨ d * n = -5 ∨ d * n = -7 ∨ d * n = -10
+@main_plus : ∀ {n : ℤ},
+  0 < n →
+    ∀ {k : ℕ}, (Td 1)^[k] n = n → ∀ {W : List Bool}, IsChristoffel W → ∀ {r : ℕ}, pw 1 n k = W.rotate r → n = 1 ∨ n = 2
+@main_minus : ∀ {n : ℤ},
+  0 < n →
+    ∀ {k : ℕ},
+      (Td (-1))^[k] n = n →
+        ∀ {W : List Bool}, IsChristoffel W → ∀ {r : ℕ}, pw (-1) n k = W.rotate r → n = 1 ∨ n = 5 ∨ n = 7 ∨ n = 10
+main_plus_realized : ∀ (n : ℤ), n = 1 ∨ n = 2 → ∃ k W r, (Td 1)^[k] n = n ∧ IsChristoffel W ∧ pw 1 n k = W.rotate r
+main_minus_realized : ∀ (n : ℤ),
+  n = 1 ∨ n = 5 ∨ n = 7 ∨ n = 10 → ∃ k W r, (Td (-1))^[k] n = n ∧ IsChristoffel W ∧ pw (-1) n k = W.rotate r
+classification_sharp_plus : ∀ (n : ℤ),
+  n = 0 ∨ n = 1 ∨ n = 2 ∨ n = -1 ∨ n = -5 ∨ n = -7 ∨ n = -10 →
+    ∃ k W r, (Td 1)^[k] n = n ∧ IsChristoffel W ∧ pw 1 n k = W.rotate r
+classification_sharp_minus : ∀ (n : ℤ),
+  n = 0 ∨ n = -1 ∨ n = -2 ∨ n = 1 ∨ n = 5 ∨ n = 7 ∨ n = 10 →
+    ∃ k W r, (Td (-1))^[k] n = n ∧ IsChristoffel W ∧ pw (-1) n k = W.rotate r
+@cw_append : ∀ {a₁ a₂ m₁ m₂ : ℕ},
+  1 ≤ m₁ → 1 ≤ m₂ → a₂ * m₁ = a₁ * m₂ + 1 → cw (a₁ + a₂) (m₁ + m₂) 0 = cw a₁ m₁ 0 ++ cw a₂ m₂ 0
+@SB.floor : ∀ {A B : List Bool},
+  SB [false] [true] A B →
+    A = cw (ones A) A.length 0 ∧
+      B = cw (ones B) B.length 0 ∧ ones B * A.length = ones A * B.length + 1 ∧ 1 ≤ A.length ∧ 1 ≤ B.length
+cw_rotate : ∀ (a m r : ℕ), (cw a m 0).rotate r = cw a m r
+isChristoffel_iff_cw : ∀ (W : List Bool), IsChristoffel W ↔ ∃ a m, 1 ≤ m ∧ a ≤ m ∧ a.Coprime m ∧ W = cw a m 0
+@main_plus_cw : ∀ {n : ℤ},
+  0 < n → ∀ {k : ℕ}, (Td 1)^[k] n = n → ∀ {a m r : ℕ}, 1 ≤ m → a ≤ m → a.Coprime m → pw 1 n k = cw a m r → n = 1 ∨ n = 2
+@main_minus_cw : ∀ {n : ℤ},
+  0 < n →
+    ∀ {k : ℕ},
+      (Td (-1))^[k] n = n →
+        ∀ {a m r : ℕ}, 1 ≤ m → a ≤ m → a.Coprime m → pw (-1) n k = cw a m r → n = 1 ∨ n = 5 ∨ n = 7 ∨ n = 10
+(1, 1)
+(2, 1)
+(5, 7, 10, -1)
+(28, 23)
+(-1, -3, -2)
+[true, false]
+[true, true, false]
+[true, true, true, true, false, true, true, true, false, false, false]
+(2363, -139)
+[false, true, false, true, true]
+([true, true, false, true, false], 5)
+'ChristoffelCycles.S_append' depends on axioms: [propext]
+'ChristoffelCycles.E_left' depends on axioms: [propext, Quot.sound]
+'ChristoffelCycles.E_right' depends on axioms: [propext, Quot.sound]
+'ChristoffelCycles.SB.E_eq' depends on axioms: [propext, Quot.sound]
+'ChristoffelCycles.dvd_E_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.prime_dvd_E_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.rotate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.gcd_rotate_dvd_E_of_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.christoffel_gcd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.cycle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.D_eq_pm_one_of_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.christoffel_D_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.gersonides_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.gersonides_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.main_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.main_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.main_plus_realized' does not depend on any axioms
+'ChristoffelCycles.main_minus_realized' does not depend on any axioms
+'ChristoffelCycles.classification_sharp_plus' does not depend on any axioms
+'ChristoffelCycles.classification_sharp_minus' does not depend on any axioms
+'ChristoffelCycles.isChristoffel_iff_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.main_plus_cw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChristoffelCycles.main_minus_cw' depends on axioms: [propext, Classical.choice, Quot.sound]

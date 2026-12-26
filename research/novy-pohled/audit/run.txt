@@ -1,0 +1,2 @@
+run=2
+# 2026-12-26: run 1 (51840710996) stopped at my own forbidden-construct check (a mention of native_decide in a comment of Checker.lean); now the same pattern as t0053 for the dependency

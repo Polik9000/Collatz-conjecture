@@ -1,0 +1,20 @@
+1. S(rekurze) == sum 3^(u-1-i) 2^(a_i): OK pro všech 32767 slov délky <= 14
+2. S_append, E_left, E_right: OK pro všech 16129 dvojic slov délky <= 6
+3. strom SB([F],[T]) do délky 24: 179 uzlů; E = -2^a 3^b; gcd(S,D)=1 i pro rotace; A++B = cw(u,k) (floor); množina slov = všechna dolní Christoffelova slova (179)
+4. 2^k - 3^u = 1: [(1, 0), (2, 1)];  3^u - 2^k = 1: [(1, 1), (3, 2)]  (k <= 400, u < 260)
+   (d, n, k): [(1, 1, 2), (1, 2, 2), (-1, 1, 1), (-1, 5, 3), (-1, 7, 3), (-1, 10, 3), (-1, 17, 11), (5, 1, 3), (5, 5, 2), (5, 19, 5), (5, 23, 5), (5, 187, 27), (5, 347, 27), (1, -1, 1), (1, -5, 3), (1, -17, 11)]
+5. rovnice cyklu n*D = d*S: OK pro 16 cyklů (3n+1, 3n-1, 3n+5, záporné)
+   3n-1, cyklus přes 17: slovo 11110111000, S = 2363, D = -139, gcd = 139; Christoffelovo? False
+7. d = 1: cykly (nejmenší |n| v cyklu; Ch = rotace Christoffelova slova): -17(k=11,D=-139), -5(k=3,D=-1,Ch), -1(k=1,D=-1,Ch), 0(k=1,D=1,Ch), 1(k=2,D=1,Ch)
+7. d = -1: cykly (nejmenší |n| v cyklu; Ch = rotace Christoffelova slova): -1(k=2,D=1,Ch), 0(k=1,D=1,Ch), 1(k=1,D=-1,Ch), 5(k=3,D=-1,Ch), 17(k=11,D=-139)
+7. d = 5: cykly (nejmenší |n| v cyklu; Ch = rotace Christoffelova slova): -85(k=11,D=-139), -25(k=3,D=-1,Ch), -5(k=1,D=-1,Ch), 0(k=1,D=1,Ch), 1(k=3,D=5,Ch), 5(k=2,D=1,Ch), 19(k=5,D=5), 23(k=5,D=5,Ch), 187(k=27,D=5077565), 347(k=27,D=5077565)
+7. d = 7: cykly (nejmenší |n| v cyklu; Ch = rotace Christoffelova slova): -119(k=11,D=-139), -35(k=3,D=-1,Ch), -7(k=1,D=-1,Ch), 0(k=1,D=1,Ch), 5(k=4,D=7), 7(k=2,D=1,Ch)
+7. d = 13: cykly (nejmenší |n| v cyklu; Ch = rotace Christoffelova slova): -221(k=11,D=-139), -65(k=3,D=-1,Ch), -13(k=1,D=-1,Ch), 0(k=1,D=1,Ch), 1(k=4,D=13,Ch), 13(k=2,D=1,Ch), 131(k=24,D=2428309), 211(k=8,D=13), 227(k=8,D=13), 251(k=8,D=13), 259(k=8,D=13), 283(k=8,D=13), 287(k=8,D=13), 319(k=8,D=13,Ch)
+6. w = 10: S = 1, D = 1
+6. w = 01: S = 2, D = 1
+6. w = 110: S = 5, D = -1
+6. w = 101: S = 7, D = -1
+6. w = 011: S = 10, D = -1
+6. w = 00101: S = 28, D = 23
+6. w = 11101100011: S = 4819, D = -139
+6. E([F],[T]) = -1, E([F,T],[T]) = -3, E([F],[F,T]) = -2

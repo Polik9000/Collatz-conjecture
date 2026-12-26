@@ -1,0 +1,54 @@
+## 1. Body u primky: interval, strana, centy, mez pro nejmensi clen cyklu
+#  (k,u)        D=2^k-3^u (zkraceno)   strana   centy     n_min <=   interval
+  (1,1)                            -1   3n-1    701.96         1.2   cista kvinta 3/2
+  (2,1)                             1   3n+1    498.04         1.2   cista kvarta 4/3
+  (3,2)                            -1   3n-1    203.91         6.0   cely ton 9/8
+  (4,2)                             7   3n+1    996.09         1.2   mala septima 16/9
+  (4,3)                           -11   3n-1    905.87         2.2   velka sexta 27/16
+  (5,3)                             5   3n+1    294.13         5.9   mala tercie 32/27
+  (6,4)                           -17   3n-1    407.82         6.0   velka tercie (diton) 81/64
+  (7,4)                            47   3n+1    792.18         2.9   mala sexta 128/81
+  (7,5)                          -115   3n-1   1109.78         2.9   velka septima 243/128
+  (8,5)                            13   3n+1     90.22        32.0   limma 256/243 (diatonicky pulton)
+  (9,6)                          -217   3n-1    611.73         6.0   zvetsena kvarta 729/512
+  (10,6)                          295   3n+1    588.27         5.9   zmensena kvinta 1024/729
+  (11,7)                         -139   3n-1    113.69        35.9   apotome 2187/2048 (chromaticky pulton)
+  (12,7)                         1909   3n+1   1086.31         3.7   zmensena oktava 4096/2187
+
+# Nejcistsi intervaly (nejmensi centy) pro u <= 700:
+  (1054,665)   3n-1     0.0756 centu  n_min <=      5077796.3   3^665/2^1054
+  (485,306)    3n+1     1.7697 centu  n_min <=        99781.0   2^485/3^306
+  (569,359)    3n-1     1.8453 centu  n_min <=       112269.2   
+  (970,612)    3n+1     3.5395 centu  n_min <=        99781.0   
+  (84,53)      3n-1     3.6150 centu  n_min <=         8460.8   Mercatorovo koma 3^53/2^84
+  (401,253)    3n+1     5.3848 centu  n_min <=        27113.6   
+  (653,412)    3n-1     5.4604 centu  n_min <=        43542.6   
+  (886,559)    3n+1     7.1545 centu  n_min <=        45088.5   
+  (168,106)    3n-1     7.2301 centu  n_min <=         8460.8   
+  (317,200)    3n+1     8.9998 centu  n_min <=        12824.2   
+  (737,465)    3n-1     9.0754 centu  n_min <=        29568.3   
+  (802,506)    3n+1    10.7696 centu  n_min <=        27113.6   
+  (252,159)    3n-1    10.8451 centu  n_min <=         8460.8   
+  (233,147)    3n+1    12.6149 centu  n_min <=         6724.6   
+
+## 2. Pillaiova rovnice 2^k - 3^u = c, |c| <= 10000, k <= 4000
+# c s vice resenimi (k,u):
+   c =     -1: [(1, 1), (3, 2)]
+   c =      1: [(1, 0), (2, 1)]
+   c =      5: [(3, 1), (5, 3)]
+   c =      7: [(3, 0), (4, 2)]
+   c =     13: [(4, 1), (8, 5)]
+# kontrola Stroeker-Tijdeman (|c| > 13 => nejvys 1 reseni): True
+
+## 3. Vynucene cykly T_d: (2^k - 3^u) | d, stejne znamenko; pocet = pocet primitivnich nahrdelniku
+  d =    1: (k,u)=(2,1) D=1 -> 1 cyklu [cista kvarta 4/3]
+  d =   -1: (k,u)=(1,1) D=-1 -> 1 cyklu [cista kvinta 3/2], (k,u)=(3,2) D=-1 -> 1 cyklu [cely ton 9/8]
+  d =    5: (k,u)=(2,1) D=1 -> 1 cyklu [cista kvarta 4/3], (k,u)=(3,1) D=5 -> 1 cyklu [], (k,u)=(5,3) D=5 -> 2 cyklu [mala tercie 32/27]
+  d =   -5: (k,u)=(1,1) D=-1 -> 1 cyklu [cista kvinta 3/2], (k,u)=(2,2) D=-5 -> 0 cyklu [], (k,u)=(3,2) D=-1 -> 1 cyklu [cely ton 9/8]
+  d =    7: (k,u)=(2,1) D=1 -> 1 cyklu [cista kvarta 4/3], (k,u)=(4,2) D=7 -> 1 cyklu [mala septima 16/9]
+  d =   13: (k,u)=(2,1) D=1 -> 1 cyklu [cista kvarta 4/3], (k,u)=(4,1) D=13 -> 1 cyklu [], (k,u)=(8,5) D=13 -> 7 cyklu [limma 256/243 (diatonicky pulton)]
+  d =  -13: (k,u)=(1,1) D=-1 -> 1 cyklu [cista kvinta 3/2], (k,u)=(3,2) D=-1 -> 1 cyklu [cely ton 9/8]
+  d =   23: (k,u)=(2,1) D=1 -> 1 cyklu [cista kvarta 4/3], (k,u)=(5,2) D=23 -> 2 cyklu []
+
+## 4. Gersonides (1343): 2^a 3^b a 2^a' 3^b' lisici se o 1 jen (1,2),(2,3),(3,4),(8,9).
+#  Zde: |2^k - 3^u| = 1 pro k <= 4000 jen v bodech: [(1, 0), (1, 1), (2, 1), (3, 2)]

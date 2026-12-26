@@ -1,0 +1,11 @@
+Identita S_w = d(2-x)B overena pro 2026 dvojic (slovo, d), k <= 9: chyb 0
+'B ma cele koeficienty' <=> 'vsechna n_j cela': nesouhlasu 0
+
+Norma N(2 - alpha) = Res(x^k - 3^u, 2 - x) a znamenko 2 - alpha v realnem vnoreni:
+  (k,u)=(1,1): N(2-alpha) = -1, 2^k-3^u = -1, 2 - alpha_R = -1.00000, jednotka: True
+  (k,u)=(2,1): N(2-alpha) = 1, 2^k-3^u = 1, 2 - alpha_R = +0.26795, jednotka: True
+  (k,u)=(3,2): N(2-alpha) = -1, 2^k-3^u = -1, 2 - alpha_R = -0.08008, jednotka: True
+  (k,u)=(5,3): N(2-alpha) = 5, 2^k-3^u = 5, 2 - alpha_R = +0.06682, jednotka: False
+  (k,u)=(8,5): N(2-alpha) = 13, 2^k-3^u = 13, 2 - alpha_R = +0.01299, jednotka: False
+  (k,u)=(11,7): N(2-alpha) = -139, 2^k-3^u = -139, 2 - alpha_R = -0.01198, jednotka: False
+  (k,u)=(19,12): N(2-alpha) = -7153, 2^k-3^u = -7153, 2 - alpha_R = -0.00143, jednotka: False

@@ -1,0 +1,75 @@
+(1) Sternuv-Brocotuv strom: c(k,u) jako zretezeni rodicu, Veta F s rekurzivne sledovanym exponentem
+    uzlu (k <= 130): 5153; c1c2 != floor-vzorec: 0; E(c1,c2) != -2^a p^b (p=3,5): 0; (a,b) != (k2-1,u1): 0
+(2) NSD(S(c), D(c)) = 1
+    p=3: 48678 dvojic (k <= 400), NSD != 1: 0; rotace (k <= 80) NSD != 1: 0
+    p=5: 12232 dvojic (k <= 200), NSD != 1: 0; rotace (k <= 50) NSD != 1: 0
+    p=7: 6858 dvojic (k <= 150), NSD != 1: 0; rotace (k <= 40) NSD != 1: 0
+    p=9: 4386 dvojic (k <= 120), NSD != 1: 0; rotace (k <= 30) NSD != 1: 0
+(3) Vycet cyklu 3x+d, d liche, 1 <= d <= 51 (zaporna d = zrcadlo), starty |n| <= 20000, Brent
+    d= 1: cyklu  4, vyvazenych (Christoffel) 3, ztracenych drah 0
+    d= 3: cyklu  5, vyvazenych (Christoffel) 3, ztracenych drah 0
+    d= 5: cyklu  9, vyvazenych (Christoffel) 5, ztracenych drah 0
+    d= 7: cyklu  5, vyvazenych (Christoffel) 3, ztracenych drah 0
+    d= 9: cyklu  5, vyvazenych (Christoffel) 3, ztracenych drah 0
+    d=11: cyklu  7, vyvazenych (Christoffel) 4, ztracenych drah 0
+    d=13: cyklu 13, vyvazenych (Christoffel) 5, ztracenych drah 0
+    d=15: cyklu 10, vyvazenych (Christoffel) 5, ztracenych drah 0
+    d=17: cyklu  8, vyvazenych (Christoffel) 3, ztracenych drah 0
+    d=19: cyklu  6, vyvazenych (Christoffel) 3, ztracenych drah 0
+    d=21: cyklu  6, vyvazenych (Christoffel) 3, ztracenych drah 0
+    d=23: cyklu 15, vyvazenych (Christoffel) 4, ztracenych drah 0
+    d=25: cyklu 12, vyvazenych (Christoffel) 5, ztracenych drah 0
+    d=27: cyklu  5, vyvazenych (Christoffel) 3, ztracenych drah 0
+    d=29: cyklu  9, vyvazenych (Christoffel) 4, ztracenych drah 0
+    d=31: cyklu  6, vyvazenych (Christoffel) 3, ztracenych drah 0
+    d=33: cyklu  8, vyvazenych (Christoffel) 4, ztracenych drah 0
+    d=35: cyklu 12, vyvazenych (Christoffel) 5, ztracenych drah 0
+    d=37: cyklu  7, vyvazenych (Christoffel) 3, ztracenych drah 0
+    d=39: cyklu 14, vyvazenych (Christoffel) 5, ztracenych drah 0
+    d=41: cyklu  5, vyvazenych (Christoffel) 3, ztracenych drah 0
+    d=43: cyklu  5, vyvazenych (Christoffel) 3, ztracenych drah 0
+    d=45: cyklu 10, vyvazenych (Christoffel) 5, ztracenych drah 0
+    d=47: cyklu 11, vyvazenych (Christoffel) 4, ztracenych drah 0
+    d=49: cyklu  7, vyvazenych (Christoffel) 4, ztracenych drah 0
+    d=51: cyklu  9, vyvazenych (Christoffel) 3, ztracenych drah 0
+    celkem vyvazenych cyklu: 98; chyb: 0
+(4) Konkretni cykly
+    3x+1, cyklus pres -1: k=1, u=1, D=-1, vyvazeny=True, D|d: True
+    3x+1, cyklus pres 1: k=2, u=1, D=1, vyvazeny=True, D|d: True
+    3x+1, cyklus pres -5: k=3, u=2, D=-1, vyvazeny=True, D|d: True
+    3x+1, cyklus pres -17: k=11, u=7, D=-139, vyvazeny=False, D|d: False
+    3x+5, cyklus pres 1: k=3, u=1, D=5, vyvazeny=True, D|d: True
+    3x+5, cyklus pres 5: k=2, u=1, D=1, vyvazeny=True, D|d: True
+    3x+5, cyklus pres 19: k=5, u=3, D=5, vyvazeny=False, D|d: True
+    3x+5, cyklus pres 23: k=5, u=3, D=5, vyvazeny=True, D|d: True
+    3x+5, cyklus pres 187: k=27, u=17, D=5077565, vyvazeny=False, D|d: False
+    3x+5, cyklus pres 347: k=27, u=17, D=5077565, vyvazeny=False, D|d: False
+    3x+5, cyklus pres -85: k=11, u=7, D=-139, vyvazeny=False, D|d: False
+    (3n-1 na kladnych = zrcadlo 3x+1 na zapornych: {1}, {5,7,10}, 17)
+    3n-1, cyklus pres 1: [1], k=1, u=1, D=-1, vyvazeny=True
+    3n-1, cyklus pres 5: [5, 7, 10], k=3, u=2, D=-1, vyvazeny=True
+    3n-1, cyklus pres 17: [17, 25, 34, 37, 41, 55, 61, 68, 82, 91, 136], k=11, u=7, D=-139, vyvazeny=False
+    5x+1, cyklus pres -1: k=2, u=1, D=2^k-5^u=-1, vyvazeny=True
+    5x+1, cyklus pres 1: k=5, u=2, D=2^k-5^u=7, vyvazeny=False
+    5x+1, cyklus pres 13: k=7, u=3, D=2^k-5^u=3, vyvazeny=False
+    5x+1, cyklus pres 17: k=7, u=3, D=2^k-5^u=3, vyvazeny=False
+    |2^k - 5^u| = 1 pro k < 300, u >= 1: [(2, 1)]
+    |2^k - 3^u| = 1 pro k < 300, u >= 1: [(1, 1, -1), (2, 1, 1), (3, 2, -1)]
+(5) cyklus 17 (3n-1): slovo 11110111000; nejmensi pocet cyklickych sousednich vymen od c(11,7) do nektere rotace: 3
+(6) poloha x_c = S(c)/D(c) v racionalnim cyklu, k <= 100: {'D>0: x_c max': 1921, 'D>0: jinak': 0, 'D<0: x_c min': 1122, 'D<0: jinak': 0}
+    Veta M, strana D > 0, k <= 70: 944 bodu, poruseni monotonie: 0
+    Veta M, strana D < 0, k <= 70: 551 bodu, poruseni monotonie: 0
+(7) pocet unimodularnich trid U(k) a lokalni exponent log(U(k)/U(k-4))/log(k/(k-4)):
+    k=10: U=29, exponent ~ 2.52
+    k=11: U=43, exponent ~ 2.48
+    k=12: U=46, exponent ~ 2.46
+    k=13: U=69, exponent ~ 2.45
+    k=14: U=76, exponent ~ 2.86
+    k=15: U=81, exponent ~ 2.04
+    k=16: U=92, exponent ~ 2.41
+    k=17: U=121, exponent ~ 2.09
+    k=18: U=118, exponent ~ 1.75
+    k=19: U=167, exponent ~ 3.06
+    k=20: U=157, exponent ~ 2.40
+    k=21: U=185, exponent ~ 2.01
+    k=22: U=224, exponent ~ 3.19

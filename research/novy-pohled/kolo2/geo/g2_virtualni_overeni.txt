@@ -1,0 +1,5 @@
+primitivni slova do delky 16 s u >= 2 (virtualni cykly): 8783
+  poruseni vety 2.1 (|E_j| <= delta2): 0
+  poruseni vety 2.3 (nevyvazenost <= floor(2W + delta2)): 0;  mez dosazena s rovnosti u 582 slov
+  max (max E - min E)/delta2 = 0.630011  (<= 1 potvrzuje |E_a - E_b| <= delta2)
+  gcd = 1 a delta2 < 1/u: 40 slov (z toho 8 s delta2 < 1/(2u)); poradi neni rotacni u 0

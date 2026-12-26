@@ -1,0 +1,14 @@
+N = 500, BIG = 1e30, MAXSTEP = 20000
+(alpha,beta,gamma,delta) | #cyklu | delky cyklu | #utecenych pocatku
+(1, -1, 1, 1) | 7 | [3, 3, 10, 70, 70, 336, 336] | 0
+
+real	0m1.940s
+user	0m1.853s
+sys	0m0.076s
+N = 500, BIG = 1e30, MAXSTEP = 20000
+(alpha,beta,gamma,delta) | #cyklu | delky cyklu | #utecenych pocatku
+(1, -1, -1, -1) | 6 | [3, 3, 4, 4, 33, 33] | 0
+
+real	0m1.737s
+user	0m1.644s
+sys	0m0.092s

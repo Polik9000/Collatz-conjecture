@@ -1,0 +1,93 @@
+1. Vsechna (k,u), k <= 400, 0 <= u <= k, s |2^k - 3^u| = 1:
+   (k,u) = (1,0),  2^k - 3^u = 1
+   (k,u) = (1,1),  2^k - 3^u = -1
+   (k,u) = (2,1),  2^k - 3^u = 1
+   (k,u) = (3,2),  2^k - 3^u = -1
+   (dukaz pro vsechna k je v README: mod 3, mod 4 a rozklad na soucin)
+
+2. (k,u) = (11,7): D = -139, |D| = 139, prvocislo: True, ord_139(2) = 138, ord_139(3) = 138
+   pocet nahrdelniku: 30 (ocekavano 30)
+   nahrdelnik: nejmensi S, zbytek mod 139 u nejmensi rotace, n_min = S_min/139 (3n-1), n_max, slovo
+   11111110000  S_min mod 139 = 113   n_min =   14.813   n_max =  237.007
+   11111101000  S_min mod 139 =  38   n_min =   15.273   n_max =  163.583
+   11111011000  S_min mod 139 = 134   n_min =   15.964   n_max =  127.712
+   11111100100  S_min mod 139 =  27   n_min =   16.194   n_max =  174.072
+   11111010100  S_min mod 139 = 123   n_min =   16.885   n_max =  121.626
+   11110111000  S_min mod 139 =   0   n_min =   17.000   n_max =  136.000   <-- CYKLUS 17,25,...
+   11110110100  S_min mod 139 = 128   n_min =   17.921   n_max =   96.245
+   11111100010  S_min mod 139 =   5   n_min =   18.036   n_max =  195.050
+   11111001100  S_min mod 139 =  37   n_min =   18.266   n_max =  132.115
+   11101111000  S_min mod 139 =  77   n_min =   18.554   n_max =  148.432
+   11111010010  S_min mod 139 = 101   n_min =   18.727   n_max =  135.612
+   11110101100  S_min mod 139 =  42   n_min =   19.302   n_max =   93.655
+   11101110100  S_min mod 139 =  66   n_min =   19.475   n_max =  104.532
+   11110110010  S_min mod 139 = 106   n_min =   19.763   n_max =  106.734
+   11111001010  S_min mod 139 =  15   n_min =   20.108   n_max =  146.101
+   11101101100  S_min mod 139 = 119   n_min =   20.856   n_max =   83.424
+   11011111000  S_min mod 139 = 123   n_min =   20.885   n_max =  167.079
+   11110101010  S_min mod 139 =  20   n_min =   21.144   n_max =  102.978
+   11101110010  S_min mod 139 =  44   n_min =   21.317   n_max =  115.022
+   11110011100  S_min mod 139 =  52   n_min =   21.374   n_max =  104.144
+   11011110100  S_min mod 139 = 112   n_min =   21.806   n_max =  116.964
+   11101101010  S_min mod 139 =  97   n_min =   22.698   n_max =   82.259
+   11101011100  S_min mod 139 = 129   n_min =   22.928   n_max =   91.712
+   11011101100  S_min mod 139 =  26   n_min =   23.187   n_max =   92.748
+   11110011010  S_min mod 139 =  30   n_min =   23.216   n_max =  113.468
+   11011110010  S_min mod 139 =  90   n_min =   23.647   n_max =  127.453
+   11101011010  S_min mod 139 = 107   n_min =   24.770   n_max =   81.223
+   11011101010  S_min mod 139 =   4   n_min =   25.029   n_max =   90.547
+   11011011100  S_min mod 139 =  36   n_min =   25.259   n_max =  101.036
+   11011011010  S_min mod 139 =  14   n_min =   27.101   n_max =   72.935
+   kontrola: cyklus 3n-1 z 17 = [17, 25, 37, 55, 82, 41, 61, 91, 136, 68, 34], slovo 11110111000
+
+3. Blizke body (|k*log2 - u*log3| maly), k <= 30: pravdepodobnost aspon jednoho cyklu podle heuristiky 1 - exp(-P/|D|), skutecnost
+   ( 8, 5) D>0 (3n+1)  |D| =       13  P =      7  P/|D| = 0.538  Pr(cyklus) = 0.416  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 5, 3) D>0 (3n+1)  |D| =        5  P =      2  P/|D| = 0.400  Pr(cyklus) = 0.330  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (19,12) D<0 (3n-1)  |D| =     7153  P =   2652  P/|D| = 0.371  Pr(cyklus) = 0.310  skutecne cyklu: 0
+   (11, 7) D<0 (3n-1)  |D| =      139  P =     30  P/|D| = 0.216  Pr(cyklus) = 0.194  skutecne cyklu: 1
+   ( 3, 1) D>0 (3n+1)  |D| =        5  P =      1  P/|D| = 0.200  Pr(cyklus) = 0.181  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 4, 2) D>0 (3n+1)  |D| =        7  P =      1  P/|D| = 0.143  Pr(cyklus) = 0.133  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 6, 4) D<0 (3n-1)  |D| =       17  P =      2  P/|D| = 0.118  Pr(cyklus) = 0.111  skutecne cyklu: 0
+   ( 7, 4) D>0 (3n+1)  |D| =       47  P =      5  P/|D| = 0.106  Pr(cyklus) = 0.101  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 4, 3) D<0 (3n-1)  |D| =       11  P =      1  P/|D| = 0.091  Pr(cyklus) = 0.087  skutecne cyklu: 0
+   ( 5, 2) D>0 (3n+1)  |D| =       23  P =      2  P/|D| = 0.087  Pr(cyklus) = 0.083  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 6, 3) D>0 (3n+1)  |D| =       37  P =      3  P/|D| = 0.081  Pr(cyklus) = 0.078  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 4, 1) D>0 (3n+1)  |D| =       13  P =      1  P/|D| = 0.077  Pr(cyklus) = 0.074  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (16,10) D>0 (3n+1)  |D| =     6487  P =    497  P/|D| = 0.077  Pr(cyklus) = 0.074  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (10, 6) D>0 (3n+1)  |D| =      295  P =     20  P/|D| = 0.068  Pr(cyklus) = 0.066  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (27,17) D>0 (3n+1)  |D| =  5077565  P = 312455  P/|D| = 0.062  Pr(cyklus) = 0.060  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (13, 8) D>0 (3n+1)  |D| =     1631  P =     99  P/|D| = 0.061  Pr(cyklus) = 0.059  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 9, 5) D>0 (3n+1)  |D| =      269  P =     14  P/|D| = 0.052  Pr(cyklus) = 0.051  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 7, 3) D>0 (3n+1)  |D| =      101  P =      5  P/|D| = 0.050  Pr(cyklus) = 0.048  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 8, 4) D>0 (3n+1)  |D| =      175  P =      8  P/|D| = 0.046  Pr(cyklus) = 0.045  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (14, 9) D<0 (3n-1)  |D| =     3299  P =    143  P/|D| = 0.043  Pr(cyklus) = 0.042  skutecne cyklu: 0
+   ( 9, 6) D<0 (3n-1)  |D| =      217  P =      9  P/|D| = 0.041  Pr(cyklus) = 0.041  skutecne cyklu: 0
+   ( 6, 2) D>0 (3n+1)  |D| =       55  P =      2  P/|D| = 0.036  Pr(cyklus) = 0.036  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (12, 7) D>0 (3n+1)  |D| =     1909  P =     66  P/|D| = 0.035  Pr(cyklus) = 0.034  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 5, 1) D>0 (3n+1)  |D| =       29  P =      1  P/|D| = 0.034  Pr(cyklus) = 0.034  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 9, 4) D>0 (3n+1)  |D| =      431  P =     14  P/|D| = 0.032  Pr(cyklus) = 0.032  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (10, 5) D>0 (3n+1)  |D| =      781  P =     25  P/|D| = 0.032  Pr(cyklus) = 0.032  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (11, 6) D>0 (3n+1)  |D| =     1319  P =     42  P/|D| = 0.032  Pr(cyklus) = 0.031  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 8, 3) D>0 (3n+1)  |D| =      229  P =      7  P/|D| = 0.031  Pr(cyklus) = 0.030  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 7, 5) D<0 (3n-1)  |D| =      115  P =      3  P/|D| = 0.026  Pr(cyklus) = 0.026  skutecne cyklu: 0
+   (15, 9) D>0 (3n+1)  |D| =    13085  P =    333  P/|D| = 0.025  Pr(cyklus) = 0.025  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   ( 7, 2) D>0 (3n+1)  |D| =      119  P =      3  P/|D| = 0.025  Pr(cyklus) = 0.025  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (22,14) D<0 (3n-1)  |D| =   588665  P =  14520  P/|D| = 0.025  Pr(cyklus) = 0.024  skutecne cyklu: 0
+   (11, 5) D>0 (3n+1)  |D| =     1805  P =     42  P/|D| = 0.023  Pr(cyklus) = 0.023  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (24,15) D>0 (3n+1)  |D| =  2428309  P =  54477  P/|D| = 0.022  Pr(cyklus) = 0.022  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (12, 6) D>0 (3n+1)  |D| =     3367  P =     75  P/|D| = 0.022  Pr(cyklus) = 0.022  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (13, 7) D>0 (3n+1)  |D| =     6005  P =    132  P/|D| = 0.022  Pr(cyklus) = 0.022  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (14, 8) D>0 (3n+1)  |D| =     9823  P =    212  P/|D| = 0.022  Pr(cyklus) = 0.021  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (10, 4) D>0 (3n+1)  |D| =      943  P =     20  P/|D| = 0.021  Pr(cyklus) = 0.021  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (18,11) D>0 (3n+1)  |D| =    84997  P =   1768  P/|D| = 0.021  Pr(cyklus) = 0.021  skutecne cyklu: 0   [pozor: na D>0 jeste chybi oprava na velikost, viz a1]
+   (30,19) D<0 (3n-1)  |D| = 88519643  P = 1820910  P/|D| = 0.021  Pr(cyklus) = 0.020  skutecne cyklu: 0
+   ( 5, 4) D<0 (3n-1)  |D| =       49  P =      1  P/|D| = 0.020  Pr(cyklus) = 0.020  skutecne cyklu: 0
+
+4. 3n+5: primitivni cykly (prvky nesoudelne s 5) nalezene z startu 1..20000:
+   min     1: (k,u) = (3,1), D = 5 = {5: 1}, 5 | D: True, |D|/5 = 1, primitivni: True
+   min    19: (k,u) = (5,3), D = 5 = {5: 1}, 5 | D: True, |D|/5 = 1, primitivni: True
+   min     5: (k,u) = (2,1), D = 1 = {}, 5 | D: False, |D|/5 = -, primitivni: False
+   min    23: (k,u) = (5,3), D = 5 = {5: 1}, 5 | D: True, |D|/5 = 1, primitivni: True
+   min   187: (k,u) = (27,17), D = 5077565 = {5: 1, 71: 1, 14303: 1}, 5 | D: True, |D|/5 = 1015513, primitivni: True
+   min   347: (k,u) = (27,17), D = 5077565 = {5: 1, 71: 1, 14303: 1}, 5 | D: True, |D|/5 = 1015513, primitivni: True
+   Heuristika pro (27,17) a 3x+5: P(27,17)*phi(5)/|D| = 0.2461

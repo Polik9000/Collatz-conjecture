@@ -1,0 +1,60 @@
+=== q = 2 (charakteristika 2), stupne 0..15 ===
+  stupen 0: cykly (delka: pocet) {1: 1}
+  stupen 1: cykly (delka: pocet) {}
+  stupen 2: cykly (delka: pocet) {}
+  stupen 3: cykly (delka: pocet) {}
+  stupen 4: cykly (delka: pocet) {}
+  stupen 5: cykly (delka: pocet) {}
+  stupen 6: cykly (delka: pocet) {}
+  stupen 7: cykly (delka: pocet) {}
+  stupen 8: cykly (delka: pocet) {}
+  stupen 9: cykly (delka: pocet) {}
+  stupen 10: cykly (delka: pocet) {}
+  stupen 11: cykly (delka: pocet) {}
+  stupen 12: cykly (delka: pocet) {}
+  stupen 13: cykly (delka: pocet) {}
+  stupen 14: cykly (delka: pocet) {}
+  stupen 15: cykly (delka: pocet) {}
+  celkem: {1: 1}
+  BP: pevne body (konstanty) = 1
+  BP: cykly delky p^1 = 2: 0  (vyctem: 0; uplne jen kdyz D >= p^k - 1 = 1)
+  BP: cykly delky p^2 = 4: 0  (vyctem: 0; uplne jen kdyz D >= p^k - 1 = 3)
+  BP: cykly delky p^3 = 8: 0  (vyctem: 0; uplne jen kdyz D >= p^k - 1 = 7)
+  BP: cykly delky p^4 = 16: 0  (vyctem: 0; uplne jen kdyz D >= p^k - 1 = 15)
+=== q = 3 (charakteristika 3), stupne 0..8 ===
+  stupen 0: cykly (delka: pocet) {1: 2}
+  stupen 1: cykly (delka: pocet) {}
+  stupen 2: cykly (delka: pocet) {3: 2}
+  stupen 3: cykly (delka: pocet) {}
+  stupen 4: cykly (delka: pocet) {}
+  stupen 5: cykly (delka: pocet) {}
+  stupen 6: cykly (delka: pocet) {9: 6}
+  stupen 7: cykly (delka: pocet) {9: 12}
+  stupen 8: cykly (delka: pocet) {9: 38}
+  celkem: {1: 2, 3: 2, 9: 56}
+  BP: pevne body (konstanty) = 2
+  BP: cykly delky p^1 = 3: 2  (vyctem: 2; uplne jen kdyz D >= p^k - 1 = 2)
+  BP: cykly delky p^2 = 9: 56  (vyctem: 56; uplne jen kdyz D >= p^k - 1 = 8)
+=== q = 4 (charakteristika 2), stupne 0..7 ===
+  stupen 0: cykly (delka: pocet) {1: 3}
+  stupen 1: cykly (delka: pocet) {2: 3}
+  stupen 2: cykly (delka: pocet) {4: 3}
+  stupen 3: cykly (delka: pocet) {4: 15}
+  stupen 4: cykly (delka: pocet) {8: 6}
+  stupen 5: cykly (delka: pocet) {8: 39}
+  stupen 6: cykly (delka: pocet) {8: 150}
+  stupen 7: cykly (delka: pocet) {8: 615}
+  celkem: {1: 3, 2: 3, 4: 18, 8: 810}
+  BP: pevne body (konstanty) = 3
+  BP: cykly delky p^1 = 2: 3  (vyctem: 3; uplne jen kdyz D >= p^k - 1 = 1)
+  BP: cykly delky p^2 = 4: 18  (vyctem: 18; uplne jen kdyz D >= p^k - 1 = 3)
+  BP: cykly delky p^3 = 8: 810  (vyctem: 810; uplne jen kdyz D >= p^k - 1 = 7)
+=== q = 5 (charakteristika 5), stupne 0..4 ===
+  stupen 0: cykly (delka: pocet) {1: 4}
+  stupen 1: cykly (delka: pocet) {}
+  stupen 2: cykly (delka: pocet) {5: 8}
+  stupen 3: cykly (delka: pocet) {5: 32}
+  stupen 4: cykly (delka: pocet) {5: 164}
+  celkem: {1: 4, 5: 204}
+  BP: pevne body (konstanty) = 4
+  BP: cykly delky p^1 = 5: 204  (vyctem: 204; uplne jen kdyz D >= p^k - 1 = 4)

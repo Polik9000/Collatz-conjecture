@@ -1,0 +1,11 @@
+(1) vsechna primitivni slova do delky 18
+   slov s u>=2: 31023, s |gap| < 1e-9 (prepocteno v mpmath): 0
+   nejvetsi (nejmene zaporny) gap: -2.297211e-03 u slova (17, 2, '00000000100000001')
+   jen slova u primky (|k - u log2 3| < 1): nejvetsi gap -3.140654e-02 u (3, 2, '011')
+   protipriklady (gap >= 0): [] (celkem 0)
+
+(2) Christoffelova slova pro (k,u) u primky, gcd(k,u) = 1, k <= 400
+   testovano 966 slov; nejvetsi gap -3.140654e-02 u (3, 2, 'dolni'); protipriklady: []
+
+(3) nahodna slova u primky (k = 20..200, 300 slov pro kazde k po krocich 20)
+   nejvetsi gap -6.673520e-02 u (20, 13); protipriklady: 0

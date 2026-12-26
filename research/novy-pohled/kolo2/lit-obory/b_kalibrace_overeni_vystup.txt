@@ -1,0 +1,18 @@
+## A. Hruba sila, k <= 40, vsech 66 hodnot d
+   pocet d: 66, neshod s b_kalibrace_vystup.txt: 0
+   d =   1: [(1, 2, 1)]
+   d =  -1: [(1, 1, 1), (5, 3, 2), (17, 11, 7)]
+   d =   5: [(1, 3, 1), (5, 2, 1), (19, 5, 3), (23, 5, 3), (187, 27, 17), (347, 27, 17)]
+   d =  13: [(1, 4, 1), (13, 2, 1), (131, 24, 15), (211, 8, 5), (227, 8, 5), (251, 8, 5), (259, 8, 5), (283, 8, 5), (287, 8, 5), (319, 8, 5)]
+   prvocisla, znamenko +1: 23 hodnot d, primitivnich nahodnych cyklu = 40
+   prvocisla, znamenko -1: 23 hodnot d, primitivnich nahodnych cyklu = 13
+
+## B. Model pro d = +-1, presne pro k <= 20, pas + Monte Carlo pro 20 < k <= 40 (NS = 3000)
+  d = +1: presne (k <= 20) E = 1.4453  [z toho u < k/2: 0.000000]
+          pas 20<k<=40: 0.1714;  mimo pas: horni odhad (vsechna u) 0.6381, MC (u >= k/2) 0.0719 +- 0.0002
+          celkem E(k <= 40) ~ 1.6885
+          nejvetsi prispevky: (8,5) 0.538, (5,3) 0.400, (7,4) 0.106, (16,10) 0.077
+  d = -1: presne (k <= 20) E = 1.0236  [z toho u < k/2: 0.000000]
+          pas 20<k<=40: 0.1217;  mimo pas: horni odhad (vsechna u) 0.0000, MC (u >= k/2) 0.0000 +- 0.0000
+          celkem E(k <= 40) ~ 1.1453
+          nejvetsi prispevky: (19,12) 0.371, (11,7) 0.216, (6,4) 0.118, (4,3) 0.091

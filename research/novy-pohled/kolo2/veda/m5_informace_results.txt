@@ -1,0 +1,34 @@
+a) Konjugace s pravidlem remizy (n <= 10^6):
+   G_+(n+1) = T_+(n) + 1: True;   G_-(n-1) = T_-(n) - 1: True
+   G_+ = "pul nahoru", G_- = "pul dolu"; cykly:  G_+: minima cyklu [0, 1, 2]  G_-: minima cyklu [0, 4, 16]
+
+b) Castice a diry: pro zaporne x = -1 - h plati T_+(x) = -1 - G_-(h)  (|x| <= 10^6):
+   True  -> dynamika der u 3n+1 je presne dynamika 3n-1 v promenne h = n - 1.
+   (Kladna cisla = konecne mnoho castic, zaporna = konecne mnoho der; zamena castic a der
+    = symetrie n -> -1-n, ktera vymeni pravidlo remizy nahoru za dolu.)
+
+c) Informacni bilance
+   d=+1: prumerny vstupni stupen na [1,300000] = 1.33333 (4/3 = 1.33333), podil vrcholu se 2 predchudci = 0.33333
+   d=-1: prumerny vstupni stupen na [1,300000] = 1.33333 (4/3 = 1.33333), podil vrcholu se 2 predchudci = 0.33333
+   Velikost: lichy krok +0.58496 bitu, sudy -1 bit; prumer (stejne pravdepodobne) -0.20752 bitu/krok.
+   Poplatek na cyklu = sum log2(1 + d/(3n_i)) = k - u log2 3 bitu:
+      d=+1 cyklus 1: +0.41504 bitu na obeh (2 bitu paritniho slova)
+      d=-1 cyklus 1: -0.58496 bitu na obeh (1 bitu paritniho slova)
+      d=-1 cyklus 5: -0.16993 bitu na obeh (3 bitu paritniho slova)
+      d=-1 cyklus 17: -0.09474 bitu na obeh (11 bitu paritniho slova)
+   Hypoteticky cyklus 3n+1 s k = 114208327604: poplatek = 7.951e-12 bitu na 114208327604 bitu slova;
+   slovo je urceno minimem (< 2^72), tj. komprimovatelne na < 72 + 37 bitu: pomer < 9.5e-10.
+
+d) Vysvetlene bity b(w) = log2 gcd(S,D)/log2|D| pro vsechna Lyndonova slova delky <= 20, |D| > 1
+   strana + (3n+1): 9086 slov s |D| < 2^(k-1); histogram b po desetinach: [7386, 1363, 224, 84, 27, 2, 0, 0, 0, 0, 0]
+      b = 0.568  k=20 u=12 |D|=517135 gcd=1753  w=00001111000111111101
+      b = 0.568  k=20 u=12 |D|=517135 gcd=1753  w=00001110011011111011
+      b = 0.432  k=20 u=12 |D|=517135 gcd=295  w=01010101101011101011
+      b = 0.432  k=20 u=12 |D|=517135 gcd=295  w=00111010101101010111
+      b = 0.432  k=20 u=12 |D|=517135 gcd=295  w=00110110101101100111
+   strana - (3n-1): 3564 slov s |D| < 2^(k-1); histogram b po desetinach: [3273, 92, 52, 118, 16, 3, 8, 1, 0, 0, 1]
+      b = 1.000  k=11 u=7 |D|=139 gcd=139  w=00011110111
+      b = 0.726  k=17 u=11 |D|=46075 gcd=2425  w=00111010110011111
+      b = 0.647  k=19 u=12 |D|=7153 gcd=311  w=0101011011010110111
+      b = 0.647  k=19 u=12 |D|=7153 gcd=311  w=0011011001110101111
+      b = 0.647  k=19 u=12 |D|=7153 gcd=311  w=0010111110110101101

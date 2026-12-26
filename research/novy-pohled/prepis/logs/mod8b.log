@@ -1,0 +1,4 @@
+d=+1 avoid 6 mod 8: PROVED (verified) rounds=[('nat', 3, 3, 2), ('nat', 2, 3, 1), ('arc', 2, 4, 1), ('arc', 2, 4, 1), ('nat', 2, 3, 6), ('nat', 2, 3, 1), ('nat', 2, 3, 1)] left=[] time=21s
+d=+1 avoid 7 mod 8: no proof rounds=[] left=[('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft'), ('fft.', '0tf.'), ('ftt.', '1ft.'), ('tft.', '2ff.'), ('f.', '.')] time=217s
+d=-1 avoid 6 mod 8: no proof rounds=[('arc', 4, 4, 1)] left=[('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft'), ('fff.', 'ff.'), ('ftf.', 'ft.'), ('t.', '1f.')] time=322s
+d=-1 avoid 7 mod 8: no proof rounds=[] left=[('f0', '0f'), ('f1', '0t'), ('f2', '1f'), ('t0', '1t'), ('t1', '2f'), ('t2', '2t'), ('/0', '/t'), ('/1', '/ff'), ('/2', '/ft'), ('fft.', '0ft.'), ('ftt.', '1ff.'), ('tft.', '1tt.'), ('f.', '.')] time=233s

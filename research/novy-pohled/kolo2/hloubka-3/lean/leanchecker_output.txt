@@ -1,0 +1,11 @@
+# lake env leanchecker <modul>  (bez --fresh), Lean v4.35.0-rc3, 2026-12-26
+ChristoffelCycles.Basic exit=0 (7 s)
+ChristoffelCycles.Gcd exit=0 (7 s)
+ChristoffelCycles.Cycle exit=0 (6 s)
+ChristoffelCycles.Gersonides exit=0 (6 s)
+ChristoffelCycles.Main exit=0 (6 s)
+ChristoffelCycles.Floor exit=0 (7 s)
+uncaught exception: Could not find any oleans for: ChristoffelCycles.Neexistuje
+ChristoffelCycles.Neexistuje (kontrola nastroje) exit=1
+# Kořenový modul ChristoffelCycles (jen importy, žádné vlastní deklarace): leanchecker
+# vzal přes 13 GB RAM a jádro OS ho ukončilo (exit=137, dvakrát). Nic v něm není ke kontrole.

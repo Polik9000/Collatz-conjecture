@@ -1,0 +1,5 @@
+ab->ba (terminating) -> PROVED [('nat', 1, 3)]
+aa->aba? (nonterm?) a->aa nonterminating -> no proof, left [('a', 'aa')] []
+Zantema z001: aabb->bbbaaa? skip; ab->bba (terminating? no: a b -> b b a terminates) -> PROVED [('nat', 2, 3)]
+z086-like: aa->bc, bb->ac, cc->ab -> no proof, left [('aa', 'bc'), ('bb', 'ac'), ('cc', 'ab')] []
+baa->aab? : abb->bba ? -> PROVED [('nat', 1, 3)]

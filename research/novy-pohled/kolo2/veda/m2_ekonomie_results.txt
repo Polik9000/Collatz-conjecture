@@ -1,0 +1,164 @@
+A. Zaokrouhleni
+   (3n+1)/2 = ceil(3n/2) a (3n-1)/2 = floor(3n/2) pro vsechna licha n < 10^6: True
+
+B. Rozvaha cyklu: sum_sude - sum_liche = d*u ; 3*sum_sude n^2 = 5*sum_liche n^2 + 6d*sum_liche n + d^2 u
+   d=+1: cyklus min     1, k=  2, u=  1: sum_sude-sum_liche = +1 (= d*u: True), druhy moment: True
+   d=-1: cyklus min     1, k=  1, u=  1: sum_sude-sum_liche = -1 (= d*u: True), druhy moment: True
+   d=-1: cyklus min     5, k=  3, u=  2: sum_sude-sum_liche = -2 (= d*u: True), druhy moment: True
+   d=-1: cyklus min    17, k= 11, u=  7: sum_sude-sum_liche = -7 (= d*u: True), druhy moment: True
+   d=+5: cyklus min     1, k=  3, u=  1: sum_sude-sum_liche = +5 (= d*u: True), druhy moment: True
+   d=+5: cyklus min     5, k=  2, u=  1: sum_sude-sum_liche = +5 (= d*u: True), druhy moment: True
+   d=+5: cyklus min    19, k=  5, u=  3: sum_sude-sum_liche = +15 (= d*u: True), druhy moment: True
+   d=+5: cyklus min    23, k=  5, u=  3: sum_sude-sum_liche = +15 (= d*u: True), druhy moment: True
+   d=+5: cyklus min   187, k= 27, u= 17: sum_sude-sum_liche = +85 (= d*u: True), druhy moment: True
+   d=+5: cyklus min   347, k= 27, u= 17: sum_sude-sum_liche = +85 (= d*u: True), druhy moment: True
+   d=-5: cyklus min    -4, k=  3, u=  1: sum_sude-sum_liche = -5 (= d*u: True), druhy moment: True
+   d=-5: cyklus min     5, k=  1, u=  1: sum_sude-sum_liche = -5 (= d*u: True), druhy moment: True
+   d=-5: cyklus min    25, k=  3, u=  2: sum_sude-sum_liche = -10 (= d*u: True), druhy moment: True
+   d=-5: cyklus min    85, k= 11, u=  7: sum_sude-sum_liche = -35 (= d*u: True), druhy moment: True
+   d=+7: cyklus min     5, k=  4, u=  2: sum_sude-sum_liche = +14 (= d*u: True), druhy moment: True
+   d=+7: cyklus min     7, k=  2, u=  1: sum_sude-sum_liche = +7 (= d*u: True), druhy moment: True
+   d=-7: cyklus min   -20, k=  4, u=  2: sum_sude-sum_liche = -14 (= d*u: True), druhy moment: True
+   d=-7: cyklus min     7, k=  1, u=  1: sum_sude-sum_liche = -7 (= d*u: True), druhy moment: True
+   d=-7: cyklus min    35, k=  3, u=  2: sum_sude-sum_liche = -14 (= d*u: True), druhy moment: True
+   d=-7: cyklus min   119, k= 11, u=  7: sum_sude-sum_liche = -49 (= d*u: True), druhy moment: True
+   d=+11: cyklus min     1, k=  6, u=  2: sum_sude-sum_liche = +22 (= d*u: True), druhy moment: True
+   d=+11: cyklus min    11, k=  2, u=  1: sum_sude-sum_liche = +11 (= d*u: True), druhy moment: True
+   d=+11: cyklus min    13, k= 14, u=  8: sum_sude-sum_liche = +88 (= d*u: True), druhy moment: True
+   d=+13: cyklus min     1, k=  4, u=  1: sum_sude-sum_liche = +13 (= d*u: True), druhy moment: True
+   d=+13: cyklus min    13, k=  2, u=  1: sum_sude-sum_liche = +13 (= d*u: True), druhy moment: True
+   d=+13: cyklus min   131, k= 24, u= 15: sum_sude-sum_liche = +195 (= d*u: True), druhy moment: True
+   d=+13: cyklus min   211, k=  8, u=  5: sum_sude-sum_liche = +65 (= d*u: True), druhy moment: True
+   d=+13: cyklus min   227, k=  8, u=  5: sum_sude-sum_liche = +65 (= d*u: True), druhy moment: True
+   d=+13: cyklus min   251, k=  8, u=  5: sum_sude-sum_liche = +65 (= d*u: True), druhy moment: True
+   d=+13: cyklus min   259, k=  8, u=  5: sum_sude-sum_liche = +65 (= d*u: True), druhy moment: True
+   d=+13: cyklus min   283, k=  8, u=  5: sum_sude-sum_liche = +65 (= d*u: True), druhy moment: True
+   d=+13: cyklus min   287, k=  8, u=  5: sum_sude-sum_liche = +65 (= d*u: True), druhy moment: True
+   d=+13: cyklus min   319, k=  8, u=  5: sum_sude-sum_liche = +65 (= d*u: True), druhy moment: True
+
+C. Prumer posunu na bloku [2^K q, 2^K (q+1)): Delta_K(d) = mean T^K(n) - mean n (nezavisi na q)
+   K= 1: Delta(+1) =      1/2 =  0.5000,  Delta(-1) =        0 =  0.0000   (q=12345 stejne: True)
+   K= 2: Delta(+1) =      5/4 =  1.2500,  Delta(-1) =     -1/2 = -0.5000   (q=12345 stejne: True)
+   K= 3: Delta(+1) =     17/8 =  2.1250,  Delta(-1) =     -5/4 = -1.2500   (q=12345 stejne: True)
+   K= 4: Delta(+1) =    67/16 =  4.1875,  Delta(-1) =    -13/4 = -3.2500   (q=12345 stejne: True)
+   K= 5: Delta(+1) =   201/32 =  6.2812,  Delta(-1) =   -85/16 = -5.3125   (q=12345 stejne: True)
+   K= 6: Delta(+1) =   735/64 = 11.4844,  Delta(-1) =    -21/2 = -10.5000   (q=12345 stejne: True)
+   K= 7: Delta(+1) = 2299/128 = 17.9609,  Delta(-1) =  -543/32 = -16.9688   (q=12345 stejne: True)
+   K= 8: Delta(+1) = 7931/256 = 30.9805,  Delta(-1) = -1919/64 = -29.9844   (q=12345 stejne: True)
+   K= 9: Delta(+1) = 20207/512 = 39.4668,  Delta(-1) = -1231/32 = -38.4688   (q=12345 stejne: True)
+   K=10: Delta(+1) = 53929/1024 = 52.6650,  Delta(-1) = -26453/512 = -51.6660   (q=12345 stejne: True)
+   K=11: Delta(+1) = 167667/2048 = 81.8687,  Delta(-1) = -41405/512 = -80.8691   (q=12345 stejne: True)
+   K=12: Delta(+1) = 592689/4096 = 144.6995,  Delta(-1) = -294297/2048 = -143.6997   (q=12345 stejne: True)
+   Zrcadlo: Delta_K(+1) + Delta_K(-1) = 1 - 2^-K pro vsechna K <= 12: True
+   K= 1: prumer S(w)/2^K pres vsech 2^K slov = 1/4  (K/4 = 1/4)
+   K= 2: prumer S(w)/2^K pres vsech 2^K slov = 1/2  (K/4 = 1/2)
+   K= 3: prumer S(w)/2^K pres vsech 2^K slov = 3/4  (K/4 = 3/4)
+   K= 5: prumer S(w)/2^K pres vsech 2^K slov = 5/4  (K/4 = 5/4)
+   K= 8: prumer S(w)/2^K pres vsech 2^K slov = 2  (K/4 = 2)
+   K=12: prumer S(w)/2^K pres vsech 2^K slov = 3  (K/4 = 3)
+   geometricky prumer T^K(n)/n pro n v [2^40, 2^40 + 2^14), K = 14:
+     d=+1: mean log(T^14 n / n) = -2.01377, ocekavano 14*0.5*ln(3/4) = -2.01377
+     d=-1: mean log(T^14 n / n) = -2.01377, ocekavano 14*0.5*ln(3/4) = -2.01377
+
+D. Sipka casu: hodnota cyklu jako soucet poplatku
+   minuly soucet  n_0 = sum_{m>=1, krok -m lichy} (d/2) * prod_{s=-m+1}^{-1} mu_s   (mu = 3/2 lichy, 1/2 sudy)
+   budouci soucet n_0 = -d * sum_{t>=0, krok t lichy} 2^t / 3^(u_t+1)          (u_t = pocet lichych kroku pred t)
+   d=+1 cyklus 1 (k=2, u=1, pod primkou (2^k > 3^u)), M=80 kroku:
+      minuly:  realna chyba 1.006e-05, v_3(n0 - soucet) = 40
+      budouci: realna hodnota -9.9436e+04 (n0 = 1), v_2(n0 - soucet) = 80
+   d=-1 cyklus 1 (k=1, u=1, nad primkou (3^u > 2^k)), M=40 kroku:
+      minuly:  realna chyba 1.106e+07, v_3(n0 - soucet) = 40
+      budouci: realna hodnota 1.0000e+00 (n0 = 1), v_2(n0 - soucet) = 40
+   d=-1 cyklus 5 (k=3, u=2, nad primkou (3^u > 2^k)), M=120 kroku:
+      minuly:  realna chyba 5.560e+02, v_3(n0 - soucet) = 80
+      budouci: realna hodnota 4.9550e+00 (n0 = 5), v_2(n0 - soucet) = 120
+   d=-1 cyklus 17 (k=11, u=7, nad primkou (3^u > 2^k)), M=440 kroku:
+      minuly:  realna chyba 2.351e+02, v_3(n0 - soucet) = 280
+      budouci: realna hodnota 1.5771e+01 (n0 = 17), v_2(n0 - soucet) = 440
+   d=+5 cyklus 1 (k=3, u=1, pod primkou (2^k > 3^u)), M=120 kroku:
+      minuly:  realna chyba 9.146e-18, v_3(n0 - soucet) = 40
+      budouci: realna hodnota -1.0933e+17 (n0 = 1), v_2(n0 - soucet) = 120
+   d=+5 cyklus 5 (k=2, u=1, pod primkou (2^k > 3^u)), M=80 kroku:
+      minuly:  realna chyba 5.028e-05, v_3(n0 - soucet) = 40
+      budouci: realna hodnota -4.9718e+05 (n0 = 5), v_2(n0 - soucet) = 80
+   d=+5 cyklus 19 (k=5, u=3, pod primkou (2^k > 3^u)), M=200 kroku:
+      minuly:  realna chyba 2.125e-02, v_3(n0 - soucet) = 120
+      budouci: realna hodnota -1.6971e+04 (n0 = 19), v_2(n0 - soucet) = 200
+   d=+5 cyklus 23 (k=5, u=3, pod primkou (2^k > 3^u)), M=200 kroku:
+      minuly:  realna chyba 2.572e-02, v_3(n0 - soucet) = 120
+      budouci: realna hodnota -2.0544e+04 (n0 = 23), v_2(n0 - soucet) = 200
+   d=+5 cyklus 187 (k=27, u=17, pod primkou (2^k > 3^u)), M=1080 kroku:
+      minuly:  realna chyba 3.999e+01, v_3(n0 - soucet) = 680
+      budouci: realna hodnota -6.8755e+02 (n0 = 187), v_2(n0 - soucet) = 1080
+   d=+5 cyklus 347 (k=27, u=17, pod primkou (2^k > 3^u)), M=1080 kroku:
+      minuly:  realna chyba 7.420e+01, v_3(n0 - soucet) = 680
+      budouci: realna hodnota -1.2758e+03 (n0 = 347), v_2(n0 - soucet) = 1080
+
+E. Realny zustatek R_j = 2^j n_j / a^{u_j} (inflaci ocisteny zustatek)
+   start 27, zobrazeni (3n+1)/2:
+      j=   0  n_j =                     27     R_j = 27
+      j=  50  n_j =                    433     R_j = 29.23243678
+      j= 100  n_j =                      1     R_j = 2422.196109
+      j= 150  n_j =                      1     R_j = 3218679.377
+      j= 200  n_j =                      1     R_j = 4277067778
+      j= 250  n_j =                      1     R_j = 5.68348277e+12
+      j= 300  n_j =                      1     R_j = 7.552364861e+15
+      j= 350  n_j =                      1     R_j = 1.003578568e+19
+      j= 400  n_j =                      1     R_j = 1.33358221e+22
+   start 27, zobrazeni (3n-1)/2:
+      j=   0  n_j =                     27     R_j = 27
+      j=  50  n_j =                      7     R_j = 4.253218284
+      j= 100  n_j =                      5     R_j = 0.6153015569
+      j= 150  n_j =                     10     R_j = 0.08307974069
+      j= 200  n_j =                      7     R_j = 0.0117785424
+      j= 250  n_j =                      5     R_j = 0.001703969793
+      j= 300  n_j =                     10     R_j = 0.0002300747771
+      j= 350  n_j =                      7     R_j = 3.261860829e-05
+      j= 400  n_j =                      5     R_j = 4.718845618e-06
+   start 7, zobrazeni (5n+1)/2:
+      j=   0  n_j =                      7     R_j = 7
+      j=  50  n_j =                1243388     R_j = 7.515819285
+      j= 100  n_j =               65824683     R_j = 7.515850155
+      j= 150  n_j =            17423649193     R_j = 7.515850448
+      j= 200  n_j =        576500192510104     R_j = 7.515850448
+      j= 250  n_j =       1220786642886624     R_j = 7.515850448
+      j= 300  n_j =          4136186032409     R_j = 7.515850448
+      j= 350  n_j =      27370983167375183     R_j = 7.515850448
+      j= 400  n_j =      11592062270754843     R_j = 7.515850448
+   5n+1 z n=7: limita R_inf (presne zlomky, 3000 kroku) a "zbytek" F_j = x_j - n_j, x_j = R_inf * 5^{u_j}/2^j
+      R_1000 = 7.515850448114880, R_2000 = 7.515850448114880, R_3000 = 7.515850448114880
+      |R_3000 - R_2000| = 9.716e-87
+      F_j pro j < 2000: min 0.3344, max 424666.2745; vzdy F_j > 0, tj. n_j = x_j - F_j < x_j
+      relativni F_j / n_j: max 0.0737, max pro j >= 200: 9.462e-12
+   2-adicky je tataz rada rovna -n_0 (Lagariasova inverze); realne dava R_inf - n_0 > 0.
+
+F. Rodina 3x+q (q = +-1 mod 6): prumerny pocet kladnych cyklu pro +q a pro -q
+   presne: cykly 3x+q <-> racionalni cykly 3x+1 se jmenovatelem delicim q;
+   A_+ = sum pres Lyndonova slova pod primkou gcd(S,D)/|D|, A_- totez nad primkou.
+   k= 1: prispevek A_+ 0.00000, A_- 1.00000;  kumulativne A_+ = 0.00000, A_- = 1.00000
+   k= 2: prispevek A_+ 1.00000, A_- 0.00000;  kumulativne A_+ = 1.00000, A_- = 1.00000
+   k= 3: prispevek A_+ 0.20000, A_- 1.00000;  kumulativne A_+ = 1.20000, A_- = 2.00000
+   k= 4: prispevek A_+ 0.21978, A_- 0.09091;  kumulativne A_+ = 1.41978, A_- = 2.09091
+   k= 5: prispevek A_+ 0.52144, A_- 0.02041;  kumulativne A_+ = 1.94122, A_- = 2.11132
+   k= 6: prispevek A_+ 0.20657, A_- 0.12323;  kumulativne A_+ = 2.14778, A_- = 2.23455
+   k= 7: prispevek A_+ 0.23952, A_- 0.02775;  kumulativne A_+ = 2.38730, A_- = 2.26230
+   k= 8: prispevek A_+ 0.71084, A_- 0.00686;  kumulativne A_+ = 3.09814, A_- = 2.26916
+   k= 9: prispevek A_+ 0.12125, A_- 0.07168;  kumulativne A_+ = 3.21939, A_- = 2.34084
+   k=10: prispevek A_+ 0.25479, A_- 0.01218;  kumulativne A_+ = 3.47418, A_- = 2.35302
+   k=11: prispevek A_+ 0.20184, A_- 1.21226;  kumulativne A_+ = 3.67602, A_- = 3.56528
+   k=12: prispevek A_+ 0.21828, A_- 0.08529;  kumulativne A_+ = 3.89430, A_- = 3.65057
+   k=13: prispevek A_+ 0.21351, A_- 0.00526;  kumulativne A_+ = 4.10781, A_- = 3.65583
+   k=14: prispevek A_+ 0.26286, A_- 0.05524;  kumulativne A_+ = 4.37068, A_- = 3.71106
+   k=15: prispevek A_+ 0.19821, A_- 0.01749;  kumulativne A_+ = 4.56888, A_- = 3.72855
+   k=16: prispevek A_+ 0.36679, A_- 0.00394;  kumulativne A_+ = 4.93567, A_- = 3.73249
+   k=17: prispevek A_+ 0.21048, A_- 0.16583;  kumulativne A_+ = 5.14615, A_- = 3.89832
+   k=18: prispevek A_+ 0.22844, A_- 0.03412;  kumulativne A_+ = 5.37459, A_- = 3.93243
+   k=19: prispevek A_+ 0.11138, A_- 1.08001;  kumulativne A_+ = 5.48597, A_- = 5.01244
+   k=20: prispevek A_+ 0.30162, A_- 0.00970;  kumulativne A_+ = 5.78760, A_- = 5.02214
+   k=21: prispevek A_+ 0.15330, A_- 0.00283;  kumulativne A_+ = 5.94089, A_- = 5.02497
+   k=22: prispevek A_+ 0.19991, A_- 0.35516;  kumulativne A_+ = 6.14080, A_- = 5.38013
+   kontrola hrubou silou: prumerny pocet kladnych cyklu 3x+q a 3x-q, q <= 61, q = +-1 mod 6, min <= 3000*q
+   q:      [1, 5, 7, 11, 13, 17, 19, 23, 25, 29, 31, 35, 37, 41, 43, 47, 49, 53, 55, 59, 61]
+   C_+(q): [1, 6, 2, 3, 10, 3, 2, 4, 8, 5, 2, 9, 4, 2, 2, 8, 3, 2, 11, 8, 3]
+   C_-(q): [3, 3, 3, 4, 3, 5, 4, 11, 4, 4, 4, 3, 3, 3, 3, 3, 4, 3, 4, 3, 3]
+   prumer C_+ = 4.667, prumer C_- = 3.810

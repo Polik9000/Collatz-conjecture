@@ -1,0 +1,61 @@
+A. Pocet paritnich vektoru (= trid n mod 2^t) s kappa = t, nezavisle pres DP na (t, u)
+   soucet pres t <= 32: 9003202  (README: 9 003 202)
+   otevrenych trid v hloubce 32: 41347483  (README pro d = -1: 41 347 483)
+
+B. Hypoteza rho(n) <= 1/2 pro d = +1, vsechna 2 <= n < 2^22 (kappa libovolne)
+   pocet n s rho(n) > 1/2: 2
+   prvnich 15 (n, kappa, rho): [(47, 54, 0.7134), (63, 54, 0.5723)]
+   10 nejvetsich rho (n, kappa, rho):
+      n =       47, kappa =  54, rho = 0.713371
+      n =       63, kappa =  54, rho = 0.572331
+      n =       39, kappa =   8, rho = 0.495069
+      n =       11, kappa =   5, rho = 0.418182
+      n =       27, kappa =  59, rho = 0.323160
+      n =      251, kappa =  27, rho = 0.262811
+      n =       79, kappa =   8, rho = 0.252191
+      n =        3, kappa =   4, rho = 0.238095
+      n =        7, kappa =   7, rho = 0.221884
+      n =       71, kappa =  51, rho = 0.204686
+
+C. Veta 8.2 (n <= d u/(3 delta_kappa)) na protiprikladech CST pro d = +5, +7, +11, 2 <= n < 2^17
+   d=+5: 14 selhani; vsechna splnuji mez: True; (n, kappa, u, mez): [(3, 35, 22, 404.3), (5, 2, 1, 5.8), (7, 24, 15, 159.9), (11, 16, 10, 159.9), (19, 5, 3, 29.4), (23, 5, 3, 29.4), (71, 8, 5, 159.9), (99, 27, 17, 734.7), (103, 8, 5, 159.9), (123, 298, 188, 16711.5), (171, 485, 306, 498904.8), (187, 27, 17, 734.7)]
+   d=+7: 10 selhani; vsechna splnuji mez: True; (n, kappa, u, mez): [(3, 2, 1, 8.1), (5, 4, 2, 8.1), (7, 2, 1, 8.1), (9, 13, 8, 84.1), (13, 5, 3, 41.2), (17, 8, 5, 223.9), (41, 8, 5, 223.9), (57, 16, 10, 223.9), (93, 8, 5, 223.9), (113, 8, 5, 223.9)]
+   d=+11: 19 selhani; vsechna splnuji mez: True; (n, kappa, u, mez): [(3, 2, 1, 12.7), (5, 15, 9, 64.7), (7, 2, 1, 12.7), (9, 7, 4, 32.1), (11, 2, 1, 12.7), (13, 13, 8, 132.1), (21, 8, 5, 351.8), (25, 5, 3, 64.7), (29, 5, 3, 64.7), (73, 8, 5, 351.8), (101, 8, 5, 351.8), (105, 8, 5, 351.8)]
+
+D. Presne hodnoty pro n = 432923 (README: "3^94/2^149 ~ 0,9906 a poplatek prida jen 0,0001")
+   kappa = 149, u = 94, 3^u/2^kappa = 0.9906690, r = T^kappa(n)/n = 0.9906727, poplatek r - 3^u/2^kappa = 3.67e-06
+
+E. M1: heuristika sum 1/|D| do k = 20 s ruznymi podminkami velikosti
+   jen Lyndon S>=|D| (README)                      : pod primkou  89807 slov, E_+ = 2.5194;  nad primkou  16098 slov, E_- = 1.0236
+   min pres rotace >= |D| (vsechny prvky >= 1)     : pod primkou  15009 slov, E_+ = 1.4453;  nad primkou  16098 slov, E_- = 1.0236
+   min pres rotace >= |D| a okno 1/2<3^u/2^k<2     : pod primkou   9085 slov, E_+ = 1.3429;  nad primkou   7684 slov, E_- = 0.9528
+   prispevky (spravna podminka) po k: k=4: +0.000/-0.091, k=5: +0.400/-0.020, k=6: +0.000/-0.123, k=7: +0.106/-0.028, k=8: +0.538/-0.007, k=9: +0.037/-0.044, k=10: +0.068/-0.011, k=11: +0.011/-0.219, k=12: +0.035/-0.017, k=13: +0.064/-0.005, k=14: +0.017/-0.045, k=15: +0.026/-0.008, k=16: +0.084/-0.003, k=17: +0.015/-0.017, k=18: +0.023/-0.004, k=19: +0.008/-0.372, k=20: +0.013/-0.008
+
+F. M3: drift p ln3 - ln2 z PRESNEHO p (j = 2, 3, 4) proti numerickemu p z README
+   j=2: pravidla s |drift| < 0,002: []
+   j=3: pravidla s |drift| < 0,002: []
+   j=4: pravidla s |drift| < 0,002: [('++-++++-', '53/84', 2.485871874294825e-05), ('+----+--', '53/84', 2.485871874294825e-05)]
+   kontrola: 53/84 * ln3 - ln2 = +2.486e-05; log_3 2 = 0.6309298 < 53/84 = 0.6309524
+
+G. M9: kolik primitivnich cyklu je "vynucenych" (|D| = q, pak x = S) a male hodnoty |D|
+   strana +q: vynucenych 31, ostatnich 65;  strana -q: vynucenych 6, ostatnich 20
+   prumer bez vynucenych: +q 1.912, -q 0.588
+   dvojic (k, u), 1 <= u <= k, s 1 < D <= 1e+02: pod primkou 12, nad primkou 6, pomer 2.00
+   dvojic (k, u), 1 <= u <= k, s 1 < D <= 1e+04: pod primkou 52, nad primkou 25, pomer 2.08
+   dvojic (k, u), 1 <= u <= k, s 1 < D <= 1e+08: pod primkou 209, nad primkou 89, pomer 2.35
+   dvojic (k, u), 1 <= u <= k, s 1 < D <= 1e+16: pod primkou 876, nad primkou 345, pomer 2.54
+   (heuristicky pomer pro velke X: log2(3)/(log2(3) - 1) = 2.710)
+
+H. Veta 8.2 + prima kontrola malych n => CST pro vsechna n s kappa(n) < K* (README tuto kombinaci nevyuziva)
+   d=+1, prima kontrola rho<1 pro 2 <= n < 2^22 (oddil B): mez z vety 8.2 je < N pro vsechna t < 12079 (max mez 3.959e+06); prvni t s mezi >= N: t = 12079 (mez 4686582)
+   d=-1, prima kontrola sigma=kappa pro n < 2^21 (m6_renorm): mez z vety 8.2 je < N pro vsechna t < 1054 (max mez 1.124e+05); prvni t s mezi >= N: t = 1054 (mez 5078017)
+   Dusledek: CST (resp. zrcadlova CST) plati pro vsechna n s kappa(n) (resp. t) pod touto hranici, nejen do 32.
+
+I. M1: robustnost asymetrie E_+ > E_- (okno 1/2 < 3^u/2^k < 2, jako README), soucet jen pres k >= K0
+   k >=  1: E_+ = 1.7312, E_- = 1.1234  (+ vic)
+   k >=  6: E_+ = 1.1884, E_- = 1.0325  (+ vic)
+   k >=  9: E_+ = 0.5435, E_- = 0.8888  (- vic)
+   k >= 12: E_+ = 0.4757, E_- = 0.6315  (- vic)
+   k >= 20: E_+ = 0.2576, E_- = 0.1778  (+ vic)
+   k >= 30: E_+ = 0.1159, E_- = 0.1279  (- vic)
+   k >= 50: E_+ = 0.0408, E_- = 0.0482  (- vic)

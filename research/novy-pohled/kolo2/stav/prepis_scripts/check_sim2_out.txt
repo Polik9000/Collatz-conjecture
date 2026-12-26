@@ -1,0 +1,5 @@
+n<10^4, 3n+1, random rewriting strategy: mismatches = 0
+
+real	0m11.524s
+user	0m7.689s
+sys	0m0.004s

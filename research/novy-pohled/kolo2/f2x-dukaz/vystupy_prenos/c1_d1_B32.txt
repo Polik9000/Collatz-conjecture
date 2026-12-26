@@ -1,0 +1,2 @@
+# c=1 d=+1 B=32
+# souhrn c=1 d=+1 B=32: cyklu=0 (bez {0}), unikly nad 2^120: 0 lichych startu, vstup do cyklu s vetsim minimem: 0, max navstivena hodnota < 2^120 (pred zastavenim)=4294967293

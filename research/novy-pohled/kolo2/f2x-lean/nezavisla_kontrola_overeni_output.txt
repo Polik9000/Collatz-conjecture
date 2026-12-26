@@ -1,0 +1,46 @@
+== A. max doba zastaveni zkraceneho T (numpy, nezavisle) ==
+ d | max k | max k+u (nezkr.) | #f s max | M(d)/d | lok. exponent (d-4 -> d)
+ 1 |     2 |                3 |        1 |  2.000 | 
+ 2 |     4 |                6 |        1 |  2.000 | 
+ 3 |     7 |               11 |        1 |  2.333 | 
+ 4 |     9 |               14 |        1 |  2.250 | 
+ 5 |    13 |               21 |        1 |  2.600 | 1.163
+ 6 |    15 |               24 |        2 |  2.500 | 1.203
+ 7 |    18 |               29 |        1 |  2.571 | 1.115
+ 8 |    21 |               34 |        1 |  2.625 | 1.222
+ 9 |    25 |               41 |        1 |  2.778 | 1.113
+10 |    29 |               48 |        1 |  2.900 | 1.291
+11 |    33 |               55 |        1 |  3.000 | 1.341
+12 |    35 |               58 |        1 |  2.917 | 1.260
+13 |    39 |               65 |        1 |  3.000 | 1.209
+14 |    43 |               72 |        1 |  3.071 | 1.171
+15 |    48 |               81 |        1 |  3.200 | 1.208
+16 |    51 |               86 |        1 |  3.188 | 1.309
+17 |    55 |               93 |        1 |  3.235 | 1.281
+18 |    59 |              100 |        2 |  3.278 | 1.259
+19 |    68 |              117 |        1 |  3.579 | 1.473
+20 |    71 |              122 |        1 |  3.550 | 1.483
+21 |    75 |              129 |        2 |  3.571 | 1.468
+22 |    77 |              132 |        2 |  3.500 | 1.327
+23 |    81 |              139 |        2 |  3.522 | 0.916
+24 |    88 |              152 |        1 |  3.667 | 1.177
+25 |    92 |              159 |        2 |  3.680 | 1.172
+26 |    96 |              166 |        1 |  3.692 | 1.320
+27 |    98 |              169 |        3 |  3.630 | 1.188
+28 |   104 |              180 |        1 |  3.714 | 1.084
+
+== B. klasifikace T_d (periodicke body obrazem, rozklad sympy) ==
+  overeno 1024 hodnot d (d(0)=1, deg d <= 10); nesouhlasu: 0
+
+== C. primitivni cykly (prvky nesoudelne s d), d nesoudelne s X(X+1) ==
+  kazde z 512 takovych d (deg <= 10) ma primitivni cyklus
+
+== D. bonus p: citlivost na hranici (cap) a pocet kroku ==
+  p=0b111: kroku 5000, cap 300: cyklu 87, utekla 98, bez vysledku 0
+  p=0b111: kroku 20000, cap 1000: cyklu 87, utekla 97, bez vysledku 1
+  p=0b101: kroku 5000, cap 300: cyklu 96, utekla 517, bez vysledku 0
+  p=0b101: kroku 20000, cap 1000: cyklu 96, utekla 517, bez vysledku 0
+  p=0b1011: kroku 5000, cap 300: cyklu 51, utekla 1652, bez vysledku 0
+  p=0b1011: kroku 20000, cap 1000: cyklu 51, utekla 1652, bez vysledku 0
+  p=0b1101: kroku 5000, cap 300: cyklu 11, utekla 1838, bez vysledku 0
+  p=0b1101: kroku 20000, cap 1000: cyklu 11, utekla 1838, bez vysledku 0

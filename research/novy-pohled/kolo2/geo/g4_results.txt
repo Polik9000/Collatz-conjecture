@@ -1,0 +1,43 @@
+== (a) mrizka Lambda_w ==
+vektor e_w = 2p_w - 1 lezi v Lambda_w u 2536 z 2536 primitivnich slov
+k | strana | slov | prumer |V_w| | prumer 2^k/|D| | slov s cyklem (p_w v Lambda_w)
+ 2 | pod |     1 |      4.000 |      4.000 | 1
+ 3 | nad |     1 |      8.000 |      8.000 | 1
+ 3 | pod |     1 |      2.000 |      1.600 | 0
+ 4 | nad |     1 |      1.000 |      1.455 | 0
+ 4 | pod |     2 |      2.500 |      1.758 | 0
+ 5 | nad |     1 |      1.000 |      0.653 | 0
+ 5 | pod |     5 |      4.000 |      3.337 | 0
+ 6 | nad |     3 |      4.000 |      2.629 | 0
+ 6 | pod |     6 |      2.333 |      1.428 | 0
+ 7 | nad |     4 |      1.000 |      0.888 | 0
+ 7 | pod |    14 |      2.357 |      1.729 | 0
+ 8 | nad |     4 |      1.000 |      0.439 | 0
+ 8 | pod |    26 |      7.231 |      6.211 | 0
+ 9 | nad |    14 |      3.143 |      1.610 | 0
+ 9 | pod |    42 |      2.238 |      1.378 | 0
+10 | nad |    17 |      1.000 |      0.668 | 0
+10 | pod |    82 |      2.683 |      1.723 | 0
+11 | nad |    51 |      9.353 |      8.813 | 1
+11 | pod |   135 |      2.148 |      1.225 | 0
+12 | nad |    64 |      2.641 |      1.119 | 0
+12 | pod |   271 |      2.232 |      1.358 | 0
+13 | nad |    84 |      1.000 |      0.513 | 0
+13 | pod |   546 |      2.716 |      1.848 | 0
+14 | nad |   246 |      3.008 |      3.008 | 0
+14 | pod |   915 |      2.149 |      1.210 | 0
+
+== (b) mrizka L_D = {(x,y): 2^x = 3^y mod |D|} pro (k,u) u primky ==
+strana: [pocet dvojic (k,u), s jinym (nerovnobeznym) vektorem delky <= |(k,u)|, (k,u) neni primitivni v L_D]
+{'pod': [99, 4, 0], 'nad': [99, 5, 0]}
+priklady (k, u, strana, kratsi nerovnobezne vektory):
+   (4, 2, 'pod', [(3, 0), (-3, 0), (1, 2)])
+   (4, 3, 'nad', [(-2, 1), (-4, 2), (2, 4)])
+   (5, 3, 'pod', [(4, 0), (-4, 0), (3, 1)])
+   (6, 4, 'nad', [(-1, 2), (-2, 4), (-3, 6)])
+   (7, 4, 'pod', [(-4, 1), (3, 5), (-1, 6)])
+   (7, 5, 'nad', [(-6, 2), (1, 7)])
+   (8, 5, 'pod', [(4, 1), (-8, 1), (8, 2)])
+   (9, 6, 'nad', [(-6, 6)])
+   (11, 7, 'nad', [(-4, 10)])
+posledni k s nerovnobeznym kratkym vektorem: 11

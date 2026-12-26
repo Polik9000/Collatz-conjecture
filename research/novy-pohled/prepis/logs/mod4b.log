@@ -1,0 +1,1 @@
+d=+1 avoid 3 mod 4: PROVED (verified) rounds=[('arc', 2, 4, 1), ('nat', 2, 3, 1), ('arc', 2, 4, 1), ('nat', 2, 3, 1), ('nat', 2, 3, 1), ('nat', 2, 3, 3), ('nat', 2, 3, 3)] left=[] time=5s
