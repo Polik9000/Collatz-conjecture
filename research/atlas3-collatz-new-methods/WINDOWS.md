@@ -22,7 +22,7 @@ A marked piece agrees with some periodic binary sequence of period $\le P$ from 
 Then the number of scales is at most
 
 $$
-                         2^{300+100r}. \tag{W}
+                         2^{80+70r}. \tag{W}
 $$
 
 In fact $P$ may also vary between scales subject to condition 1. The conclusion counts scales, not the number of segments at a scale. There is no upper bound here on the last exceptional scale.
@@ -123,11 +123,11 @@ Here is the hypothesis check.
 Consequently, for the entire profile and all its scales, the vectors belong to a union of proper rational linear subspaces whose number is bounded above by
 
 $$
- 10^{62}\,4^s s^{10}(256s)^3
- \ln(1536s^2)\ln(256s\ln(6s))\le 2^{250+22s}.
+ 10^6\,4^s s^{10}(256s)^3
+ \ln(1536s^2)\ln(256s\ln(6s))\le 2^{64+22s}.
 $$
 
-This uses a generous upper bound in EF (2.17). For the last estimate use $10^{62}<2^{206}$, both logs at most $2^{10}s^2$ for $s\ge2$, and $s\le2^s$.
+This uses a generous upper bound in EF (2.17). For the last estimate use $10^6<2^{20}$, both logs at most $2^{10}s^2$ for $s\ge2$, and $s\le2^s$.
 
 ## 5. A hyperplane cannot absorb many scales
 
@@ -140,8 +140,8 @@ $$
 by (4). The middle number is now fixed and positive. Its interval of possible scales has ratio $2048r$, so at most $1+\log(2048r)$ scales occur for this pair. **No height bound on the unknown exceptional relation is needed.** Summing over pairs, profiles, subspaces and dimensions yields
 
 $$
- \sum_{s=2}^r 2^{42s}2^{250+22s}\binom{s}{2}(12+\log r)
- \le 2^{300+100r}.
+ \sum_{s=2}^r 2^{42s}2^{64+22s}\binom{s}{2}(12+\log r)
+ \le 2^{80+70r}.
 $$
 
 This proves W. The only use of absolute integrality beyond the two distinguished finite places occurs in the height product. Merely checking 2-adic and 3-adic congruences, even for every pair of states, does not justify that product.
